@@ -1,0 +1,125 @@
+# Controlled vocabulary: speed and easing.
+# Put these on the timing/easing field of MOVER or CAMERA, not as a second action.
+
+schema_version = 1
+group = "speed_ease"
+status = "starter"
+notes = "Name both pace and ease when it matters. A bare 'slow' is allowed; 'slow ease in/out' is better."
+
+[[terms]]
+id = 'slow'
+definition = 'Low speed for the whole beat.'
+en = 'slow'
+ja = 'ゆっくり'
+zh = '缓慢'
+aliases = ['slowly', 'unhurried']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'steady'
+definition = 'Even speed, without a strong ease or a sudden change.'
+en = 'steady'
+ja = '一定の速さ'
+zh = '匀速'
+aliases = ['even', 'constant speed']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'fast'
+definition = 'High speed, still readable as one action.'
+en = 'fast'
+ja = '速く'
+zh = '快速'
+aliases = ['quickly', 'rapid']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'sudden'
+definition = 'A short, sharp change of speed or onset.'
+en = 'sudden'
+ja = '突然に'
+zh = '突然'
+aliases = ['abrupt', 'sharp']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'ease-in'
+definition = 'The motion starts slowly and then reaches pace.'
+en = 'ease in'
+ja = 'イーズイン'
+zh = '缓入'
+aliases = ['slow in']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'ease-out'
+definition = 'The motion slows as it arrives.'
+en = 'ease out'
+ja = 'イーズアウト'
+zh = '缓出'
+aliases = ['slow out', 'slows to a stop']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'ease-in-out'
+definition = 'The motion eases at both the start and the end.'
+en = 'ease in/out'
+ja = 'イーズイン・アウト'
+zh = '缓入缓出'
+aliases = ['ease in and out', 'slow ease in/out']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'linear'
+definition = 'No easing; speed is constant.'
+en = 'linear'
+ja = 'リニア'
+zh = '线性'
+aliases = ['no ease']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'accelerate'
+definition = 'Speed increases through the beat.'
+en = 'accelerate'
+ja = '加速する'
+zh = '加速'
+aliases = ['speeds up']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'decelerate'
+definition = 'Speed decreases through the beat.'
+en = 'decelerate'
+ja = '減速する'
+zh = '减速'
+aliases = ['slows', 'decel']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'hold'
+definition = 'A held pose or a held camera, with little or no motion.'
+en = 'hold'
+ja = 'ホールド'
+zh = '保持'
+aliases = ['held', 'freeze']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'settle-end'
+definition = 'A short ease into a still pose or a still camera at the end of the clip.'
+en = 'settle'
+ja = '収まる'
+zh = '收住'
+aliases = ['settles', 'lands']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'crash'
+definition = 'A very fast, aggressive onset, typically for a crash zoom or a sudden accent.'
+en = 'crash'
+ja = 'クラッシュ'
+zh = '急促'
+aliases = ['slam', 'crash zoom']
+source = 'higgsfield-camera'
+notes = "Use only when that accent is the clip's one move. Easy to overdo."

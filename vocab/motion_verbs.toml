@@ -1,0 +1,279 @@
+# Controlled vocabulary: subject and environment motion verbs.
+# Prefer a single specific verb per mover. Intensity and path belong in amount and
+# direction fields, not in a second action.
+
+schema_version = 1
+group = "motion_verbs"
+status = "starter"
+notes = "Starter verb list. Add project-specific verbs in a project sheet or a local vocab file; do not fork ids already listed here."
+
+[[terms]]
+id = 'walk'
+definition = 'The subject walks, typically with an even gait.'
+en = 'walk'
+ja = '歩く'
+zh = '走'
+aliases = ['walks', 'walking']
+source = 'kling-prompt-guide'
+
+[[terms]]
+id = 'run'
+definition = 'The subject runs, faster and with more force than a walk.'
+en = 'run'
+ja = '走る'
+zh = '跑'
+aliases = ['runs', 'sprint', 'sprinting']
+source = 'xai-imagine-video-prompt'
+
+[[terms]]
+id = 'stride'
+definition = 'A deliberate, longer-gait walk.'
+en = 'stride'
+ja = '大またで歩く'
+zh = '大步走'
+aliases = ['strides']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'stop'
+definition = 'The subject comes to rest from prior motion.'
+en = 'stop'
+ja = '止まる'
+zh = '停下'
+aliases = ['come to a stop', 'halts', 'slows to a stop']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'settle'
+definition = 'The subject arrives and takes a stable stance or pose.'
+en = 'settle'
+ja = '落ち着く'
+zh = '站定'
+aliases = ['settles', 'weight settles']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'turn-head'
+definition = 'The head turns; the body may stay planted.'
+en = 'turn the head'
+ja = '頭を向ける'
+zh = '转头'
+aliases = ['turns head', 'head turn']
+source = 'xai-imagine-video-prompt'
+
+[[terms]]
+id = 'look-up'
+definition = 'The subject lifts the gaze or tilts the head up.'
+en = 'look up'
+ja = '見上げる'
+zh = '抬头看'
+aliases = ['looks up', 'tilts head up']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'look-down'
+definition = 'The subject lowers the gaze or tilts the head down.'
+en = 'look down'
+ja = '見下ろす'
+zh = '低头看'
+aliases = ['looks down']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'look-aside'
+definition = 'The subject looks to one side, toward a named screen direction.'
+en = 'look aside'
+ja = '横を見る'
+zh = '侧目'
+aliases = ['glance aside', 'looks off']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'smile'
+definition = 'The face moves into a smile.'
+en = 'smile'
+ja = '微笑する'
+zh = '微笑'
+aliases = ['smiles']
+source = 'xai-imagine-video-prompt'
+
+[[terms]]
+id = 'blink'
+definition = 'A natural blink or a few blinks, not a rapid flutter unless specified.'
+en = 'blink'
+ja = 'まばたきする'
+zh = '眨眼'
+aliases = ['blinks']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'breathe'
+definition = 'Visible quiet breathing in the chest or shoulders.'
+en = 'breathe'
+ja = '呼吸する'
+zh = '呼吸'
+aliases = ['breathing', 'gentle breathing']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'reach'
+definition = 'A hand or arm reaches toward a named target.'
+en = 'reach'
+ja = '手を伸ばす'
+zh = '伸手'
+aliases = ['reaches']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'lift'
+definition = 'The subject lifts an object or a body part.'
+en = 'lift'
+ja = '持ち上げる'
+zh = '举起'
+aliases = ['lifts', 'raises']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'set-down'
+definition = 'The subject places an object down.'
+en = 'set down'
+ja = '置く'
+zh = '放下'
+aliases = ['places', 'sets down']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'sweep'
+definition = 'A wide arcing motion, often of an arm or a prop through the frame.'
+en = 'sweep'
+ja = '振り切る'
+zh = '挥扫'
+aliases = ['sweeps', 'wide arc']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'point'
+definition = 'The subject points toward a named target.'
+en = 'point'
+ja = '指差す'
+zh = '指向'
+aliases = ['points']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'nod'
+definition = 'A small vertical head motion of agreement or cue.'
+en = 'nod'
+ja = 'うなずく'
+zh = '点头'
+aliases = ['nods']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'turn-body'
+definition = 'The whole torso turns to a new facing.'
+en = 'turn'
+ja = '体を回す'
+zh = '转身'
+aliases = ['turns', 'turns around', 'body turn']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'sit'
+definition = 'The subject sits, or is already sitting and stays seated.'
+en = 'sit'
+ja = '座る'
+zh = '坐下'
+aliases = ['sits', 'seated']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'stand'
+definition = 'The subject stands, or comes to a standing pose.'
+en = 'stand'
+ja = '立つ'
+zh = '站立'
+aliases = ['stands', 'standing']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'open'
+definition = 'Something opens: a door, a book, a hand, a shutter.'
+en = 'open'
+ja = '開く'
+zh = '打开'
+aliases = ['opens']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'close'
+definition = 'Something closes.'
+en = 'close'
+ja = '閉じる'
+zh = '关上'
+aliases = ['closes', 'shuts']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'flick'
+definition = 'A small, quick motion, such as a finger or a tongue-tip, used sparingly.'
+en = 'flick'
+ja = '小さくはじく'
+zh = '轻弹'
+aliases = ['flicks']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'drift'
+definition = 'Slow, low-energy travel, often of particles, cloth, or a floating object.'
+en = 'drift'
+ja = '漂う'
+zh = '飘移'
+aliases = ['drifts', 'drifting']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'flutter'
+definition = 'Light, repeated motion of hair, cloth, leaves, or similar.'
+en = 'flutter'
+ja = 'はためく'
+zh = '飘动'
+aliases = ['flutters', 'stirs']
+source = 'veo-best-practices'
+
+[[terms]]
+id = 'sway'
+definition = 'A gentle side-to-side or rocking motion around a fixed base.'
+en = 'sway'
+ja = '揺れる'
+zh = '摇晃'
+aliases = ['sways']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'roll-in'
+definition = 'An environmental mass such as fog or mist advances into the frame.'
+en = 'roll in'
+ja = '流れ込む'
+zh = '涌入'
+aliases = ['fog rolls in', 'mist rolls in']
+source = 'veo-best-practices'
+
+[[terms]]
+id = 'pass-by'
+definition = 'A subject or vehicle travels through the frame and leaves it.'
+en = 'pass by'
+ja = '通り過ぎる'
+zh = '经过'
+aliases = ['passing', 'races past']
+source = 'xai-imagine-video-prompt'
+notes = "Name speed and path; 'passing' alone is vague."
+
+[[terms]]
+id = 'follow-through'
+definition = 'The action continues slightly past the main beat, then settles.'
+en = 'follow through'
+ja = 'フォロースルー'
+zh = '随动收势'
+aliases = ['follow-through']
+source = 'avpl-convention'

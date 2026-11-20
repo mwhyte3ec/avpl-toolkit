@@ -1,0 +1,15 @@
+# Generic still: a character start-frame. Look and light belong here, not in a later motion prompt.
+
+KIND: still
+TARGET: grok-imagine-still
+PROJECT: harbor-short
+SUBJECT: @mira, a woman in her thirties with dark hair tied back in a low knot, standing at the edge of a wet stone wharf at night, body angled three-quarters toward screen-right
+DETAILS: she wears a long closed charcoal wool coat with a visible twill weave, a dull-green knit scarf tucked inside the collar, and dark boots. Her right hand holds a small copper lantern with a dim warm flame behind glass. One person only, framed from mid-thigh up.
+SETTING: a small night harbor behind her, black water, a distant row of low shed roofs, wet stone underfoot reflecting the lantern
+COMPOSITION: medium shot | eye-level | three-quarter view | 50mm-feel | @mira sharp, harbor slightly softer
+LIGHT: dim lantern light on her face and coat from below-right, soft cool fill from the harbor night, readable exposure, gentle shadows
+COLOR: charcoal coat, dull-green scarf, warm lantern amber, cool blue-black water
+KEEP: @mira.look | closed coat | one lantern | no printed text in the frame
+AVOID: extra people => only @mira in frame
+AVOID: a modern city skyline => only a small harbor with low sheds behind her
+AVOID: a bright lamp or a second lantern => only the one dim copper lantern in her right hand

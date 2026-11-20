@@ -1,0 +1,12 @@
+# Deliberately invalid: a numeric focal length and a measured dolly distance have no source=.
+
+KIND: video
+TARGET: openrouter-grok-imagine-video-1.5-lite
+DURATION: 5s
+FRAME: camera POV
+START: file=lighthouse-establishing-start.jpg | the stone lighthouse on the breakwater
+END: stopping pose | closer on the door, horizon level
+CAMERA: dolly-in | toward the door | dolly 10 m and zoom from 38mm to 50mm | 0.0-4.0s slow ease in/out | lens: 38mm to 50mm
+HOLD: last 1.0s | camera nearly still
+KEEP: one lighthouse | overcast light
+AVOID: people appearing => no people in frame

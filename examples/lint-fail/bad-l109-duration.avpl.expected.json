@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/lint-fail/bad-l109-duration.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 0,
+  "diagnostics": [
+    {
+      "code": "AVPL-L109",
+      "severity": "warning",
+      "line": 6,
+      "column": 1,
+      "path": "DURATION",
+      "message": "A 12s action clip is outside the working 3-5s action convention (atmosphere clips may run 5-10s).",
+      "hint": "Shorten an action clip to about 3-5s, or recast it as a slow atmosphere shot if that is the intent. This convention is unverified, not a published cap."
+    }
+  ],
+  "counts": {
+    "error": 0,
+    "warning": 1,
+    "info": 0
+  }
+}

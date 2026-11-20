@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "source": "examples/lint-fail/bad-l106-incompatible-end.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 1,
+  "diagnostics": [
+    {
+      "code": "AVPL-L106",
+      "severity": "error",
+      "line": 8,
+      "column": 1,
+      "path": "END",
+      "message": "START and END are not compatible: a second person appears, the lantern disappears, and the coat changes. Only pose or small framing should differ.",
+      "hint": "Edit the end description (or the end still, when one is used) from the start. Keep identity, people, props, and wardrobe; change only the pose or a small framing shift."
+    }
+  ],
+  "counts": {
+    "error": 1,
+    "warning": 0,
+    "info": 0
+  }
+}

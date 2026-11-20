@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "source": "examples/lint-fail/bad-l110-fake-reverse-loop.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 1,
+  "diagnostics": [
+    {
+      "code": "AVPL-L110",
+      "severity": "error",
+      "line": 9,
+      "column": 1,
+      "path": "MOVER 1",
+      "message": "One-direction motion is asked to reverse back to the start in order to fake a loop.",
+      "hint": "Do not reverse one-direction motion as a loop. Ping-pong only a motion that already oscillates (for example a sway). For a walk, shoot or trim a clean hold instead."
+    }
+  ],
+  "counts": {
+    "error": 1,
+    "warning": 0,
+    "info": 0
+  }
+}

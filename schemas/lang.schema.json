@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avpl.dev/schemas/lang.schema.json",
+  "title": "AVPL language phrase table",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "lang",
+    "status",
+    "needs_native_review",
+    "phrases",
+    "terms"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "lang": {
+      "type": "string",
+      "pattern": "^[a-z]{2}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "starter",
+        "stable",
+        "needs-native-review"
+      ]
+    },
+    "needs_native_review": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "phrases": {
+      "type": "object",
+      "description": "Connective and template phrases keyed by id.",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "terms": {
+      "type": "object",
+      "description": "Optional overrides or confirmations of vocab term renderings, keyed by vocab id.",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

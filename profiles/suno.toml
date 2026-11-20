@@ -1,0 +1,52 @@
+# AVPL model profile — STUB (Phase 0)
+# Audio is out of scope for the first compile targets. This file exists so the
+# profile layout can be reviewed and so later work can fill it without a schema change.
+
+schema_version = 1
+id = "suno"
+display_name = "Suno (stub)"
+kind = "audio"
+status = "stub"
+provider = "suno"
+model = "suno"
+notes = """Stub only. Do not compile AVPL motion documents to Suno in Phase 0.
+Official guidance (Simple mode) is plain-language style, mood, subject, instrumentation,
+and structure. Custom mode separates lyrics from a style field. Section labels such as
+verse/chorus may guide structure. Prompt length limits, exact model ids, and whether a
+negative style field exists are unverified here and must be filled from official docs
+before this profile is marked active."""
+sources = [
+  "https://suno.com/making-a-song-101",
+  "https://help.suno.com/en/articles/2462273",
+]
+
+[frames]
+supports = []
+note = "Audio profile: no video frames."
+
+[prompt]
+negative = false
+style_in_prompt = true
+languages = ["en"]
+form = "lyrics"
+note = "Stub. Form and negative-prompt support are unverified."
+
+[avoid]
+strategy = "unsupported"
+note = "Unverified. Do not assume a negative prompt field exists."
+
+[audio]
+native = true
+promptable = true
+note = "Stub: Suno is an audio generator. Field details to be filled later."
+
+[limits.max_chars.en]
+value = 1000
+status = "unverified"
+note = "Placeholder only. Not a published Suno cap. Must be replaced from official docs before activation."
+
+[lint]
+motion_only = false
+require_stopping_pose = false
+require_avoid_rewrite = false
+note = "Stub profile. Lint rules for audio documents are not defined in Phase 0."

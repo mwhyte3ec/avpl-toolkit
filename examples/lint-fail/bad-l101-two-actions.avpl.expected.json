@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "source": "examples/lint-fail/bad-l101-two-actions.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 1,
+  "diagnostics": [
+    {
+      "code": "AVPL-L101",
+      "severity": "error",
+      "line": 8,
+      "column": 1,
+      "path": "MOVER 1",
+      "message": "Mover 1 has more than one action beat (walk, then wave).",
+      "hint": "Give each mover a single action. Split a second beat into another clip and cut on a still pose."
+    }
+  ],
+  "counts": {
+    "error": 1,
+    "warning": 0,
+    "info": 0
+  }
+}

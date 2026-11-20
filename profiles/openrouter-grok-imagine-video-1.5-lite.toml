@@ -1,0 +1,90 @@
+# AVPL model profile — Phase 0 draft
+# Target: OpenRouter x-ai/grok-imagine-video-1.5-lite (image-to-video / text-to-video).
+# First-frame only. No last frame, no mid keyframes, no negative_prompt field in the
+# published OpenRouter request schema.
+
+schema_version = 1
+id = "openrouter-grok-imagine-video-1.5-lite"
+display_name = "OpenRouter Grok Imagine Video 1.5 Lite"
+kind = "video"
+status = "active"
+provider = "openrouter"
+model = "x-ai/grok-imagine-video-1.5-lite"
+notes = """Start-frame / first-frame only. The still becomes the first frame; the compiled
+prompt should describe motion, camera, atmosphere, and holds — not restyle the still.
+xAI documents duration 1-15 s, resolutions 480p/720p/1080p (1080p is upscaled from 720p
+on lite), and many aspect ratios (image-to-video aspect follows the still).
+No official prompt character cap was found; 800 EN / 300 JA / 300 ZH are unverified
+working budgets. API keys must come from the environment (for example OPENROUTER_API_KEY)
+and must never be written into this repo or into compiled output."""
+sources = [
+  "https://docs.x.ai/developers/model-capabilities/video/overview",
+  "https://openrouter.ai/x-ai/grok-imagine-video-1.5-lite/llms.txt",
+  "https://replicate.com/xai/grok-imagine-video/readme",
+]
+
+aspect_ratios = ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "21:9", "5:2"]
+resolutions = ["480p", "720p", "1080p"]
+
+[frames]
+supports = ["first"]
+note = "OpenRouter request schema lists frame_type first_frame only. last and mid are not supported on lite (published)."
+
+[prompt]
+negative = false
+style_in_prompt = false
+languages = ["en", "ja", "zh"]
+form = "prose"
+note = "Image-to-video: motion-only prose. Text-to-video may include scene setup because there is no still. Negative prompts are not a request field and community docs say they are ignored."
+
+[avoid]
+strategy = "positive_rewrite"
+note = "No negative_prompt parameter. Rewrite every AVOID item with => into a positive hold in the prompt."
+
+[audio]
+native = true
+promptable = true
+note = "Lite generates native audio with lip-synced speech. Mention sound only when it matters. Published capability; not an AVPL audio compile target in Phase 0."
+
+[limits.max_chars.en]
+value = 800
+status = "unverified"
+note = "Working budget from project practice. Not published by OpenRouter or xAI as of 2026-11-19."
+
+[limits.max_chars.ja]
+value = 300
+status = "unverified"
+note = "Working budget only; not published. Whether a shorter Japanese rendering helps is unverified; judge by the clip."
+
+[limits.max_chars.zh]
+value = 300
+status = "unverified"
+note = "Working budget only; not published."
+
+[limits.duration_seconds]
+min = 1
+max = 15
+status = "published"
+source = "https://docs.x.ai/developers/model-capabilities/video/overview"
+note = "Official range is 1-15 seconds. OpenRouter enumerates each integer in that range."
+
+[limits.recommended_duration_seconds]
+action_min = 3
+action_max = 5
+atmosphere_min = 5
+atmosphere_max = 10
+status = "unverified"
+note = "Working convention for readable action vs atmosphere, not an official model limit. Over this range is a warning (AVPL-L109); over the official max is an error (AVPL-L124)."
+
+[limits.resolution]
+values = ["480p", "720p", "1080p"]
+native = "720p"
+status = "published"
+source = "https://docs.x.ai/developers/model-capabilities/video/overview"
+note = "On lite, 1080p is upscaled from 720p."
+
+[lint]
+motion_only = true
+require_stopping_pose = true
+require_avoid_rewrite = true
+note = "Start-frame-only: require a stopping pose or HOLD. END may describe that pose; END file= (a last-frame pin) is an error."

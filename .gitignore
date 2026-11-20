@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AVPL: private per-project spec sheets and local secrets
+projects/
+.env

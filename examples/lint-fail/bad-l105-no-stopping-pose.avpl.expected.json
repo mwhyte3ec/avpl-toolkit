@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "source": "examples/lint-fail/bad-l105-no-stopping-pose.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 1,
+  "diagnostics": [
+    {
+      "code": "AVPL-L105",
+      "severity": "error",
+      "line": 8,
+      "column": 1,
+      "path": "MOVER 1",
+      "message": "This start-frame-only target has no stopping pose: no HOLD, no END stopping pose, and mover 1 has no end state.",
+      "hint": "Add a clearly held end pose (END or mover end: plus HOLD). Generate a little extra and trim locally if needed."
+    },
+    {
+      "code": "AVPL-L121",
+      "severity": "warning",
+      "line": 8,
+      "column": 1,
+      "path": "MOVER 1",
+      "message": "Mover 1 is missing an end state.",
+      "hint": "End the mover line with end: <pose> so the last frame can be trimmed cleanly."
+    }
+  ],
+  "counts": {
+    "error": 1,
+    "warning": 1,
+    "info": 0
+  }
+}

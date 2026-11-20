@@ -1,0 +1,15 @@
+# Generic establishing still, suitable as a final-quality start frame for a camera-only clip.
+
+KIND: still
+TARGET: grok-imagine-still
+PROJECT: harbor-short
+SUBJECT: a single stone lighthouse at the end of a wet breakwater, overcast late day, no people
+DETAILS: the tower is weathered grey stone with a dark door at the base and a small gallery under the lantern room. One lighthouse only. The breakwater runs from the lower left toward the tower. Sea on both sides, low chop, no boats in the foreground.
+SETTING: a rocky coast under a pale overcast sky, late day, the horizon level and low in the frame
+COMPOSITION: wide shot | eye-level, slightly below the gallery | establishing | 35mm-feel | everything from the near stones to the tower readable
+LIGHT: overcast, soft and even, weak shadows, cool daylight, bright enough to read the stone
+COLOR: grey stone, dull green-grey water, pale overcast sky
+KEEP: one lighthouse | empty breakwater | overcast light | no text, no flags with writing
+AVOID: people on the breakwater => no people in frame
+AVOID: a second tower or a harbor town filling the shore => only the one lighthouse and the rocks
+AVOID: hard sunset color => keep pale overcast late-day light

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avpl.dev/schemas/vocab.schema.json",
+  "title": "AVPL controlled vocabulary file",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "group",
+    "terms"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "group": {
+      "type": "string",
+      "enum": [
+        "camera_moves",
+        "shot_sizes",
+        "lens",
+        "motion_verbs",
+        "speed_ease",
+        "lighting",
+        "transforms"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "starter",
+        "stable",
+        "needs-native-review"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "terms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/term"
+      }
+    }
+  },
+  "$defs": {
+    "term": {
+      "type": "object",
+      "required": [
+        "id",
+        "definition",
+        "en"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ja": {
+          "type": "string"
+        },
+        "zh": {
+          "type": "string"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "source": {
+          "type": "string",
+          "description": "Short source id recorded in docs/SOURCES.md"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

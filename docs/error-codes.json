@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "project": "avpl-toolkit",
+  "package": "avpl",
+  "notes": "Stable identifiers for API and CLI diagnostics. Lint IDs (AVPL-Lxxx) are defined in docs/SPEC.md and must not be reused for a different meaning. Phase 0 implements only schema-validation errors in the AVPL-D series via tools/validate_data.py.",
+  "exit_codes": {
+    "0": "ok (lint warnings and info still exit 0)",
+    "1": "lint errors",
+    "2": "usage",
+    "3": "data or schema error",
+    "4": "internal error"
+  },
+  "codes": [
+    {
+      "code": "AVPL-L101",
+      "series": "lint",
+      "name": "OneActionPerMover",
+      "severity": "error",
+      "meaning": "A MOVER line contains more than one action beat."
+    },
+    {
+      "code": "AVPL-L102",
+      "series": "lint",
+      "name": "OneCameraMove",
+      "severity": "error",
+      "meaning": "A clip names more than one camera move."
+    },
+    {
+      "code": "AVPL-L103",
+      "series": "lint",
+      "name": "MotionOnly",
+      "severity": "error",
+      "meaning": "Motion fields re-describe style or the look of the still on a motion-only target."
+    },
+    {
+      "code": "AVPL-L104",
+      "series": "lint",
+      "name": "FramePOVRequired",
+      "severity": "error",
+      "meaning": "Direction words are used without FRAME: camera POV or character POV."
+    },
+    {
+      "code": "AVPL-L105",
+      "series": "lint",
+      "name": "StoppingPoseRequired",
+      "severity": "error",
+      "meaning": "Start-frame-only target has no HOLD, no END stopping pose, and no mover end state. Warning on profiles that are not start-frame-only."
+    },
+    {
+      "code": "AVPL-L106",
+      "series": "lint",
+      "name": "StartEndCompatible",
+      "severity": "error",
+      "meaning": "START and END disagree on people, props, wardrobe, or set."
+    },
+    {
+      "code": "AVPL-L107",
+      "series": "lint",
+      "name": "TransformNeedsSplit",
+      "severity": "error",
+      "meaning": "A large transformation is asked to complete in one clip."
+    },
+    {
+      "code": "AVPL-L108",
+      "series": "lint",
+      "name": "CrowdStagger",
+      "severity": "error",
+      "meaning": "A crowd or several groups move without per-group direction and a STAGGER line."
+    },
+    {
+      "code": "AVPL-L109",
+      "series": "lint",
+      "name": "ClipDuration",
+      "severity": "warning",
+      "meaning": "Duration is outside the working 3-5s action / 5-10s atmosphere convention (unverified)."
+    },
+    {
+      "code": "AVPL-L110",
+      "series": "lint",
+      "name": "NoFakeReverseLoop",
+      "severity": "error",
+      "meaning": "One-direction motion is reversed in order to fake a loop."
+    },
+    {
+      "code": "AVPL-L111",
+      "series": "lint",
+      "name": "MidKeyframeJustification",
+      "severity": "warning",
+      "meaning": "A MID key has no turn, impact, reveal, or missed state-change justification."
+    },
+    {
+      "code": "AVPL-L112",
+      "series": "lint",
+      "name": "StartFrameFinalQuality",
+      "severity": "info",
+      "meaning": "Advisory: the start still should already be approved final quality."
+    },
+    {
+      "code": "AVPL-L113",
+      "series": "lint",
+      "name": "EndFrameFromStart",
+      "severity": "warning",
+      "meaning": "An end still should be an edit of the start still."
+    },
+    {
+      "code": "AVPL-L114",
+      "series": "lint",
+      "name": "LensSourceRequired",
+      "severity": "error",
+      "meaning": "A numeric focal length or measured camera distance has no source= attribute."
+    },
+    {
+      "code": "AVPL-L115",
+      "series": "lint",
+      "name": "CharBudget",
+      "severity": "warning",
+      "meaning": "Compiled prompt exceeds limits.max_chars. Error if the limit status is published or tested; warning if unverified."
+    },
+    {
+      "code": "AVPL-L116",
+      "series": "lint",
+      "name": "AvoidPositiveRewrite",
+      "severity": "error",
+      "meaning": "avoid.strategy is positive_rewrite and an AVOID item has no => rewrite."
+    },
+    {
+      "code": "AVPL-L117",
+      "series": "lint",
+      "name": "UnsupportedFrame",
+      "severity": "error",
+      "meaning": "A last, mid, or reference frame is pinned on a profile that does not support it."
+    },
+    {
+      "code": "AVPL-L118",
+      "series": "lint",
+      "name": "KeepRecommended",
+      "severity": "warning",
+      "meaning": "A motion clip has no KEEP line."
+    },
+    {
+      "code": "AVPL-L119",
+      "series": "lint",
+      "name": "MultipleMoversNeedStagger",
+      "severity": "warning",
+      "meaning": "Two or more movers travel with no STAGGER line."
+    },
+    {
+      "code": "AVPL-L120",
+      "series": "lint",
+      "name": "UnknownVocabTerm",
+      "severity": "warning",
+      "meaning": "A token is not a vocab id or alias."
+    },
+    {
+      "code": "AVPL-L121",
+      "series": "lint",
+      "name": "MoverEndState",
+      "severity": "warning",
+      "meaning": "A mover line has no end: state."
+    },
+    {
+      "code": "AVPL-L122",
+      "series": "lint",
+      "name": "ConflictingDirections",
+      "severity": "error",
+      "meaning": "The clip states contradictory directions for the same subject or camera."
+    },
+    {
+      "code": "AVPL-L123",
+      "series": "lint",
+      "name": "StaticCameraConflict",
+      "severity": "error",
+      "meaning": "CAMERA is static/locked and also names a move."
+    },
+    {
+      "code": "AVPL-L124",
+      "series": "lint",
+      "name": "DurationExceedsProfile",
+      "severity": "error",
+      "meaning": "DURATION is outside the profile's official min/max."
+    },
+    {
+      "code": "AVPL-L125",
+      "series": "lint",
+      "name": "KindTargetMismatch",
+      "severity": "error",
+      "meaning": "KIND does not match the target profile, or fields are used on the wrong kind."
+    },
+    {
+      "code": "AVPL-L126",
+      "series": "lint",
+      "name": "AvoidEmptyRewrite",
+      "severity": "error",
+      "meaning": "An AVOID line has => but an empty right-hand side."
+    },
+    {
+      "code": "AVPL-L127",
+      "series": "lint",
+      "name": "RequiredField",
+      "severity": "error",
+      "meaning": "A required header or kind-specific field is missing."
+    },
+    {
+      "code": "AVPL-L128",
+      "series": "lint",
+      "name": "UnknownKey",
+      "severity": "warning",
+      "meaning": "A statement key is not in the SPEC field catalog."
+    },
+    {
+      "code": "AVPL-L129",
+      "series": "lint",
+      "name": "BilledBatchPolicy",
+      "severity": "info",
+      "meaning": "Operational: no billed batch without the operator's explicit approval. Not inferred from a document."
+    },
+    {
+      "code": "AVPL-P001",
+      "series": "parse",
+      "name": "SyntaxError",
+      "severity": "error",
+      "meaning": "The document could not be parsed as AVPL."
+    },
+    {
+      "code": "AVPL-P002",
+      "series": "parse",
+      "name": "InvalidKeyForm",
+      "severity": "error",
+      "meaning": "A statement key is malformed."
+    },
+    {
+      "code": "AVPL-P003",
+      "series": "parse",
+      "name": "InvalidAttribute",
+      "severity": "error",
+      "meaning": "A field attribute (file=, source=, at=) is malformed."
+    },
+    {
+      "code": "AVPL-P004",
+      "series": "parse",
+      "name": "EmptyDocument",
+      "severity": "error",
+      "meaning": "The document has no statements."
+    },
+    {
+      "code": "AVPL-U001",
+      "series": "usage",
+      "name": "Usage",
+      "severity": "error",
+      "meaning": "Invalid CLI arguments or missing required path."
+    },
+    {
+      "code": "AVPL-U002",
+      "series": "usage",
+      "name": "UnknownCommand",
+      "severity": "error",
+      "meaning": "The CLI subcommand is not recognized."
+    },
+    {
+      "code": "AVPL-U003",
+      "series": "usage",
+      "name": "UnknownTarget",
+      "severity": "error",
+      "meaning": "The requested profile id is not loaded."
+    },
+    {
+      "code": "AVPL-U004",
+      "series": "usage",
+      "name": "UnknownLanguage",
+      "severity": "error",
+      "meaning": "The requested language table is not loaded."
+    },
+    {
+      "code": "AVPL-D001",
+      "series": "data",
+      "name": "SchemaValidation",
+      "severity": "error",
+      "meaning": "A data file does not match its JSON Schema."
+    },
+    {
+      "code": "AVPL-D002",
+      "series": "data",
+      "name": "UnreadableFile",
+      "severity": "error",
+      "meaning": "A data file or schema could not be read."
+    },
+    {
+      "code": "AVPL-D003",
+      "series": "data",
+      "name": "InvalidToml",
+      "severity": "error",
+      "meaning": "A TOML data file could not be parsed."
+    },
+    {
+      "code": "AVPL-D004",
+      "series": "data",
+      "name": "DuplicateId",
+      "severity": "error",
+      "meaning": "Two data files declare the same id."
+    },
+    {
+      "code": "AVPL-D005",
+      "series": "data",
+      "name": "MissingSchema",
+      "severity": "error",
+      "meaning": "A required JSON Schema file is missing."
+    },
+    {
+      "code": "AVPL-D006",
+      "series": "data",
+      "name": "UnresolvedRef",
+      "severity": "error",
+      "meaning": "A project @ref or a schema $ref could not be resolved."
+    },
+    {
+      "code": "AVPL-I001",
+      "series": "internal",
+      "name": "InternalError",
+      "severity": "error",
+      "meaning": "An unexpected toolkit failure."
+    }
+  ]
+}

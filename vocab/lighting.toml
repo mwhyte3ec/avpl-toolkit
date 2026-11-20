@@ -1,0 +1,142 @@
+# Controlled vocabulary: lighting.
+# On stills and text-to-video, lighting belongs in the prompt. On image-to-video
+# motion compiles, prefer KEEP for existing light; do not restyle it (AVPL-L103).
+
+schema_version = 1
+group = "lighting"
+status = "starter"
+notes = "Name source, direction, and hardness when writing stills. For motion, say only what must stay or what must change."
+
+[[terms]]
+id = 'golden-hour'
+definition = 'Warm low sunlight near sunrise or sunset.'
+en = 'golden hour'
+ja = 'ゴールデンアワー'
+zh = '黄金时刻'
+aliases = ['golden-hour light']
+source = 'xai-imagine-video-prompt'
+
+[[terms]]
+id = 'blue-hour'
+definition = 'Cool twilight light after sunset or before sunrise.'
+en = 'blue hour'
+ja = 'ブルーアワー'
+zh = '蓝调时刻'
+aliases = ['twilight']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'soft-window'
+definition = 'Soft daylight from a window, with gentle shadows.'
+en = 'soft window light'
+ja = '窓の柔らかい光'
+zh = '柔和窗光'
+aliases = ['window light']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'hard-sun'
+definition = 'Direct sun with hard, sharp shadows.'
+en = 'hard sun'
+ja = '強い直射日光'
+zh = '硬阳光'
+aliases = ['hard sunlight', 'hard afternoon sun']
+source = 'xai-image-prompt'
+
+[[terms]]
+id = 'overcast'
+definition = 'Soft, even daylight with weak shadows, as under cloud.'
+en = 'overcast'
+ja = '曇天光'
+zh = '阴天光'
+aliases = ['cloudy daylight']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'practicals'
+definition = 'Visible on-set lights such as lamps, signs, or practical bulbs motivate the lighting.'
+en = 'practical lights'
+ja = '照明小道具'
+zh = '实景灯光'
+aliases = ['practicals']
+source = 'higgsfield-cinema'
+
+[[terms]]
+id = 'backlight'
+definition = 'The key light comes from behind the subject, often creating a rim.'
+en = 'backlight'
+ja = '逆光'
+zh = '逆光'
+aliases = ['backlit', 'contre-jour']
+source = 'higgsfield-cinema'
+
+[[terms]]
+id = 'rim-light'
+definition = 'A thin highlight along the edge of the subject, separating it from the background.'
+en = 'rim light'
+ja = 'リムライト'
+zh = '轮廓光'
+aliases = ['edge light']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'soft-fill'
+definition = 'Soft fill light that opens shadows without flattening the key.'
+en = 'soft fill'
+ja = 'ソフトなフィル'
+zh = '柔和补光'
+aliases = ['fill light']
+source = 'xai-image-prompt'
+
+[[terms]]
+id = 'overhead'
+definition = 'Light from above, sometimes harsher, as with overhead fixtures.'
+en = 'overhead light'
+ja = '頭頂光'
+zh = '顶光'
+aliases = ['overhead fixtures']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'neon'
+definition = 'Colored light from neon or similar signage, often at night.'
+en = 'neon light'
+ja = 'ネオン'
+zh = '霓虹灯光'
+aliases = ['neon glow']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'firelight'
+definition = 'Warm, moving light motivated by fire.'
+en = 'firelight'
+ja = '火の光'
+zh = '火光'
+aliases = ['fire light']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'moonlight'
+definition = 'Cool, dim night light motivated by the moon.'
+en = 'moonlight'
+ja = '月明かり'
+zh = '月光'
+source = 'avpl-convention'
+
+[[terms]]
+id = 'studio-softbox'
+definition = 'Controlled soft studio lighting, often for a product or portrait.'
+en = 'soft studio lighting'
+ja = 'スタジオのソフト光'
+zh = '柔和棚灯'
+aliases = ['softbox', 'studio soft light']
+source = 'xai-imagine-video-prompt'
+
+[[terms]]
+id = 'flashlight-fill'
+definition = 'On-camera or near-camera fill flash used with a harder key, keeping the subject readable.'
+en = 'fill flash'
+ja = 'フラッシュのフィル'
+zh = '闪光补光'
+aliases = ['on-camera flash']
+source = 'xai-image-prompt'
