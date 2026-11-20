@@ -79,6 +79,55 @@
     },
     "approval": {
       "$ref": "#/$defs/approval"
+    },
+    "char_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Unicode code-point count of the compiled prompt for the clip under review."
+    },
+    "char_cap": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Effective hard cap after a lowering-only config or flag override."
+    },
+    "warn_ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "warn_at": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Ceiling of warn_ratio * char_cap. AVPL-L136 fires at or above this count, at or below the cap."
+    },
+    "char_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "100 * char_count / char_cap."
+    },
+    "effective_chars": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "description": "Informational effective_chars from the catalog, when present."
+    },
+    "effective_exceeded": {
+      "type": "boolean",
+      "description": "True when effective_chars is set and char_count exceeds it."
+    },
+    "limit_ref": {
+      "type": "string"
+    },
+    "char_cap_source": {
+      "type": "string",
+      "enum": [
+        "profile",
+        "config",
+        "flag"
+      ],
+      "description": "Where the effective char cap came from. Config and flag may only lower the profile cap."
     }
   },
   "$defs": {

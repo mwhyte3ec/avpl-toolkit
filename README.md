@@ -52,8 +52,9 @@ To explore the language, start with:
 | `docs/AGENTS.md` | Intended agent loop and JSON output shapes (draft) |
 | `docs/error-codes.json` | Stable machine-readable codes |
 | `docs/SOURCES.md` | Research attribution (paraphrased, not copied) and a leads section |
-| `schemas/` | JSON Schemas for profiles, vocab, language tables, projects, results, and config |
-| `profiles/` | `grok-imagine-still`, `openrouter-grok-imagine-video-1.5-lite` (720p pricing verified 2026-11-19), `grok-imagine-video-1.5` (first+last reference / lint), `kling-v3.0-pro-reference` (first+last, negative_prompt; observed 5 s price only), `suno` (stub) |
+| `schemas/` | JSON Schemas for profiles, vocab, language tables, projects, results, config, and prompt-limit catalogs |
+| `data/prompt-limits.toml` | Model-family prompt character caps (all `verified = false` as of the 2026-11-20 chart) |
+| `profiles/` | `grok-imagine-still` (cap 8000), `openrouter-grok-imagine-video-1.5-lite` (cap 4096; 720p pricing verified 2026-11-19), `grok-imagine-video-1.5` (first+last reference / lint, cap 4096), `kling-v3.0-pro-reference` (first+last, negative_prompt; cap 5000; observed 5 s price only), `suno` (stub, no family cap) |
 | `vocab/` | Camera moves, shot sizes, lens terms, motion verbs, speed/ease, lighting, transforms |
 | `lang/` | Starter Japanese and Chinese phrase tables (`needs_native_review = true`) |
 | `examples/` | Generic still and start-frame video samples, plus lint-fail goldens |
@@ -78,9 +79,9 @@ Do not call those commands yet; they are not in this draft.
 ## Design rules
 
 - **Library first.** The CLI is a thin wrapper over `avpl.api`.
-- **Data, not code.** A new model, vocab term, language table, or project sheet
-  is a TOML file plus (if needed) a schema tweak. No code change for a new
-  profile or term.
+- **Data, not code.** A new model, vocab term, language table, prompt-limit
+  family, or project sheet is a TOML file plus (if needed) a schema tweak.
+  No code change for a new profile, term, or catalog family.
 - **KEEP and AVOID are separate fields.** Profiles decide how AVOID is sent: as
   `negative_prompt` when the model has one, or as positive `=>` rewrites in the
   prompt when it does not. Lite and Grok Imagine stills use positive rewrites.
@@ -89,9 +90,17 @@ Do not call those commands yet; they are not in this draft.
   Over-cap behavior is configurable (`cost_cap_mode = "stop"` is this
   project's default; see `examples/avpl.config.example.toml`). A stop can
   be overridden only with `--allow-over-cap` or a recorded approval.
-- **Unverified limits only warn** when a compiled prompt exceeds them.
-  `published` or `tested` limits error. Character budgets of 800 (en) / 300
-  (ja, zh) are unverified working numbers, not published caps.
+- **Prompt caps.** Model-family hard caps live in `data/prompt-limits.toml`
+  and `[prompt].max_chars` (chart figures, `verified = false`). Lint warns
+  at about 60% of the cap (`AVPL-L136`) and errors, with no override, when
+  the compiled prompt (Unicode code points, per clip) is longer than the
+  cap (`AVPL-L137`); the model would truncate. Config may lower the cap or
+  change `warn_ratio`, never raise the cap. The older 800 (en) / 300 (ja,
+  zh) figures are unverified working budgets, not the hard stop.
+- **Unverified limits** in other families (durations, language working
+  budgets without a model cap) only warn when exceeded; `published` or
+  `tested` limits error. Do not describe an unverified chart number as
+  official.
 - **No secrets in the repo.** API keys come only from environment variables
   (for example `OPENROUTER_API_KEY` or `XAI_API_KEY`) and are never written to
   disk by this toolkit, never interpolated into compiled output, and never

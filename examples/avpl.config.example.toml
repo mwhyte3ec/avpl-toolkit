@@ -5,3 +5,10 @@
 schema_version = 1
 cost_cap_mode = "stop"
 notes = "stop = over-cap is a lint error (AVPL-L132, exit 1) unless --allow-over-cap or a recorded approval is supplied. warn = over-cap is a warning only."
+
+[prompt]
+warn_ratio = 0.6
+# max_chars may only lower the profile [prompt].max_chars, never raise it.
+# Uncomment to tighten the cap for a project; a value above the profile cap is rejected.
+# max_chars = 2000
+note = "AVPL-L136 warns at warn_ratio of the effective cap. AVPL-L137 errors when the compiled prompt exceeds the cap; there is no override, because the model would truncate."

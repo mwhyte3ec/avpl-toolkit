@@ -18,6 +18,7 @@ a thin non-interactive wrapper around that API.
 ## Data files (extend with no code change)
 
 - profiles/*.toml — model targets (schema: schemas/profile.schema.json)
+- data/prompt-limits.toml — model-family prompt caps (schemas/prompt-limits.schema.json)
 - vocab/*.toml — controlled vocabulary (schemas/vocab.schema.json)
 - lang/*.toml — ja/zh starter phrase tables (schemas/lang.schema.json)
 - examples/projects/*.toml — generic project sheets (schemas/project.schema.json)
@@ -35,10 +36,12 @@ a thin non-interactive wrapper around that API.
 
 avpl lint | build | explain | validate-data | list-profiles | list-vocab
 avpl lint PATH --cap AMOUNT [--cost-cap-mode stop|warn] [--allow-over-cap] [--approval-ref ID]
+           [--warn-ratio RATIO] [--prompt-max-chars N]
 JSON default when stdout is not a TTY.
 Exit: 0 ok, 1 lint errors, 2 usage, 3 data/schema, 4 internal.
 The toolkit is strictly offline: no network, no model calls, no billing.
 cost_cap_mode defaults to stop: over-cap is L132 error unless --allow-over-cap or a recorded approval is supplied (then a logged warning).
+Prompt caps: warn at ~60% of [prompt].max_chars (AVPL-L136); error with no override when the compiled prompt (Unicode code points, per clip) is longer than the cap (AVPL-L137). --prompt-max-chars / config may only lower the cap.
 
 ## Intended API (not implemented in Phase 0)
 
@@ -48,7 +51,10 @@ Results include schema_version and diagnostics with codes from error-codes.json.
 ## Rules agents must follow
 
 - Do not invent published limits. Honor status= published|tested|unverified.
-  Unverified over-budget findings are warnings, not errors.
+  Prompt-limit catalog entries use verified=false until an official source
+  is recorded. Unverified language working budgets only warn (AVPL-L115).
+  A compiled prompt longer than [prompt].max_chars is still AVPL-L137
+  (error, no override), because the model would truncate.
 - Numeric camera distance or lens values need source=. Otherwise use
   qualitative terms (for example 50mm-feel).
 - Film files may have a header (USE/STYLE/SET/CHARACTERS/RULES) plus CLIP

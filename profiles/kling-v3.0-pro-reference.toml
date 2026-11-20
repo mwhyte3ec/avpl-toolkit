@@ -29,7 +29,10 @@ negative = true
 style_in_prompt = false
 languages = ["en", "ja", "zh"]
 form = "prose"
-note = "Image-to-video should stay motion-only. AVOID items may be passed through as negative_prompt."
+note = "Image-to-video should stay motion-only. AVOID items may be passed through as negative_prompt. Hard cap is 5000 (limit_ref kling-video, unverified chart); warn at 60% (3000). recommended_chars 3072 is informational."
+max_chars = 5000
+warn_ratio = 0.6
+limit_ref = "kling-video"
 
 [avoid]
 strategy = "negative_prompt"

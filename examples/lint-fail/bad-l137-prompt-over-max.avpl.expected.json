@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "source": "examples/lint-fail/bad-l137-prompt-over-max.avpl",
+  "target": "grok-imagine-still",
+  "language": "en",
+  "exit_hint": 1,
+  "char_count": 205,
+  "char_cap": 120,
+  "warn_ratio": 0.6,
+  "warn_at": 72,
+  "char_percent": 170.8,
+  "limit_ref": "grok-imagine-image",
+  "char_cap_source": "config",
+  "effective_chars": 4000,
+  "effective_exceeded": false,
+  "diagnostics": [
+    {
+      "code": "AVPL-L137",
+      "severity": "error",
+      "path": "prompt",
+      "message": "Compiled prompt is 205 characters, which exceeds the cap of 120 (170.8%). The model would truncate. There is no override (unlike the cost cap). Count is Unicode code points of the final compiled prompt per clip.",
+      "hint": "Shorten the compiled prompt to at most 120 characters. This stop cannot be overridden; the model would truncate past the cap."
+    }
+  ],
+  "counts": {
+    "error": 1,
+    "warning": 0,
+    "info": 0
+  }
+}

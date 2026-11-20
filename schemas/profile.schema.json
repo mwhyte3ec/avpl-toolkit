@@ -179,6 +179,23 @@
         },
         "note": {
           "type": "string"
+        },
+        "max_chars": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Hard prompt character cap (Unicode code points of the compiled prompt per clip). Must match data/prompt-limits.toml when limit_ref is set. Config may lower this value, never raise it."
+        },
+        "warn_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Warning threshold as a fraction of max_chars. Default 0.6. AVPL-L136 fires at or above this fraction, at or below the cap."
+        },
+        "limit_ref": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$",
+          "description": "Id of a family in data/prompt-limits.toml. Required for shipped profiles that declare max_chars from the chart."
         }
       }
     },

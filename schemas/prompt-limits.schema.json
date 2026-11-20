@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avpl.dev/schemas/prompt-limits.schema.json",
+  "title": "AVPL model-family prompt character cap catalog",
+  "description": "Catalog of per-model-family prompt character caps. Hard cap is max_chars. Warnings use warn_ratio (default 0.6). Chart entries in this repo are recorded with verified=false until an official source is confirmed. The toolkit never bills or goes online.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "families"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "warn_ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Default warning threshold as a fraction of max_chars. Default 0.6."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checked": {
+      "type": "string",
+      "description": "ISO date (YYYY-MM-DD) the catalog was recorded or checked."
+    },
+    "notes": {
+      "type": "string"
+    },
+    "families": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/family"
+      }
+    }
+  },
+  "$defs": {
+    "family": {
+      "type": "object",
+      "required": [
+        "id",
+        "display_name",
+        "max_chars",
+        "verified",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$"
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max_chars": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Hard cap. For a chart range, this is the top of the range. A compiled prompt longer than this is AVPL-L137 (error, no override)."
+        },
+        "effective_chars": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Informational practical or effective length, at or below max_chars. Reported on L136/L137 when the compiled prompt exceeds it."
+        },
+        "recommended_chars": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Informational recommended length, at or below max_chars."
+        },
+        "range_low_chars": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Informational lower end of a published range, at or below max_chars."
+        },
+        "warn_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Optional per-family override of the catalog default warn_ratio."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "False unless an official vendor cap has been recorded. Chart figures in this repo start as false."
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

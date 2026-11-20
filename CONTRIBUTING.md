@@ -48,9 +48,9 @@ By making a contribution to this project, I certify that:
 
 ## How to add data (no code change)
 
-Anyone can add a model, a vocabulary term, a language phrase, or a project
-sheet by dropping a TOML file in the right directory. Validate before you
-commit:
+Anyone can add a model, a vocabulary term, a language phrase, a
+prompt-limit family, or a project sheet by dropping a TOML file in the
+right directory. Validate before you commit:
 
 ```bash
 python tools/validate_data.py
@@ -65,6 +65,17 @@ hyphens), set `kind` to `still`, `video`, or `audio`, and fill `frames`,
 `unverified`. If a cap is not in an official document, it is `unverified` and
 must say so in `note`. List official URLs in `sources`. Stub profiles (like
 `suno`) use `status = "stub"` until those fields are confirmed.
+
+### Prompt character caps (`data/prompt-limits.toml`)
+
+Add a `[[families]]` table with `id`, `display_name`, `max_chars`,
+`verified`, and `source`. Optional informational fields are
+`effective_chars`, `recommended_chars`, `range_low_chars`, `warn_ratio`,
+and `notes`. For a range, `max_chars` is the top of the range. Keep
+`verified = false` until an official vendor cap is recorded. A profile
+that uses the family sets `[prompt].limit_ref` to that `id` and
+`[prompt].max_chars` to the same cap, plus `warn_ratio = 0.6` unless a
+different fraction is justified. Config may lower a cap, never raise it.
 
 ### Vocabulary (`vocab/*.toml`)
 

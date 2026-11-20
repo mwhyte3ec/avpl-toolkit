@@ -32,7 +32,10 @@ negative = false
 style_in_prompt = true
 languages = ["en", "ja", "zh"]
 form = "prose"
-note = "Write prose that describes one photograph. Do not write motion timelines."
+note = "Write prose that describes one photograph. Do not write motion timelines. Hard cap is 8000 (limit_ref grok-imagine-image, unverified chart); warn at 60% (4800). L115 language budgets below are not the hard stop."
+max_chars = 8000
+warn_ratio = 0.6
+limit_ref = "grok-imagine-image"
 
 [avoid]
 strategy = "positive_rewrite"
@@ -41,7 +44,7 @@ note = "Official stills guide: say the thing you want to see. Negative lists are
 [limits.max_chars.en]
 value = 800
 status = "unverified"
-note = "Working budget only. No official character cap was found in the image prompting guide as of 2026-11-19."
+note = "Working budget only, not the hard stop. The model-family cap is [prompt].max_chars = 8000 (AVPL-L136 / AVPL-L137). L115 does not fire when that cap is set."
 
 [limits.max_chars.ja]
 value = 300

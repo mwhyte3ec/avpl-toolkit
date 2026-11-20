@@ -297,6 +297,7 @@ def iter_data_targets(root: Path) -> list[tuple[Path, Path, str]]:
             targets.append((path, schema_path, rel))
     extras = [
         (root / "examples" / "avpl.config.example.toml", schemas / "config.schema.json"),
+        (root / "data" / "prompt-limits.toml", schemas / "prompt-limits.schema.json"),
     ]
     for path, schema_path in extras:
         if path.is_file():
@@ -358,6 +359,94 @@ def check_duplicate_ids(root: Path) -> list[str]:
     return errors
 
 
+def load_prompt_limit_families(root: Path) -> dict[str, dict[str, Any]]:
+    """Return family id -> family table from data/prompt-limits.toml, or {}."""
+    path = root / "data" / "prompt-limits.toml"
+    if not path.is_file():
+        return {}
+    data = load_toml(path)
+    families: dict[str, dict[str, Any]] = {}
+    for family in data.get("families") or []:
+        if isinstance(family, dict) and family.get("id"):
+            families[str(family["id"])] = family
+    return families
+
+
+def check_prompt_limits(root: Path) -> list[str]:
+    """Unique family ids, informational fields <= max_chars, profile limit_ref."""
+    errors: list[str] = []
+    path = root / "data" / "prompt-limits.toml"
+    rel = "data/prompt-limits.toml"
+    if not path.is_file():
+        return errors
+    try:
+        data = load_toml(path)
+    except ValueError as exc:
+        errors.append(f"{rel}: {exc}")
+        return errors
+    seen: dict[str, int] = {}
+    for i, family in enumerate(data.get("families") or [], start=1):
+        if not isinstance(family, dict):
+            continue
+        ident = family.get("id")
+        loc = f"{rel} families[{i}]"
+        if ident:
+            ident = str(ident)
+            if ident in seen:
+                errors.append(
+                    f"duplicate prompt-limit family id {ident!r} in {rel}"
+                )
+            seen[ident] = i
+        max_chars = family.get("max_chars")
+        if isinstance(max_chars, int):
+            for field in ("effective_chars", "recommended_chars", "range_low_chars"):
+                value = family.get(field)
+                if isinstance(value, int) and value > max_chars:
+                    errors.append(
+                        f"{loc}: {field} ({value}) must be <= max_chars ({max_chars})"
+                    )
+
+    try:
+        families = load_prompt_limit_families(root)
+    except ValueError as exc:
+        errors.append(str(exc))
+        return errors
+
+    profiles_dir = root / "profiles"
+    if not profiles_dir.is_dir():
+        return errors
+    for path in sorted(profiles_dir.glob("*.toml")):
+        rel = path.relative_to(root).as_posix()
+        try:
+            profile = load_toml(path)
+        except ValueError:
+            continue
+        prompt = profile.get("prompt") or {}
+        if not isinstance(prompt, dict):
+            continue
+        limit_ref = prompt.get("limit_ref")
+        max_chars = prompt.get("max_chars")
+        if limit_ref:
+            if limit_ref not in families:
+                errors.append(
+                    f"{rel}: prompt.limit_ref {limit_ref!r} is not in data/prompt-limits.toml"
+                )
+            elif isinstance(max_chars, int):
+                catalog_max = families[limit_ref].get("max_chars")
+                if catalog_max != max_chars:
+                    errors.append(
+                        f"{rel}: prompt.max_chars ({max_chars}) must equal "
+                        f"data/prompt-limits.toml family {limit_ref!r} "
+                        f"max_chars ({catalog_max})"
+                    )
+        elif isinstance(max_chars, int) and not limit_ref:
+            # A bare max_chars without a catalog ref is allowed (custom
+            # profiles) but current shipped profiles should use limit_ref
+            # when a family exists. No error.
+            pass
+    return errors
+
+
 def run(root: Path) -> dict[str, Any]:
     result: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
@@ -403,6 +492,11 @@ def run(root: Path) -> dict[str, Any]:
     if dupes:
         result["ok"] = False
         result["errors"].append({"file": None, "messages": dupes})
+
+    limit_errors = check_prompt_limits(root)
+    if limit_errors:
+        result["ok"] = False
+        result["errors"].append({"file": None, "messages": limit_errors})
 
     return result
 

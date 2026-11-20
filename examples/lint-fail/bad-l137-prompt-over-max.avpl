@@ -1,0 +1,21 @@
+# Same still as bad-l136-prompt-warn.avpl, linted with a tighter lowered cap.
+# Expected lint: config [prompt] max_chars = 120 (lowered from the
+# grok-imagine-still cap of 8000; lowering only), warn_ratio = 0.6.
+# The intended compiled prompt is 205 Unicode code points, which is greater
+# than 120. AVPL-L137 is an error, exit 1, ok false. There is no
+# override (unlike AVPL-L132); the model would truncate. AVPL-L136 does not
+# also fire once the cap is exceeded.
+# Intended compiled prompt (205 code points):
+# A woman in a closed charcoal coat stands on a wet stone wharf at night, holding a small copper lantern in her right hand. Medium shot, eye-level, one person only, dim lantern light, cool harbor behind her.
+
+KIND: still
+TARGET: grok-imagine-still
+PROJECT: harbor-short
+SUBJECT: a woman in a closed charcoal coat, standing on a wet stone wharf at night
+DETAILS: she holds a small copper lantern in her right hand; one person only
+SETTING: cool harbor night behind her, wet stone underfoot
+COMPOSITION: medium shot | eye-level
+LIGHT: dim lantern light
+COLOR: charcoal coat, warm lantern, cool harbor
+KEEP: closed coat | one lantern
+AVOID: extra people => only the one woman in frame

@@ -116,7 +116,7 @@
       "series": "lint",
       "name": "CharBudget",
       "severity": "warning",
-      "meaning": "Compiled prompt exceeds limits.max_chars. Error if the limit status is published or tested; warning if unverified."
+      "meaning": "Compiled prompt exceeds the per-language limits.max_chars working budget. Error if that limit status is published or tested; warning if unverified. Does not fire when the target profile sets prompt.max_chars (a model-family cap); those use AVPL-L136 and AVPL-L137 instead."
     },
     {
       "code": "AVPL-L116",
@@ -237,6 +237,20 @@
       "name": "CostCapExceeded",
       "severity": "error",
       "meaning": "The estimated cost exceeds the user-supplied --cap. EST_COST is per clip: (duration_seconds x verified per-second rate) + first-frame fee when a start still is used, then summed. If the clip resolution has no verified rate, the estimate is marked unverified. Behavior depends on cost_cap_mode (default stop for this project): in stop mode this is an error (exit 1) with override_available true; an explicit --allow-over-cap (allow_over_cap=True) or a recorded approval (--approval-ref / [[approvals]]) downgrades it to a logged warning with overridden true. In warn mode it is a warning only. Estimate only; the toolkit never bills. Does not fire when no cap is supplied or when no usable pricing is available."
+    },
+    {
+      "code": "AVPL-L136",
+      "series": "lint",
+      "name": "PromptCharWarn",
+      "severity": "warning",
+      "meaning": "The compiled prompt length (Unicode code points, per clip) is at or above warn_ratio * max_chars (default 0.6; warn_at is ceil of that product) and is at or below the effective cap. The diagnostic reports char_count, cap, percent, and effective_chars when that informational figure is also exceeded. ja/zh use the same numeric cap and the same code-point count. Does not fire when length exceeds the cap (AVPL-L137 applies instead) or when the profile has no prompt.max_chars. Config or --warn-ratio may change the ratio; --prompt-max-chars or config prompt.max_chars may only lower the cap."
+    },
+    {
+      "code": "AVPL-L137",
+      "series": "lint",
+      "name": "PromptCharExceeded",
+      "severity": "error",
+      "meaning": "The compiled prompt length (Unicode code points, per clip) is greater than the effective max_chars cap. Error, exit 1, ok false. There is no override (unlike AVPL-L132): the model would truncate. Config and flags may lower the cap but must not raise it. Does not fire when the profile has no prompt.max_chars. Report char_count, cap, percent, and effective_chars when that informational figure is also exceeded."
     },
     {
       "code": "AVPL-P001",

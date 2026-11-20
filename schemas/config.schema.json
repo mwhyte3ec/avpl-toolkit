@@ -23,6 +23,26 @@
     },
     "notes": {
       "type": "string"
+    },
+    "prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "warn_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Override the profile or catalog warn_ratio (default 0.6). AVPL-L136 uses this fraction of the effective cap."
+        },
+        "max_chars": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Optional lowered prompt cap. Must not exceed the profile [prompt].max_chars. Raising the cap is rejected (usage or data error). There is no override that raises a hard stop (AVPL-L137)."
+        },
+        "note": {
+          "type": "string"
+        }
+      }
     }
   }
 }

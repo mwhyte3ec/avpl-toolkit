@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/lint-fail/bad-l136-prompt-warn.avpl",
+  "target": "grok-imagine-still",
+  "language": "en",
+  "exit_hint": 0,
+  "char_count": 205,
+  "char_cap": 280,
+  "warn_ratio": 0.6,
+  "warn_at": 168,
+  "char_percent": 73.2,
+  "limit_ref": "grok-imagine-image",
+  "char_cap_source": "config",
+  "effective_chars": 4000,
+  "effective_exceeded": false,
+  "diagnostics": [
+    {
+      "code": "AVPL-L136",
+      "severity": "warning",
+      "path": "prompt",
+      "message": "Compiled prompt is 205 characters, 73.2% of the cap of 280 (warn at 168, 60%). Count is Unicode code points of the final compiled prompt per clip.",
+      "hint": "Shorten the compiled prompt, or keep it below the warning threshold (168 characters at 0.6 of the effective cap). Config may lower the cap or change warn_ratio; it cannot raise the profile cap."
+    }
+  ],
+  "counts": {
+    "error": 0,
+    "warning": 1,
+    "info": 0
+  }
+}

@@ -59,6 +59,33 @@
         },
         "language": {
           "type": "string"
+        },
+        "max_chars": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Effective hard cap (profile max_chars, optionally lowered by config)."
+        },
+        "warn_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "warn_at": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit_ref": {
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "effective_chars": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
         }
       }
     },

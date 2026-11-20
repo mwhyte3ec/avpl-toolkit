@@ -13,7 +13,7 @@ provider = "xai"
 model = "grok-imagine-video-1.5"
 notes = """Reference profile for first+last+mid lint, not a Phase 0 compile target.
 Official docs: native 1080p, duration 1-15 s, first and last frames, up to four
-mid keyframes, reference images, native audio. Character budgets are unverified.
+mid keyframes, reference images, native audio. The model-family prompt cap is 4096 characters (limit_ref grok-imagine-video, unverified chart, same family as lite), with a 60% warning at 2458. Per-language working budgets below are not the hard stop.
 A large camera move between a first and last frame without a MID key or a
 LAYERED flag warns (AVPL-L130). The toolkit never calls this model or bills."""
 sources = [
@@ -33,7 +33,10 @@ negative = false
 style_in_prompt = false
 languages = ["en", "ja", "zh"]
 form = "prose"
-note = "Image-to-video should stay motion-only. Negative-prompt support is unverified; use positive rewrites until an official parameter is documented."
+note = "Image-to-video should stay motion-only. Negative-prompt support is unverified; use positive rewrites until an official parameter is documented. Hard cap is 4096 (limit_ref grok-imagine-video, unverified chart, same family as lite); warn at 60% (2458)."
+max_chars = 4096
+warn_ratio = 0.6
+limit_ref = "grok-imagine-video"
 
 [avoid]
 strategy = "positive_rewrite"
@@ -47,7 +50,7 @@ note = "Published: native audio with lip-synced speech."
 [limits.max_chars.en]
 value = 800
 status = "unverified"
-note = "Working budget only. Not a published cap."
+note = "Working budget only, not the hard stop. The model-family cap is [prompt].max_chars = 4096 (AVPL-L136 / AVPL-L137). L115 does not fire when that cap is set."
 
 [limits.max_chars.ja]
 value = 300

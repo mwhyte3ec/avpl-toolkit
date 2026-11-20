@@ -1,0 +1,118 @@
+# Model-family prompt character caps (Phase 0 data).
+# All entries are unverified chart figures, not official published limits.
+# Hard cap is max_chars (the top of a chart range). Warnings fire at
+# warn_ratio of that cap (default 0.6). Count is Unicode code points of the
+# final compiled prompt per clip (the same numeric cap applies to ja/zh).
+# Do not treat these numbers as verified vendor limits until an official
+# source is recorded and verified is set true.
+
+schema_version = 1
+id = "prompt-limits"
+title = "Model-family prompt character caps"
+warn_ratio = 0.6
+source = "the owner's prompt-limit chart, 2026-11-20, unverified"
+checked = "2026-11-20"
+notes = """Late-2026 character-cap chart recorded 2026-11-20. Every family
+has verified = false. For a published range, max_chars is the top of the
+range; lower, effective, and recommended figures are informational only.
+A later compiler warns at warn_ratio * max_chars (AVPL-L136) and hard-stops
+only when the compiled prompt exceeds max_chars (AVPL-L137), with no
+override, because the model would truncate. Config may lower max_chars or
+change warn_ratio; it must not raise the cap above the profile/catalog
+value."""
+
+[[families]]
+id = "classic-stable-diffusion"
+display_name = "Classic Stable Diffusion / CLIP"
+max_chars = 400
+effective_chars = 300
+verified = false
+source = "the owner's prompt-limit chart, 2026-11-20, unverified"
+notes = "Chart: about 300-400 effective (about 75 tokens). Extra text is truncated. Hard cap is the top of the range (400). effective_chars records the lower end."
+
+[[families]]
+id = "midjourney"
+display_name = "Midjourney"
+max_chars = 6000
+effective_chars = 1300
+verified = false
+source = "the owner's prompt-limit chart, 2026-11-20, unverified"
+notes = "Chart: hard about 6,000 historically; effective about 1,300 (about 256 tokens). Soft drop-off after roughly 60 words; newer versions may rewrite long prompts."
+
+[[families]]
+id = "flux"
+display_name = "Flux / Flux 2 Pro"
+max_chars = 5000
+verified = false
+source = "the owner's prompt-limit chart, 2026-11-20, unverified"
+notes = "Chart: about 5,000. Noted as handling longer text better (T5 encoder) than classic CLIP-only models."
+
+[[families]]
+id = "gpt-image"
+display_name = "GPT Image / OpenAI"
+max_chars = 32000
+range_low_chars = 20000
+verified = false
+source = "the owner's prompt-limit chart, 2026-11-20, unverified"
+notes = "Chart: 20,000-32,000. Hard cap is the top of the range (32000). range_low_chars records the lower end. Among the more permissive image caps on the chart."
+
+[[families]]
+id = "grok-imagine-image"
+display_name = "Grok Imagine (image)"
+max_chars = 8000
+effective_chars = 4000
+verified = false
+source = "the owner's prompt-limit chart, 2026-11-20, unverified"
+notes = "Chart: about 4,000-8,000, varying by interface or API; some UIs truncate around 4,000. Hard cap is the top of the range (8000). effective_chars records that lower practical figure."
+
+[[families]]
+id = "grok-imagine-video"
+display_name = "Grok Imagine (video)"
+max_chars = 4096
+verified = false
+source = "the owner's prompt-limit chart, 2026-11-20, unverified"
+notes = "Chart: about 4,096, a common practical limit on several platforms. The OpenRouter lite profile and the first+last reference profile both use this family cap (lite assumed the same family). A 2026-11-20 built-in start-frame field test followed 568-666 English characters with no sign of truncation; that was not a limit test, and those lengths are well under the 60% warning threshold (2458)."
+
+[[families]]
+id = "kling-video"
+display_name = "Kling (video)"
+max_chars = 5000
+recommended_chars = 3072
+range_low_chars = 1000
+verified = false
+source = "the owner's prompt-limit chart, 2026-11-20, unverified"
+notes = "Chart: 1,000-5,000+, often 2,500-3,072 recommended. Hard cap is the top of the stated range (5000). recommended_chars records 3072; the 2,500 figure is noted only here."
+
+[[families]]
+id = "runway-gen-4"
+display_name = "Runway Gen-4"
+max_chars = 1000
+verified = false
+source = "the owner's prompt-limit chart, 2026-11-20, unverified"
+notes = "Chart: about 1,000. Relatively tight. No Phase 0 compile profile ships for this family."
+
+[[families]]
+id = "seedance-veo"
+display_name = "Seedance / Veo"
+max_chars = 5000
+range_low_chars = 2500
+verified = false
+source = "the owner's prompt-limit chart, 2026-11-20, unverified"
+notes = "Chart: 2,500-5,000. Hard cap is the top of that range (5000). Some APIs are reported up to 15,000; that higher figure is not used as max_chars because it was not the chart range used for the hard stop."
+
+[[families]]
+id = "adobe-firefly"
+display_name = "Adobe Firefly"
+max_chars = 1800
+range_low_chars = 1024
+verified = false
+source = "the owner's prompt-limit chart, 2026-11-20, unverified"
+notes = "Chart: 1,024-1,800, model-dependent. Hard cap is the top of the range (1800)."
+
+[[families]]
+id = "nano-banana-pro"
+display_name = "Nano Banana Pro"
+max_chars = 10000
+verified = false
+source = "the owner's prompt-limit chart, 2026-11-20, unverified"
+notes = "Chart: about 10,000. Higher end of the chart. No Phase 0 compile profile ships for this family."

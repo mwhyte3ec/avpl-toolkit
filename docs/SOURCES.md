@@ -199,8 +199,17 @@ a published rate, and no per-second figure is claimed from it.
 - **note:** paraphrased, not copied.
 
 The working character budgets (800 English / 300 Japanese / 300 Chinese) are
-**unverified**. No official OpenRouter or xAI character cap was found on the
-pages listed above as of 2026-11-19.
+**unverified** and are not the hard stop. Model-family prompt caps in
+`data/prompt-limits.toml` come from **the owner's prompt-limit chart,
+2026-11-20, unverified**. Every family is recorded with `verified = false`.
+Hard caps use the top of a chart range (Grok Imagine image 8000, Grok
+Imagine video 4096, Kling video 5000, and the other families listed in
+that file). A later lint step warns at 60% of the cap and hard-stops only
+above it. No official OpenRouter or xAI character cap was found on the
+pages listed above as of 2026-11-19; the chart figures must not be
+described as published vendor limits until an official source is recorded.
+A 2026-11-20 built-in Grok Imagine video field test followed 568–666
+English characters with no sign of truncation (not a limit test).
 
 ## Field tests
 

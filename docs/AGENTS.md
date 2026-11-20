@@ -8,15 +8,20 @@ Repository: `avpl-toolkit`. Package and command: `avpl`.
 
 ## Intended loop
 
-1. Read `llms.txt` and this file. Load profiles, vocab, and language tables
-   from the repo (and an optional project sheet).
+1. Read `llms.txt` and this file. Load profiles, vocab, language tables,
+   and `data/prompt-limits.toml` from the repo (and an optional project
+   sheet and config).
 2. `load_project` if the document names a `PROJECT`.
 3. `parse` the `.avpl` source.
 4. `lint` against the `TARGET` profile. If `ok` is false, stop and return the
    lint result. Do not compile, and do not call a paid model.
-5. `build` for the requested language. Honor `char_budget.status`. An
-   `unverified` over-budget finding is a warning, not a hard failure, unless
-   the operator asked for a hard cap.
+5. `build` for the requested language. Count Unicode code points of the
+   compiled prompt per clip (the same numeric cap applies to ja/zh). Warn
+   at `ceil(warn_ratio × max_chars)` (`AVPL-L136`, default 0.6). Hard-stop
+   with `AVPL-L137` (error, exit 1, no override) only when the length is
+   greater than `[prompt].max_chars` (after a lowering-only config or
+   `--prompt-max-chars`). The older per-language working budgets are not
+   the hard stop when a model-family cap is set.
 6. Optionally `explain` to show AVOID rewrites, vocab used, frame pins, CUT
    assembly notes, and the cost estimate (`EST_COST`).
 7. Do not call a model, open a network socket, or bill from this toolkit.
@@ -32,12 +37,19 @@ Phase 0 stops after step 1 plus schema validation of the data files.
 ```
 avpl lint PATH [--target ID] [--project PATH] [--language LANG] [--cap AMOUNT]
            [--cost-cap-mode stop|warn] [--allow-over-cap] [--approval-ref ID]
+           [--warn-ratio RATIO] [--prompt-max-chars N]
 avpl build PATH [--target ID] [--project PATH] [--language LANG]
 avpl explain PATH [--target ID] [--project PATH]
 avpl validate-data [--root PATH]
 avpl list-profiles
 avpl list-vocab [--group GROUP]
 ```
+
+`--warn-ratio` and `--prompt-max-chars` are lint inputs (not document
+fields). `--prompt-max-chars` and config `[prompt].max_chars` may only
+lower the profile cap; a higher value is a usage error (exit 2). There
+is no override that continues past `AVPL-L137`. `--warn-ratio` (0
+through 1) overrides the profile or catalog default of 0.6.
 
 `--cap` is a lint input (not a document field). Per clip, `EST_COST` =
 (seconds × per-second rate) + first-frame fee when a start still is used,
@@ -65,7 +77,7 @@ Exit codes:
 | 0 | Success. Lint warnings and info findings still exit 0. |
 | 1 | Lint errors (`ok: false` because at least one `error` diagnostic). |
 | 2 | Usage: bad arguments, missing path, unknown flag. |
-| 3 | Data or schema error (profile, vocab, language table, project sheet, or a broken schema). |
+| 3 | Data or schema error (profile, vocab, language table, project sheet, prompt-limits catalog, or a broken schema). |
 | 4 | Internal error. |
 
 `tools/validate_data.py` in Phase 0 uses only `0` and `3`.
@@ -107,6 +119,9 @@ CLI golden tests when the linter ships. Heuristic rules (`AVPL-L103`,
 `AVPL-L106`, `AVPL-L122`) include `"confidence": "heuristic"` and default to
 warning, so they do not fail the run. An optional `cap` and `cost_estimate`
 appear when `--cap` is used or when profile pricing is present.
+Optional `char_count`, `char_cap`, `warn_ratio`, `warn_at`, and
+`char_percent` appear when a model-family prompt cap is in play
+(`AVPL-L136`, `AVPL-L137`).
 
 ### build
 
@@ -120,7 +135,7 @@ appear when `--cap` is used or when profile pricing is present.
   "prompt": "compiled motion-only prose...",
   "negative_prompt": null,
   "char_count": 412,
-  "char_budget": { "value": 800, "status": "unverified", "language": "en" },
+  "char_budget": { "value": 4096, "max_chars": 4096, "warn_ratio": 0.6, "warn_at": 2458, "limit_ref": "grok-imagine-video", "verified": false, "language": "en" },
   "frames": { "first": "mira-wharf-start.jpg", "last": null, "mid": [] },
   "duration_seconds": 5,
   "warnings": [],
@@ -172,8 +187,18 @@ for a small machine-readable summary:
 
 ## Limits and keys
 
-- Never upgrade an `unverified` limit to a published cap in prose or in a
-  profile without an official source.
+- Never upgrade an `unverified` limit, or a prompt-limit entry with
+  `verified = false`, to a published cap in prose or in a profile without
+  an official source. Chart caps in `data/prompt-limits.toml` start as
+  `verified = false`. A compiled prompt that exceeds `[prompt].max_chars`
+  is still `AVPL-L137` (error, no override), because the model would
+  truncate; that hard stop is not an upgrade of the chart to "published".
+- Count compiled prompt length as Unicode code points per clip. ja/zh use
+  the same numeric cap as English. Warn at about 60% of the cap
+  (`AVPL-L136`); hard-stop only above the cap (`AVPL-L137`). A 2026-11-20
+  Grok Imagine video field test at 568–666 characters was under the
+  2458-character warning threshold and showed no truncation (not a limit
+  test).
 - Never invent millimeter, foot, or meter values. Use `source=` or a
   qualitative `*-feel` term (`AVPL-L114` covers distance and lens numbers).
 - The library and CLI are strictly offline. Do not call a model, do not
@@ -184,6 +209,9 @@ for a small machine-readable summary:
 
 ## Adding models or terms
 
-Drop a TOML file in `profiles/`, `vocab/`, or `lang/`, or add a project sheet,
-then run `python tools/validate_data.py`. See `CONTRIBUTING.md`. No code
-change is required for a new profile or term that already fits the schema.
+Drop a TOML file in `profiles/`, `vocab/`, or `lang/`, add a family to
+`data/prompt-limits.toml`, or add a project sheet, then run
+`python tools/validate_data.py`. See `CONTRIBUTING.md`. No code change is
+required for a new profile, term, or prompt-limit family that already
+fits the schema. A profile `[prompt].limit_ref` must match a catalog id,
+and `[prompt].max_chars` must equal that family's `max_chars`.

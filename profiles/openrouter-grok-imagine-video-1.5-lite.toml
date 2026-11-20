@@ -14,8 +14,7 @@ notes = """Start-frame / first-frame only. The still becomes the first frame; th
 prompt should describe motion, camera, atmosphere, and holds — not restyle the still.
 xAI documents duration 1-15 s, resolutions 480p/720p/1080p (1080p is upscaled from 720p
 on lite), and many aspect ratios (image-to-video aspect follows the still).
-No official prompt character cap was found; 800 EN / 300 JA / 300 ZH are unverified
-working budgets. API keys must come from the environment (for example OPENROUTER_API_KEY)
+The model-family prompt cap is 4096 characters (limit_ref grok-imagine-video, unverified chart, assumed the same family as other Grok Imagine video paths), with a 60% warning at 2458. 800 EN / 300 JA / 300 ZH remain unverified working budgets, not the hard stop. API keys must come from the environment (for example OPENROUTER_API_KEY)
 and must never be written into this repo or into compiled output."""
 sources = [
   "https://docs.x.ai/developers/model-capabilities/video/overview",
@@ -35,7 +34,10 @@ negative = false
 style_in_prompt = false
 languages = ["en", "ja", "zh"]
 form = "prose"
-note = "Image-to-video: motion-only prose. Text-to-video may include scene setup because there is no still. Negative prompts are not a request field and community docs say they are ignored."
+note = "Image-to-video: motion-only prose. Text-to-video may include scene setup because there is no still. Negative prompts are not a request field and community docs say they are ignored. Hard cap is 4096 (limit_ref grok-imagine-video, unverified chart; lite assumed same family); warn at 60% (2458)."
+max_chars = 4096
+warn_ratio = 0.6
+limit_ref = "grok-imagine-video"
 
 [avoid]
 strategy = "positive_rewrite"
@@ -49,7 +51,7 @@ note = "Lite generates native audio with lip-synced speech. Mention sound only w
 [limits.max_chars.en]
 value = 800
 status = "unverified"
-note = "Working budget from project practice. Not published by OpenRouter or xAI as of 2026-11-19."
+note = "Working budget only, not the hard stop. The model-family cap is [prompt].max_chars = 4096 (AVPL-L136 / AVPL-L137). L115 does not fire when that cap is set."
 
 [limits.max_chars.ja]
 value = 300

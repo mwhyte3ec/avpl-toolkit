@@ -211,6 +211,7 @@ All configurable knowledge lives in TOML, read with the standard library
 | Directory | Schema | Purpose |
 | --- | --- | --- |
 | `profiles/` | `profile.schema.json` | Model capabilities, limits, AVOID strategy, frame support |
+| `data/prompt-limits.toml` | `prompt-limits.schema.json` | Model-family prompt character caps (`max_chars`, optional effective/recommended/range-low, `warn_ratio`) |
 | `vocab/` | `vocab.schema.json` | Controlled terms (`id`, `definition`, `en`, optional `ja`/`zh`/`aliases`/`source`) |
 | `lang/` | `lang.schema.json` | Phrase tables and term renderings for a language |
 | project sheets | `project.schema.json` | Optional characters, sets, and canon rules |
@@ -232,6 +233,9 @@ supports = ["first"]          # first | last | mid | reference
 [prompt]
 negative = false
 style_in_prompt = false       # false = motion-only for image-to-video
+max_chars = 4096              # hard cap; Unicode code points per clip
+warn_ratio = 0.6              # AVPL-L136 at ceil(warn_ratio * cap)
+limit_ref = "grok-imagine-video"  # data/prompt-limits.toml family id
 
 [avoid]
 strategy = "positive_rewrite" # or negative_prompt, or unsupported
@@ -269,9 +273,24 @@ status = "unverified"
 note = "Working thresholds for AVPL-L130. Not a vendor cap."
 ```
 
-`status` on a limit decides lint severity when the compiled text is over
-budget (`AVPL-L115`): `published` or `tested` → error; `unverified` → warning
-only. Do not describe an unverified number as official.
+`[prompt].max_chars` is the model-family hard cap, taken from
+`data/prompt-limits.toml` via `limit_ref`. All chart caps currently have
+`verified = false` (source: "the owner's prompt-limit chart, 2026-11-20,
+unverified"). For a published range, `max_chars` is the **top** of the
+range; `effective_chars`, `recommended_chars`, and `range_low_chars` are
+informational. A later lint step warns at `ceil(warn_ratio * max_chars)`
+(`AVPL-L136`, default ratio 0.6) and errors when the compiled length is
+greater than `max_chars` (`AVPL-L137`, no override; the model would
+truncate). Config `[prompt].max_chars` and `--prompt-max-chars` may only
+**lower** that cap. Config `[prompt].warn_ratio` and `--warn-ratio` may
+change the warning fraction (0 through 1). Count is Unicode code points
+of the final compiled prompt per clip; ja/zh use the same numeric cap.
+
+`[limits.max_chars.<lang>]` values (800 English / 300 Japanese / 300
+Chinese) remain unverified **working budgets**, not the hard stop.
+`AVPL-L115` still describes those language budgets, but it **does not
+fire** when the target profile sets `[prompt].max_chars`; L136 and L137
+apply instead. Do not describe an unverified chart number as official.
 
 ### 5.2 Project sheet sketch
 
@@ -360,9 +379,19 @@ A later `build` step compresses a clip's fields into a short prose prompt.
   one long morph; it is split into `CLIP 1` (before) and `CLIP 2` (after)
   with an explicit `CUT` line (`AVPL-L107`).
 
-Character budgets (working, **unverified** unless a profile says otherwise):
-800 characters English, 300 Japanese, 300 Chinese. Count is of the compiled
-prompt, not of the AVPL source.
+Prompt length is counted on the compiled prompt per clip (Unicode code
+points; Python 3 `len(text)`), not on the AVPL source. The same numeric
+cap applies to ja/zh: one CJK character is one code point, even though
+it may carry more meaning than one English letter. Model-family hard
+caps live in `data/prompt-limits.toml` and `[prompt].max_chars` (Grok
+Imagine stills 8000, Grok Imagine video 4096, Kling video 5000, all
+`verified = false`). Warn at 60% of that cap (`AVPL-L136`); hard-stop
+only when the count is greater than the cap (`AVPL-L137`). The older
+800 / 300 / 300 per-language figures are working budgets only and do
+not hard-stop a profile that has `[prompt].max_chars`. A 2026-11-20
+built-in Grok Imagine video field test followed 568–666 English
+characters with no sign of truncation; that was not a limit test, and
+those lengths sit well under the 2458-character warning threshold.
 
 ## 8. Lint rule catalog
 
@@ -398,7 +427,7 @@ paraphrased here as lint IDs; no private project canon is included.
 | `AVPL-L112` | StartFrameFinalQuality | info | Advisory: the start still should already be approved (style, light, characters, recurring objects). |
 | `AVPL-L113` | EndFrameFromStart | warning | When an end still is used, it should be an edit of the start (same lens, light, palette, outfit, background). |
 | `AVPL-L114` | NumericCameraSourceRequired | error | Any numeric camera distance (m, ft, or similar) or lens number (mm) has no `source=` attribute. Qualitative `*-feel` terms and non-numeric amounts such as "a small push-in" are exempt. |
-| `AVPL-L115` | CharBudget | error if the limit is `published` or `tested`; warning if `unverified` | Compiled prompt is longer than `limits.max_chars` for the output language. |
+| `AVPL-L115` | CharBudget | error if the limit is `published` or `tested`; warning if `unverified` | Compiled prompt is longer than the per-language `limits.max_chars` working budget. Does not fire when the target profile sets `[prompt].max_chars`; those caps use `AVPL-L136` and `AVPL-L137`. |
 | `AVPL-L116` | AvoidPositiveRewrite | error | `avoid.strategy` is `positive_rewrite` and an `AVOID` item has no `=>` rewrite. |
 | `AVPL-L117` | UnsupportedFrame | error | `END file=` / `MID file=` (or a reference frame) is used on a profile that does not list that frame kind in `frames.supports`. |
 | `AVPL-L118` | KeepRecommended | warning | A motion clip has no `KEEP` line. |
@@ -416,6 +445,9 @@ paraphrased here as lint IDs; no private project canon is included.
 | `AVPL-L130` | LargeCameraMoveNeedsMid | warning | On a first+last-frame target, a large camera move (push, arc, or lens change at or above the profile's `lint.large_camera_move` thresholds, or qualitative language such as large, long push, or wide arc) is used with no `MID` key and no `LAYERED` flag. Thresholds default to 3 m / 30 degrees / 15 mm and are **unverified** and profile-tunable. |
 | `AVPL-L131` | StartAssetUnapproved | warning | A project sheet is loaded and a `START file=` is missing from `[[assets]]` or has `status` other than `approved`. Skipped when no project is loaded. |
 | `AVPL-L132` | CostCapExceeded | error in `cost_cap_mode=stop` (project default); warning in `warn` mode, or when a stop is explicitly overridden | A user-supplied `--cap` is set, a usable profile `[pricing]` rate is available, and the estimated total exceeds the cap. Per clip, `EST_COST` = (seconds × per-second rate) + first-frame fee when a start still is used; then sum the clips. The rate must come from a verified resolution tier (lite: 720p at 0.03 USD/s + 0.01 first-frame, checked 2026-11-19). If the clip's resolution has no verified rate, the estimate is marked unverified. In stop mode the finding is an error (exit 1) with `override_available: true`. Continuing is allowed only with `--allow-over-cap` (`allow_over_cap=True`) or a recorded approval (`--approval-ref` or `[[approvals]]` on the project sheet), which downgrades L132 to a logged warning (`overridden: true`, approval source recorded). In warn mode it is a warning only. An override is not permission to spend. The toolkit never bills. Does not fire when no cap is supplied or when no usable pricing is available. |
+| `AVPL-L136` | PromptCharWarn | warning | Compiled prompt length (Unicode code points, per clip) is at or above `ceil(warn_ratio × max_chars)` (default `warn_ratio` 0.6) and at or below the effective cap. Reports `char_count`, cap, percent, and `effective_chars` when that informational figure is also exceeded. ja/zh use the same numeric cap. Does not fire when length is greater than the cap (`AVPL-L137` applies instead), or when the profile has no `[prompt].max_chars`. Config / `--warn-ratio` may change the ratio; config / `--prompt-max-chars` may only lower the cap. |
+| `AVPL-L137` | PromptCharExceeded | error (exit 1); no override | Compiled prompt length is greater than the effective `max_chars` cap. The model would truncate. Unlike `AVPL-L132`, there is no `--allow-over-cap` or approval path. Config and flags may lower the cap but must not raise it. Does not fire when the profile has no `[prompt].max_chars`. Reports `char_count`, cap, percent, and `effective_chars` when that informational figure is also exceeded. |
+
 
 
 Parse, usage, data, and internal failures use the `AVPL-P`, `AVPL-U`,

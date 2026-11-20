@@ -29,7 +29,7 @@ negative = false
 style_in_prompt = true
 languages = ["en"]
 form = "lyrics"
-note = "Stub. Form and negative-prompt support are unverified."
+note = "Stub. Form and negative-prompt support are unverified. No model-family prompt cap is recorded (n/a); AVPL-L136 and AVPL-L137 do not fire on this profile."
 
 [avoid]
 strategy = "unsupported"
