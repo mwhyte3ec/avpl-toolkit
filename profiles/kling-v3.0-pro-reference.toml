@@ -1,0 +1,67 @@
+# AVPL model profile — reference / lint profile (Phase 0).
+# OpenRouter slug: kwaivgi/kling-v3.0-pro.
+# This is NOT a Phase 0 compile target (those remain Grok Imagine stills and
+# OpenRouter lite). It exists so first+last and negative_prompt lint can be
+# checked against a documented Kling capability profile.
+
+schema_version = 1
+id = "kling-v3.0-pro-reference"
+display_name = "Kling v3.0 Pro (reference profile)"
+kind = "video"
+status = "active"
+provider = "openrouter"
+model = "kwaivgi/kling-v3.0-pro"
+notes = """Reference profile only, not a Phase 0 compile target.
+First and last frames are supported. AVOID may be sent as negative_prompt
+passthrough (strategy = negative_prompt). Pricing below is a single observed
+data point, not a published rate, and no per-second rate is claimed.
+The toolkit never calls this model or bills."""
+sources = [
+  "https://openrouter.ai/kwaivgi/kling-v3.0-pro",
+]
+
+[frames]
+supports = ["first", "last"]
+note = "First+last frame supported (project documentation, 2026-11-19). Mid keyframes are not claimed here."
+
+[prompt]
+negative = true
+style_in_prompt = false
+languages = ["en", "ja", "zh"]
+form = "prose"
+note = "Image-to-video should stay motion-only. AVOID items may be passed through as negative_prompt."
+
+[avoid]
+strategy = "negative_prompt"
+note = "negative_prompt passthrough is allowed on kling-v3.0-pro. A => rewrite may still be echoed as a positive hold."
+
+[lint]
+motion_only = true
+require_stopping_pose = false
+require_avoid_rewrite = false
+note = "First+last is supported, so a last-frame pin is allowed. Stopping poses remain useful. AVOID may use the negative prompt channel."
+
+[lint.large_camera_move]
+push_meters = 3
+arc_degrees = 30
+lens_change_mm = 15
+status = "unverified"
+note = "Same working thresholds as other first+last profiles. Unverified. A large move without MID or LAYERED warns (AVPL-L130)."
+
+[pricing]
+currency = "USD"
+source = "Observed jobs, 2026-11-19"
+checked = "2026-11-19"
+status = "observed"
+note = """Observed data point only, not a published rate. About $0.56 for a 5 s first+last clip, observed 2026-11-19.
+No per-second rate is claimed. Do not divide this figure to invent a unit price.
+EST_COST can report this observation when a 5 s first+last clip is estimated, and must be marked observed, not verified.
+The toolkit only estimates; it never bills or calls a model."""
+
+[pricing.observed_clip]
+amount = 0.56
+duration_seconds = 5
+frames = ["first", "last"]
+status = "observed"
+checked = "2026-11-19"
+note = "About $0.56 for a 5 s first+last clip. Observed data point only."

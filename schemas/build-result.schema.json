@@ -192,7 +192,8 @@
           "type": "string",
           "enum": [
             "verified",
-            "unverified"
+            "unverified",
+            "observed"
           ]
         },
         "source": {
@@ -232,6 +233,20 @@
               }
             }
           }
+        },
+        "resolution": {
+          "type": "string"
+        },
+        "per_second": {
+          "type": "number",
+          "minimum": 0
+        },
+        "first_frame_fee": {
+          "type": "number",
+          "minimum": 0
+        },
+        "formula": {
+          "type": "string"
         }
       }
     }

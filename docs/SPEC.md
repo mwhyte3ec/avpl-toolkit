@@ -242,12 +242,24 @@ status = "unverified"         # published | tested | unverified
 note = "Working budget only. Not a published cap."
 
 [pricing]
-amount = 0.02
-unit = "second"               # second | clip | still
 currency = "USD"
-status = "unverified"         # verified | unverified
-source = "https://..."
-note = "Estimate only. The toolkit never bills."
+source = "OpenRouter pricing listing and observed jobs"
+checked = "2026-11-19"        # ISO date the rates were checked
+# status on a resolution or fee: verified | unverified | observed
+# EST_COST per clip = (seconds x per-second rate) + first-frame fee
+# if the clip uses a start still. Resolution must be a verified tier
+# (for lite, 720p); otherwise the estimate is marked unverified.
+# Do not invent rates for missing tiers.
+
+[pricing.first_frame]
+amount = 0.01
+status = "verified"
+
+[pricing.resolutions.720p]
+amount = 0.03
+unit = "second"
+status = "verified"
+checked = "2026-11-19"
 
 [lint.large_camera_move]
 push_meters = 3
@@ -310,6 +322,10 @@ First-phase targets:
   prompt-guide language for Grok Imagine video says negative prompts are
   ignored.
 - `suno` — `unsupported` (stub, unverified).
+- `grok-imagine-video-1.5` and `kling-v3.0-pro-reference` — reference / lint
+  profiles only, not Phase 0 compile targets. Kling supports first+last frames
+  and `negative_prompt` passthrough. Its price is an observed 5 s first+last
+  data point only (about 0.56 USD, 2026-11-19), not a published rate.
 
 `KEEP` is always a positive hold, on every target.
 
@@ -393,7 +409,7 @@ paraphrased here as lint IDs; no private project canon is included.
 | `AVPL-L129` | BilledBatchPolicy | info | Operational rule, not inferred from a document: no billed batch or paid generation without the operator's explicit approval. The AVPL library and CLI themselves never bill. A lint pass is not permission to spend. |
 | `AVPL-L130` | LargeCameraMoveNeedsMid | warning | On a first+last-frame target, a large camera move (push, arc, or lens change at or above the profile's `lint.large_camera_move` thresholds, or qualitative language such as large, long push, or wide arc) is used with no `MID` key and no `LAYERED` flag. Thresholds default to 3 m / 30 degrees / 15 mm and are **unverified** and profile-tunable. |
 | `AVPL-L131` | StartAssetUnapproved | warning | A project sheet is loaded and a `START file=` is missing from `[[assets]]` or has `status` other than `approved`. Skipped when no project is loaded. |
-| `AVPL-L132` | CostCapExceeded | error | A user-supplied `--cap` (lint input, not a document field) is set, a profile `[pricing]` rate is available, and the estimated total (rate × duration, summed across clips) exceeds the cap. Estimate only. Does not fire when no cap is supplied, or when pricing is missing or `amount` is zero. |
+| `AVPL-L132` | CostCapExceeded | error | A user-supplied `--cap` (lint input, not a document field) is set, a usable profile `[pricing]` rate is available, and the estimated total exceeds the cap. Per clip, `EST_COST` = (seconds × per-second rate) + first-frame fee when a start still is used; then sum the clips. The rate must come from a verified resolution tier (lite: 720p at 0.03 USD/s + 0.01 first-frame, checked 2026-11-19). If the clip's resolution has no verified rate, the estimate is marked unverified. Observed-only data points (for example a single Kling clip price) are marked `observed` and must not be treated as a published per-second rate. Estimate only. Does not fire when no cap is supplied or when no usable pricing is available. |
 
 
 Parse, usage, data, and internal failures use the `AVPL-P`, `AVPL-U`,
@@ -413,8 +429,22 @@ Python 3.12, standard library only. Public API in `avpl.api`:
 Results are JSON-serializable, include `schema_version`, and use the schemas
 in `schemas/*-result.schema.json`. `lint` and `build` may include a
 `cost_estimate` object derived from the profile's `[pricing]` and each clip's
-`DURATION`. That figure may also be surfaced as `EST_COST` in explain output.
-It is an estimate only.
+`DURATION` (and start still, if any). That figure may also be surfaced as
+`EST_COST` in explain output.
+
+Per clip, `EST_COST` = (duration_seconds × per-second rate) + first-frame
+fee when the clip uses a start still (`START file=` or an equivalent first
+frame). Sum the clips for a film file. The per-second rate must match a
+**verified** resolution tier (for `openrouter-grok-imagine-video-1.5-lite`,
+that is 720p at 0.03 USD/s, plus a 0.01 USD first-frame fee, checked
+2026-11-19 from the OpenRouter pricing listing and observed jobs). If the
+clip's resolution is omitted, use the profile's verified native tier when
+one exists (720p on lite). If the resolution has no verified rate (lite
+480p and 1080p have none; do not invent numbers), the estimate is marked
+`unverified`. An `observed` data point (for example a single 5 s first+last
+Kling clip at about 0.56 USD) may be reported as `observed` and must not be
+converted into a claimed per-second rate. All of these figures are estimates
+only; the toolkit never bills.
 
 The `avpl` CLI is a non-interactive wrapper over that API:
 

@@ -39,8 +39,12 @@ avpl list-vocab [--group GROUP]
 ```
 
 `--cap` is a lint input (not a document field). When it is set, `AVPL-L132`
-errors if the local cost estimate exceeds the cap. The estimate comes from
-the profile `[pricing]` table and clip durations. It is never a live quote.
+errors if the local cost estimate exceeds the cap. Per clip, `EST_COST` =
+(seconds × per-second rate) + first-frame fee when a start still is used,
+then sum the clips. The rate must be a verified resolution tier (lite 720p:
+0.03 USD/s + 0.01 first-frame, checked 2026-11-19). If the resolution has no
+verified rate, mark the estimate unverified and do not invent a number. It
+is never a live quote, and the toolkit never bills.
 
 Non-interactive: no prompts, no pagers. JSON on stdout when stdout is not a
 TTY, and when `--json` is passed. Human text is allowed on a TTY without

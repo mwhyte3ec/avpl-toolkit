@@ -395,9 +395,93 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
+        "currency"
+      ],
+      "properties": {
+        "currency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string"
+        },
+        "checked": {
+          "type": "string",
+          "description": "ISO date (YYYY-MM-DD) when these rates were checked"
+        },
+        "note": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "unverified",
+            "observed"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Optional flat amount when a single unit rate applies. Prefer resolutions or observed_clip."
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "second",
+            "clip",
+            "still"
+          ]
+        },
+        "first_frame": {
+          "$ref": "#/$defs/priceFee",
+          "description": "Fee per first-frame / start-image input, added once per clip that uses a start still."
+        },
+        "resolutions": {
+          "type": "object",
+          "description": "Keys are resolution labels such as 720p. A missing or amount-less entry means no verified rate.",
+          "additionalProperties": {
+            "$ref": "#/$defs/resolutionPrice"
+          }
+        },
+        "observed_clip": {
+          "$ref": "#/$defs/observedClip"
+        }
+      }
+    },
+    "priceFee": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
         "amount",
-        "unit",
-        "currency",
+        "status"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "unverified",
+            "observed"
+          ]
+        },
+        "checked": {
+          "type": "string",
+          "description": "ISO date (YYYY-MM-DD) when this fee was checked"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "resolutionPrice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
         "status"
       ],
       "properties": {
@@ -409,28 +493,66 @@
           "type": "string",
           "enum": [
             "second",
-            "clip",
-            "still"
+            "clip"
           ]
-        },
-        "currency": {
-          "type": "string",
-          "minLength": 1
         },
         "status": {
           "type": "string",
           "enum": [
             "verified",
-            "unverified"
+            "unverified",
+            "observed"
           ]
         },
-        "source": {
+        "checked": {
+          "type": "string",
+          "description": "ISO date (YYYY-MM-DD) when this rate was checked"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "description": "Per-resolution rate. Omit amount when the rate is not known; do not invent numbers."
+    },
+    "observedClip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "duration_seconds",
+        "status"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "duration_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "unverified",
+            "observed"
+          ]
+        },
+        "checked": {
           "type": "string"
         },
         "note": {
           "type": "string"
         }
-      }
+      },
+      "description": "A single observed clip price. Not a published per-second rate."
     }
   }
 }

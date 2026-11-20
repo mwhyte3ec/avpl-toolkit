@@ -29,6 +29,7 @@ a thin non-interactive wrapper around that API.
 - openrouter-grok-imagine-video-1.5-lite — first-frame only; motion-only
   image-to-video prompts; no negative_prompt; stopping pose required
 - suno — stub audio profile only; do not compile to it yet
+- grok-imagine-video-1.5 and kling-v3.0-pro-reference — lint/reference only, not Phase 0 compile targets
 
 ## Intended CLI (not implemented in Phase 0)
 

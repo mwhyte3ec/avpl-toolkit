@@ -90,9 +90,30 @@ require_avoid_rewrite = true
 note = "Start-frame-only: require a stopping pose or HOLD. END may describe that pose; END file= (a last-frame pin) is an error."
 
 [pricing]
-amount = 0.02
-unit = "second"
 currency = "USD"
+source = "OpenRouter pricing listing and observed jobs"
+checked = "2026-11-19"
+note = """EST_COST for a clip is (duration_seconds x per-second rate) + first-frame fee when a start still is used.
+The 720p per-second rate and the first-frame fee are verified as of 2026-11-19.
+480p and 1080p have no verified rates (do not invent them); if a clip is requested at an unverified resolution, the estimate is marked unverified.
+The toolkit only estimates; it never bills or calls a model."""
+
+[pricing.first_frame]
+amount = 0.01
+status = "verified"
+checked = "2026-11-19"
+note = "Per first-frame / start-image input. Added once per clip that uses a start still."
+
+[pricing.resolutions.720p]
+amount = 0.03
+unit = "second"
+status = "verified"
+checked = "2026-11-19"
+
+[pricing.resolutions.480p]
 status = "unverified"
-source = "https://openrouter.ai/x-ai/grok-imagine-video-1.5-lite/llms.txt"
-note = "Public listing showed a from-price per second as of 2026-11-19; tiers and image add-ons may apply. Unverified as a complete rate. The toolkit only estimates; it never bills or calls a model."
+note = "No verified rate. Do not invent a number. An estimate at this resolution is marked unverified."
+
+[pricing.resolutions."1080p"]
+status = "unverified"
+note = "No verified rate. Do not invent a number. An estimate at this resolution is marked unverified."

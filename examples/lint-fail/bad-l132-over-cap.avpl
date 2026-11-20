@@ -1,5 +1,6 @@
 # Valid motion clip used to demonstrate a cost-cap failure.
-# Expected lint is with --cap 0.05 against this profile's unverified 0.02 USD/second estimate.
+# Expected lint is with --cap 0.05 against this profile's verified 720p rate:
+# EST_COST = 5s x 0.03 USD/second + 0.01 first-frame fee = 0.16 USD (checked 2026-11-19).
 # The toolkit never bills; this is an estimate only.
 
 KIND: video

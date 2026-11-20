@@ -186,9 +186,16 @@ prop-contact, and assembly-transition terms, plus more specific camera
 phrases (push-in with lens drift, arc left/right, tilt-up reveal, parallax
 slide). Those terms are craft vocabulary, not excerpts from a new published
 prompt guide. The first+last reference profile `grok-imagine-video-1.5` uses
-the same official xAI video overview already listed above. Profile pricing
-on the OpenRouter lite target cites the OpenRouter model page already listed
-and remains **unverified**.
+the same official xAI video overview already listed above.
+
+Lite video pricing was corrected on 2026-11-19 from the live OpenRouter
+listing and observed jobs: **0.03 USD per generated second at 720p**, plus
+**0.01 USD per first-frame image**, status **verified** for 720p only
+(source: "OpenRouter pricing listing and observed jobs", checked 2026-11-19).
+480p and 1080p rates are not verified and are not invented. The
+`kling-v3.0-pro-reference` profile records one **observed** data point:
+about 0.56 USD for a 5 s first+last clip (observed 2026-11-19). That is not
+a published rate, and no per-second figure is claimed from it.
 - **note:** paraphrased, not copied.
 
 The working character budgets (800 English / 300 Japanese / 300 Chinese) are

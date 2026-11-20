@@ -8,17 +8,21 @@
   "cap": 0.05,
   "cost_estimate": {
     "currency": "USD",
-    "total": 0.1,
-    "status": "unverified",
-    "source": "https://openrouter.ai/x-ai/grok-imagine-video-1.5-lite/llms.txt",
+    "total": 0.16,
+    "status": "verified",
+    "resolution": "720p",
+    "per_second": 0.03,
+    "first_frame_fee": 0.01,
+    "formula": "seconds x per-second rate + first-frame fee (5 x 0.03 + 0.01)",
+    "source": "OpenRouter pricing listing and observed jobs",
     "cap": 0.05,
     "over_cap": true,
-    "note": "Estimate only (5s x 0.02 USD/second). The library and CLI never bill, call a model, or touch the network.",
+    "note": "Estimate only, 720p verified 2026-11-19. The library and CLI never bill, call a model, or touch the network. 480p and 1080p rates are not verified; an estimate at those tiers would be marked unverified.",
     "per_clip": [
       {
         "clip": 1,
         "duration_seconds": 5,
-        "estimate": 0.1
+        "estimate": 0.16
       }
     ]
   },
@@ -26,11 +30,11 @@
     {
       "code": "AVPL-L132",
       "severity": "error",
-      "line": 7,
+      "line": 8,
       "column": 1,
       "path": "DURATION",
-      "message": "Estimated cost 0.10 USD exceeds the supplied cap of 0.05 USD (unverified profile rate 0.02 USD/second x 5s).",
-      "hint": "Lower duration, drop clips, raise --cap, or stop. This is an estimate only; the toolkit never bills or calls a model. A lint pass is not permission to spend."
+      "message": "Estimated cost 0.16 USD exceeds the supplied cap of 0.05 USD (verified 720p: 5s x 0.03 USD/second + 0.01 first-frame fee).",
+      "hint": "Lower duration, drop clips, raise --cap, or stop. This is an estimate only; the toolkit never bills or calls a model. A lint pass is not permission to spend. If the clip is not at a verified resolution tier, the estimate must be marked unverified."
     }
   ],
   "counts": {

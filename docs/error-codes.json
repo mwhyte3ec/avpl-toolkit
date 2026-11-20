@@ -236,7 +236,7 @@
       "series": "lint",
       "name": "CostCapExceeded",
       "severity": "error",
-      "meaning": "The estimated cost (profile pricing x duration) exceeds the user-supplied --cap. Estimate only; the toolkit never bills. Does not fire when pricing is missing or amount is zero, or when no cap was supplied."
+      "meaning": "The estimated cost exceeds the user-supplied --cap. EST_COST is per clip: (duration_seconds x verified per-second rate) + first-frame fee when a start still is used, then summed. If the clip resolution has no verified rate, the estimate is marked unverified. Estimate only; the toolkit never bills. Does not fire when no cap is supplied, or when no usable pricing is available."
     },
     {
       "code": "AVPL-P001",

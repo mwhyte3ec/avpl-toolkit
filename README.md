@@ -51,7 +51,7 @@ To explore the language, start with:
 | `docs/error-codes.json` | Stable machine-readable codes |
 | `docs/SOURCES.md` | Research attribution (paraphrased, not copied) and a leads section |
 | `schemas/` | JSON Schemas for profiles, vocab, language tables, projects, and results |
-| `profiles/` | `grok-imagine-still`, `openrouter-grok-imagine-video-1.5-lite`, `grok-imagine-video-1.5` (first+last reference / lint), `suno` (stub) |
+| `profiles/` | `grok-imagine-still`, `openrouter-grok-imagine-video-1.5-lite` (720p pricing verified 2026-11-19), `grok-imagine-video-1.5` (first+last reference / lint), `kling-v3.0-pro-reference` (first+last, negative_prompt; observed 5 s price only), `suno` (stub) |
 | `vocab/` | Camera moves, shot sizes, lens terms, motion verbs, speed/ease, lighting, transforms |
 | `lang/` | Starter Japanese and Chinese phrase tables (`needs_native_review = true`) |
 | `examples/` | Generic still and start-frame video samples, plus lint-fail goldens |
