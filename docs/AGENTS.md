@@ -4,13 +4,19 @@ This note is for agents (and for humans who want the same contract). The
 library and CLI described here are **specified, not implemented**, except for
 `python tools/validate_data.py`.
 
-Repository: `avpl-toolkit`. Package and command: `avpl`.
+Repository: `avpl-toolkit`. Package and command: `avpl`. Current version:
+`0.1.0.dev0` (`avpl.__version__`, also in `pyproject.toml`). Approved MVP
+scope and the `v0.1.0` release gate are in `docs/MVP.md`. Changes are
+listed in `CHANGELOG.md`.
+
+Read `docs/MVP.md` and `llms.txt` as well as this file. Status:
+pre-release, Phase 0 data/spec; Phase 1 MVP planned.
 
 ## Intended loop
 
-1. Read `llms.txt` and this file. Load profiles, vocab, language tables,
-   and `data/prompt-limits.toml` from the repo (and an optional project
-   sheet and config).
+1. Read `llms.txt`, `docs/MVP.md`, and this file. Load profiles, vocab,
+   language tables, and `data/prompt-limits.toml` from the repo (and an
+   optional project sheet and config).
 2. `load_project` if the document names a `PROJECT`.
 3. `parse` the `.avpl` source.
 4. `lint` against the `TARGET` profile. If `ok` is false, stop and return the
@@ -214,4 +220,6 @@ Drop a TOML file in `profiles/`, `vocab/`, or `lang/`, add a family to
 `python tools/validate_data.py`. See `CONTRIBUTING.md`. No code change is
 required for a new profile, term, or prompt-limit family that already
 fits the schema. A profile `[prompt].limit_ref` must match a catalog id,
-and `[prompt].max_chars` must equal that family's `max_chars`.
+and `[prompt].max_chars` must equal that family's `max_chars`. Package
+version bumps are described in `CONTRIBUTING.md` (keep `pyproject.toml`
+and `avpl/__init__.py` in sync; do not tag or push unless the owner asked).

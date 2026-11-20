@@ -1,23 +1,31 @@
 # AVPL (Audio Visual Prompting Language)
 
-> **Phase 0 draft.** This tree is a specification and data drop, not a working
-> compiler. There is no parser, linter, or renderer yet. The only executable
-> code is `tools/validate_data.py`, which checks the TOML data files and the
-> lint goldens against the JSON Schemas. Merge this into the `avpl-toolkit`
-> stub; keep the existing `LICENSE` (Apache-2.0) and Python `.gitignore`. The
-> ignore file should list `/projects/` (repo-root private sheets only) plus
-> `.env` so local canon and secrets stay out of git. Public examples live in
-> `examples/projects/` and are tracked. Text files are committed as LF
-> (`.gitattributes`: `* text=auto eol=lf`).
+## Status
 
-AVPL is a line-oriented language for still and motion prompts. A later library
-(Python package `avpl`, Python 3.12, standard library only) will parse a
-document, lint it against a model profile, and compile it into a target prompt
-(Grok Imagine stills and OpenRouter `x-ai/grok-imagine-video-1.5-lite` first;
-Suno later). A thin non-interactive CLI will wrap the same API.
+> **Status: pre-release, Phase 0 data/spec; Phase 1 MVP planned.**
 
-This project is meant to be used by humans and by agents. See `docs/AGENTS.md`
-and `llms.txt`.
+Current version: `0.1.0.dev0` (`pyproject.toml`, `avpl/__init__.py`).
+This tree is a specification and data drop, not a working compiler.
+There is no parser, linter, or renderer yet. The only executable code
+is `tools/validate_data.py`. The approved first-implementation scope,
+including compile targets and the `v0.1.0` release gate, is in
+`docs/MVP.md`. Changes are listed in `CHANGELOG.md`.
+
+Public examples live in `examples/projects/` and are tracked. A local
+`/projects/` directory and `.env` stay untracked so canon and secrets
+stay out of git. Text files are committed as LF (`.gitattributes`:
+`* text=auto eol=lf`). Licensed under Apache-2.0.
+
+AVPL is a line-oriented language for still and motion prompts. A later
+library (Python package `avpl`, Python 3.12, standard library only)
+will parse a document, lint it against a model profile, and compile it
+into a target prompt. The Phase 1 MVP compile targets are Grok Imagine
+stills and Grok Imagine video (start frame only: built-in profile and
+OpenRouter lite). Suno and other chart models stay data-only. A thin
+non-interactive CLI will wrap the same API.
+
+This project is meant to be used by humans and by agents. See
+`docs/AGENTS.md` and `llms.txt`.
 
 ## Quickstart (Phase 0)
 
@@ -48,6 +56,9 @@ To explore the language, start with:
 
 | Path | Role |
 | --- | --- |
+| `docs/MVP.md` | Approved Phase 1 MVP scope and `v0.1.0` release gate |
+| `CHANGELOG.md` | Keep a Changelog history (SemVer) |
+| `pyproject.toml` / `avpl/__init__.py` | Package name `avpl`, version `0.1.0.dev0` (no CLI entry point yet) |
 | `docs/SPEC.md` | Grammar (EBNF-ish), field catalog, lint rule IDs, compile notes |
 | `docs/AGENTS.md` | Intended agent loop and JSON output shapes (draft) |
 | `docs/error-codes.json` | Stable machine-readable codes |

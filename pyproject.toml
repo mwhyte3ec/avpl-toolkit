@@ -1,0 +1,23 @@
+# Package metadata for avpl-toolkit (package name: avpl).
+# Runtime dependencies: none. Python 3.12 standard library only.
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avpl"
+version = "0.1.0.dev0"
+description = "Audio Visual Prompting Language: parse, lint, and compile still and motion prompts."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+
+# The Phase 1 CLI entry point will be:
+#   [project.scripts]
+#   avpl = "avpl.cli:main"
+# It is omitted until avpl.cli exists, so an install cannot register a
+# broken `avpl` command. See docs/MVP.md.
+
+[tool.setuptools.packages.find]
+include = ["avpl"]

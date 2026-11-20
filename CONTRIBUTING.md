@@ -133,3 +133,35 @@ When parser, lint, or compile code is added:
 Update `docs/SPEC.md` when you change grammar or lint rules. Update
 `docs/SOURCES.md` when a vocab term or profile limit is drawn from a new
 source. Keep `docs/AGENTS.md` and `llms.txt` in sync with CLI and API shapes.
+Update `docs/MVP.md` if the approved implementation scope or release gate
+changes. Record user-visible work in `CHANGELOG.md` under `[Unreleased]`.
+
+## Versioning and release
+
+This project follows [Semantic Versioning](https://semver.org/) and
+[Keep a Changelog](https://keepachangelog.com/) (`CHANGELOG.md`). The
+package version lives in two places and must match:
+
+- `pyproject.toml` — `[project].version`
+- `avpl/__init__.py` — `__version__`
+
+The current development version is `0.1.0.dev0`. A tagged release uses
+a `vX.Y.Z` tag and a matching version with no `.dev` suffix.
+
+To cut a release (for example `v0.1.0`):
+
+1. Confirm the release gate in `docs/MVP.md` is met (tests pass on
+   Windows and Linux, a working example per feature, README quick
+   start, agent guide).
+2. Set the version in both `pyproject.toml` and `avpl/__init__.py` to
+   the same `X.Y.Z`.
+3. Move the `[Unreleased]` items in `CHANGELOG.md` into a new
+   `[X.Y.Z] - YYYY-MM-DD` section, and leave an empty `[Unreleased]`
+   heading for later work.
+4. Commit with `git commit -s`.
+5. Tag `vX.Y.Z` and push the commit and the tag. **the owner does
+   tagging and pushing.** Do not tag or push unless he asked for that
+   exact step.
+
+Repo visibility and collaborators are decided by the owner after the
+`v0.1.0` tag.

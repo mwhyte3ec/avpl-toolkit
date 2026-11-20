@@ -527,3 +527,7 @@ under-cap estimate as permission to spend (`AVPL-L129`).
 - Language changes that would break existing documents need a new
   `schema_version` and a migration note in this spec.
 - Lint IDs are never reused for a different meaning.
+- The Python package version (`0.1.0.dev0` in `pyproject.toml` and
+  `avpl/__init__.py`) is independent of `schema_version`. Release
+  process and the MVP tag gate are in `docs/MVP.md` and
+  `CONTRIBUTING.md`. History is in `CHANGELOG.md`.

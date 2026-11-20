@@ -1,7 +1,9 @@
 # avpl-toolkit (package/command: avpl)
 
-> Phase 0 draft. No parser, linter, or renderer is implemented. The only
-> runnable tool is `python tools/validate_data.py` (exit 0 ok, 3 data/schema).
+> Status: pre-release, Phase 0 data/spec; Phase 1 MVP planned.
+> Version 0.1.0.dev0 (avpl/__init__.py, pyproject.toml).
+> No parser, linter, or renderer is implemented. The only runnable tool
+> is `python tools/validate_data.py` (exit 0 ok, 3 data/schema).
 
 AVPL is a line-oriented Audio Visual Prompting Language. Documents use
 `KEY: field | field` lines. A later Python 3.12 stdlib library (`avpl.api`)
@@ -10,10 +12,12 @@ a thin non-interactive wrapper around that API.
 
 ## Read first
 
+- docs/MVP.md — approved Phase 1 MVP scope and v0.1.0 release gate
 - docs/SPEC.md — grammar, fields, lint catalog, AVOID handling
 - docs/AGENTS.md — intended agent loop and JSON shapes
 - docs/error-codes.json — stable codes (AVPL-Lxxx lint, also P/U/D/I)
 - docs/SOURCES.md — attribution; paraphrase published prompts, never copy
+- CHANGELOG.md — SemVer history (Keep a Changelog)
 
 ## Data files (extend with no code change)
 
@@ -24,13 +28,13 @@ a thin non-interactive wrapper around that API.
 - examples/projects/*.toml — generic project sheets (schemas/project.schema.json)
 - Local private sheets belong in an untracked projects/ directory
 
-## First compile targets (when a later phase ships)
+## First compile targets (Phase 1 MVP; not implemented yet)
 
 - grok-imagine-still — stills; style allowed; AVOID => positive rewrite
-- openrouter-grok-imagine-video-1.5-lite — first-frame only; motion-only
-  image-to-video prompts; no negative_prompt; stopping pose required
-- suno — stub audio profile only; do not compile to it yet
-- grok-imagine-video-1.5 and kling-v3.0-pro-reference — lint/reference only, not Phase 0 compile targets
+- Grok Imagine video, start frame only: openrouter-grok-imagine-video-1.5-lite
+  and the built-in profile drafted in docs/FINDINGS-2026-11-20.md
+- suno, kling-v3.0-pro-reference, grok-imagine-video-1.5, and other chart
+  families stay data-only; not MVP compile targets (see docs/MVP.md)
 
 ## Intended CLI (not implemented in Phase 0)
 
