@@ -202,6 +202,15 @@ The working character budgets (800 English / 300 Japanese / 300 Chinese) are
 **unverified**. No official OpenRouter or xAI character cap was found on the
 pages listed above as of 2026-11-19.
 
+## Field tests
+
+A single-run field test of built-in Grok Imagine video (start frame
+only, 720p, 2026-11-20) is written up in `docs/FINDINGS-2026-11-20.md`.
+Six AVPL clips and two plain-English controls were hand-compiled. The
+findings are proposed for Phase 1 and do not change Phase 0 profiles
+or lint IDs. Public write-up only; no clips, stills, or private canon
+are in this repository.
+
 ## Additional leads
 
 This section is a placeholder for later published-prompt leads (official docs
