@@ -4,9 +4,11 @@
 > compiler. There is no parser, linter, or renderer yet. The only executable
 > code is `tools/validate_data.py`, which checks the TOML data files and the
 > lint goldens against the JSON Schemas. Merge this into the `avpl-toolkit`
-> stub; keep the existing `LICENSE` (Apache-2.0) and Python `.gitignore`, and
-> add `projects/` plus `.env` to that ignore file so local canon and secrets
-> stay out of git.
+> stub; keep the existing `LICENSE` (Apache-2.0) and Python `.gitignore`. The
+> ignore file should list `/projects/` (repo-root private sheets only) plus
+> `.env` so local canon and secrets stay out of git. Public examples live in
+> `examples/projects/` and are tracked. Text files are committed as LF
+> (`.gitattributes`: `* text=auto eol=lf`).
 
 AVPL is a line-oriented language for still and motion prompts. A later library
 (Python package `avpl`, Python 3.12, standard library only) will parse a
@@ -50,12 +52,13 @@ To explore the language, start with:
 | `docs/AGENTS.md` | Intended agent loop and JSON output shapes (draft) |
 | `docs/error-codes.json` | Stable machine-readable codes |
 | `docs/SOURCES.md` | Research attribution (paraphrased, not copied) and a leads section |
-| `schemas/` | JSON Schemas for profiles, vocab, language tables, projects, and results |
+| `schemas/` | JSON Schemas for profiles, vocab, language tables, projects, results, and config |
 | `profiles/` | `grok-imagine-still`, `openrouter-grok-imagine-video-1.5-lite` (720p pricing verified 2026-11-19), `grok-imagine-video-1.5` (first+last reference / lint), `kling-v3.0-pro-reference` (first+last, negative_prompt; observed 5 s price only), `suno` (stub) |
 | `vocab/` | Camera moves, shot sizes, lens terms, motion verbs, speed/ease, lighting, transforms |
 | `lang/` | Starter Japanese and Chinese phrase tables (`needs_native_review = true`) |
 | `examples/` | Generic still and start-frame video samples, plus lint-fail goldens |
-| `examples/projects/` | One generic project sheet |
+| `examples/projects/` | One generic project sheet (includes a sample `[[approvals]]` entry) |
+| `examples/avpl.config.example.toml` | Example config (`cost_cap_mode = "stop"`) |
 | `tools/validate_data.py` | Schema-subset validator for the data files |
 | `tests/` | Minimal unittest that runs the validator on this tree |
 
@@ -83,6 +86,9 @@ Do not call those commands yet; they are not in this draft.
   prompt when it does not. Lite and Grok Imagine stills use positive rewrites.
 - **Offline.** The specified library and CLI never bill, call a model, or
   touch the network. `EST_COST` and `--cap` are local estimates.
+  Over-cap behavior is configurable (`cost_cap_mode = "stop"` is this
+  project's default; see `examples/avpl.config.example.toml`). A stop can
+  be overridden only with `--allow-over-cap` or a recorded approval.
 - **Unverified limits only warn** when a compiled prompt exceeds them.
   `published` or `tested` limits error. Character budgets of 800 (en) / 300
   (ja, zh) are unverified working numbers, not published caps.

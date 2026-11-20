@@ -1,0 +1,17 @@
+# Same clip as bad-l132-over-cap.avpl, linted with cost_cap_mode = "warn".
+# Expected lint: --cap 0.05 --cost-cap-mode warn.
+# EST_COST = 0.16 USD. AVPL-L132 is a warning only; ok remains true; exit 0.
+# The toolkit never bills; this is an estimate only.
+
+KIND: video
+TARGET: openrouter-grok-imagine-video-1.5-lite
+DURATION: 5s
+PROJECT: harbor-short
+FRAME: camera POV
+START: file=mira-wharf-start.jpg | @mira stands on the wharf facing screen-right
+END: stopping pose | @mira still, looking at the water
+MOVER 1: @mira | walk | screen-left -> screen-right | two paces | 0.0-3.5s ease-out | end: stands still, looking at the water
+CAMERA: static | locked | none | hold | lens: 50mm-feel
+HOLD: last 1.0s | @mira still
+KEEP: @mira.look | one lantern
+AVOID: extra people => only @mira in frame

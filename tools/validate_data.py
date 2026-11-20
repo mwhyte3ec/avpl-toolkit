@@ -295,6 +295,12 @@ def iter_data_targets(root: Path) -> list[tuple[Path, Path, str]]:
         for path in sorted(directory.glob(glob)):
             rel = path.relative_to(root).as_posix()
             targets.append((path, schema_path, rel))
+    extras = [
+        (root / "examples" / "avpl.config.example.toml", schemas / "config.schema.json"),
+    ]
+    for path, schema_path in extras:
+        if path.is_file():
+            targets.append((path, schema_path, path.relative_to(root).as_posix()))
     return targets
 
 

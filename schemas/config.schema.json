@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avpl.dev/schemas/config.schema.json",
+  "title": "AVPL user/project config (Phase 0 draft)",
+  "description": "Optional local or repo config for the later CLI/library. This project's example default is cost_cap_mode = stop. The toolkit never bills or goes online.",
+  "type": "object",
+  "required": [
+    "schema_version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "cost_cap_mode": {
+      "type": "string",
+      "enum": [
+        "stop",
+        "warn"
+      ],
+      "description": "stop (default for this project): over-cap is AVPL-L132 error unless an explicit override or recorded approval is present. warn: over-cap is a warning only."
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

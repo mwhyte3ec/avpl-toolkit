@@ -236,7 +236,7 @@
       "series": "lint",
       "name": "CostCapExceeded",
       "severity": "error",
-      "meaning": "The estimated cost exceeds the user-supplied --cap. EST_COST is per clip: (duration_seconds x verified per-second rate) + first-frame fee when a start still is used, then summed. If the clip resolution has no verified rate, the estimate is marked unverified. Estimate only; the toolkit never bills. Does not fire when no cap is supplied, or when no usable pricing is available."
+      "meaning": "The estimated cost exceeds the user-supplied --cap. EST_COST is per clip: (duration_seconds x verified per-second rate) + first-frame fee when a start still is used, then summed. If the clip resolution has no verified rate, the estimate is marked unverified. Behavior depends on cost_cap_mode (default stop for this project): in stop mode this is an error (exit 1) with override_available true; an explicit --allow-over-cap (allow_over_cap=True) or a recorded approval (--approval-ref / [[approvals]]) downgrades it to a logged warning with overridden true. In warn mode it is a warning only. Estimate only; the toolkit never bills. Does not fire when no cap is supplied or when no usable pricing is available."
     },
     {
       "code": "AVPL-P001",

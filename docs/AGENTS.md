@@ -31,6 +31,7 @@ Phase 0 stops after step 1 plus schema validation of the data files.
 
 ```
 avpl lint PATH [--target ID] [--project PATH] [--language LANG] [--cap AMOUNT]
+           [--cost-cap-mode stop|warn] [--allow-over-cap] [--approval-ref ID]
 avpl build PATH [--target ID] [--project PATH] [--language LANG]
 avpl explain PATH [--target ID] [--project PATH]
 avpl validate-data [--root PATH]
@@ -38,13 +39,20 @@ avpl list-profiles
 avpl list-vocab [--group GROUP]
 ```
 
-`--cap` is a lint input (not a document field). When it is set, `AVPL-L132`
-errors if the local cost estimate exceeds the cap. Per clip, `EST_COST` =
+`--cap` is a lint input (not a document field). Per clip, `EST_COST` =
 (seconds × per-second rate) + first-frame fee when a start still is used,
 then sum the clips. The rate must be a verified resolution tier (lite 720p:
 0.03 USD/s + 0.01 first-frame, checked 2026-11-19). If the resolution has no
-verified rate, mark the estimate unverified and do not invent a number. It
-is never a live quote, and the toolkit never bills.
+verified rate, mark the estimate unverified and do not invent a number.
+
+`cost_cap_mode` defaults to `stop` for this project (see
+`examples/avpl.config.example.toml`). In stop mode, an over-cap estimate is
+`AVPL-L132` as an error (exit 1) with `override_available: true`. Pass
+`--allow-over-cap` (`allow_over_cap=True`) or `--approval-ref` (matching a
+project-sheet `[[approvals]]` entry, or a free-form string) to downgrade it
+to a logged warning with `overridden: true` and the approval source on the
+lint result. In warn mode, over-cap is a warning only. It is never a live
+quote, the toolkit never bills, and an override is not permission to spend.
 
 Non-interactive: no prompts, no pagers. JSON on stdout when stdout is not a
 TTY, and when `--json` is passed. Human text is allowed on a TTY without

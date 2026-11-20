@@ -87,8 +87,8 @@ be judged on clips.
 A sheet may list `[[characters]]` (`id`, `name`, `look`, `never`), `[[sets]]`
 (`id`, `look`, `constants`), and `[canon].rules`. Public examples in this
 repo must stay generic. Keep private canon in a local `projects/` directory
-that is not committed (add `projects/` to `.gitignore` if the stub does not
-already ignore it).
+that is not committed (the repo `.gitignore` should list `/projects/` for
+repo-root private sheets only, so `examples/projects/` stays tracked).
 
 ## Public-repo rules
 

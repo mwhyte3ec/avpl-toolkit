@@ -56,6 +56,29 @@
         "null"
       ],
       "description": "Optional user-supplied cost cap passed to lint (avpl lint --cap). Not a document field."
+    },
+    "cost_cap_mode": {
+      "type": "string",
+      "enum": [
+        "stop",
+        "warn"
+      ],
+      "description": "How an over-cap estimate is treated. Default is stop (from project config)."
+    },
+    "allow_over_cap": {
+      "type": "boolean",
+      "description": "True when lint was called with --allow-over-cap / allow_over_cap=True."
+    },
+    "override_available": {
+      "type": "boolean",
+      "description": "True when an over-cap stop can be continued only via an explicit override or recorded approval."
+    },
+    "overridden": {
+      "type": "boolean",
+      "description": "True when a stop-mode over-cap finding was downgraded because of an explicit override or approval."
+    },
+    "approval": {
+      "$ref": "#/$defs/approval"
     }
   },
   "$defs": {
@@ -109,6 +132,9 @@
             "certain"
           ],
           "description": "heuristic = keyword/field-level check; promote to certain/error once proven."
+        },
+        "overridden": {
+          "type": "boolean"
         }
       }
     },
@@ -204,6 +230,35 @@
           "minimum": 0
         },
         "formula": {
+          "type": "string"
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "flag",
+            "approval_ref",
+            "project_sheet"
+          ],
+          "description": "Where the override came from."
+        },
+        "ref": {
+          "type": "string",
+          "description": "The --approval-ref string or flag name."
+        },
+        "id": {
+          "type": "string",
+          "description": "Matching [[approvals]] id from the project sheet, if any."
+        },
+        "kind": {
+          "type": "string"
+        },
+        "note": {
           "type": "string"
         }
       }

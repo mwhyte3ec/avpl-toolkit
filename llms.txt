@@ -34,10 +34,11 @@ a thin non-interactive wrapper around that API.
 ## Intended CLI (not implemented in Phase 0)
 
 avpl lint | build | explain | validate-data | list-profiles | list-vocab
-avpl lint PATH --cap AMOUNT   # optional cost-cap check (AVPL-L132); estimate only
+avpl lint PATH --cap AMOUNT [--cost-cap-mode stop|warn] [--allow-over-cap] [--approval-ref ID]
 JSON default when stdout is not a TTY.
 Exit: 0 ok, 1 lint errors, 2 usage, 3 data/schema, 4 internal.
 The toolkit is strictly offline: no network, no model calls, no billing.
+cost_cap_mode defaults to stop: over-cap is L132 error unless --allow-over-cap or a recorded approval is supplied (then a logged warning).
 
 ## Intended API (not implemented in Phase 0)
 

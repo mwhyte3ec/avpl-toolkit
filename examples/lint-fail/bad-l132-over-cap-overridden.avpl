@@ -1,0 +1,19 @@
+# Same clip as bad-l132-over-cap.avpl, linted in stop mode with a recorded approval.
+# Expected lint: --cap 0.05 --cost-cap-mode stop --approval-ref cap-demo-2026-11-19
+# (matches [[approvals]] on the harbor-short project sheet).
+# Equivalent explicit flag: --allow-over-cap (library: allow_over_cap=True).
+# EST_COST = 0.16 USD still exceeds 0.05, but L132 is a logged warning with overridden true.
+# The toolkit never bills; an approval is not permission to spend or to go online.
+
+KIND: video
+TARGET: openrouter-grok-imagine-video-1.5-lite
+DURATION: 5s
+PROJECT: harbor-short
+FRAME: camera POV
+START: file=mira-wharf-start.jpg | @mira stands on the wharf facing screen-right
+END: stopping pose | @mira still, looking at the water
+MOVER 1: @mira | walk | screen-left -> screen-right | two paces | 0.0-3.5s ease-out | end: stands still, looking at the water
+CAMERA: static | locked | none | hold | lens: 50mm-feel
+HOLD: last 1.0s | @mira still
+KEEP: @mira.look | one lantern
+AVOID: extra people => only @mira in frame

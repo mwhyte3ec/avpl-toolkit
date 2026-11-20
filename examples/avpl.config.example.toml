@@ -1,0 +1,7 @@
+# Example AVPL config. Copy to avpl.config.toml locally if you want a default.
+# This file is a public example; the default for this project is cost_cap_mode = "stop".
+# The library and CLI never bill, call a model, or touch the network.
+
+schema_version = 1
+cost_cap_mode = "stop"
+notes = "stop = over-cap is a lint error (AVPL-L132, exit 1) unless --allow-over-cap or a recorded approval is supplied. warn = over-cap is a warning only."

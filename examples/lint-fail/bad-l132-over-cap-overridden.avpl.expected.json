@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/lint-fail/bad-l132-over-cap-overridden.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 0,
+  "cap": 0.05,
+  "cost_cap_mode": "stop",
+  "allow_over_cap": false,
+  "override_available": true,
+  "overridden": true,
+  "cost_estimate": {
+    "currency": "USD",
+    "total": 0.16,
+    "status": "verified",
+    "resolution": "720p",
+    "per_second": 0.03,
+    "first_frame_fee": 0.01,
+    "formula": "seconds x per-second rate + first-frame fee (5 x 0.03 + 0.01)",
+    "source": "OpenRouter pricing listing and observed jobs",
+    "cap": 0.05,
+    "over_cap": true,
+    "note": "Estimate only, 720p verified 2026-11-19. The library and CLI never bill, call a model, or touch the network. 480p and 1080p rates are not verified; an estimate at those tiers would be marked unverified.",
+    "per_clip": [
+      {
+        "clip": 1,
+        "duration_seconds": 5,
+        "estimate": 0.16
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "AVPL-L132",
+      "severity": "warning",
+      "line": 10,
+      "column": 1,
+      "path": "DURATION",
+      "message": "Estimated cost 0.16 USD exceeds the supplied cap of 0.05 USD (verified 720p: 5s x 0.03 USD/second + 0.01 first-frame fee). Over-cap stop overridden by recorded approval cap-demo-2026-11-19.",
+      "hint": "The stop was downgraded to a logged warning because --approval-ref matched a project-sheet [[approvals]] entry. The toolkit never bills or calls a model. An override is not permission to spend.",
+      "overridden": true
+    }
+  ],
+  "counts": {
+    "error": 0,
+    "warning": 1,
+    "info": 0
+  },
+  "approval": {
+    "source": "approval_ref",
+    "ref": "cap-demo-2026-11-19",
+    "id": "cap-demo-2026-11-19",
+    "kind": "cost_cap",
+    "note": "Recorded on the harbor-short project sheet. Logged only; not permission to spend or to call a model."
+  }
+}

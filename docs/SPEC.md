@@ -293,6 +293,12 @@ status = "approved"           # approved | draft | rejected | unreviewed
 
 [canon]
 rules = ["..."]
+
+[[approvals]]
+id = "cap-demo-2026-11-19"
+kind = "cost_cap"             # recorded override for a --cap stop
+cap = 0.05
+recorded = "2026-11-19"
 ```
 
 Public sheets in this repository stay generic. Private canon belongs in a
@@ -409,7 +415,7 @@ paraphrased here as lint IDs; no private project canon is included.
 | `AVPL-L129` | BilledBatchPolicy | info | Operational rule, not inferred from a document: no billed batch or paid generation without the operator's explicit approval. The AVPL library and CLI themselves never bill. A lint pass is not permission to spend. |
 | `AVPL-L130` | LargeCameraMoveNeedsMid | warning | On a first+last-frame target, a large camera move (push, arc, or lens change at or above the profile's `lint.large_camera_move` thresholds, or qualitative language such as large, long push, or wide arc) is used with no `MID` key and no `LAYERED` flag. Thresholds default to 3 m / 30 degrees / 15 mm and are **unverified** and profile-tunable. |
 | `AVPL-L131` | StartAssetUnapproved | warning | A project sheet is loaded and a `START file=` is missing from `[[assets]]` or has `status` other than `approved`. Skipped when no project is loaded. |
-| `AVPL-L132` | CostCapExceeded | error | A user-supplied `--cap` (lint input, not a document field) is set, a usable profile `[pricing]` rate is available, and the estimated total exceeds the cap. Per clip, `EST_COST` = (seconds × per-second rate) + first-frame fee when a start still is used; then sum the clips. The rate must come from a verified resolution tier (lite: 720p at 0.03 USD/s + 0.01 first-frame, checked 2026-11-19). If the clip's resolution has no verified rate, the estimate is marked unverified. Observed-only data points (for example a single Kling clip price) are marked `observed` and must not be treated as a published per-second rate. Estimate only. Does not fire when no cap is supplied or when no usable pricing is available. |
+| `AVPL-L132` | CostCapExceeded | error in `cost_cap_mode=stop` (project default); warning in `warn` mode, or when a stop is explicitly overridden | A user-supplied `--cap` is set, a usable profile `[pricing]` rate is available, and the estimated total exceeds the cap. Per clip, `EST_COST` = (seconds × per-second rate) + first-frame fee when a start still is used; then sum the clips. The rate must come from a verified resolution tier (lite: 720p at 0.03 USD/s + 0.01 first-frame, checked 2026-11-19). If the clip's resolution has no verified rate, the estimate is marked unverified. In stop mode the finding is an error (exit 1) with `override_available: true`. Continuing is allowed only with `--allow-over-cap` (`allow_over_cap=True`) or a recorded approval (`--approval-ref` or `[[approvals]]` on the project sheet), which downgrades L132 to a logged warning (`overridden: true`, approval source recorded). In warn mode it is a warning only. An override is not permission to spend. The toolkit never bills. Does not fire when no cap is supplied or when no usable pricing is available. |
 
 
 Parse, usage, data, and internal failures use the `AVPL-P`, `AVPL-U`,
@@ -422,7 +428,7 @@ Python 3.12, standard library only. Public API in `avpl.api`:
 
 - `load_project(path) -> Project`
 - `parse(text_or_path, *, project=None) -> Document`
-- `lint(document, *, target, project=None, cap=None) -> LintResult`
+- `lint(document, *, target, project=None, cap=None, cost_cap_mode="stop", allow_over_cap=False, approval_ref=None) -> LintResult`
 - `build(document, *, target, language="en", project=None) -> BuildResult`
 - `explain(document, *, target, project=None) -> ExplainResult`
 
@@ -451,10 +457,26 @@ The `avpl` CLI is a non-interactive wrapper over that API:
 ```
 avpl lint | build | explain | validate-data | list-profiles | list-vocab
 avpl lint PATH [--target ID] [--project PATH] [--language LANG] [--cap AMOUNT]
+            [--cost-cap-mode stop|warn] [--allow-over-cap]
+            [--approval-ref ID]
 ```
 
-`--cap` is a lint input, not a document field. If supplied, `AVPL-L132` errors
-when the estimate exceeds the cap.
+`--cap` is a lint input, not a document field. `cost_cap_mode` comes from
+config (`examples/avpl.config.example.toml`; this project's default is
+`stop`), and may be overridden by `--cost-cap-mode stop|warn` or the
+`cost_cap_mode=` library argument.
+
+`lint(..., cap=None, cost_cap_mode="stop", allow_over_cap=False, approval_ref=None)`.
+
+In stop mode, an over-cap estimate is `AVPL-L132` at severity error, exit 1,
+with `override_available: true`. Continuing past the stop requires an explicit
+`--allow-over-cap` (`allow_over_cap=True`) or a recorded approval
+(`--approval-ref` matching a project-sheet `[[approvals]]` id of `kind =
+"cost_cap"`, or a free-form `--approval-ref` string recorded as the source).
+That downgrades L132 to a warning, sets `overridden: true`, and records the
+approval on the lint result so it appears in the log. In warn mode, over-cap
+is a warning only (`ok` stays true, exit 0). The toolkit still never bills
+or goes online. An override is not permission to spend.
 
 JSON is the default when stdout is not a TTY. Exit codes: `0` ok, `1` lint
 errors (warnings alone still exit `0`), `2` usage, `3` data or schema error,

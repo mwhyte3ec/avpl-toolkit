@@ -124,3 +124,11 @@ id = "lighthouse-door-end"
 file = "lighthouse-door-end.jpg"
 status = "approved"
 note = "End still for a first+last lighthouse approach; edit of the establishing start."
+
+[[approvals]]
+id = "cap-demo-2026-11-19"
+kind = "cost_cap"
+cap = 0.05
+recorded = "2026-11-19"
+note = "Public example only. Used by the L132 overridden golden to show a recorded cost-cap approval. Not permission to spend or to call a model."
+
