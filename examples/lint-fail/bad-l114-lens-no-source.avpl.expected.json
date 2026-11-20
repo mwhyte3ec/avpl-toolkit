@@ -12,8 +12,8 @@
       "line": 9,
       "column": 1,
       "path": "CAMERA",
-      "message": "Numeric camera values (10 m, 38mm, 50mm) have no source= attribute.",
-      "hint": "Add source= pointing at the measured camera data, or switch to a qualitative term such as 50mm-feel or a small push-in. Do not invent millimeter or meter values."
+      "message": "Numeric camera distance or lens values (10 m, 38mm, 50mm) have no source= attribute.",
+      "hint": "Add source= on the same field or statement, pointing at the measured camera data, or switch to a qualitative term such as 50mm-feel or a small push-in. Any camera distance (m, ft, and similar) or lens number (mm) needs source=. Do not invent the numbers."
     }
   ],
   "counts": {

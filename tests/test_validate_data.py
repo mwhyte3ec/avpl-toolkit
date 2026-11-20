@@ -61,5 +61,39 @@ class ValidateRepoDataTests(unittest.TestCase):
         self.assertTrue(errors)
 
 
+    def test_spec_lint_ids_match_catalog(self) -> None:
+        import re
+
+        spec = (ROOT / "docs" / "SPEC.md").read_text(encoding="utf-8")
+        catalog = json.loads((ROOT / "docs" / "error-codes.json").read_text(encoding="utf-8"))
+        spec_ids = set(re.findall(r"AVPL-L[0-9]{3}", spec))
+        catalog_ids = {c["code"] for c in catalog["codes"] if c.get("series") == "lint"}
+        missing_in_catalog = sorted(spec_ids - catalog_ids)
+        missing_in_spec = sorted(catalog_ids - spec_ids)
+        self.assertFalse(
+            missing_in_catalog,
+            f"SPEC lint IDs missing from error-codes.json: {missing_in_catalog}",
+        )
+        self.assertFalse(
+            missing_in_spec,
+            f"error-codes.json lint IDs missing from SPEC: {missing_in_spec}",
+        )
+        self.assertGreaterEqual(len(catalog_ids), 1)
+
+    def test_lint_fail_goldens_reference_existing_rules(self) -> None:
+        catalog = json.loads((ROOT / "docs" / "error-codes.json").read_text(encoding="utf-8"))
+        known = {c["code"] for c in catalog["codes"]}
+        goldens = list((ROOT / "examples" / "lint-fail").glob("*.expected.json"))
+        self.assertGreaterEqual(len(goldens), 1)
+        for path in goldens:
+            with self.subTest(path=path.name):
+                data = json.loads(path.read_text(encoding="utf-8"))
+                diags = data.get("diagnostics") or []
+                self.assertTrue(diags, f"{path.name} has no diagnostics")
+                for diag in diags:
+                    code = diag.get("code")
+                    self.assertIn(code, known, f"{path.name} references unknown code {code}")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -23,7 +23,12 @@
         "motion_verbs",
         "speed_ease",
         "lighting",
-        "transforms"
+        "transforms",
+        "performance",
+        "crowd",
+        "light_states",
+        "prop_contact",
+        "transitions"
       ]
     },
     "status": {

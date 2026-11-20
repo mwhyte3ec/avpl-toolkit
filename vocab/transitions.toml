@@ -1,0 +1,45 @@
+# Controlled vocabulary: assembly transition types for the CUT line.
+# These are assembly notes, not camera moves, and are not compiled into the model prompt.
+# dissolve as a *transform type* remains transforms.dissolve; CUT: dissolve maps to dissolve-cut.
+
+schema_version = 1
+group = "transitions"
+status = "needs-native-review"
+notes = "Values for CUT: hard | dissolve | match | flash."
+
+[[terms]]
+id = 'hard-cut'
+definition = 'An immediate join from the last frame of one clip to the first frame of the next, with no blend.'
+en = 'hard cut'
+ja = 'ハードカット'
+zh = '硬切'
+aliases = ['hard', 'cut']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'dissolve-cut'
+definition = 'A cross-fade or blend that covers the join between two clips.'
+en = 'dissolve'
+ja = 'ディゾルブ'
+zh = '叠化'
+aliases = ['dissolve', 'cross-dissolve']
+source = 'avpl-convention'
+notes = 'Assembly transition. The in-clip TRANSFORM type dissolve remains transforms.dissolve.'
+
+[[terms]]
+id = 'match-cut'
+definition = 'A join that matches a shape, motion, or framing across the cut.'
+en = 'match cut'
+ja = 'マッチカット'
+zh = '匹配剪辑'
+aliases = ['match']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'flash-cut'
+definition = 'A very short, bright or blank join that covers a change, often a transformation.'
+en = 'flash cut'
+ja = 'フラッシュカット'
+zh = '闪光剪辑'
+aliases = ['flash']
+source = 'avpl-convention'

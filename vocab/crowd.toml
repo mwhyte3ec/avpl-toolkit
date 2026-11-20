@@ -1,0 +1,44 @@
+# Controlled vocabulary: crowd motion patterns.
+# Use with STAGGER and per-group directions (AVPL-L108). Starter ja/zh.
+
+schema_version = 1
+group = "crowd"
+status = "needs-native-review"
+notes = "Generic crowd patterns. Keep a few readable figures in front; let the background carry the mass."
+
+[[terms]]
+id = 'wave-advance'
+definition = 'A crowd or group advances as a wave, one rank after another in the same direction.'
+en = 'wave advance'
+ja = '波のように進む'
+zh = '波浪式前进'
+aliases = ['advances in a wave', 'wave of people']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'opposing-lines'
+definition = 'Two lines or groups move toward each other and meet.'
+en = 'opposing lines meeting'
+ja = '向かい合う列が接近する'
+zh = '两队相向会合'
+aliases = ['lines meet', 'opposing groups meet']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'ripple'
+definition = 'A small motion passes through a crowd from one person to the next, without the mass changing place.'
+en = 'ripple'
+ja = '波紋のように伝わる'
+zh = '涟漪传递'
+aliases = ['ripple through the crowd']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'stagger-start'
+definition = 'Group members begin the same action at slightly different times.'
+en = 'stagger start'
+ja = '時間をずらして動き出す'
+zh = '错开起步'
+aliases = ['staggered start']
+source = 'avpl-convention'
+notes = 'Also require a STAGGER line that names the offsets.'

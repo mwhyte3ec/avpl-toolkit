@@ -1,0 +1,13 @@
+# Deliberately missing a mid key / layered flag on a large first-to-last camera move.
+
+KIND: video
+TARGET: grok-imagine-video-1.5
+DURATION: 5s
+PROJECT: harbor-short
+FRAME: camera POV
+START: file=lighthouse-establishing-start.jpg | the stone lighthouse on the breakwater, wide
+END: file=lighthouse-door-end.jpg | closer on the door; an edit of the establishing start, same light and stone
+CAMERA: dolly-in | toward the lighthouse door along the breakwater | dolly 10 m source=rig-notes.md | 0.0-5.0s slow | lens: 35mm-feel
+HOLD: last 0.5s | camera nearly still
+KEEP: one lighthouse | overcast light | horizon level
+AVOID: people appearing => no people in frame

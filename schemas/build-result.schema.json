@@ -118,6 +118,9 @@
       "items": {
         "type": "string"
       }
+    },
+    "cost_estimate": {
+      "$ref": "#/$defs/costEstimate"
     }
   },
   "$defs": {
@@ -163,6 +166,72 @@
         },
         "hint": {
           "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "heuristic",
+            "certain"
+          ],
+          "description": "heuristic = keyword/field-level check; promote to certain/error once proven."
+        }
+      }
+    },
+    "costEstimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "unverified"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "cap": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "over_cap": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        },
+        "per_clip": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "clip": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "duration_seconds": {
+                "type": [
+                  "integer",
+                  "number"
+                ]
+              },
+              "estimate": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
         }
       }
     }

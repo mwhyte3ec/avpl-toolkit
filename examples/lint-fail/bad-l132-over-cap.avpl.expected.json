@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "source": "examples/lint-fail/bad-l132-over-cap.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 1,
+  "cap": 0.05,
+  "cost_estimate": {
+    "currency": "USD",
+    "total": 0.1,
+    "status": "unverified",
+    "source": "https://openrouter.ai/x-ai/grok-imagine-video-1.5-lite/llms.txt",
+    "cap": 0.05,
+    "over_cap": true,
+    "note": "Estimate only (5s x 0.02 USD/second). The library and CLI never bill, call a model, or touch the network.",
+    "per_clip": [
+      {
+        "clip": 1,
+        "duration_seconds": 5,
+        "estimate": 0.1
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "AVPL-L132",
+      "severity": "error",
+      "line": 7,
+      "column": 1,
+      "path": "DURATION",
+      "message": "Estimated cost 0.10 USD exceeds the supplied cap of 0.05 USD (unverified profile rate 0.02 USD/second x 5s).",
+      "hint": "Lower duration, drop clips, raise --cap, or stop. This is an estimate only; the toolkit never bills or calls a model. A lint pass is not permission to spend."
+    }
+  ],
+  "counts": {
+    "error": 1,
+    "warning": 0,
+    "info": 0
+  }
+}

@@ -33,8 +33,10 @@ a thin non-interactive wrapper around that API.
 ## Intended CLI (not implemented in Phase 0)
 
 avpl lint | build | explain | validate-data | list-profiles | list-vocab
+avpl lint PATH --cap AMOUNT   # optional cost-cap check (AVPL-L132); estimate only
 JSON default when stdout is not a TTY.
 Exit: 0 ok, 1 lint errors, 2 usage, 3 data/schema, 4 internal.
+The toolkit is strictly offline: no network, no model calls, no billing.
 
 ## Intended API (not implemented in Phase 0)
 
@@ -45,8 +47,14 @@ Results include schema_version and diagnostics with codes from error-codes.json.
 
 - Do not invent published limits. Honor status= published|tested|unverified.
   Unverified over-budget findings are warnings, not errors.
-- Numeric lens/camera values need source=. Otherwise use qualitative terms
-  (for example 50mm-feel).
+- Numeric camera distance or lens values need source=. Otherwise use
+  qualitative terms (for example 50mm-feel).
+- Film files may have a header (USE/STYLE/SET/CHARACTERS/RULES) plus CLIP
+  blocks, TIME/CUE/TEXT, and CUT: hard|dissolve|match|flash. Clip fields
+  override header; KEEP and AVOID accumulate. Single-clip files stay valid.
+- L103, L106, L122 are heuristic warnings (confidence: heuristic).
+- Large first+last camera moves need a MID key or LAYERED: true (AVPL-L130).
+- START file= should be an approved asset on the loaded project sheet (AVPL-L131).
 - KEEP and AVOID are separate. If profile avoid.strategy is positive_rewrite,
   every AVOID item needs `=>` and the right-hand side goes in the prompt.
 - One action per mover, at most one camera move per clip.
@@ -54,7 +62,8 @@ Results include schema_version and diagnostics with codes from error-codes.json.
 - Start-frame-only targets need a stopping pose (END description and/or HOLD).
 - END file= (a last-frame pin) is an error on first-frame-only profiles.
 - Large transformations: before clip, after clip, plus a cut or dissolve.
-- API keys only from environment variables. Never write keys, never put them
-  in documents or compiled output, never commit .env.
+- The library and CLI never read or write API keys, never bill, and never
+  touch the network. Cost is an estimate only.
 - Public examples stay generic. Do not add private canon to this repo.
 - No billed batch or paid generation without the operator's explicit approval.
+  A lint pass is not permission to spend.

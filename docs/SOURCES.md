@@ -180,6 +180,15 @@ tables below.
   without the operator's approval. These are encoded as lint IDs in
   `docs/SPEC.md`. No private story, album, or game canon was copied into
   the public examples or this note.
+
+The Phase 0 revision added generic performance, crowd, light-state,
+prop-contact, and assembly-transition terms, plus more specific camera
+phrases (push-in with lens drift, arc left/right, tilt-up reveal, parallax
+slide). Those terms are craft vocabulary, not excerpts from a new published
+prompt guide. The first+last reference profile `grok-imagine-video-1.5` uses
+the same official xAI video overview already listed above. Profile pricing
+on the OpenRouter lite target cites the OpenRouter model page already listed
+and remains **unverified**.
 - **note:** paraphrased, not copied.
 
 The working character budgets (800 English / 300 Japanese / 300 Chinese) are

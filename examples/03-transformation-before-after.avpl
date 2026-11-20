@@ -4,9 +4,10 @@
 KIND: video
 TARGET: openrouter-grok-imagine-video-1.5-lite
 PROJECT: harbor-short
-NOTES: Compile as two clips. Cut on the burst. Clip 2 starts on the after still.
+NOTES: Compile as two clips. CUT: flash covers the opening burst. Clip 2 starts on the after still.
 
 CLIP: 1
+TIME: 0:18.0-0:22.0
 DURATION: 4s
 FRAME: camera POV
 START: file=workshop-lantern-before.jpg | a closed copper lantern on a wooden workbench, unlit, window light from screen-left
@@ -18,8 +19,10 @@ KEEP: one lantern | closed copper shell | workbench layout | window light from s
 AVOID: the lantern bursting in this clip => the lantern stays closed and whole
 AVOID: extra tools appearing => only the tools already on the bench
 TRANSFORM: lantern | unlit closed shell | hairline seam glow | ignite | upward from the base seam | 2.0s (setup only; the break is in clip 2)
+CUT: flash
 
 CLIP: 2
+TIME: 0:22.0-0:26.0
 DURATION: 4s
 FRAME: camera POV
 START: file=workshop-lantern-after.jpg | the same workbench and window, the lantern now open, a steady warm flame inside, copper doors folded back
@@ -30,4 +33,3 @@ HOLD: last 1.0s | open lantern and flame held, camera nearly still
 KEEP: same workbench | same window light direction | copper lantern identity | flame stays inside the lantern
 AVOID: fire spreading to the bench => the flame stays inside the lantern
 AVOID: a second lantern => only one lantern in frame
-# Cover between clip 1 and clip 2: a hard cut (or a short dissolve) on the opening burst. Not a single morph.

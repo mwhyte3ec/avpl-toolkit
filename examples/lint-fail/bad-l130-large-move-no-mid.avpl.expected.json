@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/lint-fail/bad-l130-large-move-no-mid.avpl",
+  "target": "grok-imagine-video-1.5",
+  "language": "en",
+  "exit_hint": 0,
+  "diagnostics": [
+    {
+      "code": "AVPL-L130",
+      "severity": "warning",
+      "line": 9,
+      "column": 1,
+      "path": "CAMERA",
+      "message": "A large camera move (dolly 10 m, at or above the profile push_meters threshold of 3, status unverified) is used on a first+last-frame target with no MID key and no LAYERED flag.",
+      "hint": "Add a MID still for a turn, impact, or missed state, or set LAYERED: true for a layered camera pass. Thresholds are profile-tunable and unverified."
+    }
+  ],
+  "counts": {
+    "error": 0,
+    "warning": 1,
+    "info": 0
+  }
+}

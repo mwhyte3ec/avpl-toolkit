@@ -1,0 +1,34 @@
+# Controlled vocabulary: light-state constants (what the light does over the clip).
+# On image-to-video motion compiles, prefer these as KEEP / mover states, not as restyling.
+
+schema_version = 1
+group = "light_states"
+status = "needs-native-review"
+notes = "Starter light-state terms. Distinct from lighting style (lighting.toml)."
+
+[[terms]]
+id = 'constant-dim-glow'
+definition = 'A dim glow holds at a constant level for the whole beat or clip.'
+en = 'constant dim glow'
+ja = '一定の弱い光'
+zh = '恒定微光'
+aliases = ['constant dim', 'steady dim glow']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'glow-fades-out'
+definition = 'A glow loses intensity until it is gone or nearly gone.'
+en = 'glow fades out'
+ja = '光が消えていく'
+zh = '光渐渐熄灭'
+aliases = ['the glow fades', 'fades to dark']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'pulse-once'
+definition = 'The light brightens and returns once, then holds.'
+en = 'pulse once'
+ja = '一度だけ脈打つ'
+zh = '闪一次'
+aliases = ['a single pulse', 'pulses once']
+source = 'avpl-convention'

@@ -137,6 +137,14 @@
         },
         "hint": {
           "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "heuristic",
+            "certain"
+          ],
+          "description": "heuristic = keyword/field-level check; promote to certain/error once proven."
         }
       }
     }

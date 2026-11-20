@@ -88,3 +88,11 @@ motion_only = true
 require_stopping_pose = true
 require_avoid_rewrite = true
 note = "Start-frame-only: require a stopping pose or HOLD. END may describe that pose; END file= (a last-frame pin) is an error."
+
+[pricing]
+amount = 0.02
+unit = "second"
+currency = "USD"
+status = "unverified"
+source = "https://openrouter.ai/x-ai/grok-imagine-video-1.5-lite/llms.txt"
+note = "Public listing showed a from-price per second as of 2026-11-19; tiers and image add-ons may apply. Unverified as a complete rate. The toolkit only estimates; it never bills or calls a model."

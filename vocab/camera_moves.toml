@@ -245,3 +245,49 @@ ja = 'ロール'
 zh = '横滚'
 aliases = ['camera roll']
 source = 'kling-camera'
+
+[[terms]]
+id = 'push-in-lens-drift'
+definition = 'A push-in during which the lens slowly changes focal length (a small zoom drift), still treated as one combined move.'
+en = 'push-in with lens drift'
+ja = 'プッシュインしながら焦点距離がわずかに変わる'
+zh = '推进同时轻微变焦'
+aliases = ['push in with lens drift', 'push-in and lens drift']
+source = 'avpl-convention'
+notes = "Counts as the clip's one camera move. A numeric lens change still needs source= (AVPL-L114). On a first+last target, a large combined move may also trigger AVPL-L130."
+
+[[terms]]
+id = 'arc-left'
+definition = "The camera travels an arc around the subject toward the subject's left (camera left unless FRAME says otherwise)."
+en = 'arc left'
+ja = '左へアーク'
+zh = '向左弧运'
+aliases = ['arc to the left']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'arc-right'
+definition = "The camera travels an arc around the subject toward the subject's right (camera right unless FRAME says otherwise)."
+en = 'arc right'
+ja = '右へアーク'
+zh = '向右弧运'
+aliases = ['arc to the right']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'tilt-up-reveal'
+definition = 'A tilt up that reveals something previously out of the top of the frame, then settles.'
+en = 'tilt-up reveal'
+ja = 'ティルトアップで見せる'
+zh = '上摇揭示'
+aliases = ['tilt up to reveal']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'parallax-slide'
+definition = 'A lateral camera move that produces visible parallax between near and far planes, without a second named move.'
+en = 'parallax slide'
+ja = '視差の横移動'
+zh = '视差横移'
+aliases = ['parallax', 'slide with parallax']
+source = 'avpl-convention'

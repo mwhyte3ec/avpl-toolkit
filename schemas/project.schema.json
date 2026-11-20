@@ -43,6 +43,12 @@
     },
     "canon": {
       "$ref": "#/$defs/canon"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
     }
   },
   "$defs": {
@@ -108,6 +114,38 @@
             "type": "string",
             "minLength": 1
           }
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "id",
+        "file",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "draft",
+            "rejected",
+            "unreviewed"
+          ]
+        },
+        "note": {
+          "type": "string"
         }
       }
     }

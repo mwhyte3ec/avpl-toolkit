@@ -58,7 +58,7 @@ definition = 'The head turns; the body may stay planted.'
 en = 'turn the head'
 ja = '頭を向ける'
 zh = '转头'
-aliases = ['turns head', 'head turn']
+aliases = ['turns head', 'head turn', 'head-turn']
 source = 'xai-imagine-video-prompt'
 
 [[terms]]

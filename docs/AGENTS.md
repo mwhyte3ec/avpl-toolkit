@@ -17,23 +17,30 @@ Repository: `avpl-toolkit`. Package and command: `avpl`.
 5. `build` for the requested language. Honor `char_budget.status`. An
    `unverified` over-budget finding is a warning, not a hard failure, unless
    the operator asked for a hard cap.
-6. Optionally `explain` to show AVOID rewrites, vocab used, and frame pins.
-7. If a generation step exists in a later phase, take API keys only from the
-   environment. Never write them. Never start a billed batch without the
-   operator's explicit approval in the current task.
+6. Optionally `explain` to show AVOID rewrites, vocab used, frame pins, CUT
+   assembly notes, and the cost estimate (`EST_COST`).
+7. Do not call a model, open a network socket, or bill from this toolkit.
+   `avpl` is strictly offline. If some other tool later submits a compiled
+   prompt, that is outside this library, and it needs the operator's explicit
+   approval in the current task (`AVPL-L129`). A lint pass or an under-cap
+   estimate is not permission to spend.
 
 Phase 0 stops after step 1 plus schema validation of the data files.
 
 ## Commands (future CLI)
 
 ```
-avpl lint PATH [--target ID] [--project PATH] [--language LANG]
+avpl lint PATH [--target ID] [--project PATH] [--language LANG] [--cap AMOUNT]
 avpl build PATH [--target ID] [--project PATH] [--language LANG]
 avpl explain PATH [--target ID] [--project PATH]
 avpl validate-data [--root PATH]
 avpl list-profiles
 avpl list-vocab [--group GROUP]
 ```
+
+`--cap` is a lint input (not a document field). When it is set, `AVPL-L132`
+errors if the local cost estimate exceeds the cap. The estimate comes from
+the profile `[pricing]` table and clip durations. It is never a live quote.
 
 Non-interactive: no prompts, no pagers. JSON on stdout when stdout is not a
 TTY, and when `--json` is passed. Human text is allowed on a TTY without
@@ -84,7 +91,10 @@ Every result includes `"schema_version": 1`. Formal schemas live in
 
 `ok` is true only when `counts.error` is 0. Goldens in
 `examples/lint-fail/*.expected.json` follow this shape and will be used as
-CLI golden tests when the linter ships.
+CLI golden tests when the linter ships. Heuristic rules (`AVPL-L103`,
+`AVPL-L106`, `AVPL-L122`) include `"confidence": "heuristic"` and default to
+warning, so they do not fail the run. An optional `cap` and `cost_estimate`
+appear when `--cap` is used or when profile pricing is present.
 
 ### build
 
@@ -152,11 +162,11 @@ for a small machine-readable summary:
 
 - Never upgrade an `unverified` limit to a published cap in prose or in a
   profile without an official source.
-- Never invent millimeter or meter values. Use `source=` or a qualitative
-  `*-feel` term.
-- Read API keys only from environment variables. Do not open password stores,
-  do not ask the operator to paste a key into a document, and do not write
-  `.env` files from this toolkit.
+- Never invent millimeter, foot, or meter values. Use `source=` or a
+  qualitative `*-feel` term (`AVPL-L114` covers distance and lens numbers).
+- The library and CLI are strictly offline. Do not call a model, do not
+  touch the network, do not bill, do not read API keys, and do not write
+  `.env` files. Cost output is an estimate from local profile data only.
 - `list-profiles` and `list-vocab` should read the data files as they are, not
   a compiled-in list.
 

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/lint-fail/bad-l122-conflicting-directions.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 0,
+  "diagnostics": [
+    {
+      "code": "AVPL-L122",
+      "severity": "warning",
+      "confidence": "heuristic",
+      "line": 9,
+      "column": 1,
+      "path": "MOVER 1",
+      "message": "Mover 1 states contradictory directions (screen-right and screen-left at the same time).",
+      "hint": "Give the mover one direction for the clip. This check is heuristic (keyword/field-level); promote to error once proven."
+    }
+  ],
+  "counts": {
+    "error": 0,
+    "warning": 1,
+    "info": 0
+  }
+}

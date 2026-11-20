@@ -90,6 +90,9 @@
         "type": "string"
       },
       "uniqueItems": true
+    },
+    "pricing": {
+      "$ref": "#/$defs/pricing"
     }
   },
   "$defs": {
@@ -353,6 +356,76 @@
         },
         "require_avoid_rewrite": {
           "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        },
+        "large_camera_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "push_meters": {
+              "type": "number",
+              "minimum": 0
+            },
+            "arc_degrees": {
+              "type": "number",
+              "minimum": 0
+            },
+            "lens_change_mm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "published",
+                "tested",
+                "unverified"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "pricing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "unit",
+        "currency",
+        "status"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "second",
+            "clip",
+            "still"
+          ]
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "unverified"
+          ]
+        },
+        "source": {
+          "type": "string"
         },
         "note": {
           "type": "string"

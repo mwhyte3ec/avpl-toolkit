@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "avpl-toolkit",
   "package": "avpl",
-  "notes": "Stable identifiers for API and CLI diagnostics. Lint IDs (AVPL-Lxxx) are defined in docs/SPEC.md and must not be reused for a different meaning. Phase 0 implements only schema-validation errors in the AVPL-D series via tools/validate_data.py.",
+  "notes": "Stable identifiers for API and CLI diagnostics. Lint IDs (AVPL-Lxxx) are defined in docs/SPEC.md and must not be reused for a different meaning. IDs L103, L106, and L122 are heuristic warnings (confidence=heuristic) and may be promoted to error once proven. Phase 0 implements only schema-validation errors in the AVPL-D series via tools/validate_data.py. The library and CLI are strictly offline and never bill.",
   "exit_codes": {
     "0": "ok (lint warnings and info still exit 0)",
     "1": "lint errors",
@@ -29,8 +29,9 @@
       "code": "AVPL-L103",
       "series": "lint",
       "name": "MotionOnly",
-      "severity": "error",
-      "meaning": "Motion fields re-describe style or the look of the still on a motion-only target."
+      "severity": "warning",
+      "meaning": "Heuristic: motion fields appear to re-describe style or the look of the still on a motion-only target. Promote to error once proven.",
+      "confidence": "heuristic"
     },
     {
       "code": "AVPL-L104",
@@ -50,15 +51,16 @@
       "code": "AVPL-L106",
       "series": "lint",
       "name": "StartEndCompatible",
-      "severity": "error",
-      "meaning": "START and END disagree on people, props, wardrobe, or set."
+      "severity": "warning",
+      "meaning": "Heuristic: START and END appear to disagree on people, props, wardrobe, or set. Promote to error once proven.",
+      "confidence": "heuristic"
     },
     {
       "code": "AVPL-L107",
       "series": "lint",
       "name": "TransformNeedsSplit",
       "severity": "error",
-      "meaning": "A large transformation is asked to complete in one clip."
+      "meaning": "A large transformation is asked to complete in one clip. Split into CLIP 1 and CLIP 2 with an explicit CUT line."
     },
     {
       "code": "AVPL-L108",
@@ -105,9 +107,9 @@
     {
       "code": "AVPL-L114",
       "series": "lint",
-      "name": "LensSourceRequired",
+      "name": "NumericCameraSourceRequired",
       "severity": "error",
-      "meaning": "A numeric focal length or measured camera distance has no source= attribute."
+      "meaning": "A numeric camera distance (m, ft, or similar) or lens number (mm) has no source= attribute. Qualitative *-feel terms are exempt."
     },
     {
       "code": "AVPL-L115",
@@ -162,8 +164,9 @@
       "code": "AVPL-L122",
       "series": "lint",
       "name": "ConflictingDirections",
-      "severity": "error",
-      "meaning": "The clip states contradictory directions for the same subject or camera."
+      "severity": "warning",
+      "meaning": "Heuristic: the clip appears to state contradictory directions for the same subject or camera. Promote to error once proven.",
+      "confidence": "heuristic"
     },
     {
       "code": "AVPL-L123",
@@ -212,7 +215,28 @@
       "series": "lint",
       "name": "BilledBatchPolicy",
       "severity": "info",
-      "meaning": "Operational: no billed batch without the operator's explicit approval. Not inferred from a document."
+      "meaning": "Operational: no billed batch without the operator's explicit approval. The AVPL library and CLI themselves are strictly offline and never bill, call a model, or touch the network."
+    },
+    {
+      "code": "AVPL-L130",
+      "series": "lint",
+      "name": "LargeCameraMoveNeedsMid",
+      "severity": "warning",
+      "meaning": "A large camera move (push, arc, or lens change at or above the profile's unverified thresholds, or qualitative large/wide/long language) is used on a first+last-frame target with no MID key and no LAYERED flag."
+    },
+    {
+      "code": "AVPL-L131",
+      "series": "lint",
+      "name": "StartAssetUnapproved",
+      "severity": "warning",
+      "meaning": "A START file= reference is missing from the loaded project sheet's asset list, or its status is not approved. Skipped when no project is loaded."
+    },
+    {
+      "code": "AVPL-L132",
+      "series": "lint",
+      "name": "CostCapExceeded",
+      "severity": "error",
+      "meaning": "The estimated cost (profile pricing x duration) exceeds the user-supplied --cap. Estimate only; the toolkit never bills. Does not fire when pricing is missing or amount is zero, or when no cap was supplied."
     },
     {
       "code": "AVPL-P001",

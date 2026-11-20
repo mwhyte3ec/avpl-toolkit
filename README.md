@@ -36,6 +36,7 @@ To explore the language, start with:
 
 - `docs/SPEC.md` — grammar, fields, lint rules, AVOID handling
 - `examples/01-single-mover.avpl` — one action, one camera move, stopping pose
+- `examples/09-multi-clip-film.avpl` — a three-clip film with TIME, CUE, TEXT, and CUT
 - `examples/lint-fail/` — deliberately invalid files, one major rule each, with
   `*.expected.json` goldens for a later linter
 - `profiles/` — model targets (data files; add a model with no code change)
@@ -50,7 +51,7 @@ To explore the language, start with:
 | `docs/error-codes.json` | Stable machine-readable codes |
 | `docs/SOURCES.md` | Research attribution (paraphrased, not copied) and a leads section |
 | `schemas/` | JSON Schemas for profiles, vocab, language tables, projects, and results |
-| `profiles/` | `grok-imagine-still`, `openrouter-grok-imagine-video-1.5-lite`, `suno` (stub) |
+| `profiles/` | `grok-imagine-still`, `openrouter-grok-imagine-video-1.5-lite`, `grok-imagine-video-1.5` (first+last reference / lint), `suno` (stub) |
 | `vocab/` | Camera moves, shot sizes, lens terms, motion verbs, speed/ease, lighting, transforms |
 | `lang/` | Starter Japanese and Chinese phrase tables (`needs_native_review = true`) |
 | `examples/` | Generic still and start-frame video samples, plus lint-fail goldens |
@@ -80,6 +81,8 @@ Do not call those commands yet; they are not in this draft.
 - **KEEP and AVOID are separate fields.** Profiles decide how AVOID is sent: as
   `negative_prompt` when the model has one, or as positive `=>` rewrites in the
   prompt when it does not. Lite and Grok Imagine stills use positive rewrites.
+- **Offline.** The specified library and CLI never bill, call a model, or
+  touch the network. `EST_COST` and `--cap` are local estimates.
 - **Unverified limits only warn** when a compiled prompt exceeds them.
   `published` or `tested` limits error. Character budgets of 800 (en) / 300
   (ja, zh) are unverified working numbers, not published caps.
