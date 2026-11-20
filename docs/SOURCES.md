@@ -1,0 +1,219 @@
+# Sources and attribution
+
+Phase 0 vocabulary, profile capabilities, and example *patterns* were
+extrapolated from official model documentation and from public prompt guides.
+**Published prompts and long quotations are not copied into this repository.**
+Examples in `examples/` are generic and paraphrased. Each influence below
+notes what pattern was learned and is marked **paraphrased, not copied**.
+
+If a claim about a model limit is not taken from an official document, the
+matching profile field is marked `status = "unverified"`.
+
+Source ids on vocab terms (`source = "..."`) refer to the short ids in the
+tables below.
+
+## Official model documentation
+
+### xAI Grok Imagine stills
+
+- **id:** `xai-image-prompt`
+- **url:** https://docs.x.ai/developers/model-capabilities/images/prompting-guide
+- **also:** https://docs.x.ai/developers/model-capabilities/images/generation
+- **learned:** Lead a still prompt with the subject, then details, art
+  direction, light, color, and composition. Name counts and materials. Say
+  the thing you want to see; a long avoid-list is easy to ignore, so pair a
+  constraint with the object that should be in the frame. Official quality
+  and aspect-ratio settings for `grok-imagine-image-2.0` are taken from this
+  guide. A prompt character cap was **not** published there (unverified
+  budget in the stills profile). Whether a dedicated `negative_prompt`
+  parameter is honored is **unverified**; the profile uses positive rewrites.
+- **note:** paraphrased, not copied.
+
+### xAI Grok Imagine video
+
+- **id:** `xai-imagine-video-prompt`
+- **url:** https://docs.x.ai/developers/model-capabilities/video/overview
+- **also:** https://docs.x.ai/developers/model-capabilities/video/image-to-video
+- **learned (published capabilities, as of the 2026-11-19 check):**
+  `grok-imagine-video-1.5-lite` does text-to-video and image-to-video,
+  duration 1–15 seconds, resolutions 480p / 720p / 1080p (1080p upscaled from
+  720p on lite), first-frame image-to-video, no last-frame or mid-keyframe
+  support, no reference-image pack on lite, native audio. The still becomes
+  the first frame; the prompt describes what happens next. Aspect ratio for
+  image-to-video follows the still.
+- **note:** paraphrased, not copied. Capability table only; no long prompt
+  examples from these pages were reproduced.
+
+### OpenRouter, Grok Imagine Video 1.5 Lite
+
+- **id:** `openrouter-lite`
+- **url:** https://openrouter.ai/x-ai/grok-imagine-video-1.5-lite/llms.txt
+- **also:** https://openrouter.ai/x-ai/grok-imagine-video-1.5-lite
+- **learned:** The published request schema lists `frame_type` `first_frame`
+  only. There is no `negative_prompt` field. Duration is an integer 1–15.
+  Keys are described as an `Authorization: Bearer` header; this toolkit
+  reads keys only from the environment and never writes them. Official
+  example prompts on that page were **not** copied into `examples/`.
+- **note:** paraphrased, not copied.
+
+### Public Grok Imagine Video prompt guide (Replicate model card)
+
+- **id:** `xai-imagine-video-prompt` (same family as the official video docs)
+- **url:** https://replicate.com/xai/grok-imagine-video/readme
+- **learned:** Structure a text-to-video prompt around subject, action,
+  setting, camera, then lighting and mood, in natural sentences. For
+  image-to-video, do not re-describe the still; name the motion, the camera,
+  and the atmosphere, and be specific about intensity. The card states that
+  negative prompts do not work and that you should describe what you want
+  instead. It also lists common camera language (pan, tilt, zoom, dolly,
+  tracking, orbit, aerial, handheld, slow push-in, static).
+- **note:** paraphrased, not copied. Example prompts on that page were not
+  pasted into this repo.
+
+### Kling
+
+- **id:** `kling-prompt-guide` / `kling-camera`
+- **urls:**
+  - https://kling.ai/quickstart/text-to-video-prompt-guide
+  - https://kling.ai/blog/kling-ai-prompt-guide
+  - https://kling.ai/quickstart/ai-camera-control-guide
+  - https://kling.ai/document-api/api/usage-guide/kling-4-0.md
+  - https://kling.ai/quickstart/kling-4-model-user-guide
+- **learned:** A practical formula is subject, subject movement, scene, then
+  camera language, lighting, and atmosphere. Prefer descriptive language over
+  abstract mood words. Prefer saying what should be visible rather than a
+  long negative list (Kling 4 also notes that "no subtitles" / "no background
+  music" can be necessary because the model may add those). Timelines can be
+  written as time segments. Camera language includes push-in, pull-out, pan,
+  lateral moves, tracking, and orbit. This repo does not ship a Kling profile
+  in Phase 0; the vocabulary still borrows that shared camera language.
+- **note:** paraphrased, not copied.
+
+### Runway
+
+- **id:** `runway-camera-terms`
+- **urls:**
+  - https://help.runwayml.com/hc/en-us/articles/39789879462419-Gen-4-Video-Prompting-Guide
+  - https://help.runwayml.com/hc/en-us/articles/47313504791059-Camera-Terms-Prompts-Examples
+- **learned:** Start with essential motion, then add one element at a time
+  (subject motion, camera motion, scene motion, style). Use positive wording.
+  Camera terms distinguished here include pan, tilt, dolly, push in, pull
+  back, truck, tracking, pedestal, crane/jib, orbit, arc, and zoom. A locked
+  camera should be stated as motionless when the scene moves.
+- **note:** paraphrased, not copied. Runway's sample prompt sentences were
+  not reproduced.
+
+### Google Veo
+
+- **id:** `veo-best-practices` / `veo-camera-list`
+- **urls:**
+  - https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/best-practice
+  - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/video-gen-prompt-guide
+  - https://deepmind.google/models/veo/prompt-guide/
+  - https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1
+- **learned:** For image-to-video, treat the source image as the first frame
+  and prompt for motion only (camera, subject, environment). Do not
+  re-describe the still. Camera motion alone is a reliable way to add
+  dynamism. The camera-movement list used in vocab (static, pan, tilt, dolly,
+  truck, pedestal, zoom, crane, aerial, handheld, whip pan, arc) follows this
+  public terminology. A five-part stills-or-text formula of cinematography,
+  subject, action, context, and style/ambiance informed the stills field
+  order, alongside the xAI stills guide.
+- **note:** paraphrased, not copied.
+
+### Luma Dream Machine / Ray
+
+- **id:** `luma-camera-motion`
+- **urls:**
+  - https://lumalabs.ai/learning-hub/how-to-use-camera-motion
+  - https://lumalabs.ai/news/camera-motion-concepts
+  - https://lumalabs.ai/changelog/camera-motion-concepts-launch
+  - https://lumalabs.ai/learning-hub/dream-machine-how-to-generate-with-ray2
+- **learned:** Camera moves can be named in natural language and, in some
+  products, combined (for example pull out with tilt down). The public
+  concept list includes crane, pan, orbit, push/pull, tilt, truck, roll,
+  zoom, aerial, handheld, and dolly zoom. AVPL still defaults to **one**
+  camera move per clip even when a target could accept a combination.
+- **note:** paraphrased, not copied.
+
+### Higgsfield camera lists
+
+- **id:** `higgsfield-camera` / `higgsfield-cinema`
+- **urls:**
+  - https://higgsfield.ai/camera-controls
+  - https://higgsfield.ai/blog/ai-video-camera-control
+  - https://higgsfield.ai/blog/cinema-studio-4-0-complete-guide
+- **learned:** A large preset list of cinematic moves (dolly, crane, pan,
+  tilt, orbit, zoom, crash zoom, handheld, whip pan, and others). Several
+  official Higgsfield pages advise choosing **one movement per shot** and
+  also naming speed, direction, and where the move settles. Lighting preset
+  names (practicals, contre-jour / backlight, and similar) informed lighting
+  term aliases only.
+- **note:** paraphrased, not copied. Third-party "copy this prompt" lists
+  were not used as examples.
+
+### Suno (stub profile only)
+
+- **id:** `suno-stub`
+- **urls:**
+  - https://suno.com/making-a-song-101
+  - https://help.suno.com/en/articles/2462273
+- **learned:** Simple-mode songs are described in plain language (style,
+  mood, subject, instrumentation, structure). Custom mode separates lyrics
+  from a style field. Prompt-length caps and negative-style support remain
+  **unverified** and must be filled from official docs before the profile is
+  marked active. No Suno examples are included in Phase 0.
+- **note:** paraphrased, not copied.
+
+## Shared motion discipline
+
+- **id:** `avpl-convention`
+- **url:** (internal craft rules, not a public prompt guide)
+- **learned:** One subject action and at most one camera move per clip;
+  start frames at final quality; end frames made by editing the start;
+  motion-only prompts when a still already carries the look; action clips
+  about 3–5 s and atmosphere or slow camera about 5–10 s (working
+  convention, unverified as a model cap); large transformations use before
+  and after frames plus a cut or dissolve; crowds get per-group direction
+  and staggered timing; start-frame-only models need a clear stopping pose;
+  do not reverse one-direction motion as a fake loop; no billed batch
+  without the operator's approval. These are encoded as lint IDs in
+  `docs/SPEC.md`. No private story, album, or game canon was copied into
+  the public examples or this note.
+
+The Phase 0 revision added generic performance, crowd, light-state,
+prop-contact, and assembly-transition terms, plus more specific camera
+phrases (push-in with lens drift, arc left/right, tilt-up reveal, parallax
+slide). Those terms are craft vocabulary, not excerpts from a new published
+prompt guide. The first+last reference profile `grok-imagine-video-1.5` uses
+the same official xAI video overview already listed above.
+
+Lite video pricing was corrected on 2026-11-19 from the live OpenRouter
+listing and observed jobs: **0.03 USD per generated second at 720p**, plus
+**0.01 USD per first-frame image**, status **verified** for 720p only
+(source: "OpenRouter pricing listing and observed jobs", checked 2026-11-19).
+480p and 1080p rates are not verified and are not invented. The
+`kling-v3.0-pro-reference` profile records one **observed** data point:
+about 0.56 USD for a 5 s first+last clip (observed 2026-11-19). That is not
+a published rate, and no per-second figure is claimed from it.
+- **note:** paraphrased, not copied.
+
+The working character budgets (800 English / 300 Japanese / 300 Chinese) are
+**unverified**. No official OpenRouter or xAI character cap was found on the
+pages listed above as of 2026-11-19.
+
+## Additional leads
+
+This section is a placeholder for later published-prompt leads (official docs
+or well-known creators' public breakdowns). New links should be added here
+with: URL, what pattern was learned, and the note **paraphrased, not copied**.
+Do not paste verbatim prompts into the repo. Extrapolate vocabulary and
+structure into generic examples only.
+
+| Date added | URL | Pattern learned | Note |
+| --- | --- | --- | --- |
+| _open_ |  |  | paraphrased, not copied |
+
+When a lead changes a profile limit, set `status` to `published` only if the
+page is official documentation; otherwise use `tested` (with a test note) or
+`unverified`.

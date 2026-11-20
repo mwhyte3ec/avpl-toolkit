@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "source": "examples/lint-fail/bad-l117-end-frame-on-lite.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 1,
+  "diagnostics": [
+    {
+      "code": "AVPL-L117",
+      "severity": "error",
+      "line": 8,
+      "column": 1,
+      "path": "END",
+      "message": "END pins a last-frame file, but openrouter-grok-imagine-video-1.5-lite supports first frames only.",
+      "hint": "Drop the END file= pin. Keep END as a stopping-pose description, and let the model arrive there from the first frame."
+    }
+  ],
+  "counts": {
+    "error": 1,
+    "warning": 0,
+    "info": 0
+  }
+}

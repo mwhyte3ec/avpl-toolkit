@@ -1,0 +1,19 @@
+# Generic atmosphere / slow-camera clip. Longer duration is intentional (5-10s convention).
+
+KIND: video
+TARGET: openrouter-grok-imagine-video-1.5-lite
+DURATION: 8s
+PROJECT: harbor-short
+
+FRAME: camera POV
+START: file=harbor-fog-start.jpg | the inner harbor at blue hour, a single row of moored dinghies, fog just off the water, a dim lamp on the far shed
+END: stopping pose | slightly closer on the shed lamp, fog still low, boats still moored in the same order
+MOVER 1: fog | drift | low across the water, screen-left -> screen-right | thin layer, stays below the shed roofline | 0.0-7.0s slow | end: still a low layer, not a wall
+MOVER 2: lamp | hold | stays on the far shed | constant dim warmth | 0.0-8.0s | end: same dim level, does not brighten
+STAGGER: fog and lamp both from 0.0s; lamp is a hold, fog is the only traveling atmosphere
+CAMERA: pan-right | across the moored dinghies toward the shed lamp | small, horizon level | 0.0-7.0s slow ease in/out | lens: 35mm-feel
+HOLD: last 1.0s | camera settles on the shed lamp, fog still low
+KEEP: blue hour | one shed lamp, constant dim glow | the same row of dinghies, same order | no new structures
+AVOID: fog becoming a solid wall => the fog stays a thin low layer on the water
+AVOID: boats untie or drift away => the dinghies stay moored in the same order
+AVOID: the lamp flaring or going out => the lamp stays at a constant dim glow

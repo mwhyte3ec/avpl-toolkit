@@ -1,0 +1,13 @@
+# Deliberately uses a start still that is not approved on the project sheet.
+
+KIND: video
+TARGET: openrouter-grok-imagine-video-1.5-lite
+DURATION: 4s
+PROJECT: harbor-short
+FRAME: camera POV
+START: file=workshop-wip.jpg | a workbench lantern still that has not been approved
+END: stopping pose | lantern still, closed
+CAMERA: static | locked | none | hold | lens: 50mm-feel
+HOLD: last 1.0s | lantern still
+KEEP: one lantern | workbench layout
+AVOID: extra tools appearing => only the tools already on the bench

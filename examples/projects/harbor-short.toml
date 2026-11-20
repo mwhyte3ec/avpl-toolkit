@@ -1,0 +1,134 @@
+# Generic sample project sheet. This is a fictional short and is not tied to any
+# real production, album, or game canon.
+
+schema_version = 1
+id = "harbor-short"
+title = "Harbor Short"
+default_target = "openrouter-grok-imagine-video-1.5-lite"
+notes = """A small night-harbor film used only as a public example. Characters, sets,
+and rules here are generic on purpose. Put private canon in a local sheet that
+does not get published."""
+
+[[characters]]
+id = "mira"
+name = "Mira"
+look = "A woman in her thirties, dark hair in a low knot, long closed charcoal wool coat, dull-green knit scarf tucked at the collar, dark boots. Often carries a small copper lantern in her right hand."
+never = [
+  "open raincoat or a different coat mid-scene",
+  "printed logos or readable text on clothing",
+  "a second lantern",
+]
+
+[[characters]]
+id = "kai"
+name = "Kai"
+look = "A man in his thirties, short black hair, navy pea coat, canvas messenger bag worn on the right shoulder, brown boots. Usually seen on the dusk train platform."
+never = [
+  "the bag leaving his shoulder unless a clip is about setting it down",
+  "a different coat color mid-scene",
+]
+
+[[sets]]
+id = "wharf"
+name = "Night wharf"
+look = "Wet stone wharf at a small night harbor, black water, a distant row of low sheds."
+constants = [
+  "wet stone underfoot",
+  "night water behind the walking line",
+  "no added boats in the near water unless a clip names one",
+]
+
+[[sets]]
+id = "platform"
+name = "Dusk train platform"
+look = "A small-town platform at dusk, a bench in the foreground, the track running toward screen-right."
+constants = [
+  "the bench stays in the same place",
+  "dusk light, same direction",
+  "no new signage",
+]
+
+[[sets]]
+id = "workshop"
+name = "Workbench interior"
+look = "A wooden workbench beside a window, a copper lantern as the hero prop, soft window light from screen-left."
+constants = [
+  "window light from screen-left",
+  "one copper lantern unless a clip is a planned before/after pair",
+  "tools already in the start frame only",
+]
+
+[[sets]]
+id = "breakwater"
+name = "Overcast breakwater"
+look = "A single stone lighthouse at the end of a wet breakwater, pale overcast late day, empty of people."
+constants = [
+  "one lighthouse",
+  "horizon level",
+  "no people and no foreground boats",
+]
+
+[canon]
+rules = [
+  "Keep each clip to one subject action and at most one camera move.",
+  "Start frames are final quality; motion prompts do not restyle them.",
+  "No readable text, titles, or logos in the frame.",
+  "Do not add people who are not in the start frame.",
+  "Large state changes use a before clip, an after clip, and an explicit CUT line.",
+]
+
+[[assets]]
+id = "mira-wharf-start"
+file = "mira-wharf-start.jpg"
+status = "approved"
+note = "Final-quality start still for Mira on the night wharf."
+
+[[assets]]
+id = "platform-crowd-start"
+file = "platform-crowd-start.jpg"
+status = "approved"
+
+[[assets]]
+id = "workshop-lantern-before"
+file = "workshop-lantern-before.jpg"
+status = "approved"
+
+[[assets]]
+id = "workshop-lantern-after"
+file = "workshop-lantern-after.jpg"
+status = "approved"
+
+[[assets]]
+id = "lighthouse-establishing-start"
+file = "lighthouse-establishing-start.jpg"
+status = "approved"
+
+[[assets]]
+id = "harbor-fog-start"
+file = "harbor-fog-start.jpg"
+status = "approved"
+
+[[assets]]
+id = "mira-lantern-hand-start"
+file = "mira-lantern-hand-start.jpg"
+status = "approved"
+
+[[assets]]
+id = "workshop-wip"
+file = "workshop-wip.jpg"
+status = "draft"
+note = "Work-in-progress still, not approved. Used by the L131 lint-fail example."
+
+[[assets]]
+id = "lighthouse-door-end"
+file = "lighthouse-door-end.jpg"
+status = "approved"
+note = "End still for a first+last lighthouse approach; edit of the establishing start."
+
+[[approvals]]
+id = "cap-demo-2026-11-19"
+kind = "cost_cap"
+cap = 0.05
+recorded = "2026-11-19"
+note = "Public example only. Used by the L132 overridden golden to show a recorded cost-cap approval. Not permission to spend or to call a model."
+

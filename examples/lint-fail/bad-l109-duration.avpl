@@ -1,0 +1,14 @@
+# Deliberately out of the working action-duration convention (12s action on a 3-5s guideline).
+# Official lite max is 15s, so this is a warning (AVPL-L109), not AVPL-L124.
+
+KIND: video
+TARGET: openrouter-grok-imagine-video-1.5-lite
+DURATION: 12s
+FRAME: camera POV
+START: file=mira-wharf-start.jpg | @mira stands on the wharf facing screen-right
+END: stopping pose | @mira still, looking at the water
+MOVER 1: @mira | walk | screen-left -> screen-right | two paces | 0.0-10.0s slow | end: stands still, looking at the water
+CAMERA: static | locked | none | hold | lens: 50mm-feel
+HOLD: last 1.0s | @mira still
+KEEP: @mira.look | one lantern
+AVOID: extra people => only @mira in frame

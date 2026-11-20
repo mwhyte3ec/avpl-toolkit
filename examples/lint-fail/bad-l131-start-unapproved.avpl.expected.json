@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/lint-fail/bad-l131-start-unapproved.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 0,
+  "diagnostics": [
+    {
+      "code": "AVPL-L131",
+      "severity": "warning",
+      "line": 8,
+      "column": 1,
+      "path": "START",
+      "message": "START file=workshop-wip.jpg is listed on the project sheet with status=draft, not approved.",
+      "hint": "Use an asset whose status is approved, or update the project sheet after the still is signed off. L131 applies when a project sheet is loaded."
+    }
+  ],
+  "counts": {
+    "error": 0,
+    "warning": 1,
+    "info": 0
+  }
+}

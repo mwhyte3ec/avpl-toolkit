@@ -1,0 +1,43 @@
+# Controlled vocabulary: performance verbs (generic; no film or album canon).
+# Japanese and Chinese renderings are starter-level and need native review.
+
+schema_version = 1
+group = "performance"
+status = "needs-native-review"
+notes = "Starter performance verbs for lyric and music-timed clips. head-turn is an alias of motion_verbs.turn-head, not a second id."
+
+[[terms]]
+id = 'sing'
+definition = 'The subject sings, with visible mouth and breath motion matched to a lyric or vocal line.'
+en = 'sing'
+ja = '歌う'
+zh = '唱歌'
+aliases = ['sings', 'singing']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'mouth-lyric'
+definition = 'The mouth shapes a lyric without requiring a full sung performance; timing follows the cue line.'
+en = 'mouth the lyric'
+ja = '歌詞を口にする'
+zh = '对口型'
+aliases = ['lip-sync', 'mouths the lyric', 'mouth lyric']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'sway-to-beat'
+definition = 'The body sways in time with the beat, without leaving its stance.'
+en = 'sway to the beat'
+ja = 'ビートに合わせて揺れる'
+zh = '随节拍摇摆'
+aliases = ['sways to the beat', 'sway on the beat']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'hand-rise'
+definition = 'A hand or both hands rise, often on a lyric or a musical accent.'
+en = 'hand rise'
+ja = '手が上がる'
+zh = '举手'
+aliases = ['hands rise', 'raises a hand']
+source = 'avpl-convention'

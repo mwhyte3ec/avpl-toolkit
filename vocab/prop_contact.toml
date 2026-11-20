@@ -1,0 +1,42 @@
+# Controlled vocabulary: prop-contact states (how hands meet or leave an object).
+
+schema_version = 1
+group = "prop_contact"
+status = "needs-native-review"
+notes = "Starter prop-contact states. Use as mover actions or as KEEP / end states."
+
+[[terms]]
+id = 'holds'
+definition = 'The subject keeps hold of the named prop; contact does not break.'
+en = 'holds'
+ja = '持ったまま'
+zh = '握持'
+aliases = ['keeps hold', 'still holding']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'hands-off'
+definition = 'Hands leave the prop, or stay clearly not touching it.'
+en = 'hands off'
+ja = '手を離す'
+zh = '松手'
+aliases = ['hands leave', 'releases']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'drops'
+definition = 'The subject lets the prop fall, or the prop leaves the hand downward.'
+en = 'drops'
+ja = '落とす'
+zh = '掉落'
+aliases = ['lets drop', 'the prop drops']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'plucked'
+definition = 'The prop is picked or plucked from a fixed place in one deliberate motion.'
+en = 'plucked'
+ja = '摘み取る'
+zh = '摘取'
+aliases = ['plucks', 'picks']
+source = 'avpl-convention'

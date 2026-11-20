@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/lint-fail/bad-l103-style-in-motion.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 0,
+  "diagnostics": [
+    {
+      "code": "AVPL-L103",
+      "severity": "warning",
+      "line": 9,
+      "column": 1,
+      "path": "CAMERA",
+      "message": "Motion fields re-describe style and look already carried by the start frame (anamorphic, film grain, color grade, bokeh).",
+      "hint": "On image-to-video targets, write motion only. Put look in the still, and use KEEP to hold it. This check is heuristic (keyword/field-level); promote to error once proven.",
+      "confidence": "heuristic"
+    }
+  ],
+  "counts": {
+    "error": 0,
+    "warning": 1,
+    "info": 0
+  }
+}

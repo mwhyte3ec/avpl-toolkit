@@ -1,0 +1,12 @@
+# Deliberately invalid: a large transformation is asked to complete as one long morph.
+
+KIND: video
+TARGET: openrouter-grok-imagine-video-1.5-lite
+DURATION: 8s
+FRAME: camera POV
+START: file=workshop-lantern-before.jpg | a closed, unlit copper lantern on the workbench
+END: stopping pose | the lantern has fully opened and become a tall floor brazier with a wide fire
+TRANSFORM: lantern | closed unlit shell | tall open brazier with a wide fire | morph | the copper unfolds and grows upward | 8.0s
+CAMERA: orbit | around the lantern as it grows | a half circle | 0.0-8.0s | lens: 35mm-feel
+KEEP: workbench
+AVOID: the fire spreading across the room => the fire stays on the brazier

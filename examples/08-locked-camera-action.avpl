@@ -1,0 +1,17 @@
+# Generic locked-camera action: one mover, no camera move, clear end pose.
+
+KIND: video
+TARGET: openrouter-grok-imagine-video-1.5-lite
+DURATION: 4s
+PROJECT: harbor-short
+
+FRAME: camera POV
+START: file=mira-lantern-hand-start.jpg | close-up of @mira's hands at the copper lantern, the glass door still closed, thumbs ready at the latch, workbench behind
+END: stopping pose | both hands still, the lantern door held open about a hand's width, the small flame visible and steady
+MOVER 1: @mira's right hand | open | the lantern door swings screen-right a short way | about a hand's width | 0.0-2.5s steady, ease-out | end: the door held open, fingers still on the edge
+CAMERA: static | locked close-up | none | hold | lens: 50mm-feel
+HOLD: last 1.0s | hands and open door still, flame steady
+KEEP: close-up on the hands and lantern | copper lantern identity | one small flame | workbench quietly in the background
+AVOID: a second pair of hands => only @mira's two hands
+AVOID: the flame jumping out of the lantern => the flame stays inside the glass
+AVOID: tools sliding into the close-up => the frame stays on the hands and lantern

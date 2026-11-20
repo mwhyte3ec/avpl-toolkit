@@ -1,0 +1,16 @@
+# Generic camera-only move: the subject holds, the camera supplies the motion.
+
+KIND: video
+TARGET: openrouter-grok-imagine-video-1.5-lite
+DURATION: 6s
+PROJECT: harbor-short
+
+FRAME: camera POV
+START: file=lighthouse-establishing-start.jpg | a stone lighthouse at the end of a wet breakwater, overcast late day, no people in the foreground
+END: stopping pose | closer framing on the lighthouse door and lower tower, horizon still level
+CAMERA: dolly-in | toward the lighthouse door along the breakwater | modest approach, horizon level | 0.0-5.0s slow ease in/out | lens: 35mm-feel
+HOLD: last 1.0s | camera nearly still on the door and lower tower
+KEEP: one lighthouse | same stone texture | overcast light, same direction | empty breakwater, no added boats or figures
+AVOID: people appearing => no people in frame
+AVOID: a second tower or a new outbuilding => only the one lighthouse already in the start frame
+AVOID: horizon tilting => the horizon stays level

@@ -1,0 +1,12 @@
+# Deliberately invalid: two camera moves in one clip (pan, then push-in).
+
+KIND: video
+TARGET: openrouter-grok-imagine-video-1.5-lite
+DURATION: 5s
+FRAME: camera POV
+START: file=harbor-start.jpg | a quiet inner harbor, no people in the foreground
+END: stopping pose | closer on the far shed
+CAMERA: pan-right across the dinghies, then a push-in toward the shed lamp | mixed | a sweep plus an approach | 0.0-4.5s | lens: 35mm-feel
+HOLD: last 0.5s | camera still
+KEEP: one shed lamp | the same dinghies
+AVOID: people appearing => no people in frame

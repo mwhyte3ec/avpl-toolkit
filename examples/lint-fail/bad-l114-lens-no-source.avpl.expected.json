@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "source": "examples/lint-fail/bad-l114-lens-no-source.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 1,
+  "diagnostics": [
+    {
+      "code": "AVPL-L114",
+      "severity": "error",
+      "line": 9,
+      "column": 1,
+      "path": "CAMERA",
+      "message": "Numeric camera distance or lens values (10 m, 38mm, 50mm) have no source= attribute.",
+      "hint": "Add source= on the same field or statement, pointing at the measured camera data, or switch to a qualitative term such as 50mm-feel or a small push-in. Any camera distance (m, ft, and similar) or lens number (mm) needs source=. Do not invent the numbers."
+    }
+  ],
+  "counts": {
+    "error": 1,
+    "warning": 0,
+    "info": 0
+  }
+}

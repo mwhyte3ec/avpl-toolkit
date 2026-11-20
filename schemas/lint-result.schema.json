@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avpl.dev/schemas/lint-result.schema.json",
+  "title": "AVPL lint result (machine-readable CLI/API output)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "ok",
+    "diagnostics",
+    "counts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "source": {
+      "type": "string",
+      "description": "Input document path or id; must not be a personal machine path in shared examples."
+    },
+    "target": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "exit_hint": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    },
+    "counts": {
+      "$ref": "#/$defs/counts"
+    },
+    "cost_estimate": {
+      "$ref": "#/$defs/costEstimate"
+    },
+    "cap": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Optional user-supplied cost cap passed to lint (avpl lint --cap). Not a document field."
+    },
+    "cost_cap_mode": {
+      "type": "string",
+      "enum": [
+        "stop",
+        "warn"
+      ],
+      "description": "How an over-cap estimate is treated. Default is stop (from project config)."
+    },
+    "allow_over_cap": {
+      "type": "boolean",
+      "description": "True when lint was called with --allow-over-cap / allow_over_cap=True."
+    },
+    "override_available": {
+      "type": "boolean",
+      "description": "True when an over-cap stop can be continued only via an explicit override or recorded approval."
+    },
+    "overridden": {
+      "type": "boolean",
+      "description": "True when a stop-mode over-cap finding was downgraded because of an explicit override or approval."
+    },
+    "approval": {
+      "$ref": "#/$defs/approval"
+    }
+  },
+  "$defs": {
+    "diagnostic": {
+      "type": "object",
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^AVPL-[A-Z][0-9]{3}$"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "path": {
+          "type": "string"
+        },
+        "clip": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hint": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "heuristic",
+            "certain"
+          ],
+          "description": "heuristic = keyword/field-level check; promote to certain/error once proven."
+        },
+        "overridden": {
+          "type": "boolean"
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "error",
+        "warning",
+        "info"
+      ],
+      "properties": {
+        "error": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warning": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "info": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "costEstimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "unverified",
+            "observed"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "cap": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "over_cap": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        },
+        "per_clip": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "clip": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "duration_seconds": {
+                "type": [
+                  "integer",
+                  "number"
+                ]
+              },
+              "estimate": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "resolution": {
+          "type": "string"
+        },
+        "per_second": {
+          "type": "number",
+          "minimum": 0
+        },
+        "first_frame_fee": {
+          "type": "number",
+          "minimum": 0
+        },
+        "formula": {
+          "type": "string"
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "flag",
+            "approval_ref",
+            "project_sheet"
+          ],
+          "description": "Where the override came from."
+        },
+        "ref": {
+          "type": "string",
+          "description": "The --approval-ref string or flag name."
+        },
+        "id": {
+          "type": "string",
+          "description": "Matching [[approvals]] id from the project sheet, if any."
+        },
+        "kind": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

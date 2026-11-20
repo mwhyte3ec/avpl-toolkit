@@ -1,0 +1,558 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avpl.dev/schemas/profile.schema.json",
+  "title": "AVPL model profile",
+  "description": "Data-file description of a target model. Add a new profile by dropping a TOML file in profiles/; no code change required.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "display_name",
+    "kind"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "still",
+        "video",
+        "audio"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "stub",
+        "deprecated"
+      ],
+      "default": "active"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "frames": {
+      "$ref": "#/$defs/frames"
+    },
+    "prompt": {
+      "$ref": "#/$defs/prompt"
+    },
+    "limits": {
+      "$ref": "#/$defs/limits"
+    },
+    "avoid": {
+      "$ref": "#/$defs/avoid"
+    },
+    "audio": {
+      "$ref": "#/$defs/audio"
+    },
+    "lint": {
+      "$ref": "#/$defs/lint"
+    },
+    "aspect_ratios": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "resolutions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "pricing": {
+      "$ref": "#/$defs/pricing"
+    }
+  },
+  "$defs": {
+    "charLimit": {
+      "type": "object",
+      "required": [
+        "value",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "published",
+            "tested",
+            "unverified"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "tested_on": {
+          "type": "string"
+        }
+      }
+    },
+    "frames": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "supports": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "first",
+              "last",
+              "mid",
+              "reference"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "negative": {
+          "type": "boolean"
+        },
+        "style_in_prompt": {
+          "type": "boolean",
+          "description": "True for stills and text-to-video when the prompt must carry look. False for image-to-video motion prompts (motion-only)."
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2}$"
+          },
+          "uniqueItems": true
+        },
+        "form": {
+          "type": "string",
+          "enum": [
+            "prose",
+            "keywords",
+            "lyrics",
+            "mixed"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_chars": {
+          "type": "object",
+          "description": "Per-language character budgets. Keys are ISO 639-1 codes.",
+          "additionalProperties": {
+            "$ref": "#/$defs/charLimit"
+          }
+        },
+        "duration_seconds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max",
+            "status"
+          ],
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "published",
+                "tested",
+                "unverified"
+              ]
+            },
+            "note": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        },
+        "recommended_duration_seconds": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action_min": {
+              "type": "integer"
+            },
+            "action_max": {
+              "type": "integer"
+            },
+            "atmosphere_min": {
+              "type": "integer"
+            },
+            "atmosphere_max": {
+              "type": "integer"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "published",
+                "tested",
+                "unverified"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "resolution": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "native": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "published",
+                "tested",
+                "unverified"
+              ]
+            },
+            "note": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        },
+        "quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "published",
+                "tested",
+                "unverified"
+              ]
+            },
+            "note": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "avoid": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "enum": [
+            "negative_prompt",
+            "positive_rewrite",
+            "unsupported"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "native": {
+          "type": "boolean"
+        },
+        "promptable": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "lint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "motion_only": {
+          "type": "boolean"
+        },
+        "require_stopping_pose": {
+          "type": "boolean"
+        },
+        "require_avoid_rewrite": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        },
+        "large_camera_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "push_meters": {
+              "type": "number",
+              "minimum": 0
+            },
+            "arc_degrees": {
+              "type": "number",
+              "minimum": 0
+            },
+            "lens_change_mm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "published",
+                "tested",
+                "unverified"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "pricing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency"
+      ],
+      "properties": {
+        "currency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string"
+        },
+        "checked": {
+          "type": "string",
+          "description": "ISO date (YYYY-MM-DD) when these rates were checked"
+        },
+        "note": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "unverified",
+            "observed"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Optional flat amount when a single unit rate applies. Prefer resolutions or observed_clip."
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "second",
+            "clip",
+            "still"
+          ]
+        },
+        "first_frame": {
+          "$ref": "#/$defs/priceFee",
+          "description": "Fee per first-frame / start-image input, added once per clip that uses a start still."
+        },
+        "resolutions": {
+          "type": "object",
+          "description": "Keys are resolution labels such as 720p. A missing or amount-less entry means no verified rate.",
+          "additionalProperties": {
+            "$ref": "#/$defs/resolutionPrice"
+          }
+        },
+        "observed_clip": {
+          "$ref": "#/$defs/observedClip"
+        }
+      }
+    },
+    "priceFee": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "status"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "unverified",
+            "observed"
+          ]
+        },
+        "checked": {
+          "type": "string",
+          "description": "ISO date (YYYY-MM-DD) when this fee was checked"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "resolutionPrice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "second",
+            "clip"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "unverified",
+            "observed"
+          ]
+        },
+        "checked": {
+          "type": "string",
+          "description": "ISO date (YYYY-MM-DD) when this rate was checked"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "description": "Per-resolution rate. Omit amount when the rate is not known; do not invent numbers."
+    },
+    "observedClip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "duration_seconds",
+        "status"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "duration_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "unverified",
+            "observed"
+          ]
+        },
+        "checked": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "description": "A single observed clip price. Not a published per-second rate."
+    }
+  }
+}

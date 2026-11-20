@@ -1,0 +1,11 @@
+# Deliberately invalid: start-frame-only target with no HOLD and no end pose.
+
+KIND: video
+TARGET: openrouter-grok-imagine-video-1.5-lite
+DURATION: 5s
+FRAME: camera POV
+START: file=mira-wharf-start.jpg | @mira stands on the wharf facing screen-right
+MOVER 1: @mira | walk | screen-left -> screen-right along the wharf | two paces | 0.0-5.0s steady
+CAMERA: push-in | toward @mira | small | 0.0-5.0s slow | lens: 50mm-feel
+KEEP: @mira.look | closed coat
+AVOID: extra people => only @mira in frame

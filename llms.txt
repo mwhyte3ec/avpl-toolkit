@@ -1,0 +1,71 @@
+# avpl-toolkit (package/command: avpl)
+
+> Phase 0 draft. No parser, linter, or renderer is implemented. The only
+> runnable tool is `python tools/validate_data.py` (exit 0 ok, 3 data/schema).
+
+AVPL is a line-oriented Audio Visual Prompting Language. Documents use
+`KEY: field | field` lines. A later Python 3.12 stdlib library (`avpl.api`)
+will parse, lint, and compile them into model prompts. The `avpl` CLI will be
+a thin non-interactive wrapper around that API.
+
+## Read first
+
+- docs/SPEC.md — grammar, fields, lint catalog, AVOID handling
+- docs/AGENTS.md — intended agent loop and JSON shapes
+- docs/error-codes.json — stable codes (AVPL-Lxxx lint, also P/U/D/I)
+- docs/SOURCES.md — attribution; paraphrase published prompts, never copy
+
+## Data files (extend with no code change)
+
+- profiles/*.toml — model targets (schema: schemas/profile.schema.json)
+- vocab/*.toml — controlled vocabulary (schemas/vocab.schema.json)
+- lang/*.toml — ja/zh starter phrase tables (schemas/lang.schema.json)
+- examples/projects/*.toml — generic project sheets (schemas/project.schema.json)
+- Local private sheets belong in an untracked projects/ directory
+
+## First compile targets (when a later phase ships)
+
+- grok-imagine-still — stills; style allowed; AVOID => positive rewrite
+- openrouter-grok-imagine-video-1.5-lite — first-frame only; motion-only
+  image-to-video prompts; no negative_prompt; stopping pose required
+- suno — stub audio profile only; do not compile to it yet
+- grok-imagine-video-1.5 and kling-v3.0-pro-reference — lint/reference only, not Phase 0 compile targets
+
+## Intended CLI (not implemented in Phase 0)
+
+avpl lint | build | explain | validate-data | list-profiles | list-vocab
+avpl lint PATH --cap AMOUNT [--cost-cap-mode stop|warn] [--allow-over-cap] [--approval-ref ID]
+JSON default when stdout is not a TTY.
+Exit: 0 ok, 1 lint errors, 2 usage, 3 data/schema, 4 internal.
+The toolkit is strictly offline: no network, no model calls, no billing.
+cost_cap_mode defaults to stop: over-cap is L132 error unless --allow-over-cap or a recorded approval is supplied (then a logged warning).
+
+## Intended API (not implemented in Phase 0)
+
+avpl.api: load_project, parse, lint, build, explain
+Results include schema_version and diagnostics with codes from error-codes.json.
+
+## Rules agents must follow
+
+- Do not invent published limits. Honor status= published|tested|unverified.
+  Unverified over-budget findings are warnings, not errors.
+- Numeric camera distance or lens values need source=. Otherwise use
+  qualitative terms (for example 50mm-feel).
+- Film files may have a header (USE/STYLE/SET/CHARACTERS/RULES) plus CLIP
+  blocks, TIME/CUE/TEXT, and CUT: hard|dissolve|match|flash. Clip fields
+  override header; KEEP and AVOID accumulate. Single-clip files stay valid.
+- L103, L106, L122 are heuristic warnings (confidence: heuristic).
+- Large first+last camera moves need a MID key or LAYERED: true (AVPL-L130).
+- START file= should be an approved asset on the loaded project sheet (AVPL-L131).
+- KEEP and AVOID are separate. If profile avoid.strategy is positive_rewrite,
+  every AVOID item needs `=>` and the right-hand side goes in the prompt.
+- One action per mover, at most one camera move per clip.
+- Image-to-video: motion only; do not restyle the still.
+- Start-frame-only targets need a stopping pose (END description and/or HOLD).
+- END file= (a last-frame pin) is an error on first-frame-only profiles.
+- Large transformations: before clip, after clip, plus a cut or dissolve.
+- The library and CLI never read or write API keys, never bill, and never
+  touch the network. Cost is an estimate only.
+- Public examples stay generic. Do not add private canon to this repo.
+- No billed batch or paid generation without the operator's explicit approval.
+  A lint pass is not permission to spend.

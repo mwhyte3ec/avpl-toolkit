@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "source": "examples/lint-fail/bad-l116-avoid-no-rewrite.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 1,
+  "diagnostics": [
+    {
+      "code": "AVPL-L116",
+      "severity": "error",
+      "line": 13,
+      "column": 1,
+      "path": "AVOID",
+      "message": "AVOID 'extra people' has no => rewrite, and this target has no negative prompt.",
+      "hint": "Write AVOID: extra people => only @mira in frame so the hold can be placed in the positive prompt."
+    },
+    {
+      "code": "AVPL-L116",
+      "severity": "error",
+      "line": 14,
+      "column": 1,
+      "path": "AVOID",
+      "message": "AVOID 'the lantern disappearing' has no => rewrite, and this target has no negative prompt.",
+      "hint": "Write AVOID: the lantern disappearing => the lantern stays in her right hand."
+    }
+  ],
+  "counts": {
+    "error": 2,
+    "warning": 0,
+    "info": 0
+  }
+}

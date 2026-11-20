@@ -1,0 +1,99 @@
+# Controlled vocabulary: transformation types.
+# Large state changes should be split into a before clip and an after clip, plus a
+# cut, dissolve, or effects cover — not one long morph (AVPL-L107).
+
+schema_version = 1
+group = "transforms"
+status = "starter"
+notes = "TRANSFORM field type= values. Direction of spread and duration live in their own fields."
+
+[[terms]]
+id = 'morph'
+definition = 'A continuous shape or identity change from one state to another.'
+en = 'morph'
+ja = 'モーフィング'
+zh = '变形'
+aliases = ['morphing']
+source = 'avpl-convention'
+notes = 'A large morph should be split across before/after clips.'
+
+[[terms]]
+id = 'dissolve'
+definition = 'A cross-fade or blend from one state to another, often used as a cover between clips.'
+en = 'dissolve'
+ja = 'ディゾルブ'
+zh = '叠化'
+aliases = ['cross-dissolve', 'crossfade']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'burst'
+definition = 'A sudden outward break or bloom from a point.'
+en = 'burst'
+ja = '破裂して広がる'
+zh = '爆开'
+aliases = ['bursts']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'grow'
+definition = 'The subject increases in size or extent.'
+en = 'grow'
+ja = '成長する'
+zh = '生长'
+aliases = ['grows', 'expansion']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'crack'
+definition = 'A split or fracture spreads across a surface.'
+en = 'crack'
+ja = 'ひび割れる'
+zh = '开裂'
+aliases = ['cracks', 'fracture']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'melt'
+definition = 'A solid form softens and loses shape.'
+en = 'melt'
+ja = '溶ける'
+zh = '融化'
+aliases = ['melts']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'shatter'
+definition = 'The subject breaks into pieces, usually quickly.'
+en = 'shatter'
+ja = '粉々になる'
+zh = '碎裂'
+aliases = ['shatters']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'unfold'
+definition = 'A folded or closed form opens into a larger shape.'
+en = 'unfold'
+ja = '展開する'
+zh = '展开'
+aliases = ['unfolds']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'ignite'
+definition = 'Flame or glow appears and spreads from a source.'
+en = 'ignite'
+ja = '燃え上がる'
+zh = '点燃'
+aliases = ['catches fire', 'ignites']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'fade'
+definition = 'Opacity or presence decreases until the subject is gone or nearly gone.'
+en = 'fade'
+ja = 'フェード'
+zh = '淡出'
+aliases = ['fades', 'fade out']
+source = 'avpl-convention'

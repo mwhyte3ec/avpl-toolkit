@@ -1,0 +1,144 @@
+# Controlled vocabulary: shot sizes and camera angles.
+# These belong on stills and on FRAME/COMPOSITION lines. Motion compiles should not
+# re-describe a start still's shot size unless the camera move changes it.
+
+schema_version = 1
+group = "shot_sizes"
+status = "starter"
+notes = "Framing language shared across stills and video. For image-to-video, name a new size only if the camera move changes the framing."
+
+[[terms]]
+id = 'extreme-close-up'
+definition = 'The frame holds a very tight detail such as an eye, a hand, or a small object.'
+en = 'extreme close-up'
+ja = '極端アップ'
+zh = '大特写'
+aliases = ['ECU', 'extreme CU']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'close-up'
+definition = 'The frame holds a face or a similarly tight subject, filling most of the picture.'
+en = 'close-up'
+ja = 'アップ'
+zh = '特写'
+aliases = ['CU', 'close up']
+source = 'runway-camera-terms'
+
+[[terms]]
+id = 'medium-close-up'
+definition = 'The frame holds the subject from about the chest or shoulders up.'
+en = 'medium close-up'
+ja = 'バストショット'
+zh = '中特写'
+aliases = ['MCU', 'bust shot']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'medium-shot'
+definition = 'The frame holds the subject from about the waist up.'
+en = 'medium shot'
+ja = 'ミディアムショット'
+zh = '中景'
+aliases = ['MS', 'mid shot']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'medium-wide'
+definition = 'A looser medium that includes more of the body and nearby space.'
+en = 'medium wide'
+ja = 'ミディアムワイド'
+zh = '中全景'
+aliases = ['medium-wide shot', 'plan americain']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'wide-shot'
+definition = 'The frame shows the full subject and a clear view of the setting.'
+en = 'wide shot'
+ja = 'ワイドショット'
+zh = '全景'
+aliases = ['WS', 'full shot', 'long shot']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'extreme-wide'
+definition = 'A very wide view where the setting dominates and figures may be small.'
+en = 'extreme wide shot'
+ja = '極端ワイド'
+zh = '大远景'
+aliases = ['EWS', 'extreme long shot']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'establishing'
+definition = 'A wide or extreme-wide view meant to place the scene before closer coverage.'
+en = 'establishing shot'
+ja = '設定ショット'
+zh = '建立镜头'
+aliases = ['establish', 'establisher']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'two-shot'
+definition = 'Two people (or two primary subjects) share the frame.'
+en = 'two-shot'
+ja = 'ツーショット'
+zh = '双人镜头'
+aliases = ['two shot']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'over-the-shoulder'
+definition = "The frame looks past one person's shoulder toward another subject."
+en = 'over the shoulder'
+ja = '肩越し'
+zh = '过肩镜头'
+aliases = ['OTS', 'over-the-shoulder']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'pov'
+definition = "The frame represents a character's point of view."
+en = 'point of view'
+ja = '主観ショット'
+zh = '主观镜头'
+aliases = ['POV', 'POV shot', 'character POV']
+source = 'veo-camera-list'
+notes = 'If direction words use character POV, set FRAME to character POV.'
+
+[[terms]]
+id = 'low-angle'
+definition = 'The camera looks up at the subject from below eye level.'
+en = 'low angle'
+ja = 'ローアングル'
+zh = '仰拍'
+aliases = ['from below', "worm's-eye"]
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'high-angle'
+definition = 'The camera looks down at the subject from above eye level.'
+en = 'high angle'
+ja = 'ハイアングル'
+zh = '俯拍'
+aliases = ['from above']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'birds-eye'
+definition = 'A steep or directly downward view from high above.'
+en = "bird's-eye"
+ja = 'バードアイ'
+zh = '鸟瞰'
+aliases = ['top-down', 'overhead', "bird's eye"]
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'eye-level'
+definition = 'The camera sits at typical standing or sitting eye height.'
+en = 'eye level'
+ja = 'アイレベル'
+zh = '平视'
+aliases = ['eye-level', 'eye height']
+source = 'avpl-convention'

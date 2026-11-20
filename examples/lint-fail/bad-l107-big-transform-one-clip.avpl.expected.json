@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "source": "examples/lint-fail/bad-l107-big-transform-one-clip.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 1,
+  "diagnostics": [
+    {
+      "code": "AVPL-L107",
+      "severity": "error",
+      "line": 9,
+      "column": 1,
+      "path": "TRANSFORM",
+      "message": "This is a large transformation (closed lantern morphing into a tall brazier) packed into one clip.",
+      "hint": "Split into CLIP 1 (before) and CLIP 2 (after) with an explicit CUT: hard|dissolve|match|flash line between them. Do not rely on one long morph or a comment in place of CUT."
+    }
+  ],
+  "counts": {
+    "error": 1,
+    "warning": 0,
+    "info": 0
+  }
+}

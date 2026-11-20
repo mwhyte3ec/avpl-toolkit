@@ -1,0 +1,293 @@
+# Controlled vocabulary: camera moves.
+# English terms follow common cinematography language used in official model prompt
+# guides (see source ids in docs/SOURCES.md). Japanese and Chinese renderings are
+# starter-level and need native review.
+
+schema_version = 1
+group = "camera_moves"
+status = "starter"
+notes = "One named move per clip is the AVPL default. Static/locked is a valid zero-move choice."
+
+[[terms]]
+id = 'static'
+definition = 'The camera body and lens stay still for the whole clip.'
+en = 'static'
+ja = '固定'
+zh = '固定机位'
+aliases = ['locked', 'tripod', 'locked-off', 'no camera move']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'pan-left'
+definition = 'The camera stays in place and rotates horizontally to the left, revealing space on the left.'
+en = 'pan left'
+ja = '左パン'
+zh = '向左摇'
+aliases = ['pan to the left']
+source = 'runway-camera-terms'
+
+[[terms]]
+id = 'pan-right'
+definition = 'The camera stays in place and rotates horizontally to the right, revealing space on the right.'
+en = 'pan right'
+ja = '右パン'
+zh = '向右摇'
+aliases = ['pan to the right']
+source = 'runway-camera-terms'
+
+[[terms]]
+id = 'tilt-up'
+definition = 'The camera stays in place and rotates upward.'
+en = 'tilt up'
+ja = 'ティルトアップ'
+zh = '上摇'
+aliases = ['tilt upwards']
+source = 'runway-camera-terms'
+
+[[terms]]
+id = 'tilt-down'
+definition = 'The camera stays in place and rotates downward.'
+en = 'tilt down'
+ja = 'ティルトダウン'
+zh = '下摇'
+aliases = ['tilt downwards']
+source = 'runway-camera-terms'
+
+[[terms]]
+id = 'dolly-in'
+definition = 'The camera physically travels closer to the subject in a straight line. Different from a zoom.'
+en = 'dolly in'
+ja = 'ドリーイン'
+zh = '向前推轨'
+aliases = ['dolly forward']
+source = 'runway-camera-terms'
+notes = 'Prefer this over zoom-in when the prompt should keep parallax.'
+
+[[terms]]
+id = 'dolly-out'
+definition = 'The camera physically travels away from the subject in a straight line. Different from a zoom.'
+en = 'dolly out'
+ja = 'ドリーアウト'
+zh = '向后拉轨'
+aliases = ['dolly back', 'dolly backward']
+source = 'runway-camera-terms'
+
+[[terms]]
+id = 'push-in'
+definition = 'A gradual forward camera move that closes on the subject. Treat as a dolly-in unless a zoom is named.'
+en = 'push in'
+ja = 'プッシュイン'
+zh = '推进'
+aliases = ['slow push-in', 'push toward']
+source = 'xai-imagine-video-prompt'
+
+[[terms]]
+id = 'pull-back'
+definition = 'The camera moves away from a closer framing to reveal more of the scene.'
+en = 'pull back'
+ja = 'プルバック'
+zh = '拉远'
+aliases = ['pull out', 'pull backwards']
+source = 'runway-camera-terms'
+
+[[terms]]
+id = 'truck-left'
+definition = 'The camera body travels sideways to the left, usually parallel to the subject. Not a pan.'
+en = 'truck left'
+ja = '左へ横移動'
+zh = '向左横移'
+aliases = ['track left', 'slide left']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'truck-right'
+definition = 'The camera body travels sideways to the right, usually parallel to the subject. Not a pan.'
+en = 'truck right'
+ja = '右へ横移動'
+zh = '向右横移'
+aliases = ['track right', 'slide right']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'pedestal-up'
+definition = 'The camera body rises vertically while staying level.'
+en = 'pedestal up'
+ja = 'ペデスタルアップ'
+zh = '垂直升起'
+aliases = ['boom up']
+source = 'runway-camera-terms'
+
+[[terms]]
+id = 'pedestal-down'
+definition = 'The camera body lowers vertically while staying level.'
+en = 'pedestal down'
+ja = 'ペデスタルダウン'
+zh = '垂直降下'
+aliases = ['boom down']
+source = 'runway-camera-terms'
+
+[[terms]]
+id = 'tracking'
+definition = 'The camera follows a moving subject, typically beside or behind them.'
+en = 'tracking shot'
+ja = 'トラッキングショット'
+zh = '跟踪镜头'
+aliases = ['follow shot', 'following']
+source = 'xai-imagine-video-prompt'
+
+[[terms]]
+id = 'orbit'
+definition = 'The camera travels around the subject, circling or nearly circling it.'
+en = 'orbit'
+ja = 'オービット'
+zh = '环绕'
+aliases = ['360 orbit', 'circle around']
+source = 'higgsfield-camera'
+
+[[terms]]
+id = 'arc'
+definition = 'The camera moves along a curved path around the subject, usually less than a full circle.'
+en = 'arc'
+ja = 'アークショット'
+zh = '弧形运镜'
+aliases = ['arc left', 'arc right']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'crane-up'
+definition = 'The camera rises on a crane or jib, often with a slight arc, to a higher vantage.'
+en = 'crane up'
+ja = 'クレーンアップ'
+zh = '升摇臂'
+aliases = ['jib up']
+source = 'runway-camera-terms'
+
+[[terms]]
+id = 'crane-down'
+definition = 'The camera descends on a crane or jib, often with a slight arc, to a lower vantage.'
+en = 'crane down'
+ja = 'クレーンダウン'
+zh = '降摇臂'
+aliases = ['jib down']
+source = 'runway-camera-terms'
+
+[[terms]]
+id = 'zoom-in'
+definition = 'The lens increases focal length so the subject appears closer; the camera body does not travel.'
+en = 'zoom in'
+ja = 'ズームイン'
+zh = '变焦拉近'
+aliases = ['lens zoom in']
+source = 'veo-camera-list'
+notes = 'Different from dolly-in: zoom changes perspective compression; dolly keeps parallax.'
+
+[[terms]]
+id = 'zoom-out'
+definition = 'The lens decreases focal length so more of the scene appears; the camera body does not travel.'
+en = 'zoom out'
+ja = 'ズームアウト'
+zh = '变焦拉远'
+aliases = ['lens zoom out']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'dolly-zoom'
+definition = 'The camera dollies in or out while zooming the opposite way, which warps perspective.'
+en = 'dolly zoom'
+ja = 'ドリーズーム'
+zh = '滑动变焦'
+aliases = ['vertigo effect', 'zolly']
+source = 'luma-camera-motion'
+
+[[terms]]
+id = 'aerial'
+definition = 'A high, flying camera view, often described as drone or aerial.'
+en = 'aerial'
+ja = '空撮'
+zh = '航拍'
+aliases = ['drone', 'aerial shot', "bird's-eye move"]
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'handheld'
+definition = 'The camera is held, with natural instability. Use only when that feel is wanted.'
+en = 'handheld'
+ja = '手持ち'
+zh = '手持'
+aliases = ['shaky cam', 'handheld camera']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'whip-pan'
+definition = 'An extremely fast pan that blurs the frame, often used as a transition.'
+en = 'whip pan'
+ja = 'ホイップパン'
+zh = '甩镜'
+aliases = ['swish pan']
+source = 'veo-camera-list'
+notes = 'Counts as the one camera move for the clip.'
+
+[[terms]]
+id = 'rack-focus'
+definition = 'Focus shifts from one subject plane to another; the camera body may stay still.'
+en = 'rack focus'
+ja = 'ラックフォーカス'
+zh = '焦点转移'
+aliases = ['pull focus']
+source = 'higgsfield-camera'
+notes = "If the body is locked, this can be the clip's single optical move."
+
+[[terms]]
+id = 'roll'
+definition = 'The camera rotates along its lens axis, tilting the horizon.'
+en = 'roll'
+ja = 'ロール'
+zh = '横滚'
+aliases = ['camera roll']
+source = 'kling-camera'
+
+[[terms]]
+id = 'push-in-lens-drift'
+definition = 'A push-in during which the lens slowly changes focal length (a small zoom drift), still treated as one combined move.'
+en = 'push-in with lens drift'
+ja = 'プッシュインしながら焦点距離がわずかに変わる'
+zh = '推进同时轻微变焦'
+aliases = ['push in with lens drift', 'push-in and lens drift']
+source = 'avpl-convention'
+notes = "Counts as the clip's one camera move. A numeric lens change still needs source= (AVPL-L114). On a first+last target, a large combined move may also trigger AVPL-L130."
+
+[[terms]]
+id = 'arc-left'
+definition = "The camera travels an arc around the subject toward the subject's left (camera left unless FRAME says otherwise)."
+en = 'arc left'
+ja = '左へアーク'
+zh = '向左弧运'
+aliases = ['arc to the left']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'arc-right'
+definition = "The camera travels an arc around the subject toward the subject's right (camera right unless FRAME says otherwise)."
+en = 'arc right'
+ja = '右へアーク'
+zh = '向右弧运'
+aliases = ['arc to the right']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'tilt-up-reveal'
+definition = 'A tilt up that reveals something previously out of the top of the frame, then settles.'
+en = 'tilt-up reveal'
+ja = 'ティルトアップで見せる'
+zh = '上摇揭示'
+aliases = ['tilt up to reveal']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'parallax-slide'
+definition = 'A lateral camera move that produces visible parallax between near and far planes, without a second named move.'
+en = 'parallax slide'
+ja = '視差の横移動'
+zh = '视差横移'
+aliases = ['parallax', 'slide with parallax']
+source = 'avpl-convention'

@@ -1,0 +1,126 @@
+# Controlled vocabulary: lens and focus terms.
+# Qualitative lens language is allowed without a source. Numeric focal lengths (mm)
+# and measured camera distances in a document must carry a source= attribute (AVPL-L114).
+
+schema_version = 1
+group = "lens"
+status = "starter"
+notes = "Use *-feel terms when the number is not measured. Never invent a millimeter value."
+
+[[terms]]
+id = 'wide-angle'
+definition = 'A short focal length that shows more of the space and can exaggerate near-far depth.'
+en = 'wide-angle'
+ja = '広角'
+zh = '广角'
+aliases = ['wide lens', 'wide angle lens']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'normal-lens'
+definition = 'A focal length close to natural human perspective, often described as a 50mm feel.'
+en = 'normal lens'
+ja = '標準レンズ'
+zh = '标准镜头'
+aliases = ['standard lens', '50mm-feel']
+source = 'xai-imagine-video-prompt'
+notes = '50mm-feel is qualitative. An exact 50mm value needs source=.'
+
+[[terms]]
+id = 'telephoto'
+definition = 'A long focal length that narrows the view and compresses distance.'
+en = 'telephoto'
+ja = '望遠'
+zh = '长焦'
+aliases = ['long lens']
+source = 'avpl-convention'
+
+[[terms]]
+id = 'macro'
+definition = 'Very close focus on a small subject, with a shallow sharp plane.'
+en = 'macro'
+ja = 'マクロ'
+zh = '微距'
+aliases = ['macro lens']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'anamorphic-feel'
+definition = 'A widescreen look with characteristic oval highlights, used as a style cue on stills.'
+en = 'anamorphic feel'
+ja = 'アナモルフィック風'
+zh = '变形宽银幕感'
+aliases = ['anamorphic']
+source = 'avpl-convention'
+notes = 'Style cue for stills or text-to-video; do not re-state it in an image-to-video motion prompt.'
+
+[[terms]]
+id = 'shallow-dof'
+definition = 'A shallow depth of field: the subject is sharp and the background falls off.'
+en = 'shallow depth of field'
+ja = '浅い被写界深度'
+zh = '浅景深'
+aliases = ['shallow focus', 'shallow DOF', 'bokeh background']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'deep-focus'
+definition = 'A deep depth of field: near and far subjects stay readable.'
+en = 'deep focus'
+ja = 'パンフォーカス'
+zh = '深焦'
+aliases = ['deep depth of field', 'deep DOF']
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'soft-focus'
+definition = 'A gently softened optical look, not a focus error.'
+en = 'soft focus'
+ja = 'ソフトフォーカス'
+zh = '柔焦'
+source = 'veo-camera-list'
+
+[[terms]]
+id = 'rack-focus-lens'
+definition = 'See camera move rack-focus; listed here as an optical effect.'
+en = 'rack focus'
+ja = 'ラックフォーカス'
+zh = '焦点转移'
+source = 'higgsfield-camera'
+
+[[terms]]
+id = '24mm-feel'
+definition = 'A qualitative very-wide look. Not a measured focal length.'
+en = '24mm feel'
+ja = '24mm風'
+zh = '24mm 观感'
+aliases = ['24 mm feel']
+source = 'avpl-convention'
+notes = 'Qualitative only. Write 24mm with source= if the number is measured.'
+
+[[terms]]
+id = '35mm-feel'
+definition = 'A qualitative moderate-wide stills or reportage look. Not a measured focal length.'
+en = '35mm feel'
+ja = '35mm風'
+zh = '35mm 观感'
+aliases = ['35 mm feel']
+source = 'avpl-convention'
+
+[[terms]]
+id = '50mm-feel'
+definition = 'A qualitative normal-lens look. Not a measured focal length.'
+en = '50mm feel'
+ja = '50mm風'
+zh = '50mm 观感'
+aliases = ['50 mm feel']
+source = 'xai-imagine-video-prompt'
+
+[[terms]]
+id = '85mm-feel'
+definition = 'A qualitative short-telephoto portrait look. Not a measured focal length.'
+en = '85mm feel'
+ja = '85mm風'
+zh = '85mm 观感'
+aliases = ['85 mm feel']
+source = 'avpl-convention'
