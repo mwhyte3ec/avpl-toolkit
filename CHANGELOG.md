@@ -15,6 +15,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   holds, stagger as order words, an off-screen-target pattern, a draft
   `grok-imagine-video-builtin` profile, and proposed lint IDs
   `AVPL-L133`–`AVPL-L135`. See `docs/FINDINGS-2026-11-20.md`.
+- Two further field findings from a second test set (music video
+  tests): F11, do not name a hidden object in `KEEP`/`HOLD` (proposed
+  `AVPL-L138` HiddenThingNamed); F12, explicit contact time on impact
+  movers (proposed `AVPL-L139` ImpactNoContactTime) and a
+  `camera_creep_margin` of 0.15 on the draft builtin video profile
+  (observation only). `AVPL-L136` was not reused; it already names
+  the prompt-cap warning. These codes stay proposals in the findings
+  doc, not in the lint catalog.
 - Model-family prompt character caps in `data/prompt-limits.toml`
   (unverified 2026-11-20 chart). Profiles carry `[prompt].max_chars`,
   `warn_ratio = 0.6`, and `limit_ref`. Config may lower the cap, never
