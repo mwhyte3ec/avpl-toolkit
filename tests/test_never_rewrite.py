@@ -38,7 +38,7 @@ class NeverRewriteTests(unittest.TestCase):
         self.assertEqual([d["severity"] for d in diags], ["info"])
 
     def test_rewritten_items_are_quiet(self) -> None:
-        text = FIXTURE.replace("@runner", "@cadet").replace("guard-gate-start.jpg", "yard-drill-start.jpg")
+        text = FIXTURE.replace("@scout", "@cadet").replace("guard-gate-start.jpg", "yard-drill-start.jpg")
         self.assertEqual(_l138(api.lint(text, config={})), [])
 
 

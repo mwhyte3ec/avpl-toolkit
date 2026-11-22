@@ -288,6 +288,27 @@
       "meaning": "A MOVER whose action is an impact verb (vocab group impact: strike, bash, slam, punch, kick, clash, collide, parry, throw, shove, grapple) has no explicit contact time (contact: 0.6s field or at= attribute on the MOVER line). Basis: FINDINGS F12, single run."
     },
     {
+      "code": "AVPL-L141",
+      "series": "lint",
+      "name": "OffscreenWithoutEnter",
+      "severity": "warning",
+      "meaning": "Heuristic (confidence=heuristic). A subject placed off screen (OFFSCREEN, or an earlier EXIT) is a MOVER or is named with @id in START, END, or HOLD of the same or a later clip, with no ENTER for it and no CUT in between. Add ENTER: subject | from=<side> | via=<method> | at=<time>, or a CUT if it is a new shot. Owner decision A2 (2026-11-22); untested on video models."
+    },
+    {
+      "code": "AVPL-L142",
+      "series": "lint",
+      "name": "EntranceEffectNoEndState",
+      "severity": "warning",
+      "meaning": "Heuristic (confidence=heuristic). An ENTER or EXIT with an effect method (via=portal, teleport, beam, or materialize) has no end: field saying how the effect finishes, so the effect may linger in frame. Owner decision A2 (2026-11-22); untested wording."
+    },
+    {
+      "code": "AVPL-L143",
+      "series": "lint",
+      "name": "StageDirectionMapped",
+      "severity": "info",
+      "meaning": "Heuristic (confidence=heuristic). An ENTER or EXIT side uses a theatre stage direction, which is actor-relative. AVPL sides are viewer-relative, so stage-right is read as screen-left and stage-left as screen-right. Write the screen-* form to say it directly. Owner decision A2 (2026-11-22)."
+    },
+    {
       "code": "AVPL-P001",
       "series": "parse",
       "name": "SyntaxError",

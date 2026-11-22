@@ -1,0 +1,26 @@
+# @guard is placed off screen in clip 1 and walks in during clip 2, but clip 2
+# has no ENTER and there is no CUT between the clips. Expected: AVPL-L141
+# (heuristic). Fix: add "ENTER: @guard | from=screen-left | via=walk | at=0.5s"
+# to clip 2, or a CUT if clip 2 is a new shot.
+
+KIND: video
+TARGET: grok-imagine-video-builtin
+PROJECT: drill-yard
+FRAME: camera POV
+CAMERA: static | locked wide, does not move or zoom | none | hold
+KEEP: one post
+
+CLIP: 1
+DURATION: 4s
+START: file=yard-drill-start.jpg | @cadet faces the post at screen-right
+END: stopping pose | @cadet still, facing screen-right
+MOVER 1: @cadet | walk | toward the post | two paces | 0-2s | end: stands still, facing screen-right
+HOLD: last 1.5s | @cadet still
+OFFSCREEN: @guard | left
+
+CLIP: 2
+DURATION: 4s
+START: @cadet at the post facing screen-right
+END: stopping pose | @cadet and @guard still, facing screen-right
+MOVER 1: @guard | walk | screen-left -> the post | two paces | 0-2s | end: stands still, facing screen-right
+HOLD: last 1.5s | @cadet still

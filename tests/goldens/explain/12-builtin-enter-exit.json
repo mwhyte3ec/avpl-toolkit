@@ -1,0 +1,813 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/12-builtin-enter-exit.avpl",
+  "target": "grok-imagine-video-builtin",
+  "language": "en",
+  "exit_hint": 0,
+  "avoid_strategy": "positive_rewrite",
+  "clips": [
+    {
+      "index": 1,
+      "kind": "video",
+      "target": "grok-imagine-video-builtin",
+      "fields": {
+        "KIND": [
+          {
+            "line": 8,
+            "value": "video",
+            "from_header": true
+          }
+        ],
+        "TARGET": [
+          {
+            "line": 9,
+            "value": "grok-imagine-video-builtin",
+            "from_header": true
+          }
+        ],
+        "PROJECT": [
+          {
+            "line": 10,
+            "value": "drill-yard",
+            "from_header": true
+          }
+        ],
+        "SET": [
+          {
+            "line": 11,
+            "value": "yard",
+            "from_header": true
+          }
+        ],
+        "FRAME": [
+          {
+            "line": 12,
+            "value": "camera POV",
+            "from_header": true
+          }
+        ],
+        "CAMERA": [
+          {
+            "line": 13,
+            "value": "static | locked wide, does not move or zoom | none | hold",
+            "from_header": true
+          }
+        ],
+        "KEEP": [
+          {
+            "line": 14,
+            "value": "the practice post stays upright",
+            "from_header": true
+          }
+        ],
+        "AVOID": [
+          {
+            "line": 15,
+            "value": "extra people => only the figures named in each clip",
+            "from_header": true
+          }
+        ],
+        "DURATION": [
+          {
+            "line": 18,
+            "value": "4s",
+            "from_header": false
+          }
+        ],
+        "START": [
+          {
+            "line": 19,
+            "value": "file=yard-drill-start.jpg | @cadet faces a wooden practice post at screen-right, overcast yard",
+            "from_header": false
+          }
+        ],
+        "MOVER 1": [
+          {
+            "line": 20,
+            "value": "@cadet | strike | one short step toward the practice post | one strike | 0.0-1.5s fast, then settle | contact: 0.6s | end: practice sword held low, feet planted, still facing screen-right",
+            "from_header": false
+          }
+        ],
+        "END": [
+          {
+            "line": 21,
+            "value": "stopping pose | @cadet set after the strike, still facing screen-right",
+            "from_header": false
+          }
+        ],
+        "HOLD": [
+          {
+            "line": 22,
+            "value": "last 1.5s | @cadet still",
+            "from_header": false
+          }
+        ],
+        "OFFSCREEN": [
+          {
+            "line": 23,
+            "value": "@guard | left",
+            "from_header": false
+          }
+        ]
+      },
+      "compiled": true,
+      "lines": [
+        {
+          "text": "The young cadet in the gray tunic strikes, one short step toward the practice post, one strike, fast, then settle, over the first 1.5 s, contact at 0.6 s, then practice sword held low, feet planted, still facing screen-right.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "MOVER 1",
+              "line": 20
+            }
+          ],
+          "rules": [
+            "compile.mover",
+            "F9.ref-expansion",
+            "F12.contact-time"
+          ],
+          "vocab": [
+            "strike"
+          ]
+        },
+        {
+          "text": "The camera does not move or zoom; subjects stay the same size in frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CAMERA",
+              "line": 13
+            }
+          ],
+          "rules": [
+            "compile.camera",
+            "F2.anti-push"
+          ],
+          "vocab": [
+            "static"
+          ]
+        },
+        {
+          "text": "End on a held stopping pose: the young cadet in the gray tunic set after the strike, still facing screen-right.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 21
+            }
+          ],
+          "rules": [
+            "compile.stopping-pose"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "In the last 1.5 s, the young cadet in the gray tunic still.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 22
+            }
+          ],
+          "rules": [
+            "compile.hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep: the practice post stays upright.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 14
+            }
+          ],
+          "rules": [
+            "compile.keep"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SET",
+              "line": 11
+            },
+            {
+              "origin": "project",
+              "key": "sets.yard.constants"
+            }
+          ],
+          "rules": [
+            "project.set-constants"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The young cadet in the gray tunic: the practice sword stays in the cadet's right hand throughout.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 19
+            },
+            {
+              "origin": "project",
+              "key": "characters.cadet.handedness"
+            }
+          ],
+          "rules": [
+            "F6.handedness"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the wooden practice sword.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 19
+            },
+            {
+              "origin": "project",
+              "key": "characters.cadet.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The left hand stays empty.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 19
+            },
+            {
+              "origin": "project",
+              "key": "characters.cadet.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "OFFSCREEN",
+              "line": 23
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.handedness"
+            }
+          ],
+          "rules": [
+            "F6.handedness"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Carries only the spear and the blue shield.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "OFFSCREEN",
+              "line": 23
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The shield stays on the left arm.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "OFFSCREEN",
+              "line": 23
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The tall guard in the blue surcoat stays off-screen left.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "OFFSCREEN",
+              "line": 23
+            }
+          ],
+          "rules": [
+            "F8.off-screen-target"
+          ],
+          "vocab": [
+            "off-screen-target"
+          ]
+        },
+        {
+          "text": "Only the figures named in each clip.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 15
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        }
+      ],
+      "prompt": "The young cadet in the gray tunic strikes, one short step toward the practice post, one strike, fast, then settle, over the first 1.5 s, contact at 0.6 s, then practice sword held low, feet planted, still facing screen-right. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: the young cadet in the gray tunic set after the strike, still facing screen-right. In the last 1.5 s, the young cadet in the gray tunic still. Keep: the practice post stays upright. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The young cadet in the gray tunic: the practice sword stays in the cadet's right hand throughout. Only the wooden practice sword. The left hand stays empty. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. The tall guard in the blue surcoat stays off-screen left. Only the figures named in each clip.",
+      "char_count": 1069,
+      "omitted": [],
+      "notes": [
+        "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",
+        "camera_creep_margin 0.15 (observed): the camera may still creep in about 15% even with the anti-push line. Frame the start still about 15% wider than the intended crop and crop in post."
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "video",
+      "target": "grok-imagine-video-builtin",
+      "fields": {
+        "KIND": [
+          {
+            "line": 8,
+            "value": "video",
+            "from_header": true
+          }
+        ],
+        "TARGET": [
+          {
+            "line": 9,
+            "value": "grok-imagine-video-builtin",
+            "from_header": true
+          }
+        ],
+        "PROJECT": [
+          {
+            "line": 10,
+            "value": "drill-yard",
+            "from_header": true
+          }
+        ],
+        "SET": [
+          {
+            "line": 11,
+            "value": "yard",
+            "from_header": true
+          }
+        ],
+        "FRAME": [
+          {
+            "line": 12,
+            "value": "camera POV",
+            "from_header": true
+          }
+        ],
+        "CAMERA": [
+          {
+            "line": 13,
+            "value": "static | locked wide, does not move or zoom | none | hold",
+            "from_header": true
+          }
+        ],
+        "KEEP": [
+          {
+            "line": 14,
+            "value": "the practice post stays upright",
+            "from_header": true
+          }
+        ],
+        "AVOID": [
+          {
+            "line": 15,
+            "value": "extra people => only the figures named in each clip",
+            "from_header": true
+          }
+        ],
+        "DURATION": [
+          {
+            "line": 26,
+            "value": "5s",
+            "from_header": false
+          }
+        ],
+        "START": [
+          {
+            "line": 27,
+            "value": "@cadet stands at the practice post facing screen-right, @runner waits at screen-right",
+            "from_header": false
+          }
+        ],
+        "ENTER": [
+          {
+            "line": 28,
+            "value": "@guard | via=portal | at=1.0s | end: the ring closes and is gone",
+            "from_header": false
+          }
+        ],
+        "EXIT": [
+          {
+            "line": 29,
+            "value": "@runner | to=screen-right | via=walk | at=2.5s",
+            "from_header": false
+          }
+        ],
+        "END": [
+          {
+            "line": 30,
+            "value": "stopping pose | @cadet and @guard still beside the post, facing screen-right; the right side of the yard is empty",
+            "from_header": false
+          }
+        ],
+        "HOLD": [
+          {
+            "line": 31,
+            "value": "last 1.5s | @cadet and @guard still",
+            "from_header": false
+          }
+        ]
+      },
+      "compiled": true,
+      "lines": [
+        {
+          "text": "The young cadet in the gray tunic stands at the practice post facing screen-right, the messenger in the green cloak waits at screen-right.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 27
+            }
+          ],
+          "rules": [
+            "compile.text-to-video-setup"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "At about one second a ring of light opens at frame left and the tall guard in the blue surcoat steps through, then the ring closes and is gone.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "ENTER",
+              "line": 28
+            }
+          ],
+          "rules": [
+            "A2.enter",
+            "A2.enter-from-offscreen"
+          ],
+          "vocab": [
+            "enter-portal"
+          ]
+        },
+        {
+          "text": "At about two and a half seconds the messenger in the green cloak walks out of frame on the right.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "EXIT",
+              "line": 29
+            }
+          ],
+          "rules": [
+            "A2.exit"
+          ],
+          "vocab": [
+            "exit-walk"
+          ]
+        },
+        {
+          "text": "The camera does not move or zoom; subjects stay the same size in frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CAMERA",
+              "line": 13
+            }
+          ],
+          "rules": [
+            "compile.camera",
+            "F2.anti-push"
+          ],
+          "vocab": [
+            "static"
+          ]
+        },
+        {
+          "text": "End on a held stopping pose: the young cadet in the gray tunic and the tall guard in the blue surcoat still beside the post, facing screen-right; the right side of the yard is empty.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 30
+            }
+          ],
+          "rules": [
+            "compile.stopping-pose"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "In the last 1.5 s, the young cadet in the gray tunic and the tall guard in the blue surcoat still.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 31
+            }
+          ],
+          "rules": [
+            "compile.hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep: the practice post stays upright.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 14
+            }
+          ],
+          "rules": [
+            "compile.keep"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SET",
+              "line": 11
+            },
+            {
+              "origin": "project",
+              "key": "sets.yard.constants"
+            }
+          ],
+          "rules": [
+            "project.set-constants"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The young cadet in the gray tunic: the practice sword stays in the cadet's right hand throughout.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 27
+            },
+            {
+              "origin": "project",
+              "key": "characters.cadet.handedness"
+            }
+          ],
+          "rules": [
+            "F6.handedness"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the wooden practice sword.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 27
+            },
+            {
+              "origin": "project",
+              "key": "characters.cadet.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The left hand stays empty.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 27
+            },
+            {
+              "origin": "project",
+              "key": "characters.cadet.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Both hands empty, the satchel strap in the right hand.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 27
+            },
+            {
+              "origin": "project",
+              "key": "characters.runner.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "ENTER",
+              "line": 28
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.handedness"
+            }
+          ],
+          "rules": [
+            "F6.handedness"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Carries only the spear and the blue shield.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "ENTER",
+              "line": 28
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The shield stays on the left arm.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "ENTER",
+              "line": 28
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the figures named in each clip.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 15
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        }
+      ],
+      "prompt": "The young cadet in the gray tunic stands at the practice post facing screen-right, the messenger in the green cloak waits at screen-right. At about one second a ring of light opens at frame left and the tall guard in the blue surcoat steps through, then the ring closes and is gone. At about two and a half seconds the messenger in the green cloak walks out of frame on the right. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: the young cadet in the gray tunic and the tall guard in the blue surcoat still beside the post, facing screen-right; the right side of the yard is empty. In the last 1.5 s, the young cadet in the gray tunic and the tall guard in the blue surcoat still. Keep: the practice post stays upright. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The young cadet in the gray tunic: the practice sword stays in the cadet's right hand throughout. Only the wooden practice sword. The left hand stays empty. Both hands empty, the satchel strap in the right hand. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. Only the figures named in each clip.",
+      "char_count": 1331,
+      "omitted": [],
+      "notes": [
+        "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",
+        "camera_creep_margin 0.15 (observed): the camera may still creep in about 15% even with the anti-push line. Frame the start still about 15% wider than the intended crop and crop in post."
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "from": "extra people",
+      "to": "only the figures named in each clip",
+      "strategy": "positive_rewrite",
+      "line": 15,
+      "key": "AVOID",
+      "clip": 1
+    },
+    {
+      "from": "extra people",
+      "to": "only the figures named in each clip",
+      "strategy": "positive_rewrite",
+      "line": 15,
+      "key": "AVOID",
+      "clip": 2
+    }
+  ],
+  "vocab_used": [
+    "strike",
+    "static",
+    "off-screen-target",
+    "enter-portal",
+    "exit-walk"
+  ],
+  "profile": {
+    "id": "grok-imagine-video-builtin",
+    "kind": "video",
+    "status": "active",
+    "compile_target": true,
+    "frames": [
+      "first"
+    ],
+    "max_chars": 4096,
+    "warn_ratio": 0.6,
+    "limit_ref": "grok-imagine-video",
+    "stagger": "order_words",
+    "camera_creep_margin": 0.15,
+    "supports_video_reference": "unknown"
+  },
+  "cost_estimate": {
+    "currency": "USD",
+    "total": 0.14,
+    "status": "unverified",
+    "resolution": "720p",
+    "per_second": 0.015,
+    "first_frame_fee": 0.005,
+    "formula": "sum over clips of (seconds x per-second rate + first-frame fee) ((4 x 0.015 + 0.005) + (5 x 0.015))",
+    "source": "Best guess derived from profiles/openrouter-grok-imagine-video-1.5-lite.toml (OpenRouter listing, verified 2026-11-19)",
+    "confidence": "best_guess",
+    "basis": "50% of the cheapest per-second rate recorded for any other Grok Imagine video channel in this repo: OpenRouter grok-imagine-video-1.5-lite 720p at 0.03 USD/s plus 0.01 USD per first frame (verified 2026-11-19), so 0.015 USD/s plus 0.005 USD per first frame. The only other Grok video profile (grok-imagine-video-1.5) records no rate. Owner decision 2026-11-22 (DECISIONS.md A5).",
+    "note": "Best guess only (not a verified price), 720p unverified 2026-11-22. The library and CLI never bill, call a model, or touch the network. The rate is a documented placeholder (see basis); do not treat it as a quote.",
+    "per_clip": [
+      {
+        "clip": 1,
+        "duration_seconds": 4,
+        "estimate": 0.065
+      },
+      {
+        "clip": 2,
+        "duration_seconds": 5,
+        "estimate": 0.075
+      }
+    ]
+  },
+  "notes": [
+    "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",
+    "camera_creep_margin 0.15 (observed): the camera may still creep in about 15% even with the anti-push line. Frame the start still about 15% wider than the intended crop and crop in post."
+  ],
+  "diagnostics": [],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}

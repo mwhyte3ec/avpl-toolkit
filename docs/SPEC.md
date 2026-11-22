@@ -124,6 +124,11 @@ Notes:
   push-in" do not need `source=`.
 - `CUT: hard | dissolve | match | flash` is an assembly note, not a camera
   move, and is not compiled into the model prompt.
+- `ENTER` and `EXIT` (since 0.1.0.dev2) take the subject first, then
+  `from=` (ENTER) or `to=` (EXIT), `via=`, `at=`, free effect detail, and
+  `end: <end state>`, in any order after the subject. Sides and methods may
+  also be written as plain fields (`ENTER: @guard | enter stage-right from
+  off screen`). See §4.6.
 
 ## 4. Field catalog
 
@@ -164,6 +169,8 @@ Fields below are grouped by use. Unknown keys are linted (`AVPL-L128`).
 | `KEEP` | one or more constants, piped or on repeated lines; an item may be `intent => visible rewrite` | Always compiled as positive holds. Recommended on motion clips (`AVPL-L118`). Do not name a hidden thing without a `=>` rewrite (`AVPL-L138`). Header and clip `KEEP` accumulate; see §4.5. |
 | `AVOID` | `item` or `item => positive rewrite` | Repeatable. See §6. Separate from `KEEP`. Header and clip `AVOID` accumulate; see §4.5. |
 | `OFFSCREEN` | subject \| side (`left`, `right`, `above`, `behind camera`, ...) | Optional (Phase 1). Something the clip reacts to that stays out of frame. Compiled with the staging vocab wording, for example "The drill sergeant stays off-screen right." Exempt from `AVPL-L138` (findings F8). |
+| `ENTER` | subject \| `from=<side>` \| `via=<method>` \| `at=<time>` \| effect detail \| `end: <end state>` | Optional (0.1.0.dev2). The subject comes into frame during the clip. See §4.6. |
+| `EXIT` | subject \| `to=<side>` \| `via=<method>` \| `at=<time>` \| effect detail \| `end: <end state>` | Optional (0.1.0.dev2). The subject leaves frame during the clip; it counts as off screen afterwards (`AVPL-L141`). See §4.6. |
 | `TIME` | span in the final cut, `0:42.0-0:47.0` (optional hours: `1:02:03.0-1:02:08.0`) | Optional. Timeline placement of this clip in the assembled film, not the model duration. |
 | `CUE` | free text, plus optional `bar=` / `beat=` / `lyric=` | Optional. The lyric line or music beat the clip lands on. |
 | `TEXT` | `text \| position \| timing` | Optional on-screen text card, for example `TEXT: HARBOR SHORT \| lower-third \| 0.0-2.0s`. |
@@ -226,6 +233,47 @@ CLIP: 2
 - **`SCENE`** only groups clips for the reader and for assembly notes. It does not reset `KEEP` / `AVOID`.
 - **`CUT`** belongs to the join after the clip it follows. A converter may emit assembly notes from `CUT` plus each clip's `TIME`.
 - A file with no `CLIP` / `SCENE` / film header is implicit `CLIP 1`.
+
+### 4.6 Entrances and exits (`ENTER`, `EXIT`)
+
+Owner decision A2 (2026-11-22). The wordings are **untested** on video
+models and the lint rules are heuristic.
+
+```
+ENTER: @guard | from=screen-left | via=portal | at=1.0s | the ring is pale blue | end: the ring closes and is gone
+EXIT:  @runner | to=screen-right | via=walk | at=2.5s
+ENTER: @guard | enter stage-right from off screen
+```
+
+- **Sides are viewer-relative.** Canonical values: `screen-left`,
+  `screen-right`, `top`, `bottom`, `behind-camera`, `background`,
+  `foreground`. Accepted spellings: `off-left` / `frame-left` /
+  `camera-left` / `left` (and the `right` forms), `above`, `below`,
+  `behind the camera`.
+- **Stage directions are mapped, not rejected.** Theatre directions are
+  actor-relative: `stage-right` is the actor's right, which is the
+  viewer's left, so `stage-right` -> `screen-left` and `stage-left` ->
+  `screen-right`. `AVPL-L143` (info) suggests the `screen-*` form.
+- **Side from OFFSCREEN.** An `ENTER` without a side uses the side of the
+  latest `OFFSCREEN` line for the same subject (this clip or an earlier
+  one). With no side at all, the compiled text names no side.
+- **Methods** (`via=`, vocab group `entrances`): `walk` (the default),
+  `run`, `fly`, `drop`, `rise`, `portal`, `teleport`, `beam`, `fade`,
+  `materialize`, `shadow` (steps out of shadow), plus aliases such as
+  `beam-in shimmer`, `teleport flash`, `vanishes`. Unknown values are
+  `AVPL-L120`. Effect methods (`portal`, `teleport`, `beam`, `materialize`)
+  need an `end:` that says how the effect finishes (`AVPL-L142`).
+- **Compile.** One sentence per line: the moment (`at=1.0s` -> "at about
+  one second"), the vocab template with the side, any effect detail, then
+  ", then <end state>". Example: "At about one second a ring of light opens
+  at frame left and the tall guard in the blue surcoat steps through, then
+  the ring closes and is gone." ENTER sentences come before the movers,
+  EXIT sentences after them. An `OFFSCREEN` subject that enters in the same
+  clip compiles as "starts off-screen" instead of "stays off-screen".
+- **Continuity.** A subject placed off screen (`OFFSCREEN` or `EXIT`) that
+  is a mover, or is named with `@id` in `START`, `END`, or `HOLD`, in the
+  same or a later clip needs an `ENTER` or a `CUT` in between
+  (`AVPL-L141`).
 
 ## 5. Data files
 
@@ -457,6 +505,9 @@ lists each output sentence with its source lines and the rule ids below.
 - `F6` / `F7`: `handedness` and `never` items (right side of `=>`) are
   compiled as holds for every character in the clip.
 - `F8`: `OFFSCREEN` uses the staging vocab wording.
+- `A2.enter` / `A2.exit`: `ENTER` / `EXIT` use the `entrances` vocab
+  templates (§4.6); `A2.enter-from-offscreen` marks a side taken from an
+  `OFFSCREEN` line and `A2.stage-direction-mapped` a mapped stage direction.
 - `F11.hidden-rewrite`: only the right side of a `KEEP` / `HOLD` `=>` item is
   compiled.
 
@@ -520,8 +571,11 @@ paraphrased here as lint IDs; no private project canon is included.
 
 
 
-| `AVPL-L138` | HiddenThingNamed | warning (heuristic); error with `hidden_word_check = "error"` | A `KEEP` or `HOLD` item, or the right side of an `AVOID` rewrite, names something meant to stay hidden or absent (covered, hidden, out of frame, never appears, ...). Add `=>` with what is visible instead. Off-screen placement is exempt (F8). Config `hidden_word_check = "warn" \| "error"` or `--hidden-word-check` sets the severity. `confidence: heuristic` (F11). |
-| `AVPL-L139` | ImpactNoContactTime | warning | A `MOVER` action is an impact verb (vocab group `impact`) and the line has no `contact:` field and no `at=` attribute (F12). |
+| `AVPL-L138` | HiddenThingNamed | warning (heuristic); error with `hidden_word_check = "error"` | A `KEEP` or `HOLD` item, or the right side of an `AVOID` rewrite, names something meant to stay hidden or absent (covered, hidden, out of frame, never appears, ...). Add `=>` with what is visible instead. Off-screen placement is exempt (F8). Config `hidden_word_check = "warn" \| "error"` or `--hidden-word-check` sets the severity. Also (A4, 0.1.0.dev2): a project-sheet `never` item, for a character in the clip, with no `=>` rewrite (it compiles as "never X", naming X). That case follows the target profile `[lint].negation_sensitivity` (`high` = warning; `medium`, `low`, `unknown`, or missing = info) and config `never_rewrite_check = "auto" \| "off" \| "info" \| "warn" \| "error"`; it is reported once per character item. `confidence: heuristic` (F11). |
+| `AVPL-L139` | ImpactNoContactTime | warning | A `MOVER` action is an impact verb (vocab group `impact`: strike, bash, slam, punch, kick, clash, collide, parry, throw, shove, grapple) and the line has no `contact:` field and no `at=` attribute (F12). The `combat` group (flinch, collapse, cast, kneel, bandage, bind, miss) has no contact moment and is exempt. |
+| `AVPL-L141` | OffscreenWithoutEnter | warning (heuristic) | A subject placed off screen (`OFFSCREEN`, or an earlier `EXIT`) is a mover, or is named with `@id` in `START`, `END`, or `HOLD`, in the same or a later clip, with no `ENTER` for it and no `CUT` in between (A2). |
+| `AVPL-L142` | EntranceEffectNoEndState | warning (heuristic) | An `ENTER` or `EXIT` with `via=portal`, `teleport`, `beam`, or `materialize` has no `end:` field, so the effect may linger (A2). |
+| `AVPL-L143` | StageDirectionMapped | info (heuristic) | An `ENTER` or `EXIT` side is a theatre stage direction (actor-relative). It is read viewer-relative (`stage-right` -> `screen-left`, `stage-left` -> `screen-right`); write the `screen-*` form (A2). |
 
 The proposed `L140` VideoReferenceRecommended stays a Phase 2 proposal in
 `docs/FINDINGS-2026-11-20.md`; it is not catalogued or emitted.

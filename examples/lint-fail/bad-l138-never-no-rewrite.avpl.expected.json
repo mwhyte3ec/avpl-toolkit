@@ -5,11 +5,11 @@
   "target": "grok-imagine-video-builtin",
   "language": "en",
   "exit_hint": 0,
-  "char_count": 521,
+  "char_count": 496,
   "char_cap": 4096,
   "warn_ratio": 0.6,
   "warn_at": 2458,
-  "char_percent": 12.7,
+  "char_percent": 12.1,
   "limit_ref": "grok-imagine-video",
   "char_cap_source": "profile",
   "effective_chars": null,
@@ -21,7 +21,7 @@
       "line": 12,
       "column": 1,
       "path": "START",
-      "message": "Project 'never' item for @runner has no => rewrite ('a weapon'), so the prompt names it as 'never a weapon'. Negation sensitivity for this target: high. On the 2026-11-20 field test, naming a hidden object brought it into frame in 2 of 2 runs.",
+      "message": "Project 'never' item for @scout has no => rewrite ('a weapon'), so the prompt names it as 'never a weapon'. Negation sensitivity for this target: high. On the 2026-11-20 field test, naming a hidden object brought it into frame in 2 of 2 runs.",
       "hint": "On the project sheet write \"a weapon => <what is visible instead>\". Only the right-hand side is compiled. Severity follows the profile negation_sensitivity (high = warning, otherwise info); set never_rewrite_check in config to off, info, warn, or error. Heuristic.",
       "confidence": "heuristic"
     }

@@ -1,0 +1,16 @@
+# A portal entrance with no end state for the effect. Expected: AVPL-L142
+# (heuristic): the ring of light may stay open for the rest of the clip.
+# Fix: add "end: the ring closes and is gone" to the ENTER line.
+
+KIND: video
+TARGET: grok-imagine-video-builtin
+DURATION: 5s
+PROJECT: drill-yard
+FRAME: camera POV
+START: file=yard-drill-start.jpg | @cadet faces a wooden practice post at screen-right, overcast yard
+ENTER: @guard | from=screen-left | via=portal | at=1.0s
+END: stopping pose | @cadet and @guard still, facing screen-right
+CAMERA: static | locked wide, does not move or zoom | none | hold
+HOLD: last 1.5s | @cadet and @guard still
+KEEP: the practice post stays upright
+AVOID: extra people => only @cadet and @guard in frame

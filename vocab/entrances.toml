@@ -1,0 +1,154 @@
+# Controlled vocabulary: entrances and exits (ENTER and EXIT keys).
+# Generic and setting-neutral: ordinary walk-ins plus magic and sci-fi
+# entrances (portals, teleports, beam-ins). Owner decision A2, 2026-11-22.
+# These wordings are untested on video models (no field test yet).
+#
+# Templates: {subject} is the expanded subject, {from_side} reads like
+# "from frame left", {at_side} like "at frame left", {to_side} like
+# "on the left". The compiler adds the moment (at=), any effect detail,
+# and the end state (end:).
+
+schema_version = 1
+group = "entrances"
+status = "starter"
+notes = "ENTER uses the enter-* terms and EXIT the exit-* terms. via= takes the part after the dash (walk, portal, ...) or an alias. Effect entrances (portal, teleport, beam, materialize) should say how the effect ends (end:), otherwise AVPL-L142. Japanese and Chinese renderings are not yet provided."
+
+[[terms]]
+id = 'enter-walk'
+definition = 'Default entrance: the subject walks into frame from off screen.'
+en = '{subject} walks into frame {from_side}'
+aliases = ['walks in', 'steps in', 'walks into frame']
+
+[[terms]]
+id = 'enter-run'
+definition = 'The subject runs into frame from off screen.'
+en = '{subject} runs into frame {from_side}'
+aliases = ['runs in', 'dashes in', 'rushes in']
+
+[[terms]]
+id = 'enter-fly'
+definition = 'The subject flies into frame (wings, flight, a flying craft).'
+en = '{subject} flies into frame {from_side}'
+aliases = ['flies in', 'swoops in']
+
+[[terms]]
+id = 'enter-drop'
+definition = 'The subject drops from above and lands.'
+en = '{subject} drops into frame from above and lands {at_side}'
+aliases = ['drops in', 'drops from above', 'leaps down']
+
+[[terms]]
+id = 'enter-rise'
+definition = 'The subject rises up out of the ground, water, or floor.'
+en = '{subject} rises up out of the ground {at_side}'
+aliases = ['rises in', 'rises from the ground', 'emerges from the ground']
+
+[[terms]]
+id = 'enter-portal'
+definition = 'A portal (ring, doorway, or rift of light) opens and the subject steps through.'
+en = 'a ring of light opens {at_side} and {subject} steps through'
+aliases = ['portal opens', 'steps through a portal', 'through a portal', 'rift', 'gate of light']
+notes = 'Effect entrance: give end: (for example "the ring closes and is gone") so the portal does not linger (AVPL-L142).'
+
+[[terms]]
+id = 'enter-teleport'
+definition = 'A brief flash, and the subject is suddenly standing there.'
+en = 'a brief flash of light appears {at_side} and {subject} is standing there'
+aliases = ['teleports in', 'teleport flash', 'blinks in']
+notes = 'Effect entrance: give end: (for example "the flash fades at once") (AVPL-L142).'
+
+[[terms]]
+id = 'enter-beam'
+definition = 'A column of shimmering light appears and the subject forms inside it (sci-fi beam-in).'
+en = 'a column of shimmering light appears {at_side} and {subject} forms inside it'
+aliases = ['beams in', 'beam-in', 'beam-in shimmer', 'beamed in']
+notes = 'Effect entrance: give end: (for example "the shimmer fades out") (AVPL-L142).'
+
+[[terms]]
+id = 'enter-fade'
+definition = 'The subject fades into view in place.'
+en = '{subject} fades into view {at_side}'
+aliases = ['fades in', 'fades into view']
+
+[[terms]]
+id = 'enter-materialize'
+definition = 'The subject appears from nothing, faint at first, then solid.'
+en = '{subject} materializes {at_side}, faint at first, then solid'
+aliases = ['materializes', 'materialises', 'appears from thin air']
+notes = 'Effect entrance: give end: for any glow or particles (AVPL-L142).'
+
+[[terms]]
+id = 'enter-shadow'
+definition = 'The subject steps out of a patch of shadow into the light.'
+en = '{subject} steps out of the shadow {at_side}'
+aliases = ['steps out of shadow', 'steps out of the shadows', 'from the shadows']
+
+[[terms]]
+id = 'exit-walk'
+definition = 'Default exit: the subject walks out of frame.'
+en = '{subject} walks out of frame {to_side}'
+aliases = ['walks out', 'walks off', 'leaves frame']
+
+[[terms]]
+id = 'exit-run'
+definition = 'The subject runs out of frame.'
+en = '{subject} runs out of frame {to_side}'
+aliases = ['runs out', 'runs off', 'dashes off']
+
+[[terms]]
+id = 'exit-fly'
+definition = 'The subject flies out of frame.'
+en = '{subject} flies out of frame {to_side}'
+aliases = ['flies off', 'flies away']
+
+[[terms]]
+id = 'exit-drop'
+definition = 'The subject drops down out of frame.'
+en = '{subject} drops down out of frame'
+aliases = ['drops out', 'drops away', 'jumps down']
+
+[[terms]]
+id = 'exit-rise'
+definition = 'The subject rises up and out of frame.'
+en = '{subject} rises up out of frame'
+aliases = ['rises out', 'lifts off', 'ascends']
+
+[[terms]]
+id = 'exit-portal'
+definition = 'A portal opens and the subject steps through it and is gone.'
+en = 'a ring of light opens {at_side} and {subject} steps through it and is gone'
+aliases = ['leaves through a portal']
+notes = 'Effect exit: give end: (AVPL-L142).'
+
+[[terms]]
+id = 'exit-teleport'
+definition = 'The subject vanishes in a brief flash.'
+en = '{subject} vanishes {at_side} in a brief flash of light'
+aliases = ['vanishes', 'teleports out', 'blinks out']
+notes = 'Effect exit: give end: (AVPL-L142).'
+
+[[terms]]
+id = 'exit-beam'
+definition = 'The subject fades out inside a column of shimmering light (sci-fi beam-out).'
+en = '{subject} fades out inside a column of shimmering light {at_side}'
+aliases = ['beams out', 'beam-out', 'beamed out']
+notes = 'Effect exit: give end: (AVPL-L142).'
+
+[[terms]]
+id = 'exit-fade'
+definition = 'The subject fades from view in place.'
+en = '{subject} fades from view {at_side}'
+aliases = ['fades out', 'fades from view']
+
+[[terms]]
+id = 'exit-materialize'
+definition = 'The subject grows faint and is gone (dematerializes).'
+en = '{subject} grows faint {at_side} and is gone'
+aliases = ['dematerializes', 'dematerialises', 'disappears']
+notes = 'Effect exit: give end: for any glow or particles (AVPL-L142).'
+
+[[terms]]
+id = 'exit-shadow'
+definition = 'The subject steps back into a patch of shadow and is lost from view.'
+en = '{subject} steps back into the shadow {at_side}'
+aliases = ['steps into the shadows', 'melts into shadow']

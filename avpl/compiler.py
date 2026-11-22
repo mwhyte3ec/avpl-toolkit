@@ -26,6 +26,7 @@ from .analysis import (
 from .data import Project, Repo
 from .errors import DataError
 from .model import Clip, Document, Field, Statement
+from .staging import SIDE_PHRASES, moment_words, parse_entrance, subject_key, term_id
 
 CAMERA_VERBS = {
     "push-in": "pushes in", "dolly-in": "dollies in", "dolly-out": "dollies out",
@@ -206,7 +207,7 @@ class Compiler:
         else:
             stmts = [s for s in clip.effective() if s.key in {
                 "START", "MOVER", "END", "HOLD", "KEEP", "AVOID", "SUBJECT", "DETAILS",
-                "STAGGER", "OFFSCREEN", "TRANSFORM"}]
+                "STAGGER", "OFFSCREEN", "TRANSFORM", "ENTER", "EXIT"}]
         for stmt in stmts:
             for m in REF_RE.finditer(stmt.value):
                 ident = m.group(1).lower()
@@ -289,6 +290,9 @@ class Compiler:
         else:
             order = list(range(len(movers)))
 
+        for stmt in clip.all("ENTER"):
+            segs.append(self._entrance_segment(clip, stmt, cb))
+
         first_side: str | None = None
         for i in order:
             mp = movers[i]
@@ -303,6 +307,9 @@ class Compiler:
 
         if stagger is not None:
             self._stagger_segments(stagger, order_words, cb)
+
+        for stmt in clip.all("EXIT"):
+            segs.append(self._entrance_segment(clip, stmt, cb))
 
         transform = clip.get("TRANSFORM")
         if transform is not None:
@@ -327,6 +334,49 @@ class Compiler:
                 segs.append(seg)
 
         self._holds(clip, cb, still=False, first_side=first_side)
+
+    def offscreen_side(self, clip: Clip, subject: str) -> str | None:
+        """Side from the latest OFFSCREEN line for this subject, in this clip or an earlier one."""
+        key = subject_key(subject)
+        side: str | None = None
+        for other in self.doc.clips:
+            if other.index > clip.index:
+                break
+            for off in other.all("OFFSCREEN"):
+                fields = [f.without_attrs() for f in off.fields]
+                if fields and subject_key(fields[0]) == key and len(fields) > 1:
+                    m = re.search(r"(left|right)", fields[1], re.I)
+                    if m:
+                        side = "screen-" + m.group(1).lower()
+        return side
+
+    def _entrance_segment(self, clip: Clip, stmt: Statement, cb: ClipBuild) -> Segment:
+        ent = parse_entrance(stmt, self.vocab)
+        line = stmt.line
+        subject = self.expand(ent.subject, cb, line) if ent.subject else "the subject"
+        rules = ["A2.enter" if ent.kind == "ENTER" else "A2.exit"]
+        side = ent.side
+        if side is None and ent.kind == "ENTER" and ent.subject:
+            side = self.offscreen_side(clip, ent.subject)
+            if side is not None:
+                rules.append("A2.enter-from-offscreen")
+        if ent.stage_form:
+            rules.append("A2.stage-direction-mapped")
+        tid = term_id(ent)
+        template = self.vocab.terms.get(tid, {}).get("en") or "{subject} " + (
+            "enters frame {from_side}" if ent.kind == "ENTER" else "leaves frame {to_side}")
+        from_p, at_p, to_p = SIDE_PHRASES.get(side or "", ("", "", ""))
+        body = (template.replace("{subject}", subject).replace("{from_side}", from_p)
+                .replace("{at_side}", at_p).replace("{to_side}", to_p))
+        body = re.sub(r"\s{2,}", " ", body).strip().replace(" ,", ",")
+        moment = moment_words(ent.at)
+        text = f"{moment} {body}" if moment else body
+        for detail in ent.details:
+            text += ", " + self.expand(detail, cb, line)
+        if ent.end:
+            text += ", then " + self.expand(ent.end, cb, line)
+        return Segment(sentence(text), [Source(stmt.path, line)], rules,
+                       [tid] if tid in self.vocab.terms else [])
 
     def _render_action(self, text: str) -> tuple[str, list[str]]:
         term = self.vocab.lookup(text, MOTION_GROUPS)
@@ -619,6 +669,7 @@ class Compiler:
                     [Source(stmt.key, stmt.line), Source(f"characters.{char['id']}.never", None, "project")],
                     ["F7.never-hold"]))
 
+        entered = {subject_key(parse_entrance(s, self.vocab).subject) for s in clip.all("ENTER")}
         for off in clip.all("OFFSCREEN"):
             fields = [f.without_attrs() for f in off.fields]
             subject = self.expand(fields[0], cb, off.line) if fields else "the target"
@@ -630,6 +681,9 @@ class Compiler:
             elif first_side:
                 side = first_side.split("-")[1]
             template = self.vocab.terms.get("off-screen-target", {}).get("en", "{subject} stays off-screen {side}")
+            if fields and subject_key(fields[0]) in entered:
+                # The subject enters later in this clip: it starts off-screen, it does not stay there.
+                template = template.replace("stays off-screen", "starts off-screen")
             text = template.replace("{subject}", subject).replace("{side}", side or "").strip()
             cb.segments.append(Segment(sentence(text), [Source("OFFSCREEN", off.line)],
                                        ["F8.off-screen-target"], ["off-screen-target"]))

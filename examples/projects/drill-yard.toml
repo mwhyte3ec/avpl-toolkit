@@ -31,14 +31,23 @@ never = [
   "the shield switching arms => the shield stays on the left arm",
 ]
 
-# The runner's never item deliberately has no => rewrite. It is used by
-# examples/lint-fail/bad-l138-never-no-rewrite.avpl to show AVPL-L138 (A4).
-# Real sheets should always write "item => what is visible instead".
 [[characters]]
 id = "runner"
 name = "Pell"
 label = "the messenger in the green cloak"
 look = "A slight messenger in a hooded green cloak and soft boots, a leather satchel across the chest."
+never = [
+  "a weapon => both hands empty, the satchel strap in the right hand",
+]
+
+# The scout's never item deliberately has no => rewrite. It is used only by
+# examples/lint-fail/bad-l138-never-no-rewrite.avpl to show AVPL-L138 (A4).
+# Real sheets should always write "item => what is visible instead".
+[[characters]]
+id = "scout"
+name = "Wren"
+label = "the scout in the brown hood"
+look = "A wiry scout in a brown hooded jerkin and leggings, a coil of rope over one shoulder."
 never = [
   "a weapon",
 ]

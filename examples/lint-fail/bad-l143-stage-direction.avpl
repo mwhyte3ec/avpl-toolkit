@@ -1,0 +1,17 @@
+# A plain stage-direction entrance: "enter stage-right from off screen".
+# AVPL sides are viewer-relative. Theatre stage-right is the actor's right,
+# which is screen-left, so this compiles as a walk-in from frame left.
+# Expected: AVPL-L143 (info, heuristic) suggesting from=screen-left.
+
+KIND: video
+TARGET: grok-imagine-video-builtin
+DURATION: 5s
+PROJECT: drill-yard
+FRAME: camera POV
+START: file=yard-drill-start.jpg | @cadet faces a wooden practice post at screen-right, overcast yard
+ENTER: @guard | enter stage-right from off screen | at=0.5s | end: stops beside the post, facing screen-right
+END: stopping pose | @cadet and @guard still, facing screen-right
+CAMERA: static | locked wide, does not move or zoom | none | hold
+HOLD: last 1.5s | @cadet and @guard still
+KEEP: the practice post stays upright
+AVOID: extra people => only @cadet and @guard in frame

@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Iterator
 
-ATTR_NAMES = ("file", "source", "at", "project", "bar", "beat", "lyric", "contact")
+ATTR_NAMES = ("file", "source", "at", "project", "bar", "beat", "lyric", "contact", "from", "via", "to")
 ATTR_RE = re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(ATTR_NAMES) + r")=(\S*)")
 
 # Keys whose header value a clip may override, versus keys that accumulate.

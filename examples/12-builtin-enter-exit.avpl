@@ -1,0 +1,31 @@
+# Built-in Grok Imagine video: entrances and exits (ENTER / EXIT, DECISIONS A2).
+# Clip 1: the guard is off screen at screen-left while the cadet trains.
+# Clip 2: the guard enters through a portal from that side (the side comes
+# from the OFFSCREEN line), the effect has an end state, and the messenger
+# walks out of frame on the right. Sides are viewer-relative.
+# ENTER/EXIT wordings are untested on video models; the lint rules are heuristic.
+
+KIND: video
+TARGET: grok-imagine-video-builtin
+PROJECT: drill-yard
+SET: yard
+FRAME: camera POV
+CAMERA: static | locked wide, does not move or zoom | none | hold
+KEEP: the practice post stays upright
+AVOID: extra people => only the figures named in each clip
+
+CLIP: 1
+DURATION: 4s
+START: file=yard-drill-start.jpg | @cadet faces a wooden practice post at screen-right, overcast yard
+MOVER 1: @cadet | strike | one short step toward the practice post | one strike | 0.0-1.5s fast, then settle | contact: 0.6s | end: practice sword held low, feet planted, still facing screen-right
+END: stopping pose | @cadet set after the strike, still facing screen-right
+HOLD: last 1.5s | @cadet still
+OFFSCREEN: @guard | left
+
+CLIP: 2
+DURATION: 5s
+START: @cadet stands at the practice post facing screen-right, @runner waits at screen-right
+ENTER: @guard | via=portal | at=1.0s | end: the ring closes and is gone
+EXIT: @runner | to=screen-right | via=walk | at=2.5s
+END: stopping pose | @cadet and @guard still beside the post, facing screen-right; the right side of the yard is empty
+HOLD: last 1.5s | @cadet and @guard still

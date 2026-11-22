@@ -30,12 +30,14 @@ from .data import Project, Repo, is_compile_target
 from .errors import Diagnostic, UsageError
 from .model import Clip, Document, Statement
 from .parser import parse_seconds
+from .staging import parse_entrance, subject_key
 
 KNOWN_KEYS = frozenset({
     "KIND", "TARGET", "PROJECT", "USE", "STYLE", "SET", "CHARACTERS", "RULES", "DURATION",
     "SCENE", "CLIP", "LAYERED", "NOTES", "FRAME", "START", "END", "MID", "MOVER", "STAGGER",
     "CAMERA", "TRANSFORM", "HOLD", "KEEP", "AVOID", "TIME", "CUE", "TEXT", "CUT",
     "SUBJECT", "DETAILS", "SETTING", "COMPOSITION", "LIGHT", "COLOR", "RESOLUTION", "OFFSCREEN",
+    "ENTER", "EXIT",
 })
 STILL_ONLY = ("SUBJECT", "DETAILS", "SETTING", "COMPOSITION", "LIGHT", "COLOR")
 VIDEO_ONLY = ("FRAME", "MOVER", "STAGGER", "HOLD", "TRANSFORM", "TIME", "CUE", "CUT")
@@ -159,6 +161,7 @@ class Linter:
         builds: dict[int, ClipBuild] = {}
         for ctx in contexts:
             self._lint_clip(ctx)
+        self._lint_entrances(contexts)
         compile_ok = self.opt.language == "en"
         for ctx in contexts:
             if ctx.profile is None or not is_compile_target(ctx.profile) or not compile_ok:
@@ -249,7 +252,8 @@ class Linter:
         frame_ok = frame is not None and frame.value.strip().lower() in {"camera pov", "character pov"}
         if not frame_ok:
             for stmt in stmts:
-                if stmt.key not in {"START", "END", "MID", "MOVER", "CAMERA", "HOLD", "STAGGER", "TRANSFORM", "OFFSCREEN"}:
+                if stmt.key not in {"START", "END", "MID", "MOVER", "CAMERA", "HOLD", "STAGGER", "TRANSFORM", "OFFSCREEN",
+                                    "ENTER", "EXIT"}:
                     continue
                 words = []
                 for m in DIRECTION_RE.finditer(stmt.value):
@@ -617,6 +621,76 @@ class Linter:
                          severity=self.hidden_severity, heuristic=True)
                 break
         self._lint_never_items(ctx)
+
+    # ------------------------------------------------------------ ENTER / EXIT (A2)
+    def _lint_entrances(self, contexts: list[ClipContext]) -> None:
+        offscreen: dict[str, tuple[int, Statement]] = {}
+        for ctx in contexts:
+            clip = ctx.clip
+            entered: set[str] = set()
+            for stmt in clip.all("ENTER") + clip.all("EXIT"):
+                ent = parse_entrance(stmt, self.vocab)
+                if stmt.key == "ENTER":
+                    entered.add(subject_key(ent.subject))
+                if ent.via_raw and not ent.via_known:
+                    self.add("AVPL-L120", ctx, stmt,
+                             f"{stmt.key} via {ent.via_raw!r} is not an entrances vocab id or alias.",
+                             "Use via=walk, run, fly, drop, rise, portal, teleport, beam, fade, materialize, or shadow (vocab/entrances.toml). The default is walk.")
+                if ent.side_raw and ent.side is None:
+                    self.add("AVPL-L120", ctx, stmt,
+                             f"{stmt.key} side {ent.side_raw!r} is not a known side.",
+                             "Use screen-left, screen-right, top, bottom, behind-camera, background, or foreground (viewer-relative).")
+                if ent.stage_form:
+                    self.add("AVPL-L143", ctx, stmt,
+                             f"{stmt.key} uses the theatre direction {ent.stage_form} (actor-relative); it was read as {ent.side} (viewer-relative).",
+                             f"Write {'from' if stmt.key == 'ENTER' else 'to'}={ent.side} to say it directly. AVPL sides are viewer-relative: screen-left is the viewer's left; theatre stage-right is the actor's right, which is screen-left.",
+                             heuristic=True)
+                if ent.is_effect and not ent.end:
+                    self.add("AVPL-L142", ctx, stmt,
+                             f"{stmt.key} via {ent.via} has no end state for the effect, so the {ent.via} effect may linger in frame.",
+                             "Add an end: field that says how the effect finishes, for example 'end: the ring closes and is gone' or 'end: the shimmer fades out'. Untested wording; heuristic.",
+                             heuristic=True)
+            # An OFFSCREEN subject that is also a MOVER in the same clip needs an ENTER.
+            movers = {subject_key(m.fields[0].without_attrs()): m for m in clip.movers() if m.fields}
+            for stmt in clip.statements:
+                if stmt.key == "OFFSCREEN" and stmt.fields:
+                    k = subject_key(stmt.fields[0].without_attrs())
+                    if k in movers and k not in entered:
+                        offscreen.setdefault(k, (clip.index, stmt))
+            # Present in this clip without an ENTER (or a CUT since it went off screen)?
+            present = self._present_subjects(clip)
+            for key, (origin, off_stmt) in list(offscreen.items()):
+                if key in entered:
+                    del offscreen[key]
+                    continue
+                if key in present:
+                    where = "this clip" if origin == clip.index else f"clip {origin}"
+                    self.add("AVPL-L141", ctx, present[key],
+                             f"{off_stmt.value.split('|')[0].strip()} is off screen ({off_stmt.key} in {where}, line {off_stmt.line}) but appears here with no ENTER and no CUT in between.",
+                             "Add ENTER: subject | from=<side> | via=walk (or portal, teleport, ...) | at=<time>, or put a CUT between the clips if this is a new shot.",
+                             heuristic=True)
+                    del offscreen[key]
+            for key in entered:
+                offscreen.pop(key, None)
+            for stmt in clip.statements:
+                if stmt.key in ("OFFSCREEN", "EXIT") and stmt.fields:
+                    k = subject_key(stmt.fields[0].without_attrs())
+                    if not k or (stmt.key == "OFFSCREEN" and k in entered):
+                        continue
+                    offscreen.setdefault(k, (clip.index, stmt))
+            if any(s.key == "CUT" for s in clip.statements):
+                offscreen.clear()
+
+    def _present_subjects(self, clip: Clip) -> dict[str, Statement]:
+        out: dict[str, Statement] = {}
+        for mover in clip.movers():
+            if mover.fields:
+                out.setdefault(subject_key(mover.fields[0].without_attrs()), mover)
+        for stmt in clip.statements:
+            if stmt.key in ("START", "END", "MOVER", "HOLD"):
+                for m in REF_RE.finditer(stmt.value):
+                    out.setdefault(m.group(1).lower(), stmt)
+        return out
 
     def _never_severity(self, ctx: ClipContext) -> str | None:
         mode = self.never_check

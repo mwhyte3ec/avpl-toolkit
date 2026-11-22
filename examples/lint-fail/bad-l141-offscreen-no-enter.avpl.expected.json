@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/lint-fail/bad-l141-offscreen-no-enter.avpl",
+  "target": "grok-imagine-video-builtin",
+  "language": "en",
+  "exit_hint": 0,
+  "char_count": 842,
+  "char_cap": 4096,
+  "warn_ratio": 0.6,
+  "warn_at": 2458,
+  "char_percent": 20.6,
+  "limit_ref": "grok-imagine-video",
+  "char_cap_source": "profile",
+  "effective_chars": null,
+  "effective_exceeded": false,
+  "prompt_lengths": [
+    {
+      "clip": 1,
+      "char_count": 780,
+      "char_cap": 4096,
+      "warn_at": 2458,
+      "char_percent": 19.0
+    },
+    {
+      "clip": 2,
+      "char_count": 842,
+      "char_cap": 4096,
+      "warn_at": 2458,
+      "char_percent": 20.6
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "AVPL-L141",
+      "severity": "warning",
+      "line": 25,
+      "column": 1,
+      "path": "MOVER 1",
+      "clip": 2,
+      "message": "@guard is off screen (OFFSCREEN in clip 1, line 19) but appears here with no ENTER and no CUT in between.",
+      "hint": "Add ENTER: subject | from=<side> | via=walk (or portal, teleport, ...) | at=<time>, or put a CUT between the clips if this is a new shot.",
+      "confidence": "heuristic"
+    }
+  ],
+  "counts": {
+    "error": 0,
+    "warning": 1,
+    "info": 0
+  }
+}

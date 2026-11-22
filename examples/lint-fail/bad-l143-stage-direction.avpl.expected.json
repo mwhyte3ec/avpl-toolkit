@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/lint-fail/bad-l143-stage-direction.avpl",
+  "target": "grok-imagine-video-builtin",
+  "language": "en",
+  "exit_hint": 0,
+  "char_count": 924,
+  "char_cap": 4096,
+  "warn_ratio": 0.6,
+  "warn_at": 2458,
+  "char_percent": 22.6,
+  "limit_ref": "grok-imagine-video",
+  "char_cap_source": "profile",
+  "effective_chars": null,
+  "effective_exceeded": false,
+  "diagnostics": [
+    {
+      "code": "AVPL-L143",
+      "severity": "info",
+      "line": 12,
+      "column": 1,
+      "path": "ENTER",
+      "message": "ENTER uses the theatre direction stage-right (actor-relative); it was read as screen-left (viewer-relative).",
+      "hint": "Write from=screen-left to say it directly. AVPL sides are viewer-relative: screen-left is the viewer's left; theatre stage-right is the actor's right, which is screen-left.",
+      "confidence": "heuristic"
+    }
+  ],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 1
+  }
+}
