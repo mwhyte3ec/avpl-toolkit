@@ -1,0 +1,757 @@
+"""Compile a parsed clip into a model prompt (English only in the MVP).
+
+Every output line records the source statements, findings rules, and vocab
+ids that produced it, which is what `explain` reports.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Any
+
+from .analysis import (
+    ANTI_PUSH_RE,
+    FACING_RE,
+    REF_RE,
+    description_fields,
+    fmt_num,
+    has_file,
+    is_character_subject,
+    parse_mover,
+    parse_span,
+    rewrite_parts,
+    travel_side,
+)
+from .data import Project, Repo
+from .errors import DataError
+from .model import Clip, Document, Field, Statement
+
+CAMERA_VERBS = {
+    "push-in": "pushes in", "dolly-in": "dollies in", "dolly-out": "dollies out",
+    "pull-back": "pulls back", "pan-left": "pans left", "pan-right": "pans right",
+    "tilt-up": "tilts up", "tilt-down": "tilts down", "pedestal-up": "rises on a pedestal",
+    "pedestal-down": "lowers on a pedestal", "tracking": "tracks", "orbit": "orbits",
+    "arc": "arcs", "arc-left": "arcs left", "arc-right": "arcs right",
+    "crane-up": "cranes up", "crane-down": "cranes down", "zoom-in": "zooms in",
+    "zoom-out": "zooms out", "dolly-zoom": "does a dolly zoom",
+    "aerial": "moves as an aerial shot", "handheld": "is handheld",
+    "whip-pan": "whip-pans", "rack-focus": "racks focus", "roll": "rolls",
+    "push-in-lens-drift": "pushes in with a slight lens drift",
+    "tilt-up-reveal": "tilts up to reveal", "parallax-slide": "slides with parallax",
+}
+IN_MOVES = frozenset({"push-in", "dolly-in", "zoom-in", "push-in-lens-drift"})
+OUT_MOVES = frozenset({"pull-back", "dolly-out", "zoom-out"})
+TRUCK_MOVES = {"truck-left": "left", "truck-right": "right"}
+SIZE_WORDS = (
+    (re.compile(r"\b(?:small|slight|gentle|subtle|short|little)\b(?:\s+(?:approach|push(?:-in)?|move))?", re.I), 20),
+    (re.compile(r"\b(?:modest|moderate|medium)\b(?:\s+(?:approach|push(?:-in)?|move))?", re.I), 40),
+    (re.compile(r"\b(?:large|big|long|dramatic)\b(?:\s+(?:approach|push(?:-in)?|move))?", re.I), 100),
+)
+PREPOSITIONS = frozenset({
+    "from", "toward", "towards", "to", "along", "across", "into", "onto", "through",
+    "over", "under", "past", "around", "away", "up", "down", "back", "forward", "out",
+    "in", "low", "high", "behind", "beside", "off", "out",
+})
+MOTION_GROUPS = ("motion_verbs", "performance", "prop_contact", "impact", "transforms",
+                 "speed_ease", "light_states")
+
+
+@dataclass
+class Source:
+    key: str
+    line: int | None = None
+    origin: str = "document"
+
+    def to_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {"origin": self.origin, "key": self.key}
+        if self.line is not None:
+            out["line"] = self.line
+        return out
+
+
+@dataclass
+class Segment:
+    text: str
+    sources: list[Source]
+    rules: list[str] = field(default_factory=list)
+    vocab: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "text": self.text,
+            "sources": [s.to_dict() for s in self.sources],
+            "rules": list(self.rules),
+            "vocab": list(self.vocab),
+        }
+
+
+@dataclass
+class ClipBuild:
+    clip: int
+    target: str
+    kind: str
+    segments: list[Segment] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+    negative: list[str] = field(default_factory=list)
+    rewrites: list[dict[str, Any]] = field(default_factory=list)
+    unresolved: list[tuple[str, int]] = field(default_factory=list)
+    frames: dict[str, Any] = field(default_factory=dict)
+    duration: float | None = None
+    scene: str | None = None
+    meta: dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def prompt(self) -> str:
+        return " ".join(s.text for s in self.segments)
+
+    @property
+    def negative_prompt(self) -> str | None:
+        return "; ".join(self.negative) if self.negative else None
+
+
+def sentence(text: str) -> str:
+    text = re.sub(r"\s+", " ", text).strip().rstrip(" ,;:")
+    if not text:
+        return ""
+    if text[0].islower():
+        text = text[0].upper() + text[1:]
+    if text[-1] not in ".!?":
+        text += "."
+    return text
+
+
+def third_person(verb: str) -> str:
+    low = verb.lower()
+    if low in {"be", "is"}:
+        return "is"
+    if low == "have":
+        return "has"
+    if re.search(r"[^aeiou]y$", low):
+        return verb[:-1] + "ies"
+    if re.search(r"(s|sh|ch|x|z|o)$", low):
+        return verb + "es"
+    return verb + "s"
+
+
+def strip_parens(text: str) -> str:
+    return re.sub(r"\s*\([^)]*\)", "", text).strip()
+
+
+class Compiler:
+    def __init__(self, repo: Repo, doc: Document, project: Project | None) -> None:
+        self.repo = repo
+        self.vocab = repo.vocab
+        self.doc = doc
+        self.project = project
+
+    # ------------------------------------------------------------------ refs
+    def label(self, char: dict[str, Any]) -> str:
+        if char.get("label"):
+            return char["label"]
+        look = char.get("look")
+        if look:
+            first = re.split(r"[,.;]", look, maxsplit=1)[0].strip()
+            first = re.sub(r"^(?:A|An)\s+", "the ", first)
+            if first:
+                return first[0].lower() + first[1:]
+        return char.get("name") or char["id"]
+
+    def expand(self, text: str, cb: ClipBuild, line: int | None, *, still: bool = False) -> str:
+        def repl(m: re.Match[str]) -> str:
+            ident = m.group(1).lower()
+            look = bool(m.group(2))
+            if self.project is not None:
+                char = self.project.character(ident)
+                if char is not None:
+                    if look and still and char.get("look"):
+                        return char["look"].rstrip(".")
+                    return self.label(char)
+                item = self.project.set(ident)
+                if item is not None:
+                    name = item.get("name") or ident
+                    return "the " + name[0].lower() + name[1:]
+                raise DataError(
+                    f"@{ident} (line {line}) is not a character or set on project sheet "
+                    f"{self.project.id!r}.",
+                    code="AVPL-D006", line=line,
+                )
+            cb.unresolved.append((ident, line or 0))
+            return ident
+
+        text = REF_RE.sub(repl, text)
+        return re.sub(r"\s{2,}", " ", text).strip()
+
+    def characters_in_clip(self, clip: Clip) -> list[tuple[dict[str, Any], Statement]]:
+        if self.project is None:
+            return []
+        chars_stmt = clip.get("CHARACTERS")
+        found: list[tuple[dict[str, Any], Statement]] = []
+        seen: set[str] = set()
+        if chars_stmt is not None:
+            if chars_stmt.value.strip().lower() == "none":
+                return []
+            stmts = [chars_stmt]
+        else:
+            stmts = [s for s in clip.effective() if s.key in {
+                "START", "MOVER", "END", "HOLD", "KEEP", "AVOID", "SUBJECT", "DETAILS",
+                "STAGGER", "OFFSCREEN", "TRANSFORM"}]
+        for stmt in stmts:
+            for m in REF_RE.finditer(stmt.value):
+                ident = m.group(1).lower()
+                char = self.project.character(ident)
+                if char is not None and ident not in seen:
+                    seen.add(ident)
+                    found.append((char, stmt))
+        return found
+
+    # ------------------------------------------------------------------ main
+    def compile_clip(self, clip: Clip, profile: dict[str, Any]) -> ClipBuild:
+        kind_stmt = clip.get("KIND")
+        kind = (kind_stmt.value.strip().lower() if kind_stmt else profile.get("kind", "video"))
+        cb = ClipBuild(clip=clip.index, target=profile["id"], kind=kind, scene=clip.scene)
+        self._profile_for_avoid = profile
+        dur = clip.get("DURATION")
+        if dur is not None:
+            from .parser import parse_seconds
+
+            cb.duration = parse_seconds(dur.value)
+        start = clip.get("START")
+        end = clip.get("END")
+        cb.frames = {
+            "first": start.attrs().get("file") if start else None,
+            "last": end.attrs().get("file") if end else None,
+            "mid": [
+                {k: v for k, v in (("file", m.attrs().get("file")), ("at", m.attrs().get("at"))) if v}
+                for m in clip.all("MID")
+            ],
+        }
+        if kind == "still":
+            self._compile_still(clip, profile, cb)
+        else:
+            self._compile_video(clip, profile, cb)
+        self._assembly_notes(clip, profile, cb)
+        return cb
+
+    # ------------------------------------------------------------------ video
+    def _compile_video(self, clip: Clip, profile: dict[str, Any], cb: ClipBuild) -> None:
+        comp = profile.get("compile") or {}
+        motion_only = bool((profile.get("lint") or {}).get("motion_only", True))
+        start = clip.get("START")
+        image_to_video = has_file(start)
+        segs = cb.segments
+
+        if not image_to_video:
+            if start is not None:
+                desc = ", ".join(f.text for f in description_fields(start))
+                if desc:
+                    segs.append(Segment(sentence(self.expand(desc, cb, start.line)),
+                                        [Source("START", start.line)], ["compile.text-to-video-setup"]))
+            style = clip.get("STYLE")
+            if style is not None and style.value:
+                segs.append(Segment(sentence(self.expand(style.value, cb, style.line)),
+                                    [Source("STYLE", style.line)], ["compile.text-to-video-setup"]))
+
+        movers = [parse_mover(s) for s in clip.movers()]
+        stagger = clip.get("STAGGER")
+        order_words = comp.get("stagger") == "order_words" and len(movers) > 1
+        prefixes: dict[int, str] = {}
+        if order_words:
+            timed = sorted(
+                range(len(movers)),
+                key=lambda i: ((movers[i].span or (0.0, 0.0))[0], movers[i].stmt.number or 0),
+            )
+            prev_start: float | None = None
+            for rank, i in enumerate(timed):
+                st = (movers[i].span or (0.0, 0.0))[0]
+                if rank == 0:
+                    word = "first"
+                elif prev_start is not None and st == prev_start:
+                    word = "at the same time"
+                elif rank == len(timed) - 1 and len(timed) >= 3:
+                    word = "last"
+                else:
+                    word = "a beat later"
+                prefixes[i] = word
+                prev_start = st
+            order = timed
+        else:
+            order = list(range(len(movers)))
+
+        first_side: str | None = None
+        for i in order:
+            mp = movers[i]
+            seg = self._mover_segment(mp, comp, cb, prefixes.get(i), order_words)
+            if seg is not None:
+                if order_words and stagger is not None:
+                    seg.sources.append(Source("STAGGER", stagger.line))
+                segs.append(seg)
+            side = travel_side(mp.direction.text if mp.direction else None)
+            if side and first_side is None and is_character_subject(mp.subject.text if mp.subject else None):
+                first_side = side
+
+        if stagger is not None:
+            self._stagger_segments(stagger, order_words, cb)
+
+        transform = clip.get("TRANSFORM")
+        if transform is not None:
+            segs.append(self._transform_segment(transform, cb))
+
+        camera = clip.get("CAMERA")
+        if camera is not None:
+            seg = self._camera_segment(camera, comp, motion_only, cb)
+            if seg is not None:
+                segs.append(seg)
+
+        if end_stmt := clip.get("END"):
+            desc = ", ".join(f.text for f in description_fields(end_stmt))
+            if desc:
+                segs.append(Segment(
+                    sentence("end on a held stopping pose: " + self.expand(desc, cb, end_stmt.line)),
+                    [Source("END", end_stmt.line)], ["compile.stopping-pose"]))
+
+        for hold in clip.all("HOLD"):
+            seg = self._hold_segment(hold, cb)
+            if seg is not None:
+                segs.append(seg)
+
+        self._holds(clip, cb, still=False, first_side=first_side)
+
+    def _render_action(self, text: str) -> tuple[str, list[str]]:
+        term = self.vocab.lookup(text, MOTION_GROUPS)
+        vocab_ids: list[str] = []
+        if term is not None:
+            vocab_ids.append(term["id"])
+            base = term["en"] if norm_eq(text, term["en"]) or norm_eq(text, term["id"]) else text
+            words = base.split(" ", 1)
+            words[0] = third_person(words[0])
+            return " ".join(words), vocab_ids
+        first, _, rest = text.partition(" ")
+        if self.vocab.lookup(first, MOTION_GROUPS) is not None and norm_eq(
+            first, self.vocab.lookup(first, MOTION_GROUPS)["en"].split(" ")[0]
+        ):
+            vocab_ids.append(self.vocab.lookup(first, MOTION_GROUPS)["id"])
+            return (third_person(first) + (" " + rest if rest else "")), vocab_ids
+        for m in self.vocab.find(text, MOTION_GROUPS):
+            vocab_ids.append(m.id)
+        return text, vocab_ids
+
+    def _pace(self, text: str) -> str:
+        from .analysis import SPAN_RE
+
+        rest = SPAN_RE.sub("", text)
+        pieces = []
+        for piece in re.split(r",", rest):
+            piece = piece.strip()
+            if not piece:
+                continue
+            term = self.vocab.lookup(piece, ["speed_ease"])
+            pieces.append(term["en"] if term is not None and "-" in piece else piece)
+        return ", ".join(pieces)
+
+    def _span_words(self, span: tuple[float, float] | None, order_words: bool) -> str:
+        if span is None:
+            return ""
+        a, b = span
+        if a == 0:
+            return f"over the first {fmt_num(b)} s"
+        if order_words:
+            return f"finishing by {fmt_num(b)} s"
+        return f"from {fmt_num(a)} s to {fmt_num(b)} s"
+
+    def _join_direction(self, base: str, direction: str) -> str:
+        if not direction:
+            return base
+        first = direction.split(" ", 1)[0].lower()
+        return f"{base} {direction}" if first in PREPOSITIONS else f"{base}, {direction}"
+
+    def _mover_segment(self, mp, comp: dict[str, Any], cb: ClipBuild, prefix: str | None,
+                       order_words: bool) -> Segment | None:
+        line = mp.stmt.line
+        rules = ["compile.mover"]
+        subject = self.expand(mp.subject.without_attrs(), cb, line) if mp.subject else "the subject"
+        if mp.subject and REF_RE.search(mp.subject.text):
+            rules.append("F9.ref-expansion")
+        action_text, vocab_ids = self._render_action(mp.action.without_attrs()) if mp.action else ("moves", [])
+        text = f"{subject} {action_text}"
+        direction = ""
+        if mp.direction:
+            direction = self.expand(arrows(mp.direction.without_attrs()), cb, line)
+        text = self._join_direction(text, direction)
+        if mp.amount:
+            text += ", " + self.expand(mp.amount.without_attrs(), cb, line)
+        for extra in mp.extra:
+            text += ", " + self.expand(extra.without_attrs(), cb, line)
+        if mp.timing:
+            pace = self._pace(mp.timing.without_attrs())
+            span_words = self._span_words(mp.span, order_words)
+            for part in (pace, span_words):
+                if part:
+                    text += ", " + part
+        if mp.contact is not None:
+            text += f", contact at {fmt_num(mp.contact)} s"
+            rules.append("F12.contact-time")
+        side = travel_side(mp.direction.text if mp.direction else None)
+        directional_char = bool(side) and is_character_subject(mp.subject.text if mp.subject else None)
+        if mp.end:
+            end_text = self.expand(mp.end, cb, line)
+            if comp.get("facing") and directional_char and not FACING_RE.search(mp.end):
+                end_text += f", still facing {side}"
+                rules.append("F4.facing")
+            text += ", then " + end_text
+        elif comp.get("facing") and directional_char:
+            text += f", ending still facing {side}"
+            rules.append("F4.facing")
+        if prefix:
+            text = f"{prefix}, {text}"
+            rules.append("F9.stagger-order-words")
+        return Segment(sentence(text), [Source(mp.stmt.path, line)], rules, vocab_ids)
+
+    def _stagger_segments(self, stagger: Statement, order_words: bool, cb: ClipBuild) -> None:
+        if order_words:
+            for clause in stagger.value.split(";"):
+                clause = clause.strip()
+                if clause and not re.search(r"\d", clause):
+                    cb.segments.append(Segment(
+                        sentence(self.expand(clause, cb, stagger.line)),
+                        [Source("STAGGER", stagger.line)], ["F9.stagger-order-words"]))
+        else:
+            cb.segments.append(Segment(
+                sentence("stagger: " + self.expand(stagger.value, cb, stagger.line)),
+                [Source("STAGGER", stagger.line)], ["compile.stagger-offsets"]))
+
+    def _transform_segment(self, stmt: Statement, cb: ClipBuild) -> Segment:
+        f = [x.without_attrs() for x in stmt.fields] + [""] * 6
+        subject, frm, to, typ, spread, dur = (self.expand(x, cb, stmt.line) for x in f[:6])
+        vocab_ids = []
+        text = f"{subject} changes from {frm} to {to}"
+        term = self.vocab.lookup(typ, ["transforms"]) if typ else None
+        if term is not None:
+            vocab_ids.append(term["id"])
+            text += f" ({term['en']})"
+        elif typ:
+            text += f" ({typ})"
+        if spread:
+            text += f", {spread}"
+        dur = strip_parens(dur)
+        if dur:
+            secs = re.fullmatch(r"([\d.]+)\s*s", dur)
+            text += f", over {fmt_num(float(secs.group(1)))} s" if secs else f", {dur}"
+        return Segment(sentence(text), [Source("TRANSFORM", stmt.line)], ["compile.transform"], vocab_ids)
+
+    def _camera_segment(self, stmt: Statement, comp: dict[str, Any], motion_only: bool,
+                        cb: ClipBuild) -> Segment | None:
+        line = stmt.line
+        fields = [f for f in stmt.fields]
+        lens = None
+        rest: list[Field] = []
+        for fld in fields:
+            if fld.text.lower().startswith("lens:"):
+                lens = fld.without_attrs()[5:].strip()
+            else:
+                rest.append(fld)
+        move_field = rest[0].without_attrs() if rest else ""
+        direction = rest[1].without_attrs() if len(rest) > 1 else ""
+        amount = rest[2].without_attrs() if len(rest) > 2 else ""
+        timing = rest[3].without_attrs() if len(rest) > 3 else ""
+        moves = self.vocab.find(move_field, ["camera_moves"])
+        move = moves[0].id if moves else None
+        vocab_ids = [move] if move else []
+        rules = ["compile.camera"]
+        if moves:
+            leftover = (move_field[: moves[0].start] + move_field[moves[0].end:]).strip(" ,")
+            if leftover:
+                direction = (leftover + (", " + direction if direction else "")).strip()
+        if move == "static":
+            phrase = comp.get("anti_push") or "the camera stays static"
+            if comp.get("anti_push"):
+                rules.append("F2.anti-push")
+            return Segment(sentence(phrase), [Source("CAMERA", line)], rules, vocab_ids)
+        if move in TRUCK_MOVES:
+            template = comp.get("truck")
+            side = TRUCK_MOVES[move]
+            if template:
+                text = template.replace("{side}", side)
+                rules.append("F2.truck-wording")
+            else:
+                text = f"the camera trucks {side}"
+            if direction and template:
+                # the template already carries the anti-push wording; drop the author's duplicate clause
+                direction = ", ".join(p.strip() for p in direction.split(",")
+                                      if p.strip() and not ANTI_PUSH_RE.search(p))
+            if direction:
+                text += ", " + self.expand(direction, cb, line)
+        else:
+            verb = CAMERA_VERBS.get(move or "", None)
+            text = f"the camera {verb}" if verb else f"the camera moves: {move_field}"
+            if verb and direction:
+                text = self._join_direction(text, self.expand(direction, cb, line))
+        if amount and amount.lower() not in {"none", "hold", "-"}:
+            framed = None
+            if comp.get("framing_amounts") and move in IN_MOVES | OUT_MOVES:
+                framed, amount = framing_change(amount, move, self.vocab)
+                if framed:
+                    rules.append("F3.framing-change")
+            if framed:
+                text += ", " + framed
+            if amount:
+                text += ", " + self.expand(amount, cb, line)
+        if timing and timing.lower() not in {"hold", "none"}:
+            pace = self._pace(timing)
+            span_words = self._span_words(parse_span(timing), False)
+            for part in (pace, span_words):
+                if part:
+                    text += ", " + part
+        if lens:
+            changes = bool(re.search(r"\bto\b|->", lens))
+            if changes or not motion_only:
+                term = self.vocab.lookup(lens, ["lens"])
+                text += f", {term['en'] if term else lens} lens"
+                if term:
+                    vocab_ids.append(term["id"])
+            else:
+                cb.meta.setdefault("omitted", []).append(
+                    {"line": line, "key": "CAMERA", "field": "lens",
+                     "reason": "constant lens feel is carried by the start still (motion-only)"})
+        return Segment(sentence(text), [Source("CAMERA", line)], rules, vocab_ids)
+
+    def _hold_segment(self, stmt: Statement, cb: ClipBuild) -> Segment | None:
+        fields = list(stmt.fields)
+        prefix = ""
+        rules = ["compile.hold"]
+        if fields:
+            first = fields[0].text.strip()
+            m = re.fullmatch(r"last\s+([\d.]+)\s*s", first, re.I)
+            secs = re.fullmatch(r"([\d.]+)\s*s", first, re.I)
+            if m:
+                prefix = f"in the last {fmt_num(float(m.group(1)))} s"
+                fields = fields[1:]
+            elif secs:
+                prefix = f"for {fmt_num(float(secs.group(1)))} s"
+                fields = fields[1:]
+        items = []
+        for fld in fields:
+            item, hidden = self._rewrite_item(fld.text, stmt, cb)
+            if hidden:
+                rules.append("F11.hidden-rewrite")
+            if item:
+                items.append(item)
+        if not items:
+            return None
+        body = ", ".join(items)
+        text = f"{prefix}, {body}" if prefix else body
+        return Segment(sentence(text), [Source("HOLD", stmt.line)], rules)
+
+    def _rewrite_item(self, text: str, stmt: Statement, cb: ClipBuild) -> tuple[str, bool]:
+        left, right = rewrite_parts(text)
+        if right is not None:
+            cb.rewrites.append({"from": left, "to": right, "strategy": "hidden_rewrite",
+                                "line": stmt.line, "key": stmt.key})
+            return self.expand(right, cb, stmt.line), True
+        return self.expand(Field(left, 0).without_attrs(), cb, stmt.line), False
+
+    # ------------------------------------------------------------------ holds
+    def _holds(self, clip: Clip, cb: ClipBuild, *, still: bool, first_side: str | None) -> None:
+        items: list[str] = []
+        rules = ["compile.keep"]
+        sources: list[Source] = []
+        for keep in clip.all("KEEP"):
+            sources.append(Source("KEEP", keep.line))
+            for fld in keep.fields:
+                raw = fld.text.strip()
+                m = re.fullmatch(r"@([A-Za-z0-9-]+)\.look", raw)
+                if m and self.project is not None and self.project.character(m.group(1).lower()):
+                    char = self.project.character(m.group(1).lower())
+                    if still and char.get("look"):
+                        items.append(char["look"].rstrip("."))
+                    else:
+                        items.append(f"{self.label(char)} keeps the same look as in the start frame")
+                    rules.append("F9.ref-expansion")
+                    continue
+                item, hidden = self._rewrite_item(raw, keep, cb)
+                if hidden:
+                    rules.append("F11.hidden-rewrite")
+                if REF_RE.search(raw):
+                    rules.append("F9.ref-expansion")
+                if item and not any(norm_eq(item, seen) for seen in items):
+                    items.append(item)
+        if items:
+            cb.segments.append(Segment(sentence("keep: " + "; ".join(items)), sources, dedupe(rules)))
+
+        set_stmt = clip.get("SET")
+        if set_stmt is not None and self.project is not None:
+            ident = set_stmt.value.strip().lstrip("@").lower()
+            item = self.project.set(ident)
+            if item is not None and item.get("constants"):
+                cb.segments.append(Segment(
+                    sentence("keep the set constant: " + "; ".join(item["constants"])),
+                    [Source("SET", set_stmt.line), Source(f"sets.{ident}.constants", None, "project")],
+                    ["project.set-constants"]))
+
+        for char, stmt in self.characters_in_clip(clip):
+            label = self.label(char)
+            if char.get("handedness"):
+                cb.segments.append(Segment(
+                    sentence(f"{label}: {char['handedness']}"),
+                    [Source(stmt.key, stmt.line), Source(f"characters.{char['id']}.handedness", None, "project")],
+                    ["F6.handedness"]))
+            for item in char.get("never", []):
+                left, right = rewrite_parts(item)
+                if right is not None:
+                    text = right
+                else:
+                    text = f"{label}: never {left}"
+                    cb.meta.setdefault("never_without_rewrite", []).append(char["id"])
+                cb.segments.append(Segment(
+                    sentence(text),
+                    [Source(stmt.key, stmt.line), Source(f"characters.{char['id']}.never", None, "project")],
+                    ["F7.never-hold"]))
+
+        for off in clip.all("OFFSCREEN"):
+            fields = [f.without_attrs() for f in off.fields]
+            subject = self.expand(fields[0], cb, off.line) if fields else "the target"
+            side_text = fields[1] if len(fields) > 1 else ""
+            side = None
+            m = re.search(r"(left|right)", side_text, re.I)
+            if m:
+                side = m.group(1).lower()
+            elif first_side:
+                side = first_side.split("-")[1]
+            template = self.vocab.terms.get("off-screen-target", {}).get("en", "{subject} stays off-screen {side}")
+            text = template.replace("{subject}", subject).replace("{side}", side or "").strip()
+            cb.segments.append(Segment(sentence(text), [Source("OFFSCREEN", off.line)],
+                                       ["F8.off-screen-target"], ["off-screen-target"]))
+
+        strategy = ((self._profile_for_avoid or {}).get("avoid") or {}).get("strategy", "positive_rewrite")
+        for avoid in clip.all("AVOID"):
+            left, right = rewrite_parts(avoid.value)
+            if strategy == "negative_prompt":
+                cb.negative.append(self.expand(left, cb, avoid.line))
+            if right:
+                cb.rewrites.append({"from": left, "to": right, "strategy": "positive_rewrite",
+                                    "line": avoid.line, "key": "AVOID"})
+                if strategy != "unsupported":
+                    cb.segments.append(Segment(sentence(self.expand(right, cb, avoid.line)),
+                                               [Source("AVOID", avoid.line)], ["avoid.positive_rewrite"]))
+
+    _profile_for_avoid: dict[str, Any] | None = None
+
+    # ------------------------------------------------------------------ still
+    def _compile_still(self, clip: Clip, profile: dict[str, Any], cb: ClipBuild) -> None:
+        segs = cb.segments
+        for key, prefix in (("SUBJECT", ""), ("DETAILS", ""), ("SETTING", ""), ("STYLE", ""),
+                            ("LIGHT", "lighting: "), ("COLOR", "colors: ")):
+            stmt = clip.get(key)
+            if stmt is None or not stmt.value:
+                continue
+            text = ", ".join(self.expand(f.without_attrs(), cb, stmt.line, still=True) for f in stmt.fields if f.text)
+            rules = [f"compile.still.{key.lower()}"]
+            if REF_RE.search(stmt.value):
+                rules.append("F9.ref-expansion")
+            segs.append(Segment(sentence(prefix + text), [Source(key, stmt.line)], rules))
+        for key in ("COMPOSITION", "CAMERA"):
+            stmt = clip.get(key)
+            if stmt is None or not stmt.value:
+                continue
+            parts = []
+            vocab_ids = []
+            for fld in stmt.fields:
+                txt = fld.without_attrs()
+                if txt.lower().startswith("lens:"):
+                    txt = txt[5:].strip()
+                term = self.vocab.lookup(txt, ["shot_sizes", "lens", "camera_moves"])
+                if term is not None:
+                    vocab_ids.append(term["id"])
+                    parts.append(term["en"])
+                elif txt:
+                    parts.append(self.expand(txt, cb, stmt.line, still=True))
+            segs.append(Segment(sentence("composition: " + ", ".join(parts)),
+                                [Source(key, stmt.line)], [f"compile.still.{key.lower()}"], vocab_ids))
+        self._holds(clip, cb, still=True, first_side=None)
+        for text_stmt in clip.all("TEXT"):
+            fields = [f.text for f in text_stmt.fields]
+            card = fields[0] if fields else ""
+            where = f" ({fields[1]})" if len(fields) > 1 and fields[1] else ""
+            segs.append(Segment(f'The image contains the text "{card}"{where}.',
+                                [Source("TEXT", text_stmt.line)], ["compile.still.text-card"]))
+
+    # ------------------------------------------------------------------ notes
+    def _assembly_notes(self, clip: Clip, profile: dict[str, Any], cb: ClipBuild) -> None:
+        comp = profile.get("compile") or {}
+        if cb.kind != "still":
+            for note in comp.get("assembly_notes", []):
+                cb.notes.append(note)
+            margin = comp.get("camera_creep_margin")
+            if margin is not None:
+                pct = round(margin * 100)
+                cb.notes.append(
+                    f"camera_creep_margin {margin} ({comp.get('camera_creep_status', 'unverified')}): "
+                    f"the camera may still creep in about {pct}% even with the anti-push line. "
+                    f"Frame the start still about {pct}% wider than the intended crop and crop in post."
+                )
+        for key in ("TIME", "CUE"):
+            stmt = clip.get(key)
+            if stmt is not None and stmt in clip.statements:
+                cb.notes.append(f"{key} {stmt.value} (line {stmt.line}): assembly note, not compiled.")
+        if cb.kind != "still":
+            for text_stmt in clip.all("TEXT"):
+                cb.notes.append(
+                    f"TEXT {text_stmt.value} (line {text_stmt.line}): add the card in assembly; "
+                    "not compiled into a video prompt.")
+        cut = None
+        for stmt in clip.statements:
+            if stmt.key == "CUT":
+                cut = stmt
+        if cut is not None:
+            term = self.vocab.lookup(cut.value, ["transitions"])
+            label = term["id"] if term else cut.value
+            cb.notes.append(f"CUT after clip {clip.index}: {label} (line {cut.line}); assembly note, not compiled.")
+            cb.meta["cut"] = label
+        if cb.meta.get("never_without_rewrite"):
+            ids = ", ".join(sorted(set(cb.meta["never_without_rewrite"])))
+            cb.notes.append(
+                f"Project 'never' items without a => rewrite were compiled as 'never ...' holds for: {ids}. "
+                "Add 'item => positive hold' on the project sheet to control the wording.")
+
+
+def norm_eq(a: str, b: str) -> bool:
+    return re.sub(r"[\s\-_]+", " ", a.lower()).strip() == re.sub(r"[\s\-_]+", " ", b.lower()).strip()
+
+
+def arrows(text: str) -> str:
+    def repl(m: re.Match[str]) -> str:
+        left = m.group(1)
+        lead = left[: len(left) - len(left.lstrip())]
+        return f"{lead}from {left.strip()} to {m.group(2).strip()}"
+
+    return re.sub(r"([^,;>]*?\S)\s*->\s*([^,;]+)", repl, text)
+
+
+def dedupe(items: list[str]) -> list[str]:
+    out: list[str] = []
+    for item in items:
+        if item not in out:
+            out.append(item)
+    return out
+
+
+def framing_change(amount: str, move: str | None, vocab) -> tuple[str | None, str]:  # noqa: ANN001
+    """Turn a qualitative push/pull amount into a framing change (findings F3)."""
+    sizes = vocab.find(amount, ["shot_sizes"])
+    m = re.search(r"(.+?)\s+(?:to|->)\s+(.+)", amount)
+    if m and len(sizes) >= 2:
+        frm, to = sizes[0], sizes[1]
+        rest = (amount[: frm.start] + amount[to.end:]).replace("->", "").strip(" ,")
+        rest = re.sub(r"^\s*to\s*", "", rest)
+        return f"framing goes from {vocab.en(frm.id)} to {vocab.en(to.id)}", rest
+    for pattern, pct in SIZE_WORDS:
+        hit = pattern.search(amount)
+        if hit:
+            rest = (amount[: hit.start()] + amount[hit.end():]).strip(" ,")
+            rest = re.sub(r"\s*,\s*,", ",", rest)
+            if move in OUT_MOVES:
+                phrase = "subjects end about half their starting size in frame" if pct >= 100 else f"subjects end about {pct}% smaller in frame"
+            else:
+                phrase = "subjects end about twice their starting size in frame" if pct >= 100 else f"subjects end about {pct}% larger in frame"
+            return phrase, rest
+    return None, amount
