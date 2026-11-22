@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/02-staggered-crowd.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 0,
+  "prompt": "First, the man with the messenger bag walks from screen-right to mid-frame toward the nearest bench, a few steps, steady, ease out, over the first 3 s, then stops beside the bench, bag still on the shoulder, facing screen-left. A beat later, the mid-ground pair walks along the platform toward screen-right, same direction as the train line, a few steps, steady, finishing by 3.5 s, then mid-stride slowing, still on the platform. Last, the background group drifts along the platform toward screen-right, farther from camera, short travel, mass stays behind the foreground, slow, finishing by 4 s, then slower drift, no one steps into the foreground. The man with the messenger bag stops first. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: foreground figures settled, background group still in motion but slower, no new arrivals in front. In the last 1 s, the man with the messenger bag still at the bench, bag on the shoulder; camera locked. Keep: dusk platform layout; bench in the same place; same wardrobe on the man with the messenger bag; no new signage. The messenger bag stays on his right shoulder. The navy pea coat stays the same color. Only the people already in the start frame, with the man with the messenger bag readable in front. Keep a few distinct figures in the foreground, mass stays in the background. Each person's wardrobe and bags stay the same.",
+  "negative_prompt": null,
+  "char_count": 1426,
+  "char_budget": {
+    "language": "en",
+    "max_chars": 4096,
+    "warn_ratio": 0.6,
+    "warn_at": 2458,
+    "limit_ref": "grok-imagine-video"
+  },
+  "frames": {
+    "first": "platform-crowd-start.jpg",
+    "last": null,
+    "mid": []
+  },
+  "duration_seconds": 5,
+  "clips": [
+    {
+      "clip": 1,
+      "target": "openrouter-grok-imagine-video-1.5-lite",
+      "kind": "video",
+      "prompt": "First, the man with the messenger bag walks from screen-right to mid-frame toward the nearest bench, a few steps, steady, ease out, over the first 3 s, then stops beside the bench, bag still on the shoulder, facing screen-left. A beat later, the mid-ground pair walks along the platform toward screen-right, same direction as the train line, a few steps, steady, finishing by 3.5 s, then mid-stride slowing, still on the platform. Last, the background group drifts along the platform toward screen-right, farther from camera, short travel, mass stays behind the foreground, slow, finishing by 4 s, then slower drift, no one steps into the foreground. The man with the messenger bag stops first. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: foreground figures settled, background group still in motion but slower, no new arrivals in front. In the last 1 s, the man with the messenger bag still at the bench, bag on the shoulder; camera locked. Keep: dusk platform layout; bench in the same place; same wardrobe on the man with the messenger bag; no new signage. The messenger bag stays on his right shoulder. The navy pea coat stays the same color. Only the people already in the start frame, with the man with the messenger bag readable in front. Keep a few distinct figures in the foreground, mass stays in the background. Each person's wardrobe and bags stay the same.",
+      "negative_prompt": null,
+      "char_count": 1426,
+      "frames": {
+        "first": "platform-crowd-start.jpg",
+        "last": null,
+        "mid": []
+      },
+      "duration_seconds": 5,
+      "notes": [
+        "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family)."
+      ]
+    }
+  ],
+  "notes": [
+    "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family)."
+  ],
+  "cost_estimate": {
+    "currency": "USD",
+    "total": 0.16,
+    "status": "verified",
+    "resolution": "720p",
+    "per_second": 0.03,
+    "first_frame_fee": 0.01,
+    "formula": "seconds x per-second rate + first-frame fee (5 x 0.03 + 0.01)",
+    "source": "OpenRouter pricing listing and observed jobs",
+    "note": "Estimate only, 720p verified 2026-11-19. The library and CLI never bill, call a model, or touch the network. 1080p and 480p rates are not verified; an estimate at those tiers would be marked unverified.",
+    "per_clip": [
+      {
+        "clip": 1,
+        "duration_seconds": 5,
+        "estimate": 0.16
+      }
+    ]
+  },
+  "diagnostics": [],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}

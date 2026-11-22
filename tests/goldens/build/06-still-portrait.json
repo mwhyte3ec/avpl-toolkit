@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/06-still-portrait.avpl",
+  "target": "grok-imagine-still",
+  "language": "en",
+  "exit_hint": 0,
+  "prompt": "The woman in the charcoal coat, a woman in her thirties with dark hair tied back in a low knot, standing at the edge of a wet stone wharf at night, body angled three-quarters toward screen-right. She wears a long closed charcoal wool coat with a visible twill weave, a dull-green knit scarf tucked inside the collar, and dark boots. Her right hand holds a small copper lantern with a dim warm flame behind glass. One person only, framed from mid-thigh up. A small night harbor behind her, black water, a distant row of low shed roofs, wet stone underfoot reflecting the lantern. Lighting: dim lantern light on her face and coat from below-right, soft cool fill from the harbor night, readable exposure, gentle shadows. Colors: charcoal coat, dull-green scarf, warm lantern amber, cool blue-black water. Composition: medium shot, eye level, three-quarter view, 50mm feel, the woman in the charcoal coat sharp, harbor slightly softer. Keep: A woman in her thirties, dark hair in a low knot, long closed charcoal wool coat, dull-green knit scarf tucked at the collar, dark boots. Often carries a small copper lantern in her right hand; closed coat; one lantern; no printed text in the frame. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the woman in the charcoal coat in frame. Only a small harbor with low sheds behind her. Only the one dim copper lantern in her right hand.",
+  "negative_prompt": null,
+  "char_count": 1532,
+  "char_budget": {
+    "language": "en",
+    "max_chars": 8000,
+    "warn_ratio": 0.6,
+    "warn_at": 4800,
+    "limit_ref": "grok-imagine-image"
+  },
+  "frames": {
+    "first": null,
+    "last": null,
+    "mid": []
+  },
+  "duration_seconds": null,
+  "clips": [
+    {
+      "clip": 1,
+      "target": "grok-imagine-still",
+      "kind": "still",
+      "prompt": "The woman in the charcoal coat, a woman in her thirties with dark hair tied back in a low knot, standing at the edge of a wet stone wharf at night, body angled three-quarters toward screen-right. She wears a long closed charcoal wool coat with a visible twill weave, a dull-green knit scarf tucked inside the collar, and dark boots. Her right hand holds a small copper lantern with a dim warm flame behind glass. One person only, framed from mid-thigh up. A small night harbor behind her, black water, a distant row of low shed roofs, wet stone underfoot reflecting the lantern. Lighting: dim lantern light on her face and coat from below-right, soft cool fill from the harbor night, readable exposure, gentle shadows. Colors: charcoal coat, dull-green scarf, warm lantern amber, cool blue-black water. Composition: medium shot, eye level, three-quarter view, 50mm feel, the woman in the charcoal coat sharp, harbor slightly softer. Keep: A woman in her thirties, dark hair in a low knot, long closed charcoal wool coat, dull-green knit scarf tucked at the collar, dark boots. Often carries a small copper lantern in her right hand; closed coat; one lantern; no printed text in the frame. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the woman in the charcoal coat in frame. Only a small harbor with low sheds behind her. Only the one dim copper lantern in her right hand.",
+      "negative_prompt": null,
+      "char_count": 1532,
+      "frames": {
+        "first": null,
+        "last": null,
+        "mid": []
+      },
+      "duration_seconds": null,
+      "notes": []
+    }
+  ],
+  "notes": [],
+  "diagnostics": [],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}

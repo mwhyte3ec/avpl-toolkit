@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/01-single-mover.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 0,
+  "prompt": "The woman in the charcoal coat walks from screen-left to screen-right along the wharf, two steps then a short settle, about two paces, steady, ease out, over the first 3.5 s, then stands still, lantern at hip, looking at the water, still facing screen-right. The camera pushes in toward the woman in the charcoal coat and the harbor mouth, subjects end about 20% larger in frame, chest height, slow ease in/out, over the first 4 s. End on a held stopping pose: the woman in the charcoal coat still, feet planted, lantern lowered to hip height, gaze on the water. In the last 1 s, the woman in the charcoal coat frozen in the stopping pose, camera nearly still. Keep: the woman in the charcoal coat keeps the same look as in the start frame; closed dark coat; one lantern, dim warm glow; wet stone underfoot; night harbor, no added boats. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the woman in the charcoal coat in frame.",
+  "negative_prompt": null,
+  "char_count": 1083,
+  "char_budget": {
+    "language": "en",
+    "max_chars": 4096,
+    "warn_ratio": 0.6,
+    "warn_at": 2458,
+    "limit_ref": "grok-imagine-video"
+  },
+  "frames": {
+    "first": "mira-wharf-start.jpg",
+    "last": null,
+    "mid": []
+  },
+  "duration_seconds": 5,
+  "clips": [
+    {
+      "clip": 1,
+      "target": "openrouter-grok-imagine-video-1.5-lite",
+      "kind": "video",
+      "prompt": "The woman in the charcoal coat walks from screen-left to screen-right along the wharf, two steps then a short settle, about two paces, steady, ease out, over the first 3.5 s, then stands still, lantern at hip, looking at the water, still facing screen-right. The camera pushes in toward the woman in the charcoal coat and the harbor mouth, subjects end about 20% larger in frame, chest height, slow ease in/out, over the first 4 s. End on a held stopping pose: the woman in the charcoal coat still, feet planted, lantern lowered to hip height, gaze on the water. In the last 1 s, the woman in the charcoal coat frozen in the stopping pose, camera nearly still. Keep: the woman in the charcoal coat keeps the same look as in the start frame; closed dark coat; one lantern, dim warm glow; wet stone underfoot; night harbor, no added boats. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the woman in the charcoal coat in frame.",
+      "negative_prompt": null,
+      "char_count": 1083,
+      "frames": {
+        "first": "mira-wharf-start.jpg",
+        "last": null,
+        "mid": []
+      },
+      "duration_seconds": 5,
+      "notes": [
+        "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family)."
+      ]
+    }
+  ],
+  "notes": [
+    "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family)."
+  ],
+  "cost_estimate": {
+    "currency": "USD",
+    "total": 0.16,
+    "status": "verified",
+    "resolution": "720p",
+    "per_second": 0.03,
+    "first_frame_fee": 0.01,
+    "formula": "seconds x per-second rate + first-frame fee (5 x 0.03 + 0.01)",
+    "source": "OpenRouter pricing listing and observed jobs",
+    "note": "Estimate only, 720p verified 2026-11-19. The library and CLI never bill, call a model, or touch the network. 1080p and 480p rates are not verified; an estimate at those tiers would be marked unverified.",
+    "per_clip": [
+      {
+        "clip": 1,
+        "duration_seconds": 5,
+        "estimate": 0.16
+      }
+    ]
+  },
+  "diagnostics": [],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}

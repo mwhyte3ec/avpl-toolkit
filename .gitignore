@@ -225,3 +225,6 @@ __marimo__/
 # AVPL: private per-project spec sheets and local secrets
 /projects/
 .env
+
+# AVPL: build-result goldens are test data, not a build output
+!/tests/goldens/build/

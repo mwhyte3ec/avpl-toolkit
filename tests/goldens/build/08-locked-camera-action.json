@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/08-locked-camera-action.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 0,
+  "prompt": "The woman in the charcoal coat's right hand opens, the lantern door swings screen-right a short way, about a hand's width, steady, ease out, over the first 2.5 s, then the door held open, fingers still on the edge. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: both hands still, the lantern door held open about a hand's width, the small flame visible and steady. In the last 1 s, hands and open door still, flame steady. Keep: close-up on the hands and lantern; copper lantern identity; one small flame; workbench quietly in the background. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the woman in the charcoal coat's two hands. The flame stays inside the glass. The frame stays on the hands and lantern.",
+  "negative_prompt": null,
+  "char_count": 921,
+  "char_budget": {
+    "language": "en",
+    "max_chars": 4096,
+    "warn_ratio": 0.6,
+    "warn_at": 2458,
+    "limit_ref": "grok-imagine-video"
+  },
+  "frames": {
+    "first": "mira-lantern-hand-start.jpg",
+    "last": null,
+    "mid": []
+  },
+  "duration_seconds": 4,
+  "clips": [
+    {
+      "clip": 1,
+      "target": "openrouter-grok-imagine-video-1.5-lite",
+      "kind": "video",
+      "prompt": "The woman in the charcoal coat's right hand opens, the lantern door swings screen-right a short way, about a hand's width, steady, ease out, over the first 2.5 s, then the door held open, fingers still on the edge. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: both hands still, the lantern door held open about a hand's width, the small flame visible and steady. In the last 1 s, hands and open door still, flame steady. Keep: close-up on the hands and lantern; copper lantern identity; one small flame; workbench quietly in the background. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the woman in the charcoal coat's two hands. The flame stays inside the glass. The frame stays on the hands and lantern.",
+      "negative_prompt": null,
+      "char_count": 921,
+      "frames": {
+        "first": "mira-lantern-hand-start.jpg",
+        "last": null,
+        "mid": []
+      },
+      "duration_seconds": 4,
+      "notes": [
+        "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family)."
+      ]
+    }
+  ],
+  "notes": [
+    "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family)."
+  ],
+  "cost_estimate": {
+    "currency": "USD",
+    "total": 0.13,
+    "status": "verified",
+    "resolution": "720p",
+    "per_second": 0.03,
+    "first_frame_fee": 0.01,
+    "formula": "seconds x per-second rate + first-frame fee (4 x 0.03 + 0.01)",
+    "source": "OpenRouter pricing listing and observed jobs",
+    "note": "Estimate only, 720p verified 2026-11-19. The library and CLI never bill, call a model, or touch the network. 1080p and 480p rates are not verified; an estimate at those tiers would be marked unverified.",
+    "per_clip": [
+      {
+        "clip": 1,
+        "duration_seconds": 4,
+        "estimate": 0.13
+      }
+    ]
+  },
+  "diagnostics": [],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}
