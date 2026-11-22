@@ -161,7 +161,8 @@ def _parse_failure(kind: str, exc: ParseError, source: str, target: str | None, 
 
 
 def _run_lint(document, *, target, project, cap, cost_cap_mode, allow_over_cap, approval_ref,
-              warn_ratio, prompt_max_chars, hidden_word_check, config, language, root, source):
+              warn_ratio, prompt_max_chars, hidden_word_check, config, language, root, source,
+              mcrf_stage=None):
     repo = load_repo(root)
     _check_language(language, repo)
     if target is not None:
@@ -174,7 +175,10 @@ def _run_lint(document, *, target, project, cap, cost_cap_mode, allow_over_cap, 
     cfg = _config(config, repo)
     opts = LintOptions(target=target, cap=cap, cost_cap_mode=cost_cap_mode, allow_over_cap=allow_over_cap,
                        approval_ref=approval_ref, warn_ratio=warn_ratio, prompt_max_chars=prompt_max_chars,
-                       hidden_word_check=hidden_word_check, language=language, config=cfg)
+                       hidden_word_check=hidden_word_check, language=language, config=cfg,
+                       mcrf_stage=mcrf_stage)
+    if mcrf_stage is not None and mcrf_stage not in ("composition", "refine"):
+        raise UsageError("--mcrf-stage must be composition or refine.", code="AVPL-U001")
     if warn_ratio is not None and not 0 <= warn_ratio <= 1:
         raise UsageError("--warn-ratio must be between 0 and 1.", code="AVPL-U001")
     if prompt_max_chars is not None and prompt_max_chars < 1:
@@ -197,6 +201,7 @@ def lint(
     warn_ratio: float | None = None,
     prompt_max_chars: int | None = None,
     hidden_word_check: str | None = None,
+    mcrf_stage: str | None = None,
     config: dict[str, Any] | str | Path | None = None,
     language: str = "en",
     root: str | Path | None = None,
@@ -207,7 +212,7 @@ def lint(
         document, target=target, project=project, cap=cap, cost_cap_mode=cost_cap_mode,
         allow_over_cap=allow_over_cap, approval_ref=approval_ref, warn_ratio=warn_ratio,
         prompt_max_chars=prompt_max_chars, hidden_word_check=hidden_word_check, config=config,
-        language=language, root=root, source=source)
+        language=language, root=root, source=source, mcrf_stage=mcrf_stage)
     if exc is not None:
         return LintResult(_parse_failure("lint", exc, src, target, language))
     return LintResult(_lint_dict(outcome, src, language))
@@ -258,6 +263,7 @@ def build(
     warn_ratio: float | None = None,
     prompt_max_chars: int | None = None,
     hidden_word_check: str | None = None,
+    mcrf_stage: str | None = None,
     config: dict[str, Any] | str | Path | None = None,
     root: str | Path | None = None,
     source: str | None = None,
@@ -267,7 +273,7 @@ def build(
         document, target=target, project=project, cap=cap, cost_cap_mode=cost_cap_mode,
         allow_over_cap=allow_over_cap, approval_ref=approval_ref, warn_ratio=warn_ratio,
         prompt_max_chars=prompt_max_chars, hidden_word_check=hidden_word_check, config=config,
-        language=language, root=root, source=source)
+        language=language, root=root, source=source, mcrf_stage=mcrf_stage)
     if exc is not None:
         return BuildResult(_parse_failure("build", exc, src, target, language))
     _ensure_compilable(outcome)
@@ -302,9 +308,25 @@ def build(
     cost = _cost_for_build(outcome, lint_data)
     if cost is not None:
         data["cost_estimate"] = cost
+    mcrf_out = _mcrf_for(outcome)
+    if mcrf_out is not None:
+        data["mcrf"] = mcrf_out
     data["diagnostics"] = lint_data["diagnostics"]
     data["counts"] = lint_data["counts"]
     return BuildResult(data)
+
+
+def _mcrf_for(outcome: LintOutcome) -> dict[str, Any] | None:
+    """MCRF summary (roster, count, review checklist) when any clip opts in; else None."""
+    from . import mcrf
+
+    clips = [cb.meta["mcrf"] for cb in outcome.builds.values() if cb.meta.get("mcrf")]
+    if not clips:
+        return None
+    clips.sort(key=lambda c: c["clip"])
+    return {"protocol": "MCRF v1.0, Community Edition", "mode": clips[0]["mode"],
+            "stage": clips[0]["stage"], "clips": clips, "attribution": mcrf.ATTRIBUTION,
+            "disclaimer": mcrf.DISCLAIMER}
 
 
 def _clip_out(cb: ClipBuild, ok: bool, outcome: LintOutcome) -> dict[str, Any]:
@@ -354,6 +376,7 @@ def explain(
     warn_ratio: float | None = None,
     prompt_max_chars: int | None = None,
     hidden_word_check: str | None = None,
+    mcrf_stage: str | None = None,
     root: str | Path | None = None,
     source: str | None = None,
 ) -> ExplainResult:
@@ -362,7 +385,7 @@ def explain(
         document, target=target, project=project, cap=None, cost_cap_mode=None,
         allow_over_cap=False, approval_ref=None, warn_ratio=warn_ratio,
         prompt_max_chars=prompt_max_chars, hidden_word_check=hidden_word_check, config=config,
-        language=language, root=root, source=source)
+        language=language, root=root, source=source, mcrf_stage=mcrf_stage)
     if exc is not None:
         return ExplainResult(_parse_failure("explain", exc, src, target, language))
     ok = outcome.ok
@@ -418,6 +441,9 @@ def explain(
     cost = _cost_for_build(outcome, {})
     if cost is not None:
         data["cost_estimate"] = cost
+    mcrf_out = _mcrf_for(outcome)
+    if mcrf_out is not None:
+        data["mcrf"] = mcrf_out
     data["notes"] = notes
     data["diagnostics"] = [d.to_dict() for d in outcome.diagnostics]
     data["counts"] = outcome.counts

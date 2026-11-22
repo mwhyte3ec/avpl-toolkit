@@ -118,7 +118,7 @@
                     "properties": {
                       "origin": {
                         "type": "string",
-                        "description": "document, project, or profile"
+                        "description": "document, project, profile, or option (a library or CLI option such as --mcrf-stage)"
                       },
                       "key": {
                         "type": "string"
@@ -270,6 +270,9 @@
     },
     "cost_estimate": {
       "$ref": "#/$defs/costEstimate"
+    },
+    "mcrf": {
+      "$ref": "#/$defs/mcrf"
     }
   },
   "$defs": {
@@ -436,6 +439,141 @@
         "info": {
           "type": "integer",
           "minimum": 0
+        }
+      }
+    },
+    "mcrf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "mode",
+        "stage",
+        "clips",
+        "attribution",
+        "disclaimer"
+      ],
+      "description": "Present only when a document opts into MCRF (FIDELITY) or --mcrf-stage is given. Added in 0.1.0.dev2. MCRF helps but does not guarantee consistency.",
+      "properties": {
+        "protocol": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "compact",
+            "full"
+          ]
+        },
+        "stage": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "composition",
+            "refine",
+            null
+          ]
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "disclaimer": {
+          "type": "string"
+        },
+        "clips": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "clip",
+              "mode",
+              "stage",
+              "count",
+              "stated_count",
+              "roster",
+              "checklist"
+            ],
+            "properties": {
+              "clip": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "compact",
+                  "full"
+                ]
+              },
+              "stage": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "composition",
+                  "refine",
+                  null
+                ]
+              },
+              "count": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "stated_count": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "roster": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "label",
+                    "signature",
+                    "scale"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "signature": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "scale": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              },
+              "checklist": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
         }
       }
     }

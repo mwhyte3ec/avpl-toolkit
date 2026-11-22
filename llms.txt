@@ -19,6 +19,8 @@ parses, lints, and compiles them into model prompts. The `avpl` CLI
 - docs/DECISIONS.md — choices made where the spec was ambiguous
 - docs/FINDINGS-2026-11-20.md — field-test basis for L133-L135, L138, L139
 - docs/SOURCES.md — attribution; paraphrase published prompts, never copy
+- docs/third-party/MCRF-v1.0-community.md — MCRF v1.0 (Cmdr. Gloval), own terms, not Apache-2.0;
+  FIDELITY: mcrf (SPEC §4.7). Helps, does not guarantee consistency
 - CHANGELOG.md — SemVer history (Keep a Changelog)
 
 ## Data files (extend with no code change)
@@ -46,7 +48,8 @@ python -m avpl explain FILE
 python -m avpl validate-data | list-profiles | list-vocab [--group G] | version
 Flags: --target ID --project PATH --config PATH --root PATH --language en
        --cap AMOUNT --cost-cap-mode stop|warn --allow-over-cap --approval-ref ID
-       --warn-ratio R --prompt-max-chars N --hidden-word-check warn|error --json|--text
+       --warn-ratio R --prompt-max-chars N --hidden-word-check warn|error
+       --mcrf-stage composition|refine (stills) --json|--text
 JSON on stdout when not a TTY. Errors are JSON too (ok false, exit_hint, one diagnostic).
 Exit: 0 ok (warnings allowed), 1 lint/parse errors, 2 usage, 3 data/schema, 4 internal.
 The toolkit is strictly offline: no network, no model calls, no billing.

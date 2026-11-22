@@ -1,0 +1,14 @@
+# MCRF is on. SUBJECT says three crew members, but the CHARACTERS roster has
+# four. Expected: AVPL-L146 (heuristic). Fix: make the count, the roster, and
+# the @ids in the frame agree.
+
+KIND: still
+TARGET: grok-imagine-still
+PROJECT: relay-crew
+CHARACTERS: @captain @engineer @medic @drone
+FIDELITY: mcrf
+SUBJECT: three crew members at the main console: @captain, @engineer, and @medic, with @drone above them
+STYLE: clean painted science-fiction illustration
+COMPOSITION: medium-wide | eye level
+KEEP: every face fully visible
+AVOID: extra people => only the crew in frame

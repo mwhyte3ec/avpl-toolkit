@@ -1,0 +1,15 @@
+# MCRF is on and @patrol-a and @patrol-b have near-identical descriptions and
+# the same signature, so nothing tells them apart (FINDINGS F5).
+# Expected: AVPL-L145 (heuristic). Fix: give each a different signature
+# (helmet stripe color, shoulder number, which hand holds the baton).
+
+KIND: still
+TARGET: grok-imagine-still
+PROJECT: relay-crew
+CHARACTERS: @patrol-a @patrol-b
+FIDELITY: mcrf
+SUBJECT: @patrol-a and @patrol-b stand guard at the relay deck doors
+STYLE: clean painted science-fiction illustration
+COMPOSITION: medium-wide | eye level
+KEEP: both helmets fully in frame
+AVOID: extra people => only the two officers in frame

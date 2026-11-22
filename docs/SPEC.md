@@ -144,7 +144,8 @@ Fields below are grouped by use. Unknown keys are linted (`AVPL-L128`).
 | `USE` | `project=id` and optional further selectors | Film-header form of project load. Example: `USE: project=harbor-short`. |
 | `STYLE` | free text or a project style id | Header or clip look notes. On image-to-video, this is reference only and is not compiled into the motion prompt (`AVPL-L103`). |
 | `SET` | set id or `@set-id` | Default set pulled from the project sheet. A clip may override it. |
-| `CHARACTERS` | `@ids`, or `none` | Who may appear. A clip may override the header list (`none` means no people). |
+| `CHARACTERS` | `@ids`, or `none` | Who may appear. A clip may override the header list (`none` means no people). With MCRF on, this list (in order) is the roster lock. |
+| `FIDELITY` | `mcrf` \| `mcrf-full` \| `off`, optional `count: N` | Optional (0.1.0.dev2), opt-in. Multi-character reference fidelity (MCRF); see §4.7. Stills and video. |
 | `RULES` | free text or a list | Document- or clip-level rules that add to the project sheet's `[canon].rules`. |
 | `DURATION` | seconds (`5s`, `8 s`, `5`) | Clip length. Checked against official profile max and the working action/atmosphere convention. Also the basis of `EST_COST`. |
 | `SCENE` | optional number and/or title | Groups following clips until the next `SCENE`. A grouping label only; it does not change the compile target. |
@@ -275,6 +276,64 @@ ENTER: @guard | enter stage-right from off screen
   same or a later clip needs an `ENTER` or a `CUT` in between
   (`AVPL-L141`).
 
+### 4.7 Multi-character fidelity (`FIDELITY`, MCRF)
+
+`FIDELITY: mcrf` opts a document (header) or clip into support for **MCRF,
+the Multi-Character Reference Fidelity Protocol v1.0, Community Edition**, by
+Cmdr. Gloval (posted in the Prompting-general channel of "The Pod" Discord
+server). The original text is in
+`docs/third-party/MCRF-v1.0-community.md` under its author's own terms, not
+Apache-2.0. **MCRF helps keep several characters distinct; it does not
+guarantee consistency and has not been validated on every platform.**
+Nothing in AVPL claims otherwise, and the wordings below are untested on
+the targets here.
+
+```
+CHARACTERS: @captain @engineer @medic @drone
+FIDELITY: mcrf | count: 4
+```
+
+- **Modes.** `mcrf` (also `mcrf-compact`, `mcrf-standard`; the default)
+  compiles a compact directive of about 550 characters, AVPL's own positive
+  wording based on the MCRF quick-start paragraph (Section 5) plus its
+  roster-lock and no-design-bleed sections. `mcrf-full` inserts the full
+  MCRF Standard text (Section 2, about 4,700 characters, Markdown removed);
+  it still goes through `AVPL-L136` / `AVPL-L137`, so on a 4,096-character
+  video cap it stops the build. It also contains negative phrasing ("Do
+  not ..."), which F11 suggests can backfire on video; prefer the compact
+  form there. `off` (or no `FIDELITY`) disables MCRF. Unknown modes are
+  `AVPL-L120`.
+- **Roster lock.** "Roster lock: this image (shot) shows exactly N
+  characters, each once and as themselves. (1) label: signature; size:
+  scale. (2) ..." N and the order come from `CHARACTERS` (else every
+  `@id` in the clip). `label`, `signature`, and `scale` come from the
+  project sheet (§5.2; `signature` and `scale` are new optional character
+  fields).
+- **Placement.** Roster lock, then the directive (and stage line). Video:
+  after the END and HOLD sentences. Stills: after the composition line.
+  Both come before the merged "Keep:" sentence and the project holds.
+- **Two-stage stills workflow** (MCRF Section 3). `avpl build
+  --mcrf-stage composition` adds a stage-one line (count, positions,
+  relative sizes, camera, lighting, readable silhouettes);
+  `--mcrf-stage refine` adds a stage-two line (keep the composition,
+  restore signature details, outfits, faces, proportions, and scale). The
+  flag turns MCRF on (compact) when `FIDELITY` is absent. It applies to
+  stills only; a non-still clip is `AVPL-U008` (exit 2). Library:
+  `mcrf_stage="composition" | "refine"`.
+- **Review checklist.** `build` and `explain` results gain an optional
+  top-level `mcrf` object: `protocol`, `mode`, `stage`, `attribution`,
+  `disclaimer`, and per clip `count`, `stated_count`, `roster` (id, label,
+  signature, scale), and `checklist`: questions adapted from MCRF Section
+  10 (everyone present, exact count, identity kept, signature items present,
+  no feature transfer, look-alikes distinguishable, relative sizes, readable
+  composition, no lost detail). It is for a human or a bot to check the
+  result against; the toolkit does not look at images.
+- **Lint.** `AVPL-L144` McrfNoSignature, `AVPL-L145` McrfLookAlike
+  (heuristic; ties to F5), `AVPL-L146` McrfRosterCountMismatch
+  (heuristic). They run only when MCRF is on.
+- Compile rule ids in `explain`: `MCRF.roster-lock`, `MCRF.compact`,
+  `MCRF.full`, `MCRF.stage-composition`, `MCRF.stage-refine`.
+
 ## 5. Data files
 
 All configurable knowledge lives in TOML, read with the standard library
@@ -388,6 +447,8 @@ label = "the woman in the charcoal coat"   # optional; what @mira compiles to
 look = "..."                  # @mira.look; its first clause is the fallback label
 handedness = "the lantern stays in her right hand throughout"  # optional hold
 never = ["a second lantern => she carries only the one copper lantern"]  # => side is compiled
+signature = ["charcoal coat", "dull-green scarf"]   # optional (MCRF): identity-defining details
+scale = "about a head shorter than Kai"             # optional (MCRF): relative size
 
 [[sets]]
 id = "wharf"
@@ -492,13 +553,15 @@ lists each output sentence with its source lines and the rule ids below.
 
 - **Video order:** text-to-video setup (no start still only), movers, STAGGER
   clauses, TRANSFORM, CAMERA, END ("End on a held stopping pose: ..."), HOLD
-  ("In the last N s, ..."), one merged "Keep: a; b." sentence, set
+  ("In the last N s, ..."), MCRF roster lock and directive when on
+  (§4.7), one merged "Keep: a; b." sentence, set
   constants, character handedness and never rewrites, OFFSCREEN, AVOID
   rewrites. `STYLE`, a constant lens feel, `TIME`, `CUE`, `TEXT`, and `CUT`
   are not compiled on video; `TIME`, `CUE`, `TEXT`, `CUT`, and the profile's
   assembly notes are returned in `notes`.
 - **Still order:** SUBJECT, DETAILS, SETTING, STYLE, "Lighting:", "Colors:",
-  "Composition:", holds, then a `TEXT` card if present.
+  "Composition:", MCRF roster lock and directive when on (§4.7), holds,
+  then a `TEXT` card if present.
 - `F2.anti-push` / `F2.truck-wording`: a static camera compiles to the
   profile `anti_push` sentence; a truck uses the `truck` template.
 - `F3.framing-change`: push/pull amounts become shot-size changes
@@ -581,6 +644,9 @@ paraphrased here as lint IDs; no private project canon is included.
 | `AVPL-L141` | OffscreenWithoutEnter | warning (heuristic) | A subject placed off screen (`OFFSCREEN`, or an earlier `EXIT`) is a mover, or is named with `@id` in `START`, `END`, or `HOLD`, in the same or a later clip, with no `ENTER` for it and no `CUT` in between (A2). |
 | `AVPL-L142` | EntranceEffectNoEndState | warning (heuristic) | An `ENTER` or `EXIT` with `via=portal`, `teleport`, `beam`, or `materialize` has no `end:` field, so the effect may linger (A2). |
 | `AVPL-L143` | StageDirectionMapped | info (heuristic) | An `ENTER` or `EXIT` side is a theatre stage direction (actor-relative). It is read viewer-relative (`stage-right` -> `screen-left`, `stage-left` -> `screen-right`); write the `screen-*` form (A2). |
+| `AVPL-L144` | McrfNoSignature | warning | MCRF is on and a roster character has no `signature` on the project sheet (§4.7). |
+| `AVPL-L145` | McrfLookAlike | warning (heuristic) | MCRF is on and two roster characters have near-identical `label` / `look` text or share a similar prop (sword, shield, helmet, coat, ...), and their signatures do not tell them apart (F5). |
+| `AVPL-L146` | McrfRosterCountMismatch | warning (heuristic) | MCRF is on and the stated count (`FIDELITY ... count: N`, or "four crew members" in `SUBJECT` / `START`) differs from the roster, or the frame references an `@id` the `CHARACTERS` roster does not list. |
 
 The proposed `L140` VideoReferenceRecommended stays a Phase 2 proposal in
 `docs/FINDINGS-2026-11-20.md`; it is not catalogued or emitted.
@@ -637,7 +703,7 @@ avpl lint PATH [--target ID] [--project PATH] [--config PATH] [--root PATH]
             [--language en] [--cap AMOUNT] [--cost-cap-mode stop|warn]
             [--allow-over-cap] [--approval-ref ID] [--warn-ratio R]
             [--prompt-max-chars N] [--hidden-word-check warn|error]
-            [--json | --text]
+            [--mcrf-stage composition|refine] [--json | --text]
 python -m avpl ...            (same CLI)
 ```
 
@@ -646,7 +712,8 @@ Config is read from `--config`, else `$AVPL_CONFIG`, else
 `lang/`, `data/`) is read from `--root`, else `$AVPL_ROOT`, else the source
 checkout the package runs from, else the current directory and its parents.
 A `--prompt-max-chars` or config cap above the profile cap is `AVPL-U007`
-(exit 2): caps may only be lowered.
+(exit 2): caps may only be lowered. `--mcrf-stage` on a document with a
+non-still clip is `AVPL-U008` (exit 2).
 
 `--cap` is a lint input, not a document field. `cost_cap_mode` comes from
 config (`examples/avpl.config.example.toml`; this project's default is

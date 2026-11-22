@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/13-still-mcrf-crew.avpl",
+  "target": "grok-imagine-still",
+  "language": "en",
+  "exit_hint": 0,
+  "avoid_strategy": "positive_rewrite",
+  "clips": [
+    {
+      "index": 1,
+      "kind": "still",
+      "target": "grok-imagine-still",
+      "fields": {
+        "KIND": [
+          {
+            "line": 11,
+            "value": "still",
+            "from_header": false
+          }
+        ],
+        "TARGET": [
+          {
+            "line": 12,
+            "value": "grok-imagine-still",
+            "from_header": false
+          }
+        ],
+        "PROJECT": [
+          {
+            "line": 13,
+            "value": "relay-crew",
+            "from_header": false
+          }
+        ],
+        "CHARACTERS": [
+          {
+            "line": 14,
+            "value": "@captain @engineer @medic @drone",
+            "from_header": false
+          }
+        ],
+        "FIDELITY": [
+          {
+            "line": 15,
+            "value": "mcrf | count: 4",
+            "from_header": false
+          }
+        ],
+        "SUBJECT": [
+          {
+            "line": 16,
+            "value": "a group portrait of four crew members on the relay deck: @captain at center, @engineer at left, @medic at right, @drone hovering at the captain's shoulder",
+            "from_header": false
+          }
+        ],
+        "SETTING": [
+          {
+            "line": 17,
+            "value": "@relay-deck, calm moment between shifts",
+            "from_header": false
+          }
+        ],
+        "STYLE": [
+          {
+            "line": 18,
+            "value": "clean painted science-fiction illustration",
+            "from_header": false
+          }
+        ],
+        "LIGHT": [
+          {
+            "line": 19,
+            "value": "cool console glow with warm rim light from the window",
+            "from_header": false
+          }
+        ],
+        "COMPOSITION": [
+          {
+            "line": 20,
+            "value": "medium-wide | eye level",
+            "from_header": false
+          }
+        ],
+        "KEEP": [
+          {
+            "line": 21,
+            "value": "every face fully visible",
+            "from_header": false
+          }
+        ],
+        "AVOID": [
+          {
+            "line": 22,
+            "value": "extra people => only the four crew members in frame",
+            "from_header": false
+          }
+        ]
+      },
+      "compiled": true,
+      "lines": [
+        {
+          "text": "A group portrait of four crew members on the relay deck: the tall captain in the navy jacket at center, the stocky engineer in orange coveralls at left, the medic in the white coat at right, the small round helper drone hovering at the captain's shoulder.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SUBJECT",
+              "line": 16
+            }
+          ],
+          "rules": [
+            "compile.still.subject",
+            "F9.ref-expansion"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The relay deck, calm moment between shifts.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SETTING",
+              "line": 17
+            }
+          ],
+          "rules": [
+            "compile.still.setting",
+            "F9.ref-expansion"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Clean painted science-fiction illustration.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "STYLE",
+              "line": 18
+            }
+          ],
+          "rules": [
+            "compile.still.style"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Lighting: cool console glow with warm rim light from the window.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "LIGHT",
+              "line": 19
+            }
+          ],
+          "rules": [
+            "compile.still.light"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Composition: medium wide, eye level.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "COMPOSITION",
+              "line": 20
+            }
+          ],
+          "rules": [
+            "compile.still.composition"
+          ],
+          "vocab": [
+            "medium-wide",
+            "eye-level"
+          ]
+        },
+        {
+          "text": "Roster lock: this image shows exactly four characters, each once and as themselves. (1) the tall captain in the navy jacket: navy jacket with red trim, silver comet pin on the left collar, close-cropped silver hair; size: tallest of the crew. (2) the stocky engineer in orange coveralls: orange coveralls with rolled sleeves, brass welding goggles on the forehead, heavy tool belt; size: about a head shorter than the captain, broad-shouldered. (3) the medic in the white coat: white coat with a green cross on the right sleeve, cyan visor, long black braid; size: slightly shorter than the captain. (4) the small round helper drone: matte white round shell, one glowing amber eye, two stubby arms; size: the size of a melon, hovering at the captain's shoulder height.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "FIDELITY",
+              "line": 15
+            },
+            {
+              "origin": "project",
+              "key": "characters.captain.signature"
+            },
+            {
+              "origin": "project",
+              "key": "characters.captain.scale"
+            },
+            {
+              "origin": "project",
+              "key": "characters.engineer.signature"
+            },
+            {
+              "origin": "project",
+              "key": "characters.engineer.scale"
+            },
+            {
+              "origin": "project",
+              "key": "characters.medic.signature"
+            },
+            {
+              "origin": "project",
+              "key": "characters.medic.scale"
+            },
+            {
+              "origin": "project",
+              "key": "characters.drone.signature"
+            },
+            {
+              "origin": "project",
+              "key": "characters.drone.scale"
+            }
+          ],
+          "rules": [
+            "MCRF.roster-lock"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Character fidelity first: treat each character as a separate subject and keep their face, hair, proportions, colors, clothing, accessories, and signature items exactly as in their reference. Each character keeps their own clothing, colors, gear, and insignia; similar-looking characters stay easy to tell apart. Keep the listed relative sizes. Build the composition around the characters, with readable silhouettes, space for each design, and every identity-defining detail in frame. Character fidelity comes before scene decoration throughout the image.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "FIDELITY",
+              "line": 15
+            }
+          ],
+          "rules": [
+            "MCRF.compact"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep: every face fully visible.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 21
+            }
+          ],
+          "rules": [
+            "compile.keep"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The tall captain in the navy jacket: her right hand rests on the console rail.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 14
+            },
+            {
+              "origin": "project",
+              "key": "characters.captain.handedness"
+            }
+          ],
+          "rules": [
+            "F6.handedness"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the four crew members in frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 22
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        }
+      ],
+      "prompt": "A group portrait of four crew members on the relay deck: the tall captain in the navy jacket at center, the stocky engineer in orange coveralls at left, the medic in the white coat at right, the small round helper drone hovering at the captain's shoulder. The relay deck, calm moment between shifts. Clean painted science-fiction illustration. Lighting: cool console glow with warm rim light from the window. Composition: medium wide, eye level. Roster lock: this image shows exactly four characters, each once and as themselves. (1) the tall captain in the navy jacket: navy jacket with red trim, silver comet pin on the left collar, close-cropped silver hair; size: tallest of the crew. (2) the stocky engineer in orange coveralls: orange coveralls with rolled sleeves, brass welding goggles on the forehead, heavy tool belt; size: about a head shorter than the captain, broad-shouldered. (3) the medic in the white coat: white coat with a green cross on the right sleeve, cyan visor, long black braid; size: slightly shorter than the captain. (4) the small round helper drone: matte white round shell, one glowing amber eye, two stubby arms; size: the size of a melon, hovering at the captain's shoulder height. Character fidelity first: treat each character as a separate subject and keep their face, hair, proportions, colors, clothing, accessories, and signature items exactly as in their reference. Each character keeps their own clothing, colors, gear, and insignia; similar-looking characters stay easy to tell apart. Keep the listed relative sizes. Build the composition around the characters, with readable silhouettes, space for each design, and every identity-defining detail in frame. Character fidelity comes before scene decoration throughout the image. Keep: every face fully visible. The tall captain in the navy jacket: her right hand rests on the console rail. Only the four crew members in frame.",
+      "char_count": 1917,
+      "omitted": [],
+      "notes": []
+    }
+  ],
+  "rewrites": [
+    {
+      "from": "extra people",
+      "to": "only the four crew members in frame",
+      "strategy": "positive_rewrite",
+      "line": 22,
+      "key": "AVOID",
+      "clip": 1
+    }
+  ],
+  "vocab_used": [
+    "medium-wide",
+    "eye-level"
+  ],
+  "profile": {
+    "id": "grok-imagine-still",
+    "kind": "still",
+    "status": "active",
+    "compile_target": true,
+    "frames": [],
+    "max_chars": 8000,
+    "warn_ratio": 0.6,
+    "limit_ref": "grok-imagine-image"
+  },
+  "mcrf": {
+    "protocol": "MCRF v1.0, Community Edition",
+    "mode": "compact",
+    "stage": null,
+    "clips": [
+      {
+        "clip": 1,
+        "mode": "compact",
+        "stage": null,
+        "count": 4,
+        "stated_count": 4,
+        "roster": [
+          {
+            "id": "captain",
+            "label": "the tall captain in the navy jacket",
+            "signature": [
+              "navy jacket with red trim",
+              "silver comet pin on the left collar",
+              "close-cropped silver hair"
+            ],
+            "scale": "tallest of the crew"
+          },
+          {
+            "id": "engineer",
+            "label": "the stocky engineer in orange coveralls",
+            "signature": [
+              "orange coveralls with rolled sleeves",
+              "brass welding goggles on the forehead",
+              "heavy tool belt"
+            ],
+            "scale": "about a head shorter than the captain, broad-shouldered"
+          },
+          {
+            "id": "medic",
+            "label": "the medic in the white coat",
+            "signature": [
+              "white coat with a green cross on the right sleeve",
+              "cyan visor",
+              "long black braid"
+            ],
+            "scale": "slightly shorter than the captain"
+          },
+          {
+            "id": "drone",
+            "label": "the small round helper drone",
+            "signature": [
+              "matte white round shell",
+              "one glowing amber eye",
+              "two stubby arms"
+            ],
+            "scale": "the size of a melon, hovering at the captain's shoulder height"
+          }
+        ],
+        "checklist": [
+          "Is every listed character present (4 in total)?",
+          "Is the count exactly 4, with nobody duplicated, merged, or replaced by a generic figure?",
+          "Does each character keep their identity: face, hair, skin tone, and proportions as in their reference?",
+          "Are the signature outfits, accessories, and equipment present (the tall captain in the navy jacket: navy jacket with red trim; silver comet pin on the left collar; close-cropped silver hair | the stocky engineer in orange coveralls: orange coveralls with rolled sleeves; brass welding goggles on the forehead; heavy tool belt | the medic in the white coat: white coat with a green cross on the right sleeve; cyan visor; long black braid | the small round helper drone: matte white round shell; one glowing amber eye; two stubby arms)?",
+          "Has any feature (clothing, color, gear, insignia, hairstyle) moved from one character to another?",
+          "Are similar-looking characters still easy to tell apart?",
+          "Are the relative sizes right (the tall captain in the navy jacket: tallest of the crew | the stocky engineer in orange coveralls: about a head shorter than the captain, broad-shouldered | the medic in the white coat: slightly shorter than the captain | the small round helper drone: the size of a melon, hovering at the captain's shoulder height)?",
+          "Is the composition readable, with no identity-defining feature cropped or hidden by overlap?",
+          "Was any defining detail lost to simplification? If so, change the composition, not the character."
+        ]
+      }
+    ],
+    "attribution": "MCRF (Multi-Character Reference Fidelity Protocol) v1.0, Community Edition, by Cmdr. Gloval; posted in the Prompting-general channel of 'The Pod' Discord server. Adapted wording; see docs/third-party/MCRF-v1.0-community.md.",
+    "disclaimer": "MCRF helps keep several characters distinct, but it does not guarantee consistency and it has not been validated on every platform. Check every result against the references."
+  },
+  "notes": [],
+  "diagnostics": [],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}

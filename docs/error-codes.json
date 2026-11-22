@@ -309,6 +309,27 @@
       "meaning": "Heuristic (confidence=heuristic). An ENTER or EXIT side uses a theatre stage direction, which is actor-relative. AVPL sides are viewer-relative, so stage-right is read as screen-left and stage-left as screen-right. Write the screen-* form to say it directly. Owner decision A2 (2026-11-22)."
     },
     {
+      "code": "AVPL-L144",
+      "series": "lint",
+      "name": "McrfNoSignature",
+      "severity": "warning",
+      "meaning": "MCRF is on (FIDELITY: mcrf or mcrf-full, or --mcrf-stage) and a character in the roster has no signature details on the project sheet (characters.signature). Add the outfit, colors, gear, or markings that tell the character apart; MCRF compiles them into the roster lock and review checklist. MCRF helps but does not guarantee consistency."
+    },
+    {
+      "code": "AVPL-L145",
+      "series": "lint",
+      "name": "McrfLookAlike",
+      "severity": "warning",
+      "meaning": "Heuristic (confidence=heuristic). MCRF is on and two roster characters have near-identical descriptions (label and look) or share a similar prop (sword, shield, helmet, coat, ...), and their signatures do not tell them apart. Give each a differing signature and name prop shape and colour in KEEP (FINDINGS F5)."
+    },
+    {
+      "code": "AVPL-L146",
+      "series": "lint",
+      "name": "McrfRosterCountMismatch",
+      "severity": "warning",
+      "meaning": "Heuristic (confidence=heuristic). MCRF is on and the stated character count (FIDELITY count: N, or a phrase such as 'four crew members' in SUBJECT or START) differs from the roster, or the frame references an @id that the CHARACTERS roster does not list."
+    },
+    {
       "code": "AVPL-P001",
       "series": "parse",
       "name": "SyntaxError",
@@ -384,6 +405,13 @@
       "name": "CapRaiseRejected",
       "severity": "error",
       "meaning": "--prompt-max-chars or config [prompt].max_chars is above the profile [prompt].max_chars. Config and flags may only lower the cap. Exit 2."
+    },
+    {
+      "code": "AVPL-U008",
+      "series": "usage",
+      "name": "McrfStageStillsOnly",
+      "severity": "error",
+      "meaning": "--mcrf-stage (library: mcrf_stage=) was given for a document with a non-still clip. The MCRF two-stage workflow applies to stills; on video use FIDELITY alone. Exit 2."
     },
     {
       "code": "AVPL-D001",

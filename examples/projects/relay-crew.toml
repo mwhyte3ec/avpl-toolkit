@@ -1,0 +1,78 @@
+# Generic sample project sheet for MCRF (multi-character fidelity) examples.
+# A fictional four-person science-fiction crew. Not tied to any real
+# production, album, or game canon.
+
+schema_version = 1
+id = "relay-crew"
+title = "Relay Crew"
+default_target = "grok-imagine-still"
+notes = """Four crew members of a small relay station, used to show MCRF roster locks,
+signature details, and relative scale. The patrol and recruit characters at the
+end are deliberately weak (look-alikes, no signature); they exist only for the
+MCRF lint-fail fixtures."""
+
+[[characters]]
+id = "captain"
+name = "Ilsa Varn"
+label = "the tall captain in the navy jacket"
+look = "A tall woman in her forties with close-cropped silver hair, a navy high-collared jacket with red trim, dark trousers, and a silver comet pin on the left collar."
+signature = ["navy jacket with red trim", "silver comet pin on the left collar", "close-cropped silver hair"]
+scale = "tallest of the crew"
+handedness = "her right hand rests on the console rail"
+
+[[characters]]
+id = "engineer"
+name = "Bram Oduya"
+label = "the stocky engineer in orange coveralls"
+look = "A stocky man in his fifties with a short gray beard, orange coveralls with rolled sleeves, a heavy tool belt, and brass welding goggles pushed up on his forehead."
+signature = ["orange coveralls with rolled sleeves", "brass welding goggles on the forehead", "heavy tool belt"]
+scale = "about a head shorter than the captain, broad-shouldered"
+
+[[characters]]
+id = "medic"
+name = "Suri Tal"
+label = "the medic in the white coat"
+look = "A slim young woman with long black hair in a single braid, a white knee-length coat with a green cross on the sleeve, and a cyan visor over her eyes."
+signature = ["white coat with a green cross on the right sleeve", "cyan visor", "long black braid"]
+scale = "slightly shorter than the captain"
+
+[[characters]]
+id = "drone"
+name = "Pip"
+label = "the small round helper drone"
+look = "A small round hovering drone with a matte white shell, one glowing amber eye, and two short stubby manipulator arms."
+signature = ["matte white round shell", "one glowing amber eye", "two stubby arms"]
+scale = "the size of a melon, hovering at the captain's shoulder height"
+
+# Fixture-only characters for the MCRF lint-fail files. Real sheets should
+# give every character a signature that tells them apart.
+# patrol-a and patrol-b: near-identical, same signature (AVPL-L145).
+[[characters]]
+id = "patrol-a"
+name = "Patrol A"
+label = "the patrol officer in the gray armor"
+look = "A patrol officer in gray armor with a black helmet and a stun baton."
+signature = ["gray armor", "black helmet"]
+
+[[characters]]
+id = "patrol-b"
+name = "Patrol B"
+label = "the patrol officer in gray armor"
+look = "A patrol officer in gray armor with a black helmet and a stun baton."
+signature = ["gray armor", "black helmet"]
+
+# recruit: no signature at all (AVPL-L144).
+[[characters]]
+id = "recruit"
+name = "Recruit"
+label = "the young recruit in the green jumpsuit"
+look = "A young recruit in a plain green jumpsuit with a clipboard."
+
+[[sets]]
+id = "relay-deck"
+name = "Relay deck"
+look = "The command deck of a small relay station, curved consoles, a wide window onto a blue gas giant."
+constants = [
+  "curved consoles along the back wall",
+  "a wide window onto a blue gas giant",
+]

@@ -218,6 +218,25 @@ described as published vendor limits until an official source is recorded.
 A 2026-11-20 built-in Grok Imagine video field test followed 568–666
 English characters with no sign of truncation (not a limit test).
 
+## Third-party protocols
+
+### MCRF, Multi-Character Reference Fidelity Protocol v1.0, Community Edition
+
+- **author:** Cmdr. Gloval.
+- **source:** posted in the Prompting-general channel of "The Pod" Discord
+  server. There is no public URL. Received 2026-11-21.
+- **terms:** the author's Section 6: use, modify, and share for personal
+  and commercial projects; never present it as a guarantee of consistency
+  or as validated on every platform.
+- **in this repo:** the verbatim text, with a header naming author, source,
+  and terms, is `docs/third-party/MCRF-v1.0-community.md` (not covered by
+  Apache-2.0; see `NOTICE`). `FIDELITY: mcrf-full` inserts its Section 2.
+  The compact directive, stage lines, and review checklist in
+  `avpl/mcrf.py` are AVPL's own adapted wording (Sections 2, 3, 5, and 10).
+- **status:** a community protocol. Not field-tested by this project on
+  any target. It helps structure multi-character prompts; it does not
+  guarantee consistency.
+
 ## Field tests
 
 A single-run field test of built-in Grok Imagine video (start frame

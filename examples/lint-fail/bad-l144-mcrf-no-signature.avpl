@@ -1,0 +1,13 @@
+# MCRF is on and @recruit has no signature details on the project sheet.
+# Expected: AVPL-L144. Fix: add signature = ["...", "..."] to @recruit.
+
+KIND: still
+TARGET: grok-imagine-still
+PROJECT: relay-crew
+CHARACTERS: @captain @recruit
+FIDELITY: mcrf
+SUBJECT: @captain hands a data slate to @recruit on the relay deck
+STYLE: clean painted science-fiction illustration
+COMPOSITION: medium shot | eye level
+KEEP: both faces fully visible
+AVOID: extra people => only the two crew members in frame

@@ -1,0 +1,22 @@
+# Grok Imagine still: a four-character group portrait with MCRF (compact).
+# FIDELITY: mcrf adds a roster lock (exact count from CHARACTERS, with each
+# character's signature details and relative scale from the project sheet)
+# and a short fidelity directive adapted from MCRF v1.0, Community Edition
+# (Cmdr. Gloval; docs/third-party/MCRF-v1.0-community.md).
+# MCRF helps keep the characters distinct; it does not guarantee consistency
+# and has not been validated on every platform. Check the result with the
+# mcrf.checklist in the build or explain output.
+# Two-stage workflow: avpl build --mcrf-stage composition, then --mcrf-stage refine.
+
+KIND: still
+TARGET: grok-imagine-still
+PROJECT: relay-crew
+CHARACTERS: @captain @engineer @medic @drone
+FIDELITY: mcrf | count: 4
+SUBJECT: a group portrait of four crew members on the relay deck: @captain at center, @engineer at left, @medic at right, @drone hovering at the captain's shoulder
+SETTING: @relay-deck, calm moment between shifts
+STYLE: clean painted science-fiction illustration
+LIGHT: cool console glow with warm rim light from the window
+COMPOSITION: medium-wide | eye level
+KEEP: every face fully visible
+AVOID: extra people => only the four crew members in frame
