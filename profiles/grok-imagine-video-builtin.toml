@@ -79,6 +79,7 @@ status = "unverified"
 note = "720p was used in the 2026-11-20 built-in test. Other resolutions are not recorded for this path and must not be invented."
 
 [lint]
+negation_sensitivity = "high"  # F11: a named hidden object appeared in 2 of 2 runs; drives AVPL-L138 for never items without =>
 motion_only = true
 require_stopping_pose = true
 require_avoid_rewrite = true

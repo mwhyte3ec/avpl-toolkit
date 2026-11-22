@@ -128,6 +128,8 @@ class Linter:
         self.compiler = Compiler(repo, doc, project)
         hw = options.hidden_word_check or options.config.get("hidden_word_check") or "warn"
         self.hidden_severity = "error" if hw == "error" else "warning"
+        self.never_check = str(options.config.get("never_rewrite_check") or "auto")
+        self._never_seen: set[tuple[str, str]] = set()
 
     # ------------------------------------------------------------ helpers
     def severity(self, code: str) -> str:
@@ -614,6 +616,40 @@ class Linter:
                          f"Describe what is visible instead and do not name the hidden thing, for example {stmt.key}: {item.strip()} => <what fills that part of the frame>. Only the right-hand side is compiled. This check is heuristic; set hidden_word_check = \"error\" in config to make it an error.",
                          severity=self.hidden_severity, heuristic=True)
                 break
+        self._lint_never_items(ctx)
+
+    def _never_severity(self, ctx: ClipContext) -> str | None:
+        mode = self.never_check
+        if mode == "off":
+            return None
+        if mode in ("info", "error"):
+            return mode
+        if mode == "warn":
+            return "warning"
+        sens = ((ctx.profile or {}).get("lint") or {}).get("negation_sensitivity")
+        return "warning" if sens == "high" else "info"
+
+    def _lint_never_items(self, ctx: ClipContext) -> None:
+        """L138 (A4): project 'never' items without a => rewrite compile as 'never X', naming X."""
+        if self.project is None:
+            return
+        severity = self._never_severity(ctx)
+        if severity is None:
+            return
+        sens = ((ctx.profile or {}).get("lint") or {}).get("negation_sensitivity") or "unknown"
+        for char, stmt in self.compiler.characters_in_clip(ctx.clip):
+            for item in char.get("never", []):
+                left, right = rewrite_parts(item)
+                if right is not None:
+                    continue
+                key = (str(char["id"]), item)
+                if key in self._never_seen:
+                    continue
+                self._never_seen.add(key)
+                self.add("AVPL-L138", ctx, stmt,
+                         f"Project 'never' item for @{char['id']} has no => rewrite ({left.strip()!r}), so the prompt names it as 'never {left.strip()}'. Negation sensitivity for this target: {sens}. On the 2026-11-20 field test, naming a hidden object brought it into frame in 2 of 2 runs.",
+                         f"On the project sheet write \"{left.strip()} => <what is visible instead>\". Only the right-hand side is compiled. Severity follows the profile negation_sensitivity (high = warning, otherwise info); set never_rewrite_check in config to off, info, warn, or error. Heuristic.",
+                         severity=severity, heuristic=True)
 
     # ------------------------------------------------------------ compiled
     def _lint_compiled(self, ctx: ClipContext, build: ClipBuild) -> None:

@@ -278,14 +278,14 @@
       "series": "lint",
       "name": "HiddenThingNamed",
       "severity": "warning",
-      "meaning": "Heuristic (confidence=heuristic). A KEEP or HOLD item, or the right-hand side of an AVOID rewrite, names something that must stay hidden or absent (covered, hidden, out of frame, never appears, ...). Add a => rewrite that describes what is visible instead; only the right-hand side is compiled. Items that place a subject off-screen are exempt (FINDINGS F8). Severity is warning by default; config hidden_word_check = \"error\" or --hidden-word-check error makes it an error. Basis: FINDINGS F11."
+      "meaning": "Heuristic (confidence=heuristic). A KEEP or HOLD item, or the right-hand side of an AVOID rewrite, names something that must stay hidden or absent (covered, hidden, out of frame, never appears, ...). Add a => rewrite that describes what is visible instead; only the right-hand side is compiled. Items that place a subject off-screen are exempt (FINDINGS F8). Severity is warning by default; config hidden_word_check = \"error\" or --hidden-word-check error makes it an error. Also (A4): a project-sheet never item for a character in the clip that has no => rewrite, which compiles as \"never X\" and so names X. That case follows the target profile [lint].negation_sensitivity (high = warning; medium, low, unknown, or missing = info) and config never_rewrite_check (auto, off, info, warn, error); it is reported once per character item. Basis: FINDINGS F11."
     },
     {
       "code": "AVPL-L139",
       "series": "lint",
       "name": "ImpactNoContactTime",
       "severity": "warning",
-      "meaning": "A MOVER whose action is an impact verb (vocab group impact: strike, bash, slam, punch, kick, clash, collide, parry) has no explicit contact time (contact: 0.6s field or at= attribute on the MOVER line). Basis: FINDINGS F12, single run."
+      "meaning": "A MOVER whose action is an impact verb (vocab group impact: strike, bash, slam, punch, kick, clash, collide, parry, throw, shove, grapple) has no explicit contact time (contact: 0.6s field or at= attribute on the MOVER line). Basis: FINDINGS F12, single run."
     },
     {
       "code": "AVPL-P001",

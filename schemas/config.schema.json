@@ -51,6 +51,17 @@
         "error"
       ],
       "description": "AVPL-L138 HiddenThingNamed severity: warn (default) or error."
+    },
+    "never_rewrite_check": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "off",
+        "info",
+        "warn",
+        "error"
+      ],
+      "description": "AVPL-L138 severity for project-sheet 'never' items that have no => rewrite. auto (default) follows the target profile [lint].negation_sensitivity (high -> warning, otherwise info); off skips the check."
     }
   }
 }

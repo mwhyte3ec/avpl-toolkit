@@ -86,6 +86,7 @@ source = "https://docs.x.ai/developers/model-capabilities/video/overview"
 note = "On lite, 1080p is upscaled from 720p."
 
 [lint]
+negation_sensitivity = "high"  # assumed from the built-in F11 result (same model family); not tested on lite
 motion_only = true
 require_stopping_pose = true
 require_avoid_rewrite = true

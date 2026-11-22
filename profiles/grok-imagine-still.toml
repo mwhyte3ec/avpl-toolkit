@@ -69,6 +69,7 @@ status = "published"
 source = "https://docs.x.ai/developers/model-capabilities/images/prompting-guide"
 
 [lint]
+negation_sensitivity = "unknown"  # not tested on stills; AVPL-L138 never-item hints are info
 motion_only = false
 require_stopping_pose = false
 require_avoid_rewrite = true

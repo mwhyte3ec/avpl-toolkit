@@ -1,0 +1,18 @@
+# A project-sheet 'never' item without a => rewrite (A4).
+# The drill-yard sheet gives @runner: never = ["a weapon"]. That compiles as
+# "never a weapon", which names the weapon. The built-in profile has
+# negation_sensitivity = "high", so AVPL-L138 is a warning (heuristic).
+# Fix on the project sheet: "a weapon => both hands empty, satchel strap in the right hand".
+
+KIND: video
+TARGET: grok-imagine-video-builtin
+DURATION: 4s
+PROJECT: drill-yard
+FRAME: camera POV
+START: file=guard-gate-start.jpg | @runner stands at the fence gate facing screen-right
+END: stopping pose | @runner still at the gate, facing screen-right
+MOVER 1: @runner | walk | screen-left -> the gate | two paces | 0.0-2.0s ease-out | end: stands still at the gate, facing screen-right
+CAMERA: static | locked wide, does not move or zoom | none | hold
+HOLD: last 1.5s | @runner still
+KEEP: the gate stays closed
+AVOID: extra people => only @runner in frame
