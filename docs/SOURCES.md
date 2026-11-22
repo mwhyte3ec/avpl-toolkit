@@ -215,10 +215,17 @@ English characters with no sign of truncation (not a limit test).
 
 A single-run field test of built-in Grok Imagine video (start frame
 only, 720p, 2026-11-20) is written up in `docs/FINDINGS-2026-11-20.md`.
-Six AVPL clips and two plain-English controls were hand-compiled. The
-findings are proposed for Phase 1 and do not change Phase 0 profiles
-or lint IDs. Public write-up only; no clips, stills, or private canon
-are in this repository.
+Six AVPL clips and two plain-English controls were hand-compiled, with
+a later second test set (music video tests) and an F11 wording retest.
+The findings are proposed for Phase 1 (F13 is a Phase 2 candidate) and
+do not change Phase 0 profiles or lint IDs. Public write-up only; no
+clips, stills, or private canon are in this repository.
+
+Working conventions for a future Suno profile (Custom mode style and
+lyrics boxes, section tags, and a no-artist-names rule) are recorded
+in `docs/SUNO-FIELD-NOTES-2026-11-20.md`. Those notes are practice
+observations, **unverified**, and out of MVP scope (see `docs/MVP.md`).
+They do not change `profiles/suno.toml`.
 
 ## Additional leads
 
@@ -230,6 +237,7 @@ structure into generic examples only.
 
 | Date added | URL | Pattern learned | Note |
 | --- | --- | --- | --- |
+| 2026-11-21 | https://x.com/yohirakun/status/2124269603601645874 | A short neutral-light video character sheet (close-ups, side views, a top angle, and the character speaking so a voice can register) can be attached as a video reference on later shots. The post reports about 1.50 USD on Seedance 2.5 for that clip; that figure is the author's, not a verified AVPL rate. Proposed as F13 in `docs/FINDINGS-2026-11-20.md`. | paraphrased, not copied |
 | _open_ |  |  | paraphrased, not copied |
 
 When a lead changes a profile limit, set `status` to `published` only if the

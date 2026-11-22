@@ -23,6 +23,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (observation only). `AVPL-L136` was not reused; it already names
   the prompt-cap warning. These codes stay proposals in the findings
   doc, not in the lint catalog.
+- F11 wording retest (one pass, same start frame): a sky line that
+  did not name the hidden object stayed clouded for 7.85 s. One-pass
+  observation, not a verified fix. Optional config `hidden_word_check`
+  (`warn` or `error`, default `warn`) is proposed for `AVPL-L138`.
+- Suno field notes (`docs/SUNO-FIELD-NOTES-2026-11-20.md`): unverified
+  practice conventions for a future Custom-mode Suno profile. Input
+  only; out of MVP scope and not a change to `profiles/suno.toml`.
+- F13 (Phase 2 candidate, out of MVP scope): per-character
+  `reference_clip` assets and profile `supports_video_reference`,
+  with proposed `AVPL-L140` VideoReferenceRecommended. Pattern
+  paraphrased from a public post; see `docs/SOURCES.md`.
 - Model-family prompt character caps in `data/prompt-limits.toml`
   (unverified 2026-11-20 chart). Profiles carry `[prompt].max_chars`,
   `warn_ratio = 0.6`, and `limit_ref`. Config may lower the cap, never

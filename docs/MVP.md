@@ -34,7 +34,11 @@ pass is not permission to spend.
 ## Out of scope
 
 - Suno, Kling, and the other families in `data/prompt-limits.toml`
-  stay data-only. They are not MVP compile targets.
+  stay data-only. They are not MVP compile targets. Practice notes
+  for a future Suno profile live in
+  `docs/SUNO-FIELD-NOTES-2026-11-20.md` and stay unverified.
+- Per-character video reference clips (findings F13,
+  `AVPL-L140`) are a Phase 2 candidate, not an MVP compile feature.
 - No GUI.
 - No C# port.
 - Japanese and Chinese phrase tables remain draft (`status =
