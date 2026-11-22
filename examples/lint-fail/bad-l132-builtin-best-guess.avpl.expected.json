@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "source": "examples/lint-fail/bad-l132-builtin-best-guess.avpl",
+  "target": "grok-imagine-video-builtin",
+  "language": "en",
+  "exit_hint": 1,
+  "cap": 0.05,
+  "cost_cap_mode": "stop",
+  "allow_over_cap": false,
+  "override_available": true,
+  "overridden": false,
+  "cost_estimate": {
+    "currency": "USD",
+    "total": 0.08,
+    "status": "unverified",
+    "resolution": "720p",
+    "per_second": 0.015,
+    "first_frame_fee": 0.005,
+    "formula": "seconds x per-second rate + first-frame fee (5 x 0.015 + 0.005)",
+    "source": "Best guess derived from profiles/openrouter-grok-imagine-video-1.5-lite.toml (OpenRouter listing, verified 2026-11-19)",
+    "confidence": "best_guess",
+    "basis": "50% of the cheapest per-second rate recorded for any other Grok Imagine video channel in this repo: OpenRouter grok-imagine-video-1.5-lite 720p at 0.03 USD/s plus 0.01 USD per first frame (verified 2026-11-19), so 0.015 USD/s plus 0.005 USD per first frame. The only other Grok video profile (grok-imagine-video-1.5) records no rate. Owner decision 2026-11-22 (DECISIONS.md A5).",
+    "cap": 0.05,
+    "over_cap": true,
+    "note": "Best guess only (not a verified price), 720p unverified 2026-11-22. The library and CLI never bill, call a model, or touch the network. The rate is a documented placeholder (see basis); do not treat it as a quote.",
+    "per_clip": [
+      {
+        "clip": 1,
+        "duration_seconds": 5,
+        "estimate": 0.08
+      }
+    ]
+  },
+  "char_count": 652,
+  "char_cap": 4096,
+  "warn_ratio": 0.6,
+  "warn_at": 2458,
+  "char_percent": 15.9,
+  "limit_ref": "grok-imagine-video",
+  "char_cap_source": "profile",
+  "effective_chars": null,
+  "effective_exceeded": false,
+  "diagnostics": [
+    {
+      "code": "AVPL-L132",
+      "severity": "error",
+      "line": 10,
+      "column": 1,
+      "path": "DURATION",
+      "message": "Estimated cost 0.08 USD exceeds the supplied cap of 0.05 USD (best guess, not a verified price; unverified 720p: 5s x 0.015 USD/second + 0.005 first-frame fee).",
+      "hint": "Stop. Continuing is allowed only with --allow-over-cap (library: allow_over_cap=True) or a recorded approval (--approval-ref or [[approvals]] on the project sheet). This is an estimate only; the toolkit never bills or calls a model. A lint pass or an override is not permission to spend."
+    }
+  ],
+  "counts": {
+    "error": 1,
+    "warning": 0,
+    "info": 0
+  }
+}

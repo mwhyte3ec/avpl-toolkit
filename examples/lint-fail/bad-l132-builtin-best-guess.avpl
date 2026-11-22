@@ -1,0 +1,19 @@
+# Built-in Grok Imagine video with a cost cap below the best-guess estimate.
+# Expected lint: --cap 0.05 --cost-cap-mode stop.
+# EST_COST = 5s x 0.015 USD/second + 0.005 first-frame fee = 0.08 USD.
+# Those rates are a documented best guess (50% of the verified OpenRouter lite
+# rates), not a price: cost_estimate.confidence is "best_guess" (DECISIONS.md A5).
+# AVPL-L132 is an error, exit 1. The toolkit never bills; this is an estimate only.
+
+KIND: video
+TARGET: grok-imagine-video-builtin
+DURATION: 5s
+PROJECT: drill-yard
+FRAME: camera POV
+START: file=yard-drill-start.jpg | @cadet faces a wooden practice post at screen-right, overcast yard
+END: stopping pose | @cadet still beside the post, facing screen-right
+MOVER 1: @cadet | walk | screen-left -> the post | two paces | 0.0-2.5s ease-out | end: stands still beside the post, facing screen-right
+CAMERA: static | locked wide, does not move or zoom | none | hold
+HOLD: last 1.5s | @cadet still
+KEEP: the practice post stays upright
+AVOID: extra people => only @cadet in frame

@@ -102,6 +102,7 @@
     "first_frame_fee": 0.01,
     "formula": "sum over clips of (seconds x per-second rate + first-frame fee) ((5 x 0.03 + 0.01) + (8 x 0.03 + 0.01) + (4 x 0.03 + 0.01))",
     "source": "OpenRouter pricing listing and observed jobs",
+    "confidence": "verified",
     "note": "Estimate only, 720p verified 2026-11-19. The library and CLI never bill, call a model, or touch the network. 1080p and 480p rates are not verified; an estimate at those tiers would be marked unverified.",
     "per_clip": [
       {

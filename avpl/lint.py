@@ -741,7 +741,8 @@ class Linter:
         if est is not None:
             over = est["total"] > cap
             ordered: dict[str, Any] = {}
-            for key in ("currency", "total", "status", "resolution", "per_second", "first_frame_fee", "formula", "source"):
+            for key in ("currency", "total", "status", "resolution", "per_second", "first_frame_fee", "formula", "source",
+                        "confidence", "basis"):
                 if key in est:
                     ordered[key] = est[key]
             ordered["cap"] = _num(cap)
@@ -780,6 +781,11 @@ class Linter:
         return approval
 
     def _basis(self, est: dict[str, Any]) -> str:
+        if est.get("confidence") == "best_guess":
+            return "best guess, not a verified price; " + self._basis_plain(est)
+        return self._basis_plain(est)
+
+    def _basis_plain(self, est: dict[str, Any]) -> str:
         if len(est["per_clip"]) == 1:
             pc = est["per_clip"][0]
             text = f"{est['status']} {est['resolution']}: {pc['duration_seconds']}s x {_money(est['per_second'])} {est['currency']}/second"

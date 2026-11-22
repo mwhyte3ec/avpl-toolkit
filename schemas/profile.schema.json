@@ -466,6 +466,19 @@
         },
         "observed_clip": {
           "$ref": "#/$defs/observedClip"
+        },
+        "estimate_basis": {
+          "type": "string",
+          "enum": [
+            "published",
+            "observed",
+            "best_guess"
+          ],
+          "description": "How the amounts were obtained. best_guess = a documented placeholder derived from other recorded rates (not verified); output is marked cost_estimate.confidence = best_guess."
+        },
+        "basis": {
+          "type": "string",
+          "description": "Formula and sources for a best_guess or derived estimate."
         }
       }
     },

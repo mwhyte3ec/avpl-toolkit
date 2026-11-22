@@ -594,6 +594,31 @@
     "camera_creep_margin": 0.15,
     "supports_video_reference": "unknown"
   },
+  "cost_estimate": {
+    "currency": "USD",
+    "total": 0.145,
+    "status": "unverified",
+    "resolution": "720p",
+    "per_second": 0.015,
+    "first_frame_fee": 0.005,
+    "formula": "sum over clips of (seconds x per-second rate + first-frame fee) ((4 x 0.015 + 0.005) + (5 x 0.015 + 0.005))",
+    "source": "Best guess derived from profiles/openrouter-grok-imagine-video-1.5-lite.toml (OpenRouter listing, verified 2026-11-19)",
+    "confidence": "best_guess",
+    "basis": "50% of the cheapest per-second rate recorded for any other Grok Imagine video channel in this repo: OpenRouter grok-imagine-video-1.5-lite 720p at 0.03 USD/s plus 0.01 USD per first frame (verified 2026-11-19), so 0.015 USD/s plus 0.005 USD per first frame. The only other Grok video profile (grok-imagine-video-1.5) records no rate. Owner decision 2026-11-22 (DECISIONS.md A5).",
+    "note": "Best guess only (not a verified price), 720p unverified 2026-11-22. The library and CLI never bill, call a model, or touch the network. The rate is a documented placeholder (see basis); do not treat it as a quote.",
+    "per_clip": [
+      {
+        "clip": 1,
+        "duration_seconds": 4,
+        "estimate": 0.065
+      },
+      {
+        "clip": 2,
+        "duration_seconds": 5,
+        "estimate": 0.08
+      }
+    ]
+  },
   "notes": [
     "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",
     "camera_creep_margin 0.15 (observed): the camera may still creep in about 15% even with the anti-push line. Frame the start still about 15% wider than the intended crop and crop in post.",

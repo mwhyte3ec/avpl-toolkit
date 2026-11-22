@@ -9,6 +9,9 @@ from .model import Clip
 from .parser import parse_seconds
 
 
+_CONF_RANK = {"verified": 0, "observed": 1, "unverified": 2, "best_guess": 3}
+
+
 def _round(value: float) -> float:
     return round(value + 0.0, 6)
 
@@ -20,6 +23,7 @@ def estimate(clips: list[Clip], profiles: dict[int, dict[str, Any]]) -> dict[str
     total = 0.0
     status = "verified"
     meta: dict[str, Any] = {}
+    confidence = "verified"
     for clip in clips:
         profile = profiles.get(clip.index)
         if profile is None:
@@ -44,6 +48,12 @@ def estimate(clips: list[Clip], profiles: dict[int, dict[str, Any]]) -> dict[str
         rate = float(tier["amount"])
         if tier.get("status") != "verified":
             status = "unverified" if tier.get("status") != "observed" else "observed"
+        clip_conf = "best_guess" if pricing.get("estimate_basis") == "best_guess" else (
+            tier.get("status") if tier.get("status") in ("verified", "observed") else "unverified")
+        if _CONF_RANK[clip_conf] > _CONF_RANK[confidence]:
+            confidence = clip_conf
+        if clip_conf == "best_guess" and pricing.get("basis"):
+            meta["basis"] = pricing["basis"]
         fee = 0.0
         first = pricing.get("first_frame") or {}
         uses_start = has_file(clip.get("START"))
@@ -72,6 +82,8 @@ def estimate(clips: list[Clip], profiles: dict[int, dict[str, Any]]) -> dict[str
         return None
     if meta.get("unpriced"):
         status = "unverified"
+        if _CONF_RANK[confidence] < _CONF_RANK["unverified"]:
+            confidence = "unverified"
     out: dict[str, Any] = {
         "currency": meta["currency"],
         "total": _round(total),
@@ -88,12 +100,19 @@ def estimate(clips: list[Clip], profiles: dict[int, dict[str, Any]]) -> dict[str
             f"({t})" for t in terms) + ")"
     if meta.get("source"):
         out["source"] = meta["source"]
+    out["confidence"] = confidence
+    if meta.get("basis"):
+        out["basis"] = meta["basis"]
     note = f"Estimate only, {meta['resolution']} {status}"
+    if confidence == "best_guess":
+        note = f"Best guess only (not a verified price), {meta['resolution']} {status}"
     if meta.get("checked"):
         note += f" {meta['checked']}"
     note += ". The library and CLI never bill, call a model, or touch the network."
     tiers = meta.get("unverified_tiers") or []
-    if tiers:
+    if confidence == "best_guess":
+        note += " The rate is a documented placeholder (see basis); do not treat it as a quote."
+    elif tiers:
         names = " and ".join(tiers) if len(tiers) <= 2 else ", ".join(tiers)
         note += f" {names} rates are not verified; an estimate at those tiers would be marked unverified."
     if meta.get("unpriced"):

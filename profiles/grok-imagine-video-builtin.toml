@@ -102,4 +102,24 @@ note = "camera_creep_margin 0.15 is a single-run observation (findings F12): eve
 [pricing]
 currency = "USD"
 status = "unverified"
-note = "This path uses Grok compute, not the OpenRouter per-second listing. EST_COST cannot be computed until an official or verified rate is recorded. Do not invent a price. The toolkit only estimates; it never bills or calls a model."
+estimate_basis = "best_guess"
+checked = "2026-11-22"
+source = "Best guess derived from profiles/openrouter-grok-imagine-video-1.5-lite.toml (OpenRouter listing, verified 2026-11-19)"
+basis = "50% of the cheapest per-second rate recorded for any other Grok Imagine video channel in this repo: OpenRouter grok-imagine-video-1.5-lite 720p at 0.03 USD/s plus 0.01 USD per first frame (verified 2026-11-19), so 0.015 USD/s plus 0.005 USD per first frame. The only other Grok video profile (grok-imagine-video-1.5) records no rate. Owner decision 2026-11-22 (DECISIONS.md A5)."
+note = """This path uses Grok compute, not the OpenRouter per-second listing. No official or verified rate is recorded.
+The amounts below are a documented best guess so that EST_COST and the cost cap (AVPL-L132) can work; they are not a price.
+Output marks them cost_estimate.confidence = "best_guess". Replace them when a verified rate is recorded.
+The toolkit only estimates; it never bills or calls a model."""
+
+[pricing.first_frame]
+amount = 0.005
+status = "unverified"
+checked = "2026-11-22"
+note = "Best guess: 50% of the verified OpenRouter lite first-frame fee (0.01 USD). Added once per clip that uses a start still."
+
+[pricing.resolutions.720p]
+amount = 0.015
+unit = "second"
+status = "unverified"
+checked = "2026-11-22"
+note = "Best guess: 50% of the verified OpenRouter lite 720p rate (0.03 USD/s)."

@@ -317,6 +317,20 @@
         },
         "formula": {
           "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "observed",
+            "unverified",
+            "best_guess"
+          ],
+          "description": "Weakest basis among the priced clips. best_guess = the profile rate is a documented placeholder (pricing.estimate_basis = best_guess), not a verified or observed price. Added in 0.1.0.dev2."
+        },
+        "basis": {
+          "type": "string",
+          "description": "Formula and sources behind a best_guess rate (from the profile)."
         }
       }
     },
