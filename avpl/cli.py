@@ -46,6 +46,8 @@ def _common(p: argparse.ArgumentParser, *, cost: bool = True) -> None:
     p.add_argument("--warn-ratio", type=float, help="AVPL-L136 warning fraction of the cap (0-1)")
     p.add_argument("--prompt-max-chars", type=int, help="lower the prompt cap (never raise it)")
     p.add_argument("--hidden-word-check", choices=["warn", "error"], help="AVPL-L138 severity")
+    p.add_argument("--mcrf-stage", choices=["composition", "refine"],
+                   help="stills: emit the MCRF stage-one (composition) or stage-two (refine) variant")
     if cost:
         p.add_argument("--cap", type=float, help="cost cap in the profile currency (estimate only)")
         p.add_argument("--cost-cap-mode", choices=["stop", "warn"], help="default: config, else stop")
@@ -237,7 +239,7 @@ def _run_doc(args: argparse.Namespace) -> int:
             raise UsageError(f"No such file: {source}.", code="AVPL-U001")
         common = dict(target=args.target, project=args.project, config=args.config, language=args.language,
                       root=args.root, warn_ratio=args.warn_ratio, prompt_max_chars=args.prompt_max_chars,
-                      hidden_word_check=args.hidden_word_check, source=source)
+                      hidden_word_check=args.hidden_word_check, mcrf_stage=args.mcrf_stage, source=source)
         if args.command == "explain":
             result = api.explain(path, **common)
         else:

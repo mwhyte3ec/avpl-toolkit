@@ -146,7 +146,7 @@ golden update (`python tools/regen_goldens.py`) plus a changelog line.
 ## Owner review, 2026-11-22 (`0.1.0.dev2`)
 
 the owner's answers: A1 (item 21) and A3 (item 31) approved. A2, A4, and A5
-are resolved below. Everything here is heuristic or a best guess; none of
+are resolved below; item 44 adds MCRF support. Everything here is heuristic or a best guess; none of
 the new wordings has been field-tested.
 
 38. **Built-in price is a best guess (A5).** Rule from the owner: 50% of
@@ -198,4 +198,22 @@ the new wordings has been field-tested.
     keeps trailing punctuation ("grapples, closing in").
 43. **API contract.** `result.data` keys are stable for 0.1.x, additive
     only (`docs/AGENTS.md`, `tests/test_api_contract.py`).
+44. **MCRF support (owner request, 2026-11-22).** Opt-in with a new key,
+    `FIDELITY: mcrf | count: N`, rather than `RULES: mcrf-standard`:
+    `RULES` is free text, while a dedicated key can be validated
+    (`AVPL-L120` for unknown modes) and carries the optional count. The
+    compact directive is the default and is AVPL's own positive wording
+    (no "do not"), because F11 showed named negatives can backfire;
+    `mcrf-full` inserts Section 2 verbatim and is left to the cap rules
+    (it fails `AVPL-L137` on the 4,096 video cap and fits the 8,000
+    stills cap). The roster comes from `CHARACTERS` in order, else the
+    clip's `@ids`; `signature` (string or list) and `scale` are new
+    optional character fields. `--mcrf-stage` is stills-only
+    (`AVPL-U008` otherwise) and turns MCRF on by itself. The look-alike
+    rule (`AVPL-L145`, heuristic) uses word overlap of 60% or more in
+    label plus look, or a shared prop from a short list, unless the two
+    signatures differ by at least two words. The stated-count rule
+    (`AVPL-L146`) reads `count:` or a "four crew members" phrase in
+    `SUBJECT` / `START`. The original text lives in `docs/third-party/`
+    with its own terms; it is never described as a guarantee.
 

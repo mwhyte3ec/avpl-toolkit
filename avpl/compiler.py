@@ -26,6 +26,7 @@ from .analysis import (
 from .data import Project, Repo
 from .errors import DataError
 from .model import Clip, Document, Field, Statement
+from . import mcrf
 from .staging import SIDE_PHRASES, moment_words, parse_entrance, subject_key, term_id
 
 CAMERA_VERBS = {
@@ -156,6 +157,7 @@ class Compiler:
         self.vocab = repo.vocab
         self.doc = doc
         self.project = project
+        self.mcrf_stage: str | None = None  # build --mcrf-stage composition|refine (stills)
 
     # ------------------------------------------------------------------ refs
     def label(self, char: dict[str, Any]) -> str:
@@ -333,7 +335,74 @@ class Compiler:
             if seg is not None:
                 segs.append(seg)
 
+        self._mcrf(clip, cb, "video")
         self._holds(clip, cb, still=False, first_side=first_side)
+
+    # ------------------------------------------------------------------ MCRF
+    def mcrf_roster(self, clip: Clip) -> list[tuple[dict[str, Any], Statement]]:
+        """Characters for the MCRF roster: the CHARACTERS list in order, else every @id in the clip."""
+        chars_stmt = clip.get("CHARACTERS")
+        if self.project is None:
+            return []
+        if chars_stmt is not None:
+            out: list[tuple[dict[str, Any], Statement]] = []
+            seen: set[str] = set()
+            for m in REF_RE.finditer(chars_stmt.value):
+                ident = m.group(1).lower()
+                char = self.project.character(ident)
+                if char is not None and ident not in seen:
+                    seen.add(ident)
+                    out.append((char, chars_stmt))
+            return out
+        return self.characters_in_clip(clip)
+
+    def mcrf_mode(self, clip: Clip) -> tuple[str | None, int | None, Statement | None]:
+        fid = clip.get("FIDELITY")
+        if fid is None:
+            return ("compact" if self.mcrf_stage else None), None, None
+        mode, count, _ = mcrf.parse_fidelity(fid)
+        if mode == "off":
+            mode = None
+        return mode, count, fid
+
+    def _mcrf(self, clip: Clip, cb: ClipBuild, kind: str) -> None:
+        mode, stated, fid = self.mcrf_mode(clip)
+        if mode is None:
+            return
+        line = fid.line if fid is not None else None
+        fid_src = [Source("FIDELITY", line)] if fid is not None else [Source("--mcrf-stage", None, "option")]
+        roster = []
+        entries = []
+        sources = list(fid_src)
+        for char, _stmt in self.mcrf_roster(clip):
+            label = self.label(char)
+            roster.append({"id": char["id"], "label": label, "signature": mcrf.signature_list(char),
+                           "scale": char.get("scale")})
+            entries.append(mcrf.roster_entry(char, label))
+            for key in ("signature", "scale"):
+                if char.get(key):
+                    sources.append(Source(f"characters.{char['id']}.{key}", None, "project"))
+        count = len(roster) if roster else stated
+        if count:
+            if entries:
+                text = mcrf.roster_sentence(entries, kind)
+            else:
+                what = "image" if kind == "still" else "shot"
+                text = (f"Roster lock: this {what} shows exactly {mcrf.number_word(count)} "
+                        f"character{'s' if count != 1 else ''}, each once and as themselves.")
+            cb.segments.append(Segment(text, sources, ["MCRF.roster-lock"]))
+        if mode == "full":
+            cb.segments.append(Segment(mcrf.full_text(self.repo.root), list(fid_src), ["MCRF.full"]))
+        else:
+            cb.segments.append(Segment(mcrf.compact_directive(kind), list(fid_src), ["MCRF.compact"]))
+        stage = self.mcrf_stage if kind == "still" else None
+        if stage:
+            cb.segments.append(Segment(mcrf.stage_directive(stage), [Source("--mcrf-stage", None, "option")],
+                                       [f"MCRF.stage-{stage}"]))
+        cb.meta["mcrf"] = {
+            "clip": clip.index, "mode": mode, "stage": stage, "count": count, "stated_count": stated,
+            "roster": roster, "checklist": mcrf.checklist(roster, count or 0),
+        }
 
     def offscreen_side(self, clip: Clip, subject: str) -> str | None:
         """Side from the latest OFFSCREEN line for this subject, in this clip or an earlier one."""
@@ -733,6 +802,7 @@ class Compiler:
                     parts.append(self.expand(txt, cb, stmt.line, still=True))
             segs.append(Segment(sentence("composition: " + ", ".join(parts)),
                                 [Source(key, stmt.line)], [f"compile.still.{key.lower()}"], vocab_ids))
+        self._mcrf(clip, cb, "still")
         self._holds(clip, cb, still=True, first_side=None)
         for text_stmt in clip.all("TEXT"):
             fields = [f.text for f in text_stmt.fields]

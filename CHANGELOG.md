@@ -34,6 +34,23 @@ consumers.
   only) and `tests/test_api_contract.py`.
 - Lint-fail fixtures for L132 (built-in best guess), L138 (never item),
   L141, L142, and L143.
+- MCRF support: the Multi-Character Reference Fidelity Protocol v1.0,
+  Community Edition, by Cmdr. Gloval (The Pod Discord, Prompting-general,
+  message 1554167223810261214). Opt-in header key `FIDELITY: mcrf`
+  (compact directive, about 550 characters, the default) or `mcrf-full`
+  (the full Standard text; still subject to L136/L137). Roster lock with
+  the exact count from `CHARACTERS` and new project character fields
+  `signature` and `scale`. Two-stage stills workflow `--mcrf-stage
+  composition|refine` (library `mcrf_stage=`; `AVPL-U008` on video).
+  Optional `mcrf` object in build and explain results with a review
+  checklist adapted from MCRF Section 10. Lint `AVPL-L144`
+  McrfNoSignature, `AVPL-L145` McrfLookAlike, `AVPL-L146`
+  McrfRosterCountMismatch. Example `13-still-mcrf-crew` with a generic
+  `relay-crew` sheet; three lint-fail fixtures. The original text is in
+  `docs/third-party/MCRF-v1.0-community.md` under its author's terms (not
+  Apache-2.0); attribution in `NOTICE` and `docs/SOURCES.md`. MCRF helps
+  keep characters distinct; it does not guarantee consistency and is not
+  validated on every platform.
 
 ### Changed
 

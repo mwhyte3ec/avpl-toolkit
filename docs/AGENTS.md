@@ -251,7 +251,10 @@ part of the prompt.
 `sources[].origin` is `document`, `project` (with `id` and `field`, for
 example `characters.guard.handedness`), or `profile`. Rule ids such as
 `F2.anti-push`, `F3.framing-change`, `F9.ref-expansion`, and
-`F11.hidden-rewrite` name the compile rule in `docs/SPEC.md` §7.1.
+`F11.hidden-rewrite` name the compile rule in `docs/SPEC.md` §7.1; `A2.*`
+rules are ENTER / EXIT (§4.6) and `MCRF.*` rules are MCRF (§4.7). When a
+document opts into MCRF, build and explain also return a top-level `mcrf`
+object (roster, count, review checklist, attribution, disclaimer).
 
 ### validate-data
 
@@ -260,6 +263,27 @@ example `characters.guard.handedness`), or `profile`. Rule ids such as
 ```json
 { "schema_version": 1, "ok": true, "checked": 75, "errors": [], "root": "." }
 ```
+
+## Multi-character scenes (MCRF)
+
+For two or more established characters in one frame, opt in with
+`FIDELITY: mcrf` (SPEC §4.7). Credit: MCRF v1.0, Community Edition, by Cmdr.
+Gloval (The Pod Discord, Prompting-general, message 1554167223810261214);
+text and terms in `docs/third-party/MCRF-v1.0-community.md`.
+
+1. Give every character a `label`, a `signature` list, and a `scale` on the
+   project sheet (fixes `AVPL-L144`; distinct signatures fix `AVPL-L145`).
+2. List the cast in order: `CHARACTERS: @a @b @c`. The roster lock compiles
+   "exactly N" from it; keep any "three crew members" text and
+   `FIDELITY: mcrf | count: N` in step (`AVPL-L146`).
+3. Use the compact mode. `mcrf-full` (~4,700 characters) fails the 4,096
+   video cap (`AVPL-L137`) and is mostly negative phrasing.
+4. For a still group shot: `avpl build FILE --mcrf-stage composition`, generate,
+   then `--mcrf-stage refine` (with the stage-one image as reference where the
+   tool supports it).
+5. Check each result against `mcrf.clips[].checklist` in the build or explain
+   JSON. Never report MCRF as a guarantee; it is not validated on every
+   platform.
 
 ## Writing documents that lint clean
 

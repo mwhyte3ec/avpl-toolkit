@@ -92,6 +92,28 @@
           "type": "string",
           "minLength": 1,
           "description": "Automatic hold line, for example 'shield on the left arm, weapon in the right hand throughout' (findings F6)."
+        },
+        "signature": {
+          "description": "MCRF (0.1.0.dev2): identity-defining details that tell this character apart (outfit, colors, gear, insignia, markings). Compiled into the MCRF roster lock and review checklist. A string or a list of short phrases.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            }
+          ]
+        },
+        "scale": {
+          "type": "string",
+          "minLength": 1,
+          "description": "MCRF (0.1.0.dev2): relative size, for example 'about a head taller than the engineer' or 'knee-high'. Compiled into the MCRF roster lock."
         }
       }
     },

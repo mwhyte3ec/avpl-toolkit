@@ -30,14 +30,41 @@ from .data import Project, Repo, is_compile_target
 from .errors import Diagnostic, UsageError
 from .model import Clip, Document, Statement
 from .parser import parse_seconds
+from . import mcrf
 from .staging import parse_entrance, subject_key
+
+_PROPS = ("sword", "spear", "shield", "bow", "staff", "axe", "hammer", "dagger", "baton", "rifle", "pistol",
+          "blaster", "lantern", "helmet", "cloak", "coat", "jacket", "armor", "armour", "visor", "goggles",
+          "satchel", "bag", "backpack", "book", "wand", "orb", "drone", "scarf", "hat", "mask")
+_SIM_STOP = frozenset({"a", "an", "the", "in", "with", "and", "of", "on", "at", "to", "his", "her", "their",
+                       "its", "is", "who", "over", "under", "from"})
+
+
+def _tokens(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z]+", text.lower()) if w not in _SIM_STOP and len(w) > 2}
+
+
+def _lookalike(a: dict[str, Any], b: dict[str, Any]) -> str | None:
+    """Why two characters may be confused (heuristic), or None."""
+    sig_a, sig_b = mcrf.signature_list(a), mcrf.signature_list(b)
+    if sig_a and sig_b and len(_tokens(" ".join(sig_a)) ^ _tokens(" ".join(sig_b))) >= 2:
+        return None  # each has its own distinguishing line
+    ta = _tokens(f"{a.get('label', '')} {a.get('look', '')}")
+    tb = _tokens(f"{b.get('label', '')} {b.get('look', '')}")
+    if ta and tb and len(ta & tb) / len(ta | tb) >= 0.6:
+        return "have near-identical descriptions"
+    shared = sorted(p for p in _PROPS if re.search(rf"\b{p}s?\b", a.get("look", ""), re.I)
+                    and re.search(rf"\b{p}s?\b", b.get("look", ""), re.I))
+    if shared:
+        return f"share similar props ({', '.join(shared)})"
+    return None
 
 KNOWN_KEYS = frozenset({
     "KIND", "TARGET", "PROJECT", "USE", "STYLE", "SET", "CHARACTERS", "RULES", "DURATION",
     "SCENE", "CLIP", "LAYERED", "NOTES", "FRAME", "START", "END", "MID", "MOVER", "STAGGER",
     "CAMERA", "TRANSFORM", "HOLD", "KEEP", "AVOID", "TIME", "CUE", "TEXT", "CUT",
     "SUBJECT", "DETAILS", "SETTING", "COMPOSITION", "LIGHT", "COLOR", "RESOLUTION", "OFFSCREEN",
-    "ENTER", "EXIT",
+    "ENTER", "EXIT", "FIDELITY",
 })
 STILL_ONLY = ("SUBJECT", "DETAILS", "SETTING", "COMPOSITION", "LIGHT", "COLOR")
 VIDEO_ONLY = ("FRAME", "MOVER", "STAGGER", "HOLD", "TRANSFORM", "TIME", "CUE", "CUT")
@@ -89,6 +116,7 @@ class LintOptions:
     prompt_max_chars: int | None = None
     hidden_word_check: str | None = None
     language: str = "en"
+    mcrf_stage: str | None = None
     config: dict[str, Any] = field(default_factory=dict)
 
 
@@ -128,6 +156,7 @@ class Linter:
         self.opt = options
         self.diags: list[Diagnostic] = []
         self.compiler = Compiler(repo, doc, project)
+        self.compiler.mcrf_stage = options.mcrf_stage
         hw = options.hidden_word_check or options.config.get("hidden_word_check") or "warn"
         self.hidden_severity = "error" if hw == "error" else "warning"
         self.never_check = str(options.config.get("never_rewrite_check") or "auto")
@@ -162,6 +191,11 @@ class Linter:
         for ctx in contexts:
             self._lint_clip(ctx)
         self._lint_entrances(contexts)
+        if self.opt.mcrf_stage and any(ctx.kind != "still" for ctx in contexts):
+            raise UsageError("--mcrf-stage applies to stills only (KIND: still); MCRF on video uses FIDELITY alone.",
+                             code="AVPL-U008")
+        for ctx in contexts:
+            self._lint_mcrf(ctx)
         compile_ok = self.opt.language == "en"
         for ctx in contexts:
             if ctx.profile is None or not is_compile_target(ctx.profile) or not compile_ok:
@@ -691,6 +725,69 @@ class Linter:
                 for m in REF_RE.finditer(stmt.value):
                     out.setdefault(m.group(1).lower(), stmt)
         return out
+
+    # ------------------------------------------------------------ MCRF
+    def _lint_mcrf(self, ctx: ClipContext) -> None:
+        clip = ctx.clip
+        fid = clip.get("FIDELITY")
+        if fid is not None:
+            mode, _count, raw = mcrf.parse_fidelity(fid)
+            if mode is None:
+                self.add("AVPL-L120", ctx, fid, f"FIDELITY {raw!r} is not a known mode.",
+                         "Use FIDELITY: mcrf (compact, the default), mcrf-full (the full MCRF Standard text), or off.")
+                return
+        mode, stated, fid = self.compiler.mcrf_mode(clip)
+        if mode is None:
+            return
+        anchor = fid or clip.get("CHARACTERS")
+        roster = self.compiler.mcrf_roster(clip)
+        # L144: no signature details
+        for char, _stmt in roster:
+            if not mcrf.signature_list(char):
+                self.add("AVPL-L144", ctx, anchor,
+                         f"MCRF is on, but @{char['id']} has no signature details on the project sheet.",
+                         f"Add signature = [\"...\", \"...\"] to @{char['id']} on the project sheet: the outfit, colors, gear, or markings that tell this character apart. MCRF compiles them into the roster lock and the review checklist.")
+        # L145: look-alikes / shared props with no distinguishing line (F5)
+        for i in range(len(roster)):
+            for j in range(i + 1, len(roster)):
+                a, b = roster[i][0], roster[j][0]
+                reason = _lookalike(a, b)
+                if reason:
+                    self.add("AVPL-L145", ctx, anchor,
+                             f"@{a['id']} and @{b['id']} {reason}, and nothing on the sheet tells them apart.",
+                             "Give each a signature that differs (shape, color, insignia, or which hand holds what), and name the prop's shape and color in KEEP when several similar props share the frame (FINDINGS F5).",
+                             heuristic=True)
+        # L146: roster count vs stated count and referenced characters
+        stated_text = None
+        if stated is None:
+            for key in ("SUBJECT", "START"):
+                stmt = clip.get(key)
+                if stmt is not None and mcrf.stated_count(stmt.value) is not None:
+                    stated, stated_text = mcrf.stated_count(stmt.value), key
+                    break
+        n = len(roster)
+        if stated is not None and n and stated != n:
+            src = "FIDELITY count" if stated_text is None else f"{stated_text} text"
+            self.add("AVPL-L146", ctx, anchor,
+                     f"The {src} says {stated} characters, but the MCRF roster has {n} ({', '.join('@' + c['id'] for c, _ in roster)}).",
+                     "Make the count, the CHARACTERS list, and the @ids in the frame agree; the roster lock compiles 'exactly N' from the roster.",
+                     heuristic=True)
+        chars_stmt = clip.get("CHARACTERS")
+        if chars_stmt is not None and self.project is not None:
+            listed = {c["id"] for c, _ in roster}
+            extra = []
+            for stmt in clip.effective():
+                if stmt.key in ("CHARACTERS", "FIDELITY", "AVOID"):
+                    continue
+                for m in REF_RE.finditer(stmt.value):
+                    ident = m.group(1).lower()
+                    if self.project.character(ident) is not None and ident not in listed and ident not in extra:
+                        extra.append(ident)
+            if extra:
+                self.add("AVPL-L146", ctx, chars_stmt,
+                         f"The frame references {', '.join('@' + e for e in extra)}, which the CHARACTERS roster ({n}) does not list.",
+                         "Add them to CHARACTERS or remove them from the frame; the MCRF roster lock counts only the CHARACTERS list.",
+                         heuristic=True)
 
     def _never_severity(self, ctx: ClipContext) -> str | None:
         mode = self.never_check

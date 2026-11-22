@@ -29,6 +29,16 @@ Other profiles (Suno, Kling, `grok-imagine-video-1.5`) are data-only:
 Everything is offline: no network, no model calls, no billing. Cost
 figures are estimates from local profile data.
 
+**Multi-character scenes (MCRF).** `FIDELITY: mcrf` adds a roster lock
+(exact count, each character's signature details and relative size) and a
+short fidelity directive adapted from the community **Multi-Character
+Reference Fidelity Protocol (MCRF) v1.0** by Cmdr. Gloval, plus a review
+checklist in the output and a two-stage stills workflow
+(`--mcrf-stage composition|refine`). MCRF helps; it does **not** guarantee
+character consistency and has not been validated on every platform. See
+`docs/SPEC.md` §4.7 and `docs/third-party/MCRF-v1.0-community.md` (the
+original text, under its author's own terms, not Apache-2.0).
+
 This project is meant to be used by humans and by agents. See
 `docs/AGENTS.md` and `llms.txt`.
 
