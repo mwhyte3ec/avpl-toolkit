@@ -111,6 +111,29 @@ Usage and data problems raise `avpl.errors.UsageError` (exit 2) and
 exit 1). Pass `config={}` for a run that ignores `$AVPL_CONFIG` and
 `./avpl.config.toml`.
 
+### Stability contract (0.1.x)
+
+Downstream tools (for example a prompt desk or a game-master assistant) read
+`result.data`, a plain `dict`. For every 0.1.x release:
+
+- The top-level keys of `lint`, `build`, and `explain` `.data`, and the
+  per-clip keys of `build` `.data["clips"]`, keep their names, types, and
+  meaning. Changes are **additive only**: new optional keys may appear (for
+  example `cost_estimate.confidence` and `basis` in 0.1.0.dev2, or `mcrf` when
+  a document opts into MCRF); no key is removed or renamed.
+- Optional keys stay optional: `cost_estimate` appears only when a price is
+  known; the cap keys (`cap`, `cost_cap_mode`, ...) only when a cap is given.
+- Diagnostic objects always have `code`, `severity`, and `message`; `hint`,
+  `line`, `column`, `path`, `clip`, `confidence`, and `overridden` appear
+  when they apply. New lint codes may appear; consumers should handle
+  unknown codes by severity.
+- `schema_version` stays 1. A breaking change would bump it and the minor
+  version.
+
+`tests/test_api_contract.py` pins these keys; a failing pin means the change
+needs a CHANGELOG entry and, if it removes or renames anything, a new minor
+version.
+
 ## JSON output shapes
 
 Every result includes `"schema_version": 1`, `ok`, `exit_hint`,
