@@ -12,20 +12,23 @@ does not get published."""
 [[characters]]
 id = "mira"
 name = "Mira"
+label = "the woman in the charcoal coat"
 look = "A woman in her thirties, dark hair in a low knot, long closed charcoal wool coat, dull-green knit scarf tucked at the collar, dark boots. Often carries a small copper lantern in her right hand."
+handedness = "the lantern stays in her right hand throughout"
 never = [
-  "open raincoat or a different coat mid-scene",
-  "printed logos or readable text on clothing",
-  "a second lantern",
+  "open raincoat or a different coat mid-scene => the charcoal coat stays closed and unchanged",
+  "printed logos or readable text on clothing => plain clothing with no printing",
+  "a second lantern => she carries only the one copper lantern",
 ]
 
 [[characters]]
 id = "kai"
 name = "Kai"
+label = "the man with the messenger bag"
 look = "A man in his thirties, short black hair, navy pea coat, canvas messenger bag worn on the right shoulder, brown boots. Usually seen on the dusk train platform."
 never = [
-  "the bag leaving his shoulder unless a clip is about setting it down",
-  "a different coat color mid-scene",
+  "the bag leaving his shoulder unless a clip is about setting it down => the messenger bag stays on his right shoulder",
+  "a different coat color mid-scene => the navy pea coat stays the same color",
 ]
 
 [[sets]]

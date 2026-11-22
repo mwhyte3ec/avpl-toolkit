@@ -80,7 +80,18 @@
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "Things this character never has. Each item compiles to an automatic hold (findings F7). Write 'item => positive hold' to choose the compiled wording; the right-hand side is used."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Short visual description used when an @id is compiled into a prompt (findings F9), for example 'the woman in the charcoal coat'. Defaults to the first clause of look."
+        },
+        "handedness": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Automatic hold line, for example 'shield on the left arm, weapon in the right hand throughout' (findings F6)."
         }
       }
     },

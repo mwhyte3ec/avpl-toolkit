@@ -1,0 +1,57 @@
+# Controlled vocabulary: impact and contact actions.
+# A mover whose action is one of these needs an explicit contact time
+# (MOVER ... | at=0.6s, or a `contact: 0.6s` field), findings F12 / AVPL-L139.
+# Generic terms only. Japanese and Chinese renderings are not yet provided.
+
+schema_version = 1
+group = "impact"
+status = "starter"
+notes = "Impact or contact beats. Keep anticipation small and give one contact time; second figures in the source are kept, but timing on Grok Imagine video is approximate (findings F12, single run)."
+
+[[terms]]
+id = 'strike'
+definition = 'A weapon, tool, or limb hits a target once.'
+en = 'strike'
+aliases = ['strikes', 'hit', 'hits', 'swing into', 'swings into']
+
+[[terms]]
+id = 'bash'
+definition = 'A shield or shoulder is driven into a target.'
+en = 'bash'
+aliases = ['bashes', 'shield bash', 'shield-bash', 'shoulder charge']
+
+[[terms]]
+id = 'slam'
+definition = 'An object or body is driven down or shut with force.'
+en = 'slam'
+aliases = ['slams', 'slam down', 'slams down']
+
+[[terms]]
+id = 'punch'
+definition = 'A closed fist hits a target.'
+en = 'punch'
+aliases = ['punches']
+
+[[terms]]
+id = 'kick'
+definition = 'A foot or leg hits a target.'
+en = 'kick'
+aliases = ['kicks']
+
+[[terms]]
+id = 'clash'
+definition = 'Two weapons or shields meet with force.'
+en = 'clash'
+aliases = ['clashes', 'blades meet']
+
+[[terms]]
+id = 'collide'
+definition = 'Two bodies or objects run into each other.'
+en = 'collide'
+aliases = ['collides', 'crash into', 'crashes into']
+
+[[terms]]
+id = 'parry'
+definition = 'A weapon or shield meets and deflects an incoming blow.'
+en = 'parry'
+aliases = ['parries', 'blocks a blow', 'block the blow']

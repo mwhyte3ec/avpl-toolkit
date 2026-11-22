@@ -43,6 +43,14 @@
           "type": "string"
         }
       }
+    },
+    "hidden_word_check": {
+      "type": "string",
+      "enum": [
+        "warn",
+        "error"
+      ],
+      "description": "AVPL-L138 HiddenThingNamed severity: warn (default) or error."
     }
   }
 }

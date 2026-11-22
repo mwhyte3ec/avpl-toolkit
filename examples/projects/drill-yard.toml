@@ -1,0 +1,67 @@
+# Generic sample project sheet for the built-in Grok Imagine video examples.
+# Fictional and generic on purpose; not tied to any real production, album, or
+# game canon. Shows label, handedness, and never => rewrites (FINDINGS F6, F7, F9).
+
+schema_version = 1
+id = "drill-yard"
+title = "Drill Yard"
+default_target = "grok-imagine-video-builtin"
+notes = """A fenced practice yard on an overcast day: a cadet drills at a wooden post
+while a guard walks the fence line. Public example only."""
+
+[[characters]]
+id = "cadet"
+name = "Tamsin"
+label = "the young cadet in the gray tunic"
+look = "A young cadet in a plain gray tunic and brown trousers, short cropped hair, leather bracers, holding a wooden practice sword."
+handedness = "the practice sword stays in the cadet's right hand throughout"
+never = [
+  "a real metal sword => only the wooden practice sword",
+  "a shield => the left hand stays empty",
+]
+
+[[characters]]
+id = "guard"
+name = "Oren"
+label = "the tall guard in the blue surcoat"
+look = "A tall guard in a blue surcoat over mail, open-faced helmet, a long spear, and a rectangular blue shield."
+handedness = "spear in the guard's right hand, rectangular blue shield on the left arm throughout"
+never = [
+  "a bow or a quiver => carries only the spear and the blue shield",
+  "the shield switching arms => the shield stays on the left arm",
+]
+
+[[sets]]
+id = "yard"
+name = "Practice yard"
+look = "A packed-dirt practice yard inside a timber fence, one wooden practice post, overcast sky."
+constants = [
+  "packed dirt underfoot",
+  "one wooden practice post",
+  "flat overcast light, no hard shadows",
+]
+
+[canon]
+rules = [
+  "Keep each clip to one subject action and at most one camera move.",
+  "No readable text, banners, or logos in the frame.",
+  "Do not add people who are not in the start frame.",
+]
+
+[[assets]]
+id = "yard-drill-start"
+file = "yard-drill-start.jpg"
+status = "approved"
+note = "Start still: cadet at the practice post, guard behind at screen-left."
+
+[[assets]]
+id = "guard-patrol-start"
+file = "guard-patrol-start.jpg"
+status = "approved"
+note = "Start still: guard on the fence line at screen-left, side-on to camera."
+
+[[assets]]
+id = "guard-gate-start"
+file = "guard-gate-start.jpg"
+status = "approved"
+note = "Start still: guard at the fence gate, medium-wide framing."

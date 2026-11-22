@@ -73,3 +73,7 @@ motion_only = false
 require_stopping_pose = false
 require_avoid_rewrite = true
 note = "Stills may include style, light, and composition. Video motion-only rules do not apply."
+
+[compile]
+target = true
+note = "MVP compile target (stills). Prose in the official stills order: subject, details, art direction, light, color, composition; then positive holds from KEEP, project characters, and AVOID rewrites."

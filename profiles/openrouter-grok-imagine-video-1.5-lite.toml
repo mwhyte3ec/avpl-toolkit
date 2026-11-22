@@ -119,3 +119,16 @@ note = "No verified rate. Do not invent a number. An estimate at this resolution
 [pricing.resolutions."1080p"]
 status = "unverified"
 note = "No verified rate. Do not invent a number. An estimate at this resolution is marked unverified."
+
+[compile]
+target = true
+anti_push = "the camera does not move or zoom; subjects stay the same size in frame"
+truck = "the camera slides sideways to the {side} without moving closer"
+stagger = "order_words"
+facing = true
+framing_amounts = true
+assembly_notes = [
+  "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family).",
+]
+supports_video_reference = "unknown"
+note = "MVP compile target (start frame only). Camera, stagger, facing, and framing wording follow the 2026-11-20 built-in Grok Imagine field test (findings F2-F4, F9), applied here because lite is the same model family. Single-run observations, not verified behavior on this path."

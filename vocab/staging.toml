@@ -1,0 +1,22 @@
+# Controlled vocabulary: staging patterns.
+# Phrases the compiler uses for off-screen targets and camera holds
+# (findings F2 and F8). Single-run field-test patterns, not verified behavior.
+
+schema_version = 1
+group = "staging"
+status = "starter"
+notes = "Staging patterns from the 2026-11-20 field test. The compiler fills {subject} and {side}; the source can use the OFFSCREEN key or write the phrase in KEEP or an AVOID rewrite."
+
+[[terms]]
+id = 'off-screen-target'
+definition = 'Someone or something the subject reacts to stays outside the frame on a named side for the whole clip.'
+en = '{subject} stays off-screen {side}'
+aliases = ['stays off-screen', 'off-screen target', 'remains off-screen']
+notes = 'Findings F8: "the foe stays off-screen right" kept the foe out of frame; a plain-English control showed it. Compiled from OFFSCREEN: subject | side.'
+
+[[terms]]
+id = 'anti-push'
+definition = 'A hold that stops the camera from creeping closer on a static or truck shot.'
+en = 'the camera does not move or zoom; subjects stay the same size in frame'
+aliases = ['does not move or zoom', 'without moving closer', 'same size in frame', 'no zoom', 'does not zoom', 'no push-in']
+notes = 'Findings F2. AVPL-L133 looks for this hold on static and truck shots. Profiles hold the exact compiled wording in [compile].'

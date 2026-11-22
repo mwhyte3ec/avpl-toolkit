@@ -28,7 +28,9 @@
         "crowd",
         "light_states",
         "prop_contact",
-        "transitions"
+        "transitions",
+        "impact",
+        "staging"
       ]
     },
     "status": {

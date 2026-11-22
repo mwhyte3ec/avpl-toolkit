@@ -77,6 +77,9 @@
     "lint": {
       "$ref": "#/$defs/lint"
     },
+    "compile": {
+      "$ref": "#/$defs/compile"
+    },
     "aspect_ratios": {
       "type": "array",
       "items": {
@@ -570,6 +573,81 @@
         }
       },
       "description": "A single observed clip price. Not a published per-second rate."
+    },
+    "compile": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Compile settings. A profile is an `avpl build` target only when compile.target is true. Phrases here are data, not code (findings F2, F9, F10, F12).",
+      "required": [
+        "target"
+      ],
+      "properties": {
+        "target": {
+          "type": "boolean",
+          "description": "True when `avpl build` may compile for this profile."
+        },
+        "anti_push": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Wording for CAMERA static/locked (findings F2)."
+        },
+        "truck": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Wording for truck-left / truck-right. {side} is replaced by left or right (findings F2)."
+        },
+        "stagger": {
+          "type": "string",
+          "enum": [
+            "order_words",
+            "offsets"
+          ],
+          "description": "order_words compiles STAGGER as order words such as 'a beat later' (findings F9); offsets keeps the second offsets."
+        },
+        "facing": {
+          "type": "boolean",
+          "description": "Restate facing on a directional character mover's stopping pose (findings F4)."
+        },
+        "framing_amounts": {
+          "type": "boolean",
+          "description": "Compile qualitative push/pull amounts as a framing change (findings F3)."
+        },
+        "camera_creep_margin": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Observed residual camera creep as a fraction of frame size (findings F12). Single-run observation, not a verified constant."
+        },
+        "camera_creep_status": {
+          "type": "string",
+          "enum": [
+            "published",
+            "tested",
+            "unverified",
+            "observed"
+          ]
+        },
+        "assembly_notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Notes surfaced by build and explain for whoever assembles the clips (findings F10)."
+        },
+        "supports_video_reference": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ],
+          "description": "Phase 2 (findings F13). Recorded only; the MVP never attaches a video reference."
+        },
+        "note": {
+          "type": "string"
+        }
+      }
     }
   }
 }

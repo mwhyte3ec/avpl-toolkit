@@ -1,0 +1,105 @@
+# AVPL model profile — Phase 1 MVP compile target.
+# Built-in Grok Imagine video, start frame only, 720p.
+# Promoted from the draft in docs/FINDINGS-2026-11-20.md section 5.
+# Distinct from grok-imagine-video-1.5 (first+last reference / lint)
+# and from openrouter-grok-imagine-video-1.5-lite (OpenRouter path).
+
+schema_version = 1
+id = "grok-imagine-video-builtin"
+display_name = "Built-in Grok Imagine video (start frame only)"
+kind = "video"
+status = "active"
+provider = "xai"
+model = "grok-imagine-video"
+notes = """Start-frame / first-frame only, for the built-in Grok Imagine
+video tool. The still becomes the first frame; the compiled prompt should
+describe motion, camera, atmosphere, and holds — not restyle the still.
+Default resolution in the 2026-11-20 field test was 720p, 16:9.
+
+Compile wording comes from the [compile] table below (findings F2-F4, F9,
+F10, F12). It is based on single-run observations, not verified caps.
+
+Duration range and USD pricing are unverified for this path. The
+prompt cap is 4096 characters (limit_ref grok-imagine-video, unverified
+chart, same family as lite); warn at 60% (2458). Do not copy OpenRouter
+per-second rates here. The toolkit never calls this model or bills."""
+sources = [
+  "https://docs.x.ai/developers/model-capabilities/video/overview",
+  "https://docs.x.ai/developers/model-capabilities/video/image-to-video",
+]
+
+aspect_ratios = ["16:9"]
+resolutions = ["720p"]
+
+[frames]
+supports = ["first"]
+note = "Built-in path tested as start-frame / first-frame only. last and mid are not part of this profile. (Single-run field test, 2026-11-20.)"
+
+[prompt]
+negative = false
+style_in_prompt = false
+languages = ["en", "ja", "zh"]
+form = "prose"
+max_chars = 4096
+warn_ratio = 0.6
+limit_ref = "grok-imagine-video"
+note = "Image-to-video: motion-only prose. Negative-prompt support is unverified; use positive rewrites. Hard cap is 4096 (same family as other Grok Imagine video paths, unverified chart); warn at 60% (2458)."
+
+[avoid]
+strategy = "positive_rewrite"
+note = "No verified negative_prompt parameter on this path. Rewrite every AVOID item with => into a positive hold."
+
+[limits.max_chars.en]
+value = 800
+status = "unverified"
+note = "Working budget only, not the hard stop. The model-family cap is [prompt].max_chars = 4096 (AVPL-L136 / AVPL-L137). A 2026-11-20 run followed 568-666 English characters with no sign of truncation; that was not a limit test, and those lengths are under the 2458 warning threshold."
+
+[limits.max_chars.ja]
+value = 300
+status = "unverified"
+note = "Working budget only. Not published, and not tested on this path."
+
+[limits.max_chars.zh]
+value = 300
+status = "unverified"
+note = "Working budget only. Not published, and not tested on this path."
+
+[limits.recommended_duration_seconds]
+action_min = 3
+action_max = 5
+atmosphere_min = 5
+atmosphere_max = 10
+status = "unverified"
+note = "Working convention, not an official model limit. This test ran 4 s and 5 s action clips and one 6 s atmosphere clip."
+
+[limits.resolution]
+values = ["720p"]
+native = "720p"
+status = "unverified"
+note = "720p was used in the 2026-11-20 built-in test. Other resolutions are not recorded for this path and must not be invented."
+
+[lint]
+motion_only = true
+require_stopping_pose = true
+require_avoid_rewrite = true
+note = "Start-frame-only: require a stopping pose or HOLD. END may describe that pose; END file= (a last-frame pin) is an error. L133-L135, L138, and L139 apply."
+
+[compile]
+target = true
+anti_push = "the camera does not move or zoom; subjects stay the same size in frame"
+truck = "the camera slides sideways to the {side} without moving closer"
+stagger = "order_words"
+facing = true
+framing_amounts = true
+camera_creep_margin = 0.15
+camera_creep_status = "observed"
+assembly_notes = [
+  "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",
+]
+supports_video_reference = "unknown"
+note = "camera_creep_margin 0.15 is a single-run observation (findings F12): even with the anti-push line the camera crept in about 10-15%. Frame start stills about 15% wider than the intended crop and crop in post. Not a verified constant."
+
+[pricing]
+currency = "USD"
+status = "unverified"
+note = "This path uses Grok compute, not the OpenRouter per-second listing. EST_COST cannot be computed until an official or verified rate is recorded. Do not invent a price. The toolkit only estimates; it never bills or calls a model."

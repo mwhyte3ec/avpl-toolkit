@@ -277,3 +277,10 @@ ja = 'フォロースルー'
 zh = '随动收势'
 aliases = ['follow-through']
 source = 'avpl-convention'
+
+[[terms]]
+id = 'wave'
+definition = 'A hand or arm moves side to side in a greeting or signal.'
+en = 'wave'
+aliases = ['waves', 'waving']
+notes = 'Added in the Phase 1 MVP so AVPL-L101 can see a walk-then-wave mover as two beats. ja/zh not yet rendered.'
