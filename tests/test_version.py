@@ -1,4 +1,4 @@
-"""Package version in avpl/__init__.py matches pyproject.toml."""
+"""Package version in avpl/__init__.py matches pyproject.toml; entry point is declared."""
 
 from __future__ import annotations
 
@@ -14,12 +14,16 @@ class VersionTests(unittest.TestCase):
         import avpl
 
         data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-        self.assertEqual(avpl.__version__, "0.1.0.dev0")
+        self.assertEqual(avpl.__version__, "0.1.0.dev1")
         self.assertEqual(data["project"]["version"], avpl.__version__)
         self.assertEqual(data["project"]["name"], "avpl")
-        self.assertNotIn(
-            "scripts",
-            data["project"],
-            "Do not declare avpl = avpl.cli:main until avpl.cli exists",
-        )
         self.assertEqual(data["project"].get("dependencies", []), [])
+
+    def test_console_entry_point_resolves(self) -> None:
+        import importlib
+
+        data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+        target = data["project"]["scripts"]["avpl"]
+        self.assertEqual(target, "avpl.cli:main")
+        module, func = target.split(":")
+        self.assertTrue(callable(getattr(importlib.import_module(module), func)))
