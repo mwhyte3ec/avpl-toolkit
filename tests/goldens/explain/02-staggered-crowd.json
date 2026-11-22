@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/02-staggered-crowd.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 0,
+  "avoid_strategy": "positive_rewrite",
+  "clips": [
+    {
+      "index": 1,
+      "kind": "video",
+      "target": "openrouter-grok-imagine-video-1.5-lite",
+      "fields": {
+        "KIND": [
+          {
+            "line": 4,
+            "value": "video",
+            "from_header": false
+          }
+        ],
+        "TARGET": [
+          {
+            "line": 5,
+            "value": "openrouter-grok-imagine-video-1.5-lite",
+            "from_header": false
+          }
+        ],
+        "DURATION": [
+          {
+            "line": 6,
+            "value": "5s",
+            "from_header": false
+          }
+        ],
+        "PROJECT": [
+          {
+            "line": 7,
+            "value": "harbor-short",
+            "from_header": false
+          }
+        ],
+        "FRAME": [
+          {
+            "line": 9,
+            "value": "camera POV",
+            "from_header": false
+          }
+        ],
+        "START": [
+          {
+            "line": 10,
+            "value": "file=platform-crowd-start.jpg | a small-town train platform at dusk, a few commuters in the foreground, a denser group further down the platform toward screen-right",
+            "from_header": false
+          }
+        ],
+        "END": [
+          {
+            "line": 11,
+            "value": "stopping pose | foreground figures settled, background group still in motion but slower, no new arrivals in front",
+            "from_header": false
+          }
+        ],
+        "MOVER 1": [
+          {
+            "line": 12,
+            "value": "@kai | walk | screen-right -> mid-frame toward the nearest bench | a few steps | 0.0-3.0s steady, ease-out | end: stops beside the bench, bag still on the shoulder, facing screen-left",
+            "from_header": false
+          }
+        ],
+        "MOVER 2": [
+          {
+            "line": 13,
+            "value": "the mid-ground pair | walk | along the platform toward screen-right, same direction as the train line | a few steps | 0.3-3.5s steady | end: mid-stride slowing, still on the platform",
+            "from_header": false
+          }
+        ],
+        "MOVER 3": [
+          {
+            "line": 14,
+            "value": "the background group | drift | along the platform toward screen-right, farther from camera | short travel, mass stays behind the foreground | 0.6-4.0s slow | end: slower drift, no one steps into the foreground",
+            "from_header": false
+          }
+        ],
+        "STAGGER": [
+          {
+            "line": 15,
+            "value": "@kai at 0.0s, mid-ground pair at +0.3s, background group at +0.6s; @kai stops first",
+            "from_header": false
+          }
+        ],
+        "CAMERA": [
+          {
+            "line": 16,
+            "value": "static | locked at chest height along the platform, does not move or zoom | none | hold | lens: 35mm-feel",
+            "from_header": false
+          }
+        ],
+        "HOLD": [
+          {
+            "line": 17,
+            "value": "last 1.0s | @kai still at the bench, bag on the shoulder; camera locked",
+            "from_header": false
+          }
+        ],
+        "KEEP": [
+          {
+            "line": 18,
+            "value": "dusk platform layout | bench in the same place | same wardrobe on @kai | no new signage",
+            "from_header": false
+          }
+        ],
+        "AVOID": [
+          {
+            "line": 19,
+            "value": "extra people stepping into the foreground => only the people already in the start frame, with @kai readable in front",
+            "from_header": false
+          },
+          {
+            "line": 20,
+            "value": "crowd merging into one blob => keep a few distinct figures in the foreground, mass stays in the background",
+            "from_header": false
+          },
+          {
+            "line": 21,
+            "value": "bags or hats swapping => each person's wardrobe and bags stay the same",
+            "from_header": false
+          }
+        ]
+      },
+      "compiled": true,
+      "lines": [
+        {
+          "text": "First, the man with the messenger bag walks from screen-right to mid-frame toward the nearest bench, a few steps, steady, ease out, over the first 3 s, then stops beside the bench, bag still on the shoulder, facing screen-left.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "MOVER 1",
+              "line": 12
+            },
+            {
+              "origin": "document",
+              "key": "STAGGER",
+              "line": 15
+            }
+          ],
+          "rules": [
+            "compile.mover",
+            "F9.ref-expansion",
+            "F9.stagger-order-words"
+          ],
+          "vocab": [
+            "walk"
+          ]
+        },
+        {
+          "text": "A beat later, the mid-ground pair walks along the platform toward screen-right, same direction as the train line, a few steps, steady, finishing by 3.5 s, then mid-stride slowing, still on the platform.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "MOVER 2",
+              "line": 13
+            },
+            {
+              "origin": "document",
+              "key": "STAGGER",
+              "line": 15
+            }
+          ],
+          "rules": [
+            "compile.mover",
+            "F9.stagger-order-words"
+          ],
+          "vocab": [
+            "walk"
+          ]
+        },
+        {
+          "text": "Last, the background group drifts along the platform toward screen-right, farther from camera, short travel, mass stays behind the foreground, slow, finishing by 4 s, then slower drift, no one steps into the foreground.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "MOVER 3",
+              "line": 14
+            },
+            {
+              "origin": "document",
+              "key": "STAGGER",
+              "line": 15
+            }
+          ],
+          "rules": [
+            "compile.mover",
+            "F9.stagger-order-words"
+          ],
+          "vocab": [
+            "drift"
+          ]
+        },
+        {
+          "text": "The man with the messenger bag stops first.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "STAGGER",
+              "line": 15
+            }
+          ],
+          "rules": [
+            "F9.stagger-order-words"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The camera does not move or zoom; subjects stay the same size in frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CAMERA",
+              "line": 16
+            }
+          ],
+          "rules": [
+            "compile.camera",
+            "F2.anti-push"
+          ],
+          "vocab": [
+            "static"
+          ]
+        },
+        {
+          "text": "End on a held stopping pose: foreground figures settled, background group still in motion but slower, no new arrivals in front.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 11
+            }
+          ],
+          "rules": [
+            "compile.stopping-pose"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "In the last 1 s, the man with the messenger bag still at the bench, bag on the shoulder; camera locked.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 17
+            }
+          ],
+          "rules": [
+            "compile.hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep: dusk platform layout; bench in the same place; same wardrobe on the man with the messenger bag; no new signage.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 18
+            }
+          ],
+          "rules": [
+            "compile.keep",
+            "F9.ref-expansion"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The messenger bag stays on his right shoulder.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "MOVER",
+              "line": 12
+            },
+            {
+              "origin": "project",
+              "key": "characters.kai.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The navy pea coat stays the same color.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "MOVER",
+              "line": 12
+            },
+            {
+              "origin": "project",
+              "key": "characters.kai.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the people already in the start frame, with the man with the messenger bag readable in front.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 19
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep a few distinct figures in the foreground, mass stays in the background.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 20
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Each person's wardrobe and bags stay the same.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 21
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        }
+      ],
+      "prompt": "First, the man with the messenger bag walks from screen-right to mid-frame toward the nearest bench, a few steps, steady, ease out, over the first 3 s, then stops beside the bench, bag still on the shoulder, facing screen-left. A beat later, the mid-ground pair walks along the platform toward screen-right, same direction as the train line, a few steps, steady, finishing by 3.5 s, then mid-stride slowing, still on the platform. Last, the background group drifts along the platform toward screen-right, farther from camera, short travel, mass stays behind the foreground, slow, finishing by 4 s, then slower drift, no one steps into the foreground. The man with the messenger bag stops first. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: foreground figures settled, background group still in motion but slower, no new arrivals in front. In the last 1 s, the man with the messenger bag still at the bench, bag on the shoulder; camera locked. Keep: dusk platform layout; bench in the same place; same wardrobe on the man with the messenger bag; no new signage. The messenger bag stays on his right shoulder. The navy pea coat stays the same color. Only the people already in the start frame, with the man with the messenger bag readable in front. Keep a few distinct figures in the foreground, mass stays in the background. Each person's wardrobe and bags stay the same.",
+      "char_count": 1426,
+      "omitted": [],
+      "notes": [
+        "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family)."
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "from": "extra people stepping into the foreground",
+      "to": "only the people already in the start frame, with @kai readable in front",
+      "strategy": "positive_rewrite",
+      "line": 19,
+      "key": "AVOID",
+      "clip": 1
+    },
+    {
+      "from": "crowd merging into one blob",
+      "to": "keep a few distinct figures in the foreground, mass stays in the background",
+      "strategy": "positive_rewrite",
+      "line": 20,
+      "key": "AVOID",
+      "clip": 1
+    },
+    {
+      "from": "bags or hats swapping",
+      "to": "each person's wardrobe and bags stay the same",
+      "strategy": "positive_rewrite",
+      "line": 21,
+      "key": "AVOID",
+      "clip": 1
+    }
+  ],
+  "vocab_used": [
+    "walk",
+    "drift",
+    "static"
+  ],
+  "profile": {
+    "id": "openrouter-grok-imagine-video-1.5-lite",
+    "kind": "video",
+    "status": "active",
+    "compile_target": true,
+    "frames": [
+      "first"
+    ],
+    "max_chars": 4096,
+    "warn_ratio": 0.6,
+    "limit_ref": "grok-imagine-video",
+    "stagger": "order_words",
+    "supports_video_reference": "unknown"
+  },
+  "cost_estimate": {
+    "currency": "USD",
+    "total": 0.16,
+    "status": "verified",
+    "resolution": "720p",
+    "per_second": 0.03,
+    "first_frame_fee": 0.01,
+    "formula": "seconds x per-second rate + first-frame fee (5 x 0.03 + 0.01)",
+    "source": "OpenRouter pricing listing and observed jobs",
+    "note": "Estimate only, 720p verified 2026-11-19. The library and CLI never bill, call a model, or touch the network. 1080p and 480p rates are not verified; an estimate at those tiers would be marked unverified.",
+    "per_clip": [
+      {
+        "clip": 1,
+        "duration_seconds": 5,
+        "estimate": 0.16
+      }
+    ]
+  },
+  "notes": [
+    "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family)."
+  ],
+  "diagnostics": [],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}

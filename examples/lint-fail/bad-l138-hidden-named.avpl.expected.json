@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/lint-fail/bad-l138-hidden-named.avpl",
+  "target": "grok-imagine-video-builtin",
+  "language": "en",
+  "exit_hint": 0,
+  "char_count": 648,
+  "char_cap": 4096,
+  "warn_ratio": 0.6,
+  "warn_at": 2458,
+  "char_percent": 15.8,
+  "limit_ref": "grok-imagine-video",
+  "char_cap_source": "profile",
+  "effective_chars": null,
+  "effective_exceeded": false,
+  "diagnostics": [
+    {
+      "code": "AVPL-L138",
+      "severity": "warning",
+      "line": 18,
+      "column": 1,
+      "path": "KEEP",
+      "message": "KEEP names the sun, which is meant to stay hidden or absent ('the sun stays hidden behind the clouds'). On the 2026-11-20 field test, naming a hidden object brought it into frame in 2 of 2 runs.",
+      "hint": "Describe what is visible instead and do not name the hidden thing, for example KEEP: the sun stays hidden behind the clouds => <what fills that part of the frame>. Only the right-hand side is compiled. This check is heuristic; set hidden_word_check = \"error\" in config to make it an error.",
+      "confidence": "heuristic"
+    }
+  ],
+  "counts": {
+    "error": 0,
+    "warning": 1,
+    "info": 0
+  }
+}

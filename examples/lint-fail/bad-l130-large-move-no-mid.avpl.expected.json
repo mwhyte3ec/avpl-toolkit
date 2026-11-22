@@ -9,7 +9,7 @@
     {
       "code": "AVPL-L130",
       "severity": "warning",
-      "line": 9,
+      "line": 10,
       "column": 1,
       "path": "CAMERA",
       "message": "A large camera move (dolly 10 m, at or above the profile push_meters threshold of 3, status unverified) is used on a first+last-frame target with no MID key and no LAYERED flag.",

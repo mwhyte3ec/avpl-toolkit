@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/01-single-mover.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 0,
+  "avoid_strategy": "positive_rewrite",
+  "clips": [
+    {
+      "index": 1,
+      "kind": "video",
+      "target": "openrouter-grok-imagine-video-1.5-lite",
+      "fields": {
+        "KIND": [
+          {
+            "line": 4,
+            "value": "video",
+            "from_header": false
+          }
+        ],
+        "TARGET": [
+          {
+            "line": 5,
+            "value": "openrouter-grok-imagine-video-1.5-lite",
+            "from_header": false
+          }
+        ],
+        "DURATION": [
+          {
+            "line": 6,
+            "value": "5s",
+            "from_header": false
+          }
+        ],
+        "PROJECT": [
+          {
+            "line": 7,
+            "value": "harbor-short",
+            "from_header": false
+          }
+        ],
+        "FRAME": [
+          {
+            "line": 9,
+            "value": "camera POV",
+            "from_header": false
+          }
+        ],
+        "START": [
+          {
+            "line": 10,
+            "value": "file=mira-wharf-start.jpg | @mira stands at the edge of the stone wharf, lantern in her right hand, coat closed, facing screen-right toward the harbor mouth",
+            "from_header": false
+          }
+        ],
+        "END": [
+          {
+            "line": 11,
+            "value": "stopping pose | @mira still, feet planted, lantern lowered to hip height, gaze on the water",
+            "from_header": false
+          }
+        ],
+        "MOVER 1": [
+          {
+            "line": 12,
+            "value": "@mira | walk | screen-left -> screen-right along the wharf, two steps then a short settle | about two paces | 0.0-3.5s steady, ease-out | end: stands still, lantern at hip, looking at the water, still facing screen-right",
+            "from_header": false
+          }
+        ],
+        "CAMERA": [
+          {
+            "line": 13,
+            "value": "push-in | toward @mira and the harbor mouth | small, chest height | 0.0-4.0s slow ease in/out | lens: 50mm-feel",
+            "from_header": false
+          }
+        ],
+        "HOLD": [
+          {
+            "line": 14,
+            "value": "last 1.0s | @mira frozen in the stopping pose, camera nearly still",
+            "from_header": false
+          }
+        ],
+        "KEEP": [
+          {
+            "line": 15,
+            "value": "@mira.look | closed dark coat | one lantern, dim warm glow | wet stone underfoot | night harbor, no added boats",
+            "from_header": false
+          }
+        ],
+        "AVOID": [
+          {
+            "line": 16,
+            "value": "extra people => only @mira in frame",
+            "from_header": false
+          }
+        ]
+      },
+      "compiled": true,
+      "lines": [
+        {
+          "text": "The woman in the charcoal coat walks from screen-left to screen-right along the wharf, two steps then a short settle, about two paces, steady, ease out, over the first 3.5 s, then stands still, lantern at hip, looking at the water, still facing screen-right.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "MOVER 1",
+              "line": 12
+            }
+          ],
+          "rules": [
+            "compile.mover",
+            "F9.ref-expansion"
+          ],
+          "vocab": [
+            "walk"
+          ]
+        },
+        {
+          "text": "The camera pushes in toward the woman in the charcoal coat and the harbor mouth, subjects end about 20% larger in frame, chest height, slow ease in/out, over the first 4 s.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CAMERA",
+              "line": 13
+            }
+          ],
+          "rules": [
+            "compile.camera",
+            "F3.framing-change"
+          ],
+          "vocab": [
+            "push-in"
+          ]
+        },
+        {
+          "text": "End on a held stopping pose: the woman in the charcoal coat still, feet planted, lantern lowered to hip height, gaze on the water.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 11
+            }
+          ],
+          "rules": [
+            "compile.stopping-pose"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "In the last 1 s, the woman in the charcoal coat frozen in the stopping pose, camera nearly still.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 14
+            }
+          ],
+          "rules": [
+            "compile.hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep: the woman in the charcoal coat keeps the same look as in the start frame; closed dark coat; one lantern, dim warm glow; wet stone underfoot; night harbor, no added boats.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 15
+            }
+          ],
+          "rules": [
+            "compile.keep",
+            "F9.ref-expansion"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The woman in the charcoal coat: the lantern stays in her right hand throughout.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 10
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.handedness"
+            }
+          ],
+          "rules": [
+            "F6.handedness"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The charcoal coat stays closed and unchanged.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 10
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Plain clothing with no printing.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 10
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "She carries only the one copper lantern.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 10
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the woman in the charcoal coat in frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 16
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        }
+      ],
+      "prompt": "The woman in the charcoal coat walks from screen-left to screen-right along the wharf, two steps then a short settle, about two paces, steady, ease out, over the first 3.5 s, then stands still, lantern at hip, looking at the water, still facing screen-right. The camera pushes in toward the woman in the charcoal coat and the harbor mouth, subjects end about 20% larger in frame, chest height, slow ease in/out, over the first 4 s. End on a held stopping pose: the woman in the charcoal coat still, feet planted, lantern lowered to hip height, gaze on the water. In the last 1 s, the woman in the charcoal coat frozen in the stopping pose, camera nearly still. Keep: the woman in the charcoal coat keeps the same look as in the start frame; closed dark coat; one lantern, dim warm glow; wet stone underfoot; night harbor, no added boats. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the woman in the charcoal coat in frame.",
+      "char_count": 1083,
+      "omitted": [
+        {
+          "line": 13,
+          "key": "CAMERA",
+          "field": "lens",
+          "reason": "constant lens feel is carried by the start still (motion-only)"
+        }
+      ],
+      "notes": [
+        "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family)."
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "from": "extra people",
+      "to": "only @mira in frame",
+      "strategy": "positive_rewrite",
+      "line": 16,
+      "key": "AVOID",
+      "clip": 1
+    }
+  ],
+  "vocab_used": [
+    "walk",
+    "push-in"
+  ],
+  "profile": {
+    "id": "openrouter-grok-imagine-video-1.5-lite",
+    "kind": "video",
+    "status": "active",
+    "compile_target": true,
+    "frames": [
+      "first"
+    ],
+    "max_chars": 4096,
+    "warn_ratio": 0.6,
+    "limit_ref": "grok-imagine-video",
+    "stagger": "order_words",
+    "supports_video_reference": "unknown"
+  },
+  "cost_estimate": {
+    "currency": "USD",
+    "total": 0.16,
+    "status": "verified",
+    "resolution": "720p",
+    "per_second": 0.03,
+    "first_frame_fee": 0.01,
+    "formula": "seconds x per-second rate + first-frame fee (5 x 0.03 + 0.01)",
+    "source": "OpenRouter pricing listing and observed jobs",
+    "note": "Estimate only, 720p verified 2026-11-19. The library and CLI never bill, call a model, or touch the network. 1080p and 480p rates are not verified; an estimate at those tiers would be marked unverified.",
+    "per_clip": [
+      {
+        "clip": 1,
+        "duration_seconds": 5,
+        "estimate": 0.16
+      }
+    ]
+  },
+  "notes": [
+    "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family)."
+  ],
+  "diagnostics": [],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}

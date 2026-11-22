@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/lint-fail/bad-l133-locked-no-anti-push.avpl",
+  "target": "grok-imagine-video-builtin",
+  "language": "en",
+  "exit_hint": 0,
+  "char_count": 608,
+  "char_cap": 4096,
+  "warn_ratio": 0.6,
+  "warn_at": 2458,
+  "char_percent": 14.8,
+  "limit_ref": "grok-imagine-video",
+  "char_cap_source": "profile",
+  "effective_chars": null,
+  "effective_exceeded": false,
+  "diagnostics": [
+    {
+      "code": "AVPL-L133",
+      "severity": "warning",
+      "line": 15,
+      "column": 1,
+      "path": "CAMERA",
+      "message": "CAMERA is static, but the clip has no anti-push line. On the 2026-11-20 Grok Imagine field test, locked and truck shots came out as push-ins of about 1.6-2x (single run).",
+      "hint": "Say it in the source, for example CAMERA: static | locked, does not move or zoom, or KEEP: subjects stay the same size in frame. The grok-imagine-video-builtin compiler emits: 'the camera does not move or zoom; subjects stay the same size in frame'."
+    }
+  ],
+  "counts": {
+    "error": 0,
+    "warning": 1,
+    "info": 0
+  }
+}

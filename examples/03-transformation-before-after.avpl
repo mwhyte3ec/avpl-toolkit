@@ -13,7 +13,7 @@ FRAME: camera POV
 START: file=workshop-lantern-before.jpg | a closed copper lantern on a wooden workbench, unlit, window light from screen-left
 END: stopping pose | lantern still closed, a first hairline glow just visible at the seam, no break yet
 MOVER 1: lantern seam | ignite | glow spreads from the base seam upward a short way | hairline only | 1.5-3.5s slow | end: a faint warm line at the seam, lantern still closed and whole
-CAMERA: static | locked, three-quarter view of the lantern | none | hold | lens: 50mm-feel
+CAMERA: static | locked, three-quarter view of the lantern, does not move or zoom | none | hold | lens: 50mm-feel
 HOLD: last 0.5s | faint seam glow held, lantern closed
 KEEP: one lantern | closed copper shell | workbench layout | window light from screen-left
 AVOID: the lantern bursting in this clip => the lantern stays closed and whole

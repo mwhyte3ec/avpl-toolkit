@@ -21,7 +21,7 @@
     "source": "OpenRouter pricing listing and observed jobs",
     "cap": 0.05,
     "over_cap": true,
-    "note": "Estimate only, 720p verified 2026-11-19. The library and CLI never bill, call a model, or touch the network. 480p and 1080p rates are not verified; an estimate at those tiers would be marked unverified.",
+    "note": "Estimate only, 720p verified 2026-11-19. The library and CLI never bill, call a model, or touch the network. 1080p and 480p rates are not verified; an estimate at those tiers would be marked unverified.",
     "per_clip": [
       {
         "clip": 1,
@@ -30,6 +30,15 @@
       }
     ]
   },
+  "char_count": 730,
+  "char_cap": 4096,
+  "warn_ratio": 0.6,
+  "warn_at": 2458,
+  "char_percent": 17.8,
+  "limit_ref": "grok-imagine-video",
+  "char_cap_source": "profile",
+  "effective_chars": null,
+  "effective_exceeded": false,
   "diagnostics": [
     {
       "code": "AVPL-L132",

@@ -2,12 +2,13 @@
 
 KIND: video
 TARGET: openrouter-grok-imagine-video-1.5-lite
+PROJECT: harbor-short
 DURATION: 5s
 FRAME: camera POV
 START: file=mira-wharf-start.jpg | @mira on the night wharf with a lantern
 END: stopping pose | @mira still, looking at the water
-MOVER 1: @mira | walk | screen-left -> screen-right | two paces | 0.0-3.5s ease-out | end: stands still, looking at the water
-CAMERA: push-in | toward @mira | small | 0.0-4.0s slow | lens: cinematic anamorphic, film grain, neon-noir color grade, 85mm portrait bokeh
+MOVER 1: @mira | walk | screen-left -> screen-right | two paces | 0.0-3.5s ease-out | end: stands still, looking at the water, facing screen-right
+CAMERA: push-in | toward @mira | small | 0.0-4.0s slow | lens: cinematic anamorphic, film grain, neon-noir color grade, 85mm-feel portrait bokeh
 HOLD: last 1.0s | @mira still
 KEEP: @mira.look
 AVOID: extra people => only @mira in frame

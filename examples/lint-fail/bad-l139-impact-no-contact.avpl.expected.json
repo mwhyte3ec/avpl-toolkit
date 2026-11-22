@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/lint-fail/bad-l139-impact-no-contact.avpl",
+  "target": "grok-imagine-video-builtin",
+  "language": "en",
+  "exit_hint": 0,
+  "char_count": 669,
+  "char_cap": 4096,
+  "warn_ratio": 0.6,
+  "warn_at": 2458,
+  "char_percent": 16.3,
+  "limit_ref": "grok-imagine-video",
+  "char_cap_source": "profile",
+  "effective_chars": null,
+  "effective_exceeded": false,
+  "diagnostics": [
+    {
+      "code": "AVPL-L139",
+      "severity": "warning",
+      "line": 13,
+      "column": 1,
+      "path": "MOVER 1",
+      "message": "Mover 1 is an impact (strike) with no explicit contact time.",
+      "hint": "Add contact: 0.6s (or at=0.6s) to the MOVER line and keep anticipation small. On the 2026-11-20 field test a strike asked for 'within the first second' landed at about 1.2 s (single run)."
+    }
+  ],
+  "counts": {
+    "error": 0,
+    "warning": 1,
+    "info": 0
+  }
+}

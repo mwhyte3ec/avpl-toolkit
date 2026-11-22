@@ -1,0 +1,17 @@
+# An impact mover with no explicit contact time. On the 2026-11-20 field test a
+# strike asked for 'within the first second' landed at about 1.2 s (F12, single run).
+# Expected lint: AVPL-L139 warning on the MOVER line. ok true; exit 0.
+# Fix: add contact: 0.6s (or at=0.6s) to the MOVER line.
+
+KIND: video
+TARGET: grok-imagine-video-builtin
+DURATION: 4s
+PROJECT: drill-yard
+FRAME: camera POV
+START: file=yard-drill-start.jpg | @cadet faces a wooden practice post at screen-right
+END: stopping pose | @cadet set after the strike, still facing screen-right
+MOVER 1: @cadet | strike | toward the practice post | one strike, small wind-up | 0.0-1.5s fast, then settle | end: practice sword held low, feet planted, still facing screen-right
+CAMERA: static | locked wide, does not move or zoom | none | hold
+HOLD: last 2.0s | @cadet still
+KEEP: the practice post stays upright
+AVOID: extra people => only the cadet in frame

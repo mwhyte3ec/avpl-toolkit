@@ -2,6 +2,7 @@
 
 KIND: video
 TARGET: openrouter-grok-imagine-video-1.5-lite
+PROJECT: harbor-short
 DURATION: 5s
 FRAME: camera POV
 START: file=mira-wharf-start.jpg | @mira stands on the wharf facing screen-right

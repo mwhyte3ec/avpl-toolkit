@@ -1,0 +1,23 @@
+# Built-in Grok Imagine video (start frame only; grok-imagine-video-builtin).
+# Shows the 2026-11-20 field-test compile rules (docs/FINDINGS-2026-11-20.md):
+# anti-push camera wording (F2), stagger as order words (F9), facing restated
+# on the stopping pose (F4), @ids compiled to visual labels (F9), handedness and
+# never holds from the project sheet (F6, F7), an off-screen target (F8), a
+# hidden-thing rewrite with => (F11), and an explicit contact time (F12).
+
+KIND: video
+TARGET: grok-imagine-video-builtin
+DURATION: 5s
+PROJECT: drill-yard
+SET: yard
+FRAME: camera POV
+START: file=yard-drill-start.jpg | @cadet faces a wooden practice post at screen-right, @guard stands behind at screen-left, overcast yard
+END: stopping pose | @cadet set after the strike, still facing screen-right; @guard planted near the post line, still facing screen-right
+MOVER 1: @cadet | strike | one short step toward the practice post | one strike, small wind-up | 0.0-1.5s fast, then settle | contact: 0.6s | end: practice sword held low after the hit, feet planted, still facing screen-right
+MOVER 2: @guard | walk | screen-left -> the post line | two paces | 0.5-2.5s steady, ease-out | end: stands planted, spear upright, still facing screen-right
+STAGGER: @cadet at 0.0s, @guard at +0.5s | @cadet settles first
+CAMERA: static | locked wide, does not move or zoom | none | hold
+HOLD: last 1.5s | both figures still, the same size in frame
+KEEP: the practice post stays upright | the sun stays hidden behind the clouds => an even overcast sky with no bright patch
+OFFSCREEN: the drill sergeant | right
+AVOID: extra people => only the two figures already in the start frame

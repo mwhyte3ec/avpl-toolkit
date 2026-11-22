@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/10-builtin-staggered-strike.avpl",
+  "target": "grok-imagine-video-builtin",
+  "language": "en",
+  "exit_hint": 0,
+  "avoid_strategy": "positive_rewrite",
+  "clips": [
+    {
+      "index": 1,
+      "kind": "video",
+      "target": "grok-imagine-video-builtin",
+      "fields": {
+        "KIND": [
+          {
+            "line": 8,
+            "value": "video",
+            "from_header": false
+          }
+        ],
+        "TARGET": [
+          {
+            "line": 9,
+            "value": "grok-imagine-video-builtin",
+            "from_header": false
+          }
+        ],
+        "DURATION": [
+          {
+            "line": 10,
+            "value": "5s",
+            "from_header": false
+          }
+        ],
+        "PROJECT": [
+          {
+            "line": 11,
+            "value": "drill-yard",
+            "from_header": false
+          }
+        ],
+        "SET": [
+          {
+            "line": 12,
+            "value": "yard",
+            "from_header": false
+          }
+        ],
+        "FRAME": [
+          {
+            "line": 13,
+            "value": "camera POV",
+            "from_header": false
+          }
+        ],
+        "START": [
+          {
+            "line": 14,
+            "value": "file=yard-drill-start.jpg | @cadet faces a wooden practice post at screen-right, @guard stands behind at screen-left, overcast yard",
+            "from_header": false
+          }
+        ],
+        "END": [
+          {
+            "line": 15,
+            "value": "stopping pose | @cadet set after the strike, still facing screen-right; @guard planted near the post line, still facing screen-right",
+            "from_header": false
+          }
+        ],
+        "MOVER 1": [
+          {
+            "line": 16,
+            "value": "@cadet | strike | one short step toward the practice post | one strike, small wind-up | 0.0-1.5s fast, then settle | contact: 0.6s | end: practice sword held low after the hit, feet planted, still facing screen-right",
+            "from_header": false
+          }
+        ],
+        "MOVER 2": [
+          {
+            "line": 17,
+            "value": "@guard | walk | screen-left -> the post line | two paces | 0.5-2.5s steady, ease-out | end: stands planted, spear upright, still facing screen-right",
+            "from_header": false
+          }
+        ],
+        "STAGGER": [
+          {
+            "line": 18,
+            "value": "@cadet at 0.0s, @guard at +0.5s | @cadet settles first",
+            "from_header": false
+          }
+        ],
+        "CAMERA": [
+          {
+            "line": 19,
+            "value": "static | locked wide, does not move or zoom | none | hold",
+            "from_header": false
+          }
+        ],
+        "HOLD": [
+          {
+            "line": 20,
+            "value": "last 1.5s | both figures still, the same size in frame",
+            "from_header": false
+          }
+        ],
+        "KEEP": [
+          {
+            "line": 21,
+            "value": "the practice post stays upright | the sun stays hidden behind the clouds => an even overcast sky with no bright patch",
+            "from_header": false
+          }
+        ],
+        "OFFSCREEN": [
+          {
+            "line": 22,
+            "value": "the drill sergeant | right",
+            "from_header": false
+          }
+        ],
+        "AVOID": [
+          {
+            "line": 23,
+            "value": "extra people => only the two figures already in the start frame",
+            "from_header": false
+          }
+        ]
+      },
+      "compiled": true,
+      "lines": [
+        {
+          "text": "First, the young cadet in the gray tunic strikes, one short step toward the practice post, one strike, small wind-up, fast, then settle, over the first 1.5 s, contact at 0.6 s, then practice sword held low after the hit, feet planted, still facing screen-right.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "MOVER 1",
+              "line": 16
+            },
+            {
+              "origin": "document",
+              "key": "STAGGER",
+              "line": 18
+            }
+          ],
+          "rules": [
+            "compile.mover",
+            "F9.ref-expansion",
+            "F12.contact-time",
+            "F9.stagger-order-words"
+          ],
+          "vocab": [
+            "strike"
+          ]
+        },
+        {
+          "text": "A beat later, the tall guard in the blue surcoat walks from screen-left to the post line, two paces, steady, ease out, finishing by 2.5 s, then stands planted, spear upright, still facing screen-right.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "MOVER 2",
+              "line": 17
+            },
+            {
+              "origin": "document",
+              "key": "STAGGER",
+              "line": 18
+            }
+          ],
+          "rules": [
+            "compile.mover",
+            "F9.ref-expansion",
+            "F9.stagger-order-words"
+          ],
+          "vocab": [
+            "walk"
+          ]
+        },
+        {
+          "text": "The camera does not move or zoom; subjects stay the same size in frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CAMERA",
+              "line": 19
+            }
+          ],
+          "rules": [
+            "compile.camera",
+            "F2.anti-push"
+          ],
+          "vocab": [
+            "static"
+          ]
+        },
+        {
+          "text": "End on a held stopping pose: the young cadet in the gray tunic set after the strike, still facing screen-right; the tall guard in the blue surcoat planted near the post line, still facing screen-right.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 15
+            }
+          ],
+          "rules": [
+            "compile.stopping-pose"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "In the last 1.5 s, both figures still, the same size in frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 20
+            }
+          ],
+          "rules": [
+            "compile.hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep: the practice post stays upright; an even overcast sky with no bright patch.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 21
+            }
+          ],
+          "rules": [
+            "compile.keep",
+            "F11.hidden-rewrite"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SET",
+              "line": 12
+            },
+            {
+              "origin": "project",
+              "key": "sets.yard.constants"
+            }
+          ],
+          "rules": [
+            "project.set-constants"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The young cadet in the gray tunic: the practice sword stays in the cadet's right hand throughout.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 14
+            },
+            {
+              "origin": "project",
+              "key": "characters.cadet.handedness"
+            }
+          ],
+          "rules": [
+            "F6.handedness"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the wooden practice sword.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 14
+            },
+            {
+              "origin": "project",
+              "key": "characters.cadet.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The left hand stays empty.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 14
+            },
+            {
+              "origin": "project",
+              "key": "characters.cadet.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 14
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.handedness"
+            }
+          ],
+          "rules": [
+            "F6.handedness"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Carries only the spear and the blue shield.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 14
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The shield stays on the left arm.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 14
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The drill sergeant stays off-screen right.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "OFFSCREEN",
+              "line": 22
+            }
+          ],
+          "rules": [
+            "F8.off-screen-target"
+          ],
+          "vocab": [
+            "off-screen-target"
+          ]
+        },
+        {
+          "text": "Only the two figures already in the start frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 23
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        }
+      ],
+      "prompt": "First, the young cadet in the gray tunic strikes, one short step toward the practice post, one strike, small wind-up, fast, then settle, over the first 1.5 s, contact at 0.6 s, then practice sword held low after the hit, feet planted, still facing screen-right. A beat later, the tall guard in the blue surcoat walks from screen-left to the post line, two paces, steady, ease out, finishing by 2.5 s, then stands planted, spear upright, still facing screen-right. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: the young cadet in the gray tunic set after the strike, still facing screen-right; the tall guard in the blue surcoat planted near the post line, still facing screen-right. In the last 1.5 s, both figures still, the same size in frame. Keep: the practice post stays upright; an even overcast sky with no bright patch. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The young cadet in the gray tunic: the practice sword stays in the cadet's right hand throughout. Only the wooden practice sword. The left hand stays empty. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. The drill sergeant stays off-screen right. Only the two figures already in the start frame.",
+      "char_count": 1440,
+      "omitted": [],
+      "notes": [
+        "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",
+        "camera_creep_margin 0.15 (observed): the camera may still creep in about 15% even with the anti-push line. Frame the start still about 15% wider than the intended crop and crop in post."
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "from": "the sun stays hidden behind the clouds",
+      "to": "an even overcast sky with no bright patch",
+      "strategy": "hidden_rewrite",
+      "line": 21,
+      "key": "KEEP",
+      "clip": 1
+    },
+    {
+      "from": "extra people",
+      "to": "only the two figures already in the start frame",
+      "strategy": "positive_rewrite",
+      "line": 23,
+      "key": "AVOID",
+      "clip": 1
+    }
+  ],
+  "vocab_used": [
+    "strike",
+    "walk",
+    "static",
+    "off-screen-target"
+  ],
+  "profile": {
+    "id": "grok-imagine-video-builtin",
+    "kind": "video",
+    "status": "active",
+    "compile_target": true,
+    "frames": [
+      "first"
+    ],
+    "max_chars": 4096,
+    "warn_ratio": 0.6,
+    "limit_ref": "grok-imagine-video",
+    "stagger": "order_words",
+    "camera_creep_margin": 0.15,
+    "supports_video_reference": "unknown"
+  },
+  "notes": [
+    "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",
+    "camera_creep_margin 0.15 (observed): the camera may still creep in about 15% even with the anti-push line. Frame the start still about 15% wider than the intended crop and crop in post."
+  ],
+  "diagnostics": [],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}

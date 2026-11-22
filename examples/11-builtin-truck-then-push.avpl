@@ -1,0 +1,31 @@
+# Two clips on the built-in Grok Imagine video profile (grok-imagine-video-builtin).
+# Clip 1: a truck that must not turn into a push-in (FINDINGS F2).
+# Clip 2: a push-in written as a framing change, medium-wide to medium (F3).
+# Shared KEEP and AVOID lines in the header apply to both clips.
+
+KIND: video
+TARGET: grok-imagine-video-builtin
+PROJECT: drill-yard
+SET: yard
+CHARACTERS: @guard
+KEEP: the timber fence line stays straight
+AVOID: extra people => only the guard in frame
+
+CLIP: 1
+DURATION: 4s
+FRAME: camera POV
+START: file=guard-patrol-start.jpg | @guard walks along the yard fence at screen-left, side-on to camera
+END: stopping pose | @guard stopped at the fence gate, still facing screen-right
+MOVER 1: @guard | walk | screen-left -> screen-right along the fence | four paces | 0.0-3.0s steady, ease-out | end: stops at the gate, spear upright, still facing screen-right
+CAMERA: truck-right | alongside @guard at the same distance, without moving closer | matches the walk | 0.0-3.0s steady
+HOLD: last 1.0s | @guard still at the gate
+CUT: hard
+
+CLIP: 2
+DURATION: 5s
+FRAME: camera POV
+START: file=guard-gate-start.jpg | @guard stands at the fence gate, facing screen-right, medium-wide framing
+END: stopping pose | @guard still at the gate, framed in a medium shot
+CAMERA: push-in | toward @guard | medium-wide to medium-shot | 0.5-4.0s slow ease in/out
+HOLD: last 1.0s | @guard and the gate still, camera settled
+KEEP: the gate stays closed

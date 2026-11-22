@@ -1,0 +1,17 @@
+# A mover that travels toward screen-right with no facing restated at the end.
+# Expected lint: AVPL-L134 warning on the MOVER line (heuristic). ok true; exit 0.
+# On the 2026-11-20 field test a mover that ran screen-right ended facing the
+# camera (single run). Fix: add 'still facing screen-right' to end:, END, or HOLD.
+
+KIND: video
+TARGET: grok-imagine-video-builtin
+DURATION: 4s
+PROJECT: drill-yard
+FRAME: camera POV
+START: file=guard-patrol-start.jpg | @guard walks along the yard fence at screen-left, side-on to camera
+END: stopping pose | @guard stopped at the fence gate
+MOVER 1: @guard | walk | screen-left -> screen-right along the fence | four paces | 0.0-3.0s steady, ease-out | end: stops at the gate, spear upright
+CAMERA: static | locked wide, does not move or zoom | none | hold
+HOLD: last 1.0s | @guard still at the gate
+KEEP: the timber fence line stays straight
+AVOID: extra people => only the guard in frame

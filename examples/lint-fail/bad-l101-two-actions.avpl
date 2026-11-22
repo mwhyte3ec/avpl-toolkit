@@ -2,12 +2,13 @@
 
 KIND: video
 TARGET: openrouter-grok-imagine-video-1.5-lite
+PROJECT: harbor-short
 DURATION: 5s
 FRAME: camera POV
-START: file=wharf-start.jpg | @mira stands on the wharf facing screen-right
+START: file=mira-wharf-start.jpg | @mira stands on the wharf facing screen-right
 END: stopping pose | @mira still, one hand raised
-MOVER 1: @mira | walks two steps along the wharf, then waves at someone off-screen | screen-left -> screen-right | two paces plus a wave | 0.0-4.0s | end: hand raised
-CAMERA: static | locked | none | hold | lens: 50mm-feel
+MOVER 1: @mira | walks two steps along the wharf, then waves at someone off-screen | screen-left -> screen-right | two paces plus a wave | 0.0-4.0s | end: hand raised, facing screen-right
+CAMERA: static | locked, does not move or zoom | none | hold | lens: 50mm-feel
 HOLD: last 0.5s | hand raised
 KEEP: @mira.look | one person
 AVOID: extra people => only @mira in frame

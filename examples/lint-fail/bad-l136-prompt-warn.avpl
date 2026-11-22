@@ -1,11 +1,16 @@
 # Still used to demonstrate a prompt-length warning (AVPL-L136).
-# Expected lint: config [prompt] max_chars = 280 (lowered from the
-# grok-imagine-still cap of 8000; lowering only), warn_ratio = 0.6
-# (warn_at = 168). The intended compiled prompt below is 205 Unicode
-# code points, which is at or above the warning threshold and at or below
-# the lowered cap. ok remains true; exit 0. There is no raise-the-cap override.
-# Intended compiled prompt (205 code points):
-# A woman in a closed charcoal coat stands on a wet stone wharf at night, holding a small copper lantern in her right hand. Medium shot, eye-level, one person only, dim lantern light, cool harbor behind her.
+# Expected lint: --config examples/lint-fail/configs/prompt-cap-600.toml
+# ([prompt] max_chars = 600, lowered from the grok-imagine-still cap of 8000;
+# lowering only), warn_ratio = 0.6, warn_at = ceil(0.6 x 600) = 360.
+# The compiled prompt is 371 Unicode code points: at or above the warning
+# threshold and at or below the lowered cap. ok remains true; exit 0.
+# There is no raise-the-cap override.
+# Compiled prompt (371 code points; `avpl build` with the same config):
+# A woman in a closed charcoal coat, standing on a wet stone wharf at night.
+# She holds a small copper lantern in her right hand; one person only. Cool
+# harbor night behind her, wet stone underfoot. Lighting: dim lantern light.
+# Colors: charcoal coat, warm lantern, cool harbor. Composition: medium shot,
+# eye level. Keep: closed coat; one lantern. Only the one woman in frame.
 
 KIND: still
 TARGET: grok-imagine-still

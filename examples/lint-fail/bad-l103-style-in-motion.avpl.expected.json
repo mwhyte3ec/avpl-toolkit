@@ -5,15 +5,24 @@
   "target": "openrouter-grok-imagine-video-1.5-lite",
   "language": "en",
   "exit_hint": 0,
+  "char_count": 771,
+  "char_cap": 4096,
+  "warn_ratio": 0.6,
+  "warn_at": 2458,
+  "char_percent": 18.8,
+  "limit_ref": "grok-imagine-video",
+  "char_cap_source": "profile",
+  "effective_chars": null,
+  "effective_exceeded": false,
   "diagnostics": [
     {
       "code": "AVPL-L103",
       "severity": "warning",
-      "line": 9,
+      "line": 11,
       "column": 1,
       "path": "CAMERA",
-      "message": "Motion fields re-describe style and look already carried by the start frame (anamorphic, film grain, color grade, bokeh).",
-      "hint": "On image-to-video targets, write motion only. Put look in the still, and use KEEP to hold it. This check is heuristic (keyword/field-level); promote to error once proven.",
+      "message": "Motion fields re-describe style and look already carried by the start frame (cinematic, anamorphic, film grain, neon-noir, color grade, bokeh).",
+      "hint": "On image-to-video targets, write motion only. Put look in the still, and use KEEP to hold it (KEEP may name a prop's shape and colour). This check is heuristic (keyword/field-level); promote to error once proven.",
       "confidence": "heuristic"
     }
   ],

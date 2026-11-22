@@ -1,0 +1,8 @@
+# Lint-fail fixture config: lowers the grok-imagine-still prompt cap to 300
+# characters (lowering only; a value above the profile cap is rejected, AVPL-U007).
+schema_version = 1
+cost_cap_mode = "stop"
+
+[prompt]
+max_chars = 300
+warn_ratio = 0.6

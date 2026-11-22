@@ -1,0 +1,608 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/11-builtin-truck-then-push.avpl",
+  "target": "grok-imagine-video-builtin",
+  "language": "en",
+  "exit_hint": 0,
+  "avoid_strategy": "positive_rewrite",
+  "clips": [
+    {
+      "index": 1,
+      "kind": "video",
+      "target": "grok-imagine-video-builtin",
+      "fields": {
+        "KIND": [
+          {
+            "line": 6,
+            "value": "video",
+            "from_header": true
+          }
+        ],
+        "TARGET": [
+          {
+            "line": 7,
+            "value": "grok-imagine-video-builtin",
+            "from_header": true
+          }
+        ],
+        "PROJECT": [
+          {
+            "line": 8,
+            "value": "drill-yard",
+            "from_header": true
+          }
+        ],
+        "SET": [
+          {
+            "line": 9,
+            "value": "yard",
+            "from_header": true
+          }
+        ],
+        "CHARACTERS": [
+          {
+            "line": 10,
+            "value": "@guard",
+            "from_header": true
+          }
+        ],
+        "KEEP": [
+          {
+            "line": 11,
+            "value": "the timber fence line stays straight",
+            "from_header": true
+          }
+        ],
+        "AVOID": [
+          {
+            "line": 12,
+            "value": "extra people => only the guard in frame",
+            "from_header": true
+          }
+        ],
+        "DURATION": [
+          {
+            "line": 15,
+            "value": "4s",
+            "from_header": false
+          }
+        ],
+        "FRAME": [
+          {
+            "line": 16,
+            "value": "camera POV",
+            "from_header": false
+          }
+        ],
+        "START": [
+          {
+            "line": 17,
+            "value": "file=guard-patrol-start.jpg | @guard walks along the yard fence at screen-left, side-on to camera",
+            "from_header": false
+          }
+        ],
+        "END": [
+          {
+            "line": 18,
+            "value": "stopping pose | @guard stopped at the fence gate, still facing screen-right",
+            "from_header": false
+          }
+        ],
+        "MOVER 1": [
+          {
+            "line": 19,
+            "value": "@guard | walk | screen-left -> screen-right along the fence | four paces | 0.0-3.0s steady, ease-out | end: stops at the gate, spear upright, still facing screen-right",
+            "from_header": false
+          }
+        ],
+        "CAMERA": [
+          {
+            "line": 20,
+            "value": "truck-right | alongside @guard at the same distance, without moving closer | matches the walk | 0.0-3.0s steady",
+            "from_header": false
+          }
+        ],
+        "HOLD": [
+          {
+            "line": 21,
+            "value": "last 1.0s | @guard still at the gate",
+            "from_header": false
+          }
+        ],
+        "CUT": [
+          {
+            "line": 22,
+            "value": "hard",
+            "from_header": false
+          }
+        ]
+      },
+      "compiled": true,
+      "lines": [
+        {
+          "text": "The tall guard in the blue surcoat walks from screen-left to screen-right along the fence, four paces, steady, ease out, over the first 3 s, then stops at the gate, spear upright, still facing screen-right.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "MOVER 1",
+              "line": 19
+            }
+          ],
+          "rules": [
+            "compile.mover",
+            "F9.ref-expansion"
+          ],
+          "vocab": [
+            "walk"
+          ]
+        },
+        {
+          "text": "The camera slides sideways to the right without moving closer, alongside the tall guard in the blue surcoat at the same distance, matches the walk, steady, over the first 3 s.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CAMERA",
+              "line": 20
+            }
+          ],
+          "rules": [
+            "compile.camera",
+            "F2.truck-wording"
+          ],
+          "vocab": [
+            "truck-right"
+          ]
+        },
+        {
+          "text": "End on a held stopping pose: the tall guard in the blue surcoat stopped at the fence gate, still facing screen-right.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 18
+            }
+          ],
+          "rules": [
+            "compile.stopping-pose"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "In the last 1 s, the tall guard in the blue surcoat still at the gate.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 21
+            }
+          ],
+          "rules": [
+            "compile.hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep: the timber fence line stays straight.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 11
+            }
+          ],
+          "rules": [
+            "compile.keep"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SET",
+              "line": 9
+            },
+            {
+              "origin": "project",
+              "key": "sets.yard.constants"
+            }
+          ],
+          "rules": [
+            "project.set-constants"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 10
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.handedness"
+            }
+          ],
+          "rules": [
+            "F6.handedness"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Carries only the spear and the blue shield.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 10
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The shield stays on the left arm.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 10
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the guard in frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 12
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        }
+      ],
+      "prompt": "The tall guard in the blue surcoat walks from screen-left to screen-right along the fence, four paces, steady, ease out, over the first 3 s, then stops at the gate, spear upright, still facing screen-right. The camera slides sideways to the right without moving closer, alongside the tall guard in the blue surcoat at the same distance, matches the walk, steady, over the first 3 s. End on a held stopping pose: the tall guard in the blue surcoat stopped at the fence gate, still facing screen-right. In the last 1 s, the tall guard in the blue surcoat still at the gate. Keep: the timber fence line stays straight. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. Only the guard in frame.",
+      "char_count": 949,
+      "omitted": [],
+      "notes": [
+        "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",
+        "camera_creep_margin 0.15 (observed): the camera may still creep in about 15% even with the anti-push line. Frame the start still about 15% wider than the intended crop and crop in post.",
+        "CUT after clip 1: hard-cut (line 22); assembly note, not compiled."
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "video",
+      "target": "grok-imagine-video-builtin",
+      "fields": {
+        "KIND": [
+          {
+            "line": 6,
+            "value": "video",
+            "from_header": true
+          }
+        ],
+        "TARGET": [
+          {
+            "line": 7,
+            "value": "grok-imagine-video-builtin",
+            "from_header": true
+          }
+        ],
+        "PROJECT": [
+          {
+            "line": 8,
+            "value": "drill-yard",
+            "from_header": true
+          }
+        ],
+        "SET": [
+          {
+            "line": 9,
+            "value": "yard",
+            "from_header": true
+          }
+        ],
+        "CHARACTERS": [
+          {
+            "line": 10,
+            "value": "@guard",
+            "from_header": true
+          }
+        ],
+        "KEEP": [
+          {
+            "line": 11,
+            "value": "the timber fence line stays straight",
+            "from_header": true
+          },
+          {
+            "line": 31,
+            "value": "the gate stays closed",
+            "from_header": false
+          }
+        ],
+        "AVOID": [
+          {
+            "line": 12,
+            "value": "extra people => only the guard in frame",
+            "from_header": true
+          }
+        ],
+        "DURATION": [
+          {
+            "line": 25,
+            "value": "5s",
+            "from_header": false
+          }
+        ],
+        "FRAME": [
+          {
+            "line": 26,
+            "value": "camera POV",
+            "from_header": false
+          }
+        ],
+        "START": [
+          {
+            "line": 27,
+            "value": "file=guard-gate-start.jpg | @guard stands at the fence gate, facing screen-right, medium-wide framing",
+            "from_header": false
+          }
+        ],
+        "END": [
+          {
+            "line": 28,
+            "value": "stopping pose | @guard still at the gate, framed in a medium shot",
+            "from_header": false
+          }
+        ],
+        "CAMERA": [
+          {
+            "line": 29,
+            "value": "push-in | toward @guard | medium-wide to medium-shot | 0.5-4.0s slow ease in/out",
+            "from_header": false
+          }
+        ],
+        "HOLD": [
+          {
+            "line": 30,
+            "value": "last 1.0s | @guard and the gate still, camera settled",
+            "from_header": false
+          }
+        ]
+      },
+      "compiled": true,
+      "lines": [
+        {
+          "text": "The camera pushes in toward the tall guard in the blue surcoat, framing goes from medium wide to medium shot, slow ease in/out, from 0.5 s to 4 s.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CAMERA",
+              "line": 29
+            }
+          ],
+          "rules": [
+            "compile.camera",
+            "F3.framing-change"
+          ],
+          "vocab": [
+            "push-in"
+          ]
+        },
+        {
+          "text": "End on a held stopping pose: the tall guard in the blue surcoat still at the gate, framed in a medium shot.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 28
+            }
+          ],
+          "rules": [
+            "compile.stopping-pose"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "In the last 1 s, the tall guard in the blue surcoat and the gate still, camera settled.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 30
+            }
+          ],
+          "rules": [
+            "compile.hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep: the timber fence line stays straight; the gate stays closed.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 11
+            },
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 31
+            }
+          ],
+          "rules": [
+            "compile.keep"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SET",
+              "line": 9
+            },
+            {
+              "origin": "project",
+              "key": "sets.yard.constants"
+            }
+          ],
+          "rules": [
+            "project.set-constants"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 10
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.handedness"
+            }
+          ],
+          "rules": [
+            "F6.handedness"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Carries only the spear and the blue shield.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 10
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The shield stays on the left arm.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 10
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the guard in frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 12
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        }
+      ],
+      "prompt": "The camera pushes in toward the tall guard in the blue surcoat, framing goes from medium wide to medium shot, slow ease in/out, from 0.5 s to 4 s. End on a held stopping pose: the tall guard in the blue surcoat still at the gate, framed in a medium shot. In the last 1 s, the tall guard in the blue surcoat and the gate still, camera settled. Keep: the timber fence line stays straight; the gate stays closed. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. Only the guard in frame.",
+      "char_count": 743,
+      "omitted": [],
+      "notes": [
+        "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",
+        "camera_creep_margin 0.15 (observed): the camera may still creep in about 15% even with the anti-push line. Frame the start still about 15% wider than the intended crop and crop in post."
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "from": "extra people",
+      "to": "only the guard in frame",
+      "strategy": "positive_rewrite",
+      "line": 12,
+      "key": "AVOID",
+      "clip": 1
+    },
+    {
+      "from": "extra people",
+      "to": "only the guard in frame",
+      "strategy": "positive_rewrite",
+      "line": 12,
+      "key": "AVOID",
+      "clip": 2
+    }
+  ],
+  "vocab_used": [
+    "walk",
+    "truck-right",
+    "push-in"
+  ],
+  "profile": {
+    "id": "grok-imagine-video-builtin",
+    "kind": "video",
+    "status": "active",
+    "compile_target": true,
+    "frames": [
+      "first"
+    ],
+    "max_chars": 4096,
+    "warn_ratio": 0.6,
+    "limit_ref": "grok-imagine-video",
+    "stagger": "order_words",
+    "camera_creep_margin": 0.15,
+    "supports_video_reference": "unknown"
+  },
+  "notes": [
+    "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",
+    "camera_creep_margin 0.15 (observed): the camera may still creep in about 15% even with the anti-push line. Frame the start still about 15% wider than the intended crop and crop in post.",
+    "CUT after clip 1: hard-cut (line 22); assembly note, not compiled."
+  ],
+  "diagnostics": [],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}

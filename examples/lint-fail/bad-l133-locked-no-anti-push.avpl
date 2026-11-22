@@ -1,0 +1,18 @@
+# Locked camera on the built-in Grok Imagine video profile with no anti-push line.
+# Expected lint: AVPL-L133 warning on the CAMERA line. ok true; exit 0.
+# On the 2026-11-20 field test, locked and truck shots came out as push-ins of
+# about 1.6-2x (single run). The compiler still adds the profile anti-push
+# sentence; the warning asks the author to state it in the source as well.
+
+KIND: video
+TARGET: grok-imagine-video-builtin
+DURATION: 5s
+PROJECT: drill-yard
+FRAME: camera POV
+START: file=guard-gate-start.jpg | @guard stands at the fence gate, facing screen-right
+END: stopping pose | @guard still at the gate, facing screen-right
+MOVER 1: @guard | breathe | in place | slight | 0.0-5.0s slow | end: stands still at the gate
+CAMERA: static | locked medium-wide | none | hold
+HOLD: last 1.5s | @guard still
+KEEP: the gate stays closed
+AVOID: extra people => only the guard in frame

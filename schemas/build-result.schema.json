@@ -5,8 +5,7 @@
   "type": "object",
   "required": [
     "schema_version",
-    "ok",
-    "target"
+    "ok"
   ],
   "additionalProperties": false,
   "properties": {
@@ -21,7 +20,8 @@
       "type": "string"
     },
     "target": {
-      "type": "string"
+      "type": "string",
+      "description": "Resolved profile id. Absent when the run failed before a target was resolved (usage or data error)."
     },
     "language": {
       "type": "string"
@@ -30,7 +30,8 @@
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "description": "Compiled prompt for a single-clip document; null for films (see clips[]) and when lint has errors."
     },
     "negative_prompt": {
       "type": [
@@ -148,6 +149,117 @@
     },
     "cost_estimate": {
       "$ref": "#/$defs/costEstimate"
+    },
+    "exit_hint": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "counts": {
+      "$ref": "#/$defs/counts"
+    },
+    "clips": {
+      "type": "array",
+      "description": "One entry per compiled clip (a non-film document has one clip).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "clip",
+          "target",
+          "kind",
+          "prompt",
+          "char_count"
+        ],
+        "properties": {
+          "clip": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "target": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "video",
+              "still"
+            ]
+          },
+          "scene": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "negative_prompt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "char_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "frames": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "first": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "last": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "mid": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "file": {
+                      "type": "string"
+                    },
+                    "at": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "duration_seconds": {
+            "type": [
+              "integer",
+              "number",
+              "null"
+            ]
+          },
+          "cut": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -201,6 +313,9 @@
             "certain"
           ],
           "description": "heuristic = keyword/field-level check; promote to certain/error once proven."
+        },
+        "overridden": {
+          "type": "boolean"
         }
       }
     },
@@ -274,6 +389,29 @@
         },
         "formula": {
           "type": "string"
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "error",
+        "warning",
+        "info"
+      ],
+      "properties": {
+        "error": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warning": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "info": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     }

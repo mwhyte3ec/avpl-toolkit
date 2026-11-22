@@ -1,0 +1,1160 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/09-multi-clip-film.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 0,
+  "avoid_strategy": "positive_rewrite",
+  "clips": [
+    {
+      "index": 1,
+      "kind": "video",
+      "target": "openrouter-grok-imagine-video-1.5-lite",
+      "scene": "1 | Night arrival",
+      "fields": {
+        "KIND": [
+          {
+            "line": 6,
+            "value": "video",
+            "from_header": true
+          }
+        ],
+        "TARGET": [
+          {
+            "line": 7,
+            "value": "openrouter-grok-imagine-video-1.5-lite",
+            "from_header": true
+          }
+        ],
+        "USE": [
+          {
+            "line": 8,
+            "value": "project=harbor-short",
+            "from_header": true
+          }
+        ],
+        "STYLE": [
+          {
+            "line": 9,
+            "value": "night-harbor short, cool water, warm lantern practicals; look is carried by the approved stills",
+            "from_header": true
+          }
+        ],
+        "SET": [
+          {
+            "line": 10,
+            "value": "wharf",
+            "from_header": true
+          }
+        ],
+        "CHARACTERS": [
+          {
+            "line": 11,
+            "value": "@mira",
+            "from_header": true
+          }
+        ],
+        "RULES": [
+          {
+            "line": 12,
+            "value": "no readable text except a TEXT card; no extra people",
+            "from_header": true
+          }
+        ],
+        "KEEP": [
+          {
+            "line": 13,
+            "value": "no printed logos or titles except a TEXT card",
+            "from_header": true
+          },
+          {
+            "line": 29,
+            "value": "@mira.look | closed charcoal coat | one copper lantern, constant dim glow, stays in her right hand",
+            "from_header": false
+          }
+        ],
+        "AVOID": [
+          {
+            "line": 14,
+            "value": "extra people => only the people already in the start frame",
+            "from_header": true
+          }
+        ],
+        "TIME": [
+          {
+            "line": 19,
+            "value": "0:00.0-0:05.0",
+            "from_header": false
+          }
+        ],
+        "CUE": [
+          {
+            "line": 20,
+            "value": "instrumental intro | bar=1 beat=1",
+            "from_header": false
+          }
+        ],
+        "TEXT": [
+          {
+            "line": 21,
+            "value": "HARBOR SHORT | lower-third | 0.0-2.0s",
+            "from_header": false
+          }
+        ],
+        "DURATION": [
+          {
+            "line": 22,
+            "value": "5s",
+            "from_header": false
+          }
+        ],
+        "FRAME": [
+          {
+            "line": 23,
+            "value": "camera POV",
+            "from_header": false
+          }
+        ],
+        "START": [
+          {
+            "line": 24,
+            "value": "file=mira-wharf-start.jpg | @mira stands at the edge of the stone wharf, lantern in her right hand, facing screen-right",
+            "from_header": false
+          }
+        ],
+        "END": [
+          {
+            "line": 25,
+            "value": "stopping pose | @mira still, lantern at hip height, gaze on the water",
+            "from_header": false
+          }
+        ],
+        "MOVER 1": [
+          {
+            "line": 26,
+            "value": "@mira | walk | screen-left -> screen-right along the wharf, two steps then a short settle | about two paces | 0.0-3.5s steady, ease-out | end: stands still, lantern at hip, looking at the water, still facing screen-right",
+            "from_header": false
+          }
+        ],
+        "CAMERA": [
+          {
+            "line": 27,
+            "value": "push-in | toward @mira and the harbor mouth | small, chest height | 0.0-4.0s slow ease in/out | lens: 50mm-feel",
+            "from_header": false
+          }
+        ],
+        "HOLD": [
+          {
+            "line": 28,
+            "value": "last 1.0s | @mira frozen in the stopping pose, camera nearly still",
+            "from_header": false
+          }
+        ],
+        "CUT": [
+          {
+            "line": 30,
+            "value": "dissolve",
+            "from_header": false
+          }
+        ]
+      },
+      "compiled": true,
+      "lines": [
+        {
+          "text": "The woman in the charcoal coat walks from screen-left to screen-right along the wharf, two steps then a short settle, about two paces, steady, ease out, over the first 3.5 s, then stands still, lantern at hip, looking at the water, still facing screen-right.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "MOVER 1",
+              "line": 26
+            }
+          ],
+          "rules": [
+            "compile.mover",
+            "F9.ref-expansion"
+          ],
+          "vocab": [
+            "walk"
+          ]
+        },
+        {
+          "text": "The camera pushes in toward the woman in the charcoal coat and the harbor mouth, subjects end about 20% larger in frame, chest height, slow ease in/out, over the first 4 s.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CAMERA",
+              "line": 27
+            }
+          ],
+          "rules": [
+            "compile.camera",
+            "F3.framing-change"
+          ],
+          "vocab": [
+            "push-in"
+          ]
+        },
+        {
+          "text": "End on a held stopping pose: the woman in the charcoal coat still, lantern at hip height, gaze on the water.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 25
+            }
+          ],
+          "rules": [
+            "compile.stopping-pose"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "In the last 1 s, the woman in the charcoal coat frozen in the stopping pose, camera nearly still.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 28
+            }
+          ],
+          "rules": [
+            "compile.hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep: no printed logos or titles except a TEXT card; the woman in the charcoal coat keeps the same look as in the start frame; closed charcoal coat; one copper lantern, constant dim glow, stays in her right hand.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 13
+            },
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 29
+            }
+          ],
+          "rules": [
+            "compile.keep",
+            "F9.ref-expansion"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep the set constant: wet stone underfoot; night water behind the walking line; no added boats in the near water unless a clip names one.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SET",
+              "line": 10
+            },
+            {
+              "origin": "project",
+              "key": "sets.wharf.constants"
+            }
+          ],
+          "rules": [
+            "project.set-constants"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The woman in the charcoal coat: the lantern stays in her right hand throughout.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 11
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.handedness"
+            }
+          ],
+          "rules": [
+            "F6.handedness"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The charcoal coat stays closed and unchanged.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 11
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Plain clothing with no printing.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 11
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "She carries only the one copper lantern.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 11
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the people already in the start frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 14
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        }
+      ],
+      "prompt": "The woman in the charcoal coat walks from screen-left to screen-right along the wharf, two steps then a short settle, about two paces, steady, ease out, over the first 3.5 s, then stands still, lantern at hip, looking at the water, still facing screen-right. The camera pushes in toward the woman in the charcoal coat and the harbor mouth, subjects end about 20% larger in frame, chest height, slow ease in/out, over the first 4 s. End on a held stopping pose: the woman in the charcoal coat still, lantern at hip height, gaze on the water. In the last 1 s, the woman in the charcoal coat frozen in the stopping pose, camera nearly still. Keep: no printed logos or titles except a TEXT card; the woman in the charcoal coat keeps the same look as in the start frame; closed charcoal coat; one copper lantern, constant dim glow, stays in her right hand. Keep the set constant: wet stone underfoot; night water behind the walking line; no added boats in the near water unless a clip names one. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the people already in the start frame.",
+      "char_count": 1234,
+      "omitted": [
+        {
+          "line": 27,
+          "key": "CAMERA",
+          "field": "lens",
+          "reason": "constant lens feel is carried by the start still (motion-only)"
+        }
+      ],
+      "notes": [
+        "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family).",
+        "TIME 0:00.0-0:05.0 (line 19): assembly note, not compiled.",
+        "CUE instrumental intro | bar=1 beat=1 (line 20): assembly note, not compiled.",
+        "TEXT HARBOR SHORT | lower-third | 0.0-2.0s (line 21): add the card in assembly; not compiled into a video prompt.",
+        "CUT after clip 1: dissolve-cut (line 30); assembly note, not compiled."
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "video",
+      "target": "openrouter-grok-imagine-video-1.5-lite",
+      "scene": "1 | Night arrival",
+      "fields": {
+        "KIND": [
+          {
+            "line": 6,
+            "value": "video",
+            "from_header": true
+          }
+        ],
+        "TARGET": [
+          {
+            "line": 7,
+            "value": "openrouter-grok-imagine-video-1.5-lite",
+            "from_header": true
+          }
+        ],
+        "USE": [
+          {
+            "line": 8,
+            "value": "project=harbor-short",
+            "from_header": true
+          }
+        ],
+        "STYLE": [
+          {
+            "line": 9,
+            "value": "night-harbor short, cool water, warm lantern practicals; look is carried by the approved stills",
+            "from_header": true
+          }
+        ],
+        "RULES": [
+          {
+            "line": 12,
+            "value": "no readable text except a TEXT card; no extra people",
+            "from_header": true
+          }
+        ],
+        "KEEP": [
+          {
+            "line": 13,
+            "value": "no printed logos or titles except a TEXT card",
+            "from_header": true
+          },
+          {
+            "line": 43,
+            "value": "one lighthouse | overcast light, same direction | empty breakwater",
+            "from_header": false
+          }
+        ],
+        "AVOID": [
+          {
+            "line": 14,
+            "value": "extra people => only the people already in the start frame",
+            "from_header": true
+          },
+          {
+            "line": 44,
+            "value": "people appearing => no people in frame",
+            "from_header": false
+          },
+          {
+            "line": 45,
+            "value": "horizon tilting => the horizon stays level",
+            "from_header": false
+          }
+        ],
+        "TIME": [
+          {
+            "line": 33,
+            "value": "0:05.0-0:13.0",
+            "from_header": false
+          }
+        ],
+        "CUE": [
+          {
+            "line": 34,
+            "value": "first verse, the water holds its breath | bar=5 beat=1",
+            "from_header": false
+          }
+        ],
+        "DURATION": [
+          {
+            "line": 35,
+            "value": "8s",
+            "from_header": false
+          }
+        ],
+        "SET": [
+          {
+            "line": 36,
+            "value": "breakwater",
+            "from_header": false
+          }
+        ],
+        "CHARACTERS": [
+          {
+            "line": 37,
+            "value": "none",
+            "from_header": false
+          }
+        ],
+        "FRAME": [
+          {
+            "line": 38,
+            "value": "camera POV",
+            "from_header": false
+          }
+        ],
+        "START": [
+          {
+            "line": 39,
+            "value": "file=lighthouse-establishing-start.jpg | a stone lighthouse at the end of a wet breakwater, overcast late day, no people",
+            "from_header": false
+          }
+        ],
+        "END": [
+          {
+            "line": 40,
+            "value": "stopping pose | closer framing on the lighthouse door and lower tower, horizon still level",
+            "from_header": false
+          }
+        ],
+        "CAMERA": [
+          {
+            "line": 41,
+            "value": "dolly-in | toward the lighthouse door along the breakwater | modest approach, horizon level | 0.0-7.0s slow ease in/out | lens: 35mm-feel",
+            "from_header": false
+          }
+        ],
+        "HOLD": [
+          {
+            "line": 42,
+            "value": "last 1.0s | camera nearly still on the door and lower tower",
+            "from_header": false
+          }
+        ],
+        "CUT": [
+          {
+            "line": 46,
+            "value": "match",
+            "from_header": false
+          }
+        ]
+      },
+      "compiled": true,
+      "lines": [
+        {
+          "text": "The camera dollies in toward the lighthouse door along the breakwater, subjects end about 40% larger in frame, horizon level, slow ease in/out, over the first 7 s.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CAMERA",
+              "line": 41
+            }
+          ],
+          "rules": [
+            "compile.camera",
+            "F3.framing-change"
+          ],
+          "vocab": [
+            "dolly-in"
+          ]
+        },
+        {
+          "text": "End on a held stopping pose: closer framing on the lighthouse door and lower tower, horizon still level.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 40
+            }
+          ],
+          "rules": [
+            "compile.stopping-pose"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "In the last 1 s, camera nearly still on the door and lower tower.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 42
+            }
+          ],
+          "rules": [
+            "compile.hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep: no printed logos or titles except a TEXT card; one lighthouse; overcast light, same direction; empty breakwater.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 13
+            },
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 43
+            }
+          ],
+          "rules": [
+            "compile.keep"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep the set constant: one lighthouse; horizon level; no people and no foreground boats.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SET",
+              "line": 36
+            },
+            {
+              "origin": "project",
+              "key": "sets.breakwater.constants"
+            }
+          ],
+          "rules": [
+            "project.set-constants"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the people already in the start frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 14
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "No people in frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 44
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The horizon stays level.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 45
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        }
+      ],
+      "prompt": "The camera dollies in toward the lighthouse door along the breakwater, subjects end about 40% larger in frame, horizon level, slow ease in/out, over the first 7 s. End on a held stopping pose: closer framing on the lighthouse door and lower tower, horizon still level. In the last 1 s, camera nearly still on the door and lower tower. Keep: no printed logos or titles except a TEXT card; one lighthouse; overcast light, same direction; empty breakwater. Keep the set constant: one lighthouse; horizon level; no people and no foreground boats. Only the people already in the start frame. No people in frame. The horizon stays level.",
+      "char_count": 631,
+      "omitted": [
+        {
+          "line": 41,
+          "key": "CAMERA",
+          "field": "lens",
+          "reason": "constant lens feel is carried by the start still (motion-only)"
+        }
+      ],
+      "notes": [
+        "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family).",
+        "TIME 0:05.0-0:13.0 (line 33): assembly note, not compiled.",
+        "CUE first verse, the water holds its breath | bar=5 beat=1 (line 34): assembly note, not compiled.",
+        "CUT after clip 2: match-cut (line 46); assembly note, not compiled."
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "video",
+      "target": "openrouter-grok-imagine-video-1.5-lite",
+      "scene": "1 | Night arrival",
+      "fields": {
+        "KIND": [
+          {
+            "line": 6,
+            "value": "video",
+            "from_header": true
+          }
+        ],
+        "TARGET": [
+          {
+            "line": 7,
+            "value": "openrouter-grok-imagine-video-1.5-lite",
+            "from_header": true
+          }
+        ],
+        "USE": [
+          {
+            "line": 8,
+            "value": "project=harbor-short",
+            "from_header": true
+          }
+        ],
+        "STYLE": [
+          {
+            "line": 9,
+            "value": "night-harbor short, cool water, warm lantern practicals; look is carried by the approved stills",
+            "from_header": true
+          }
+        ],
+        "RULES": [
+          {
+            "line": 12,
+            "value": "no readable text except a TEXT card; no extra people",
+            "from_header": true
+          }
+        ],
+        "KEEP": [
+          {
+            "line": 13,
+            "value": "no printed logos or titles except a TEXT card",
+            "from_header": true
+          },
+          {
+            "line": 60,
+            "value": "close-up on the hands and lantern | one small flame | constant dim glow",
+            "from_header": false
+          }
+        ],
+        "AVOID": [
+          {
+            "line": 14,
+            "value": "extra people => only the people already in the start frame",
+            "from_header": true
+          },
+          {
+            "line": 61,
+            "value": "a second pair of hands => only @mira's two hands",
+            "from_header": false
+          },
+          {
+            "line": 62,
+            "value": "the flame jumping out of the lantern => the flame stays inside the glass",
+            "from_header": false
+          }
+        ],
+        "TIME": [
+          {
+            "line": 49,
+            "value": "0:13.0-0:17.0",
+            "from_header": false
+          }
+        ],
+        "CUE": [
+          {
+            "line": 50,
+            "value": "the lantern holds the dark | bar=9 beat=1",
+            "from_header": false
+          }
+        ],
+        "DURATION": [
+          {
+            "line": 51,
+            "value": "4s",
+            "from_header": false
+          }
+        ],
+        "SET": [
+          {
+            "line": 52,
+            "value": "workshop",
+            "from_header": false
+          }
+        ],
+        "CHARACTERS": [
+          {
+            "line": 53,
+            "value": "@mira",
+            "from_header": false
+          }
+        ],
+        "FRAME": [
+          {
+            "line": 54,
+            "value": "camera POV",
+            "from_header": false
+          }
+        ],
+        "START": [
+          {
+            "line": 55,
+            "value": "file=mira-lantern-hand-start.jpg | close-up of @mira's hands at the copper lantern, the glass door still closed",
+            "from_header": false
+          }
+        ],
+        "END": [
+          {
+            "line": 56,
+            "value": "stopping pose | both hands still, the lantern door held open about a hand's width, the small flame visible and steady",
+            "from_header": false
+          }
+        ],
+        "MOVER 1": [
+          {
+            "line": 57,
+            "value": "@mira's right hand | open | the lantern door swings screen-right a short way | about a hand's width | 0.0-2.5s steady, ease-out | end: the door held open, fingers still on the edge",
+            "from_header": false
+          }
+        ],
+        "CAMERA": [
+          {
+            "line": 58,
+            "value": "static | locked close-up, does not move or zoom | none | hold | lens: 50mm-feel",
+            "from_header": false
+          }
+        ],
+        "HOLD": [
+          {
+            "line": 59,
+            "value": "last 1.0s | hands and open door still, flame steady, constant dim glow",
+            "from_header": false
+          }
+        ]
+      },
+      "compiled": true,
+      "lines": [
+        {
+          "text": "The woman in the charcoal coat's right hand opens, the lantern door swings screen-right a short way, about a hand's width, steady, ease out, over the first 2.5 s, then the door held open, fingers still on the edge.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "MOVER 1",
+              "line": 57
+            }
+          ],
+          "rules": [
+            "compile.mover",
+            "F9.ref-expansion"
+          ],
+          "vocab": [
+            "open"
+          ]
+        },
+        {
+          "text": "The camera does not move or zoom; subjects stay the same size in frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CAMERA",
+              "line": 58
+            }
+          ],
+          "rules": [
+            "compile.camera",
+            "F2.anti-push"
+          ],
+          "vocab": [
+            "static"
+          ]
+        },
+        {
+          "text": "End on a held stopping pose: both hands still, the lantern door held open about a hand's width, the small flame visible and steady.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 56
+            }
+          ],
+          "rules": [
+            "compile.stopping-pose"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "In the last 1 s, hands and open door still, flame steady, constant dim glow.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 59
+            }
+          ],
+          "rules": [
+            "compile.hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep: no printed logos or titles except a TEXT card; close-up on the hands and lantern; one small flame; constant dim glow.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 13
+            },
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 60
+            }
+          ],
+          "rules": [
+            "compile.keep"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep the set constant: window light from screen-left; one copper lantern unless a clip is a planned before/after pair; tools already in the start frame only.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SET",
+              "line": 52
+            },
+            {
+              "origin": "project",
+              "key": "sets.workshop.constants"
+            }
+          ],
+          "rules": [
+            "project.set-constants"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The woman in the charcoal coat: the lantern stays in her right hand throughout.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 53
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.handedness"
+            }
+          ],
+          "rules": [
+            "F6.handedness"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The charcoal coat stays closed and unchanged.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 53
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Plain clothing with no printing.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 53
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "She carries only the one copper lantern.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 53
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the people already in the start frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 14
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the woman in the charcoal coat's two hands.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 61
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The flame stays inside the glass.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 62
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        }
+      ],
+      "prompt": "The woman in the charcoal coat's right hand opens, the lantern door swings screen-right a short way, about a hand's width, steady, ease out, over the first 2.5 s, then the door held open, fingers still on the edge. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: both hands still, the lantern door held open about a hand's width, the small flame visible and steady. In the last 1 s, hands and open door still, flame steady, constant dim glow. Keep: no printed logos or titles except a TEXT card; close-up on the hands and lantern; one small flame; constant dim glow. Keep the set constant: window light from screen-left; one copper lantern unless a clip is a planned before/after pair; tools already in the start frame only. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the people already in the start frame. Only the woman in the charcoal coat's two hands. The flame stays inside the glass.",
+      "char_count": 1104,
+      "omitted": [],
+      "notes": [
+        "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family).",
+        "TIME 0:13.0-0:17.0 (line 49): assembly note, not compiled.",
+        "CUE the lantern holds the dark | bar=9 beat=1 (line 50): assembly note, not compiled."
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "from": "extra people",
+      "to": "only the people already in the start frame",
+      "strategy": "positive_rewrite",
+      "line": 14,
+      "key": "AVOID",
+      "clip": 1
+    },
+    {
+      "from": "extra people",
+      "to": "only the people already in the start frame",
+      "strategy": "positive_rewrite",
+      "line": 14,
+      "key": "AVOID",
+      "clip": 2
+    },
+    {
+      "from": "people appearing",
+      "to": "no people in frame",
+      "strategy": "positive_rewrite",
+      "line": 44,
+      "key": "AVOID",
+      "clip": 2
+    },
+    {
+      "from": "horizon tilting",
+      "to": "the horizon stays level",
+      "strategy": "positive_rewrite",
+      "line": 45,
+      "key": "AVOID",
+      "clip": 2
+    },
+    {
+      "from": "extra people",
+      "to": "only the people already in the start frame",
+      "strategy": "positive_rewrite",
+      "line": 14,
+      "key": "AVOID",
+      "clip": 3
+    },
+    {
+      "from": "a second pair of hands",
+      "to": "only @mira's two hands",
+      "strategy": "positive_rewrite",
+      "line": 61,
+      "key": "AVOID",
+      "clip": 3
+    },
+    {
+      "from": "the flame jumping out of the lantern",
+      "to": "the flame stays inside the glass",
+      "strategy": "positive_rewrite",
+      "line": 62,
+      "key": "AVOID",
+      "clip": 3
+    }
+  ],
+  "vocab_used": [
+    "walk",
+    "push-in",
+    "dolly-in",
+    "open",
+    "static"
+  ],
+  "profile": {
+    "id": "openrouter-grok-imagine-video-1.5-lite",
+    "kind": "video",
+    "status": "active",
+    "compile_target": true,
+    "frames": [
+      "first"
+    ],
+    "max_chars": 4096,
+    "warn_ratio": 0.6,
+    "limit_ref": "grok-imagine-video",
+    "stagger": "order_words",
+    "supports_video_reference": "unknown"
+  },
+  "cost_estimate": {
+    "currency": "USD",
+    "total": 0.54,
+    "status": "verified",
+    "resolution": "720p",
+    "per_second": 0.03,
+    "first_frame_fee": 0.01,
+    "formula": "sum over clips of (seconds x per-second rate + first-frame fee) ((5 x 0.03 + 0.01) + (8 x 0.03 + 0.01) + (4 x 0.03 + 0.01))",
+    "source": "OpenRouter pricing listing and observed jobs",
+    "note": "Estimate only, 720p verified 2026-11-19. The library and CLI never bill, call a model, or touch the network. 1080p and 480p rates are not verified; an estimate at those tiers would be marked unverified.",
+    "per_clip": [
+      {
+        "clip": 1,
+        "duration_seconds": 5,
+        "estimate": 0.16
+      },
+      {
+        "clip": 2,
+        "duration_seconds": 8,
+        "estimate": 0.25
+      },
+      {
+        "clip": 3,
+        "duration_seconds": 4,
+        "estimate": 0.13
+      }
+    ]
+  },
+  "notes": [
+    "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family).",
+    "TIME 0:00.0-0:05.0 (line 19): assembly note, not compiled.",
+    "CUE instrumental intro | bar=1 beat=1 (line 20): assembly note, not compiled.",
+    "TEXT HARBOR SHORT | lower-third | 0.0-2.0s (line 21): add the card in assembly; not compiled into a video prompt.",
+    "CUT after clip 1: dissolve-cut (line 30); assembly note, not compiled.",
+    "TIME 0:05.0-0:13.0 (line 33): assembly note, not compiled.",
+    "CUE first verse, the water holds its breath | bar=5 beat=1 (line 34): assembly note, not compiled.",
+    "CUT after clip 2: match-cut (line 46); assembly note, not compiled.",
+    "TIME 0:13.0-0:17.0 (line 49): assembly note, not compiled.",
+    "CUE the lantern holds the dark | bar=9 beat=1 (line 50): assembly note, not compiled."
+  ],
+  "diagnostics": [],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}

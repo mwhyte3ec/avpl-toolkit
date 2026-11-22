@@ -5,11 +5,11 @@
   "target": "grok-imagine-still",
   "language": "en",
   "exit_hint": 0,
-  "char_count": 205,
-  "char_cap": 280,
+  "char_count": 371,
+  "char_cap": 600,
   "warn_ratio": 0.6,
-  "warn_at": 168,
-  "char_percent": 73.2,
+  "warn_at": 360,
+  "char_percent": 61.8,
   "limit_ref": "grok-imagine-image",
   "char_cap_source": "config",
   "effective_chars": 4000,
@@ -19,8 +19,8 @@
       "code": "AVPL-L136",
       "severity": "warning",
       "path": "prompt",
-      "message": "Compiled prompt is 205 characters, 73.2% of the cap of 280 (warn at 168, 60%). Count is Unicode code points of the final compiled prompt per clip.",
-      "hint": "Shorten the compiled prompt, or keep it below the warning threshold (168 characters at 0.6 of the effective cap). Config may lower the cap or change warn_ratio; it cannot raise the profile cap."
+      "message": "Compiled prompt is 371 characters, 61.8% of the cap of 600 (warn at 360, 60%). Count is Unicode code points of the final compiled prompt per clip.",
+      "hint": "Shorten the compiled prompt, or keep it below the warning threshold (360 characters at 0.6 of the effective cap). Config may lower the cap or change warn_ratio; it cannot raise the profile cap."
     }
   ],
   "counts": {

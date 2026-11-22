@@ -9,13 +9,13 @@ PROJECT: harbor-short
 FRAME: camera POV
 START: file=platform-crowd-start.jpg | a small-town train platform at dusk, a few commuters in the foreground, a denser group further down the platform toward screen-right
 END: stopping pose | foreground figures settled, background group still in motion but slower, no new arrivals in front
-MOVER 1: foreground commuter @kai | walk | screen-right -> mid-frame toward the nearest bench | a few steps | 0.0-3.0s steady, ease-out | end: stops beside the bench, bag still on the shoulder
-MOVER 2: mid-ground pair | walk | along the platform toward screen-right, same direction as the train line | a few steps | 0.3-3.5s steady | end: mid-stride slowing, still on the platform
-MOVER 3: background group | drift | along the platform toward screen-right, farther from camera | short travel, mass stays behind the foreground | 0.6-4.0s slow | end: slower drift, no one steps into the foreground
+MOVER 1: @kai | walk | screen-right -> mid-frame toward the nearest bench | a few steps | 0.0-3.0s steady, ease-out | end: stops beside the bench, bag still on the shoulder, facing screen-left
+MOVER 2: the mid-ground pair | walk | along the platform toward screen-right, same direction as the train line | a few steps | 0.3-3.5s steady | end: mid-stride slowing, still on the platform
+MOVER 3: the background group | drift | along the platform toward screen-right, farther from camera | short travel, mass stays behind the foreground | 0.6-4.0s slow | end: slower drift, no one steps into the foreground
 STAGGER: @kai at 0.0s, mid-ground pair at +0.3s, background group at +0.6s; @kai stops first
-CAMERA: static | locked at chest height along the platform | none | hold | lens: 35mm-feel
+CAMERA: static | locked at chest height along the platform, does not move or zoom | none | hold | lens: 35mm-feel
 HOLD: last 1.0s | @kai still at the bench, bag on the shoulder; camera locked
-KEEP: dusk platform layout | bench in the same place | same wardrobe on @kai | bag stays on @kai's shoulder | no new signage
+KEEP: dusk platform layout | bench in the same place | same wardrobe on @kai | no new signage
 AVOID: extra people stepping into the foreground => only the people already in the start frame, with @kai readable in front
 AVOID: crowd merging into one blob => keep a few distinct figures in the foreground, mass stays in the background
 AVOID: bags or hats swapping => each person's wardrobe and bags stay the same

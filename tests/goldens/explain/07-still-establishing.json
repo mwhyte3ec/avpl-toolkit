@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/07-still-establishing.avpl",
+  "target": "grok-imagine-still",
+  "language": "en",
+  "exit_hint": 0,
+  "avoid_strategy": "positive_rewrite",
+  "clips": [
+    {
+      "index": 1,
+      "kind": "still",
+      "target": "grok-imagine-still",
+      "fields": {
+        "KIND": [
+          {
+            "line": 3,
+            "value": "still",
+            "from_header": false
+          }
+        ],
+        "TARGET": [
+          {
+            "line": 4,
+            "value": "grok-imagine-still",
+            "from_header": false
+          }
+        ],
+        "PROJECT": [
+          {
+            "line": 5,
+            "value": "harbor-short",
+            "from_header": false
+          }
+        ],
+        "SUBJECT": [
+          {
+            "line": 6,
+            "value": "a single stone lighthouse at the end of a wet breakwater, overcast late day, no people",
+            "from_header": false
+          }
+        ],
+        "DETAILS": [
+          {
+            "line": 7,
+            "value": "the tower is weathered grey stone with a dark door at the base and a small gallery under the lantern room. One lighthouse only. The breakwater runs from the lower left toward the tower. Sea on both sides, low chop, no boats in the foreground.",
+            "from_header": false
+          }
+        ],
+        "SETTING": [
+          {
+            "line": 8,
+            "value": "a rocky coast under a pale overcast sky, late day, the horizon level and low in the frame",
+            "from_header": false
+          }
+        ],
+        "COMPOSITION": [
+          {
+            "line": 9,
+            "value": "wide shot | eye-level, slightly below the gallery | establishing | 35mm-feel | everything from the near stones to the tower readable",
+            "from_header": false
+          }
+        ],
+        "LIGHT": [
+          {
+            "line": 10,
+            "value": "overcast, soft and even, weak shadows, cool daylight, bright enough to read the stone",
+            "from_header": false
+          }
+        ],
+        "COLOR": [
+          {
+            "line": 11,
+            "value": "grey stone, dull green-grey water, pale overcast sky",
+            "from_header": false
+          }
+        ],
+        "KEEP": [
+          {
+            "line": 12,
+            "value": "one lighthouse | empty breakwater | overcast light | no text, no flags with writing",
+            "from_header": false
+          }
+        ],
+        "AVOID": [
+          {
+            "line": 13,
+            "value": "people on the breakwater => no people in frame",
+            "from_header": false
+          },
+          {
+            "line": 14,
+            "value": "a second tower or a harbor town filling the shore => only the one lighthouse and the rocks",
+            "from_header": false
+          },
+          {
+            "line": 15,
+            "value": "hard sunset color => keep pale overcast late-day light",
+            "from_header": false
+          }
+        ]
+      },
+      "compiled": true,
+      "lines": [
+        {
+          "text": "A single stone lighthouse at the end of a wet breakwater, overcast late day, no people.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SUBJECT",
+              "line": 6
+            }
+          ],
+          "rules": [
+            "compile.still.subject"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The tower is weathered grey stone with a dark door at the base and a small gallery under the lantern room. One lighthouse only. The breakwater runs from the lower left toward the tower. Sea on both sides, low chop, no boats in the foreground.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "DETAILS",
+              "line": 7
+            }
+          ],
+          "rules": [
+            "compile.still.details"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "A rocky coast under a pale overcast sky, late day, the horizon level and low in the frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SETTING",
+              "line": 8
+            }
+          ],
+          "rules": [
+            "compile.still.setting"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Lighting: overcast, soft and even, weak shadows, cool daylight, bright enough to read the stone.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "LIGHT",
+              "line": 10
+            }
+          ],
+          "rules": [
+            "compile.still.light"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Colors: grey stone, dull green-grey water, pale overcast sky.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "COLOR",
+              "line": 11
+            }
+          ],
+          "rules": [
+            "compile.still.color"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Composition: wide shot, eye-level, slightly below the gallery, establishing shot, 35mm feel, everything from the near stones to the tower readable.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "COMPOSITION",
+              "line": 9
+            }
+          ],
+          "rules": [
+            "compile.still.composition"
+          ],
+          "vocab": [
+            "wide-shot",
+            "establishing",
+            "35mm-feel"
+          ]
+        },
+        {
+          "text": "Keep: one lighthouse; empty breakwater; overcast light; no text, no flags with writing.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 12
+            }
+          ],
+          "rules": [
+            "compile.keep"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "No people in frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 13
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the one lighthouse and the rocks.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 14
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep pale overcast late-day light.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 15
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        }
+      ],
+      "prompt": "A single stone lighthouse at the end of a wet breakwater, overcast late day, no people. The tower is weathered grey stone with a dark door at the base and a small gallery under the lantern room. One lighthouse only. The breakwater runs from the lower left toward the tower. Sea on both sides, low chop, no boats in the foreground. A rocky coast under a pale overcast sky, late day, the horizon level and low in the frame. Lighting: overcast, soft and even, weak shadows, cool daylight, bright enough to read the stone. Colors: grey stone, dull green-grey water, pale overcast sky. Composition: wide shot, eye-level, slightly below the gallery, establishing shot, 35mm feel, everything from the near stones to the tower readable. Keep: one lighthouse; empty breakwater; overcast light; no text, no flags with writing. No people in frame. Only the one lighthouse and the rocks. Keep pale overcast late-day light.",
+      "char_count": 910,
+      "omitted": [],
+      "notes": []
+    }
+  ],
+  "rewrites": [
+    {
+      "from": "people on the breakwater",
+      "to": "no people in frame",
+      "strategy": "positive_rewrite",
+      "line": 13,
+      "key": "AVOID",
+      "clip": 1
+    },
+    {
+      "from": "a second tower or a harbor town filling the shore",
+      "to": "only the one lighthouse and the rocks",
+      "strategy": "positive_rewrite",
+      "line": 14,
+      "key": "AVOID",
+      "clip": 1
+    },
+    {
+      "from": "hard sunset color",
+      "to": "keep pale overcast late-day light",
+      "strategy": "positive_rewrite",
+      "line": 15,
+      "key": "AVOID",
+      "clip": 1
+    }
+  ],
+  "vocab_used": [
+    "wide-shot",
+    "establishing",
+    "35mm-feel"
+  ],
+  "profile": {
+    "id": "grok-imagine-still",
+    "kind": "still",
+    "status": "active",
+    "compile_target": true,
+    "frames": [],
+    "max_chars": 8000,
+    "warn_ratio": 0.6,
+    "limit_ref": "grok-imagine-image"
+  },
+  "notes": [],
+  "diagnostics": [],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}

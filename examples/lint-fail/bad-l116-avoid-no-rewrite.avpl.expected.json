@@ -5,24 +5,33 @@
   "target": "openrouter-grok-imagine-video-1.5-lite",
   "language": "en",
   "exit_hint": 1,
+  "char_count": 698,
+  "char_cap": 4096,
+  "warn_ratio": 0.6,
+  "warn_at": 2458,
+  "char_percent": 17.0,
+  "limit_ref": "grok-imagine-video",
+  "char_cap_source": "profile",
+  "effective_chars": null,
+  "effective_exceeded": false,
   "diagnostics": [
-    {
-      "code": "AVPL-L116",
-      "severity": "error",
-      "line": 13,
-      "column": 1,
-      "path": "AVOID",
-      "message": "AVOID 'extra people' has no => rewrite, and this target has no negative prompt.",
-      "hint": "Write AVOID: extra people => only @mira in frame so the hold can be placed in the positive prompt."
-    },
     {
       "code": "AVPL-L116",
       "severity": "error",
       "line": 14,
       "column": 1,
       "path": "AVOID",
+      "message": "AVOID 'extra people' has no => rewrite, and this target has no negative prompt.",
+      "hint": "Write AVOID: extra people => <what should be in frame instead>, so the hold can be placed in the positive prompt."
+    },
+    {
+      "code": "AVPL-L116",
+      "severity": "error",
+      "line": 15,
+      "column": 1,
+      "path": "AVOID",
       "message": "AVOID 'the lantern disappearing' has no => rewrite, and this target has no negative prompt.",
-      "hint": "Write AVOID: the lantern disappearing => the lantern stays in her right hand."
+      "hint": "Write AVOID: the lantern disappearing => <what should be in frame instead>, so the hold can be placed in the positive prompt."
     }
   ],
   "counts": {

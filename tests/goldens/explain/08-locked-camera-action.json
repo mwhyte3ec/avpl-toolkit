@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/08-locked-camera-action.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 0,
+  "avoid_strategy": "positive_rewrite",
+  "clips": [
+    {
+      "index": 1,
+      "kind": "video",
+      "target": "openrouter-grok-imagine-video-1.5-lite",
+      "fields": {
+        "KIND": [
+          {
+            "line": 3,
+            "value": "video",
+            "from_header": false
+          }
+        ],
+        "TARGET": [
+          {
+            "line": 4,
+            "value": "openrouter-grok-imagine-video-1.5-lite",
+            "from_header": false
+          }
+        ],
+        "DURATION": [
+          {
+            "line": 5,
+            "value": "4s",
+            "from_header": false
+          }
+        ],
+        "PROJECT": [
+          {
+            "line": 6,
+            "value": "harbor-short",
+            "from_header": false
+          }
+        ],
+        "FRAME": [
+          {
+            "line": 8,
+            "value": "camera POV",
+            "from_header": false
+          }
+        ],
+        "START": [
+          {
+            "line": 9,
+            "value": "file=mira-lantern-hand-start.jpg | close-up of @mira's hands at the copper lantern, the glass door still closed, thumbs ready at the latch, workbench behind",
+            "from_header": false
+          }
+        ],
+        "END": [
+          {
+            "line": 10,
+            "value": "stopping pose | both hands still, the lantern door held open about a hand's width, the small flame visible and steady",
+            "from_header": false
+          }
+        ],
+        "MOVER 1": [
+          {
+            "line": 11,
+            "value": "@mira's right hand | open | the lantern door swings screen-right a short way | about a hand's width | 0.0-2.5s steady, ease-out | end: the door held open, fingers still on the edge",
+            "from_header": false
+          }
+        ],
+        "CAMERA": [
+          {
+            "line": 12,
+            "value": "static | locked close-up, does not move or zoom | none | hold | lens: 50mm-feel",
+            "from_header": false
+          }
+        ],
+        "HOLD": [
+          {
+            "line": 13,
+            "value": "last 1.0s | hands and open door still, flame steady",
+            "from_header": false
+          }
+        ],
+        "KEEP": [
+          {
+            "line": 14,
+            "value": "close-up on the hands and lantern | copper lantern identity | one small flame | workbench quietly in the background",
+            "from_header": false
+          }
+        ],
+        "AVOID": [
+          {
+            "line": 15,
+            "value": "a second pair of hands => only @mira's two hands",
+            "from_header": false
+          },
+          {
+            "line": 16,
+            "value": "the flame jumping out of the lantern => the flame stays inside the glass",
+            "from_header": false
+          },
+          {
+            "line": 17,
+            "value": "tools sliding into the close-up => the frame stays on the hands and lantern",
+            "from_header": false
+          }
+        ]
+      },
+      "compiled": true,
+      "lines": [
+        {
+          "text": "The woman in the charcoal coat's right hand opens, the lantern door swings screen-right a short way, about a hand's width, steady, ease out, over the first 2.5 s, then the door held open, fingers still on the edge.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "MOVER 1",
+              "line": 11
+            }
+          ],
+          "rules": [
+            "compile.mover",
+            "F9.ref-expansion"
+          ],
+          "vocab": [
+            "open"
+          ]
+        },
+        {
+          "text": "The camera does not move or zoom; subjects stay the same size in frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CAMERA",
+              "line": 12
+            }
+          ],
+          "rules": [
+            "compile.camera",
+            "F2.anti-push"
+          ],
+          "vocab": [
+            "static"
+          ]
+        },
+        {
+          "text": "End on a held stopping pose: both hands still, the lantern door held open about a hand's width, the small flame visible and steady.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 10
+            }
+          ],
+          "rules": [
+            "compile.stopping-pose"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "In the last 1 s, hands and open door still, flame steady.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 13
+            }
+          ],
+          "rules": [
+            "compile.hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep: close-up on the hands and lantern; copper lantern identity; one small flame; workbench quietly in the background.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 14
+            }
+          ],
+          "rules": [
+            "compile.keep"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The woman in the charcoal coat: the lantern stays in her right hand throughout.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 9
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.handedness"
+            }
+          ],
+          "rules": [
+            "F6.handedness"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The charcoal coat stays closed and unchanged.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 9
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Plain clothing with no printing.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 9
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "She carries only the one copper lantern.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 9
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the woman in the charcoal coat's two hands.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 15
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The flame stays inside the glass.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 16
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The frame stays on the hands and lantern.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 17
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        }
+      ],
+      "prompt": "The woman in the charcoal coat's right hand opens, the lantern door swings screen-right a short way, about a hand's width, steady, ease out, over the first 2.5 s, then the door held open, fingers still on the edge. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: both hands still, the lantern door held open about a hand's width, the small flame visible and steady. In the last 1 s, hands and open door still, flame steady. Keep: close-up on the hands and lantern; copper lantern identity; one small flame; workbench quietly in the background. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the woman in the charcoal coat's two hands. The flame stays inside the glass. The frame stays on the hands and lantern.",
+      "char_count": 921,
+      "omitted": [],
+      "notes": [
+        "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family)."
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "from": "a second pair of hands",
+      "to": "only @mira's two hands",
+      "strategy": "positive_rewrite",
+      "line": 15,
+      "key": "AVOID",
+      "clip": 1
+    },
+    {
+      "from": "the flame jumping out of the lantern",
+      "to": "the flame stays inside the glass",
+      "strategy": "positive_rewrite",
+      "line": 16,
+      "key": "AVOID",
+      "clip": 1
+    },
+    {
+      "from": "tools sliding into the close-up",
+      "to": "the frame stays on the hands and lantern",
+      "strategy": "positive_rewrite",
+      "line": 17,
+      "key": "AVOID",
+      "clip": 1
+    }
+  ],
+  "vocab_used": [
+    "open",
+    "static"
+  ],
+  "profile": {
+    "id": "openrouter-grok-imagine-video-1.5-lite",
+    "kind": "video",
+    "status": "active",
+    "compile_target": true,
+    "frames": [
+      "first"
+    ],
+    "max_chars": 4096,
+    "warn_ratio": 0.6,
+    "limit_ref": "grok-imagine-video",
+    "stagger": "order_words",
+    "supports_video_reference": "unknown"
+  },
+  "cost_estimate": {
+    "currency": "USD",
+    "total": 0.13,
+    "status": "verified",
+    "resolution": "720p",
+    "per_second": 0.03,
+    "first_frame_fee": 0.01,
+    "formula": "seconds x per-second rate + first-frame fee (4 x 0.03 + 0.01)",
+    "source": "OpenRouter pricing listing and observed jobs",
+    "note": "Estimate only, 720p verified 2026-11-19. The library and CLI never bill, call a model, or touch the network. 1080p and 480p rates are not verified; an estimate at those tiers would be marked unverified.",
+    "per_clip": [
+      {
+        "clip": 1,
+        "duration_seconds": 4,
+        "estimate": 0.13
+      }
+    ]
+  },
+  "notes": [
+    "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family)."
+  ],
+  "diagnostics": [],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}

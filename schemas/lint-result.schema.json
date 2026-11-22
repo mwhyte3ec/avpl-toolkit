@@ -128,6 +128,43 @@
         "flag"
       ],
       "description": "Where the effective char cap came from. Config and flag may only lower the profile cap."
+    },
+    "prompt_lengths": {
+      "type": "array",
+      "description": "Films only: per-clip compiled prompt lengths. Top-level char_count/char_percent report the clip with the highest percentage.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "clip",
+          "char_count",
+          "char_cap",
+          "warn_at",
+          "char_percent"
+        ],
+        "properties": {
+          "clip": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "char_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "char_cap": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "warn_at": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "char_percent": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
     }
   },
   "$defs": {

@@ -2,12 +2,13 @@
 
 KIND: video
 TARGET: openrouter-grok-imagine-video-1.5-lite
+PROJECT: harbor-short
 DURATION: 5s
 FRAME: camera POV
 START: file=mira-wharf-start.jpg | @mira at the left edge of the wharf
 END: stopping pose | @mira back at the left edge
-MOVER 1: @mira | walk | screen-left -> screen-right, then reverse the same walk back to the start to loop | two paces out and back | 0.0-5.0s | end: back at the start, for a reversed loop
-CAMERA: static | locked | none | hold | lens: 50mm-feel
+MOVER 1: @mira | walk | screen-left -> screen-right, then reverse the same walk back to the start to loop | two paces out and back | 0.0-5.0s | end: back at the start, for a reversed loop, facing screen-right
+CAMERA: static | locked, does not move or zoom | none | hold | lens: 50mm-feel
 HOLD: last 0.2s | @mira at the start mark
 KEEP: @mira.look
 AVOID: extra people => only @mira in frame

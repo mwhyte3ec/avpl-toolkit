@@ -1,0 +1,17 @@
+# A character's bare name in prompt text. Grok Imagine does not know the names
+# on a project sheet; @ids compile to the character's label or look (F9).
+# Expected lint: AVPL-L135 warning on the MOVER line ('Oren' is the name of
+# @guard on the drill-yard sheet). ok true; exit 0.
+
+KIND: video
+TARGET: grok-imagine-video-builtin
+DURATION: 4s
+PROJECT: drill-yard
+FRAME: camera POV
+START: file=guard-patrol-start.jpg | @guard walks along the yard fence at screen-left, side-on to camera
+END: stopping pose | @guard stopped at the fence gate, still facing screen-right
+MOVER 1: Oren | walk | screen-left -> screen-right along the fence | four paces | 0.0-3.0s steady, ease-out | end: stops at the gate, still facing screen-right
+CAMERA: static | locked wide, does not move or zoom | none | hold
+HOLD: last 1.0s | @guard still at the gate
+KEEP: the timber fence line stays straight
+AVOID: extra people => only the guard in frame

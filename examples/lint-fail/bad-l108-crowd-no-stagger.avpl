@@ -7,7 +7,7 @@ FRAME: camera POV
 START: file=platform-crowd-start.jpg | a busy platform, foreground commuters and a background group
 END: stopping pose | everyone has moved somewhere else
 MOVER 1: the crowd | walk | around | mixed | 0.0-5.0s | end: still a crowd
-CAMERA: static | locked | none | hold | lens: 35mm-feel
+CAMERA: static | locked, does not move or zoom | none | hold | lens: 35mm-feel
 HOLD: last 0.5s | crowd
 KEEP: platform
 AVOID: extra people => only the people already in the start frame

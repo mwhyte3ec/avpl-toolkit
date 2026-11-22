@@ -5,14 +5,23 @@
   "target": "openrouter-grok-imagine-video-1.5-lite",
   "language": "en",
   "exit_hint": 0,
+  "char_count": 679,
+  "char_cap": 4096,
+  "warn_ratio": 0.6,
+  "warn_at": 2458,
+  "char_percent": 16.6,
+  "limit_ref": "grok-imagine-video",
+  "char_cap_source": "profile",
+  "effective_chars": null,
+  "effective_exceeded": false,
   "diagnostics": [
     {
       "code": "AVPL-L106",
       "severity": "warning",
-      "line": 8,
+      "line": 9,
       "column": 1,
       "path": "END",
-      "message": "START and END are not compatible: a second person appears, the lantern disappears, and the coat changes. Only pose or small framing should differ.",
+      "message": "START and END are not compatible: a second person appears, the lantern disappears, and the wardrobe changes (open raincoat). Only pose or small framing should differ.",
       "hint": "Edit the end description (or the end still, when one is used) from the start. Keep identity, people, props, and wardrobe; change only the pose or a small framing shift. This check is heuristic (keyword/field-level); promote to error once proven.",
       "confidence": "heuristic"
     }

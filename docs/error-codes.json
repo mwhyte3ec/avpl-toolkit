@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "avpl-toolkit",
   "package": "avpl",
-  "notes": "Stable identifiers for API and CLI diagnostics. Lint IDs (AVPL-Lxxx) are defined in docs/SPEC.md and must not be reused for a different meaning. IDs L103, L106, and L122 are heuristic warnings (confidence=heuristic) and may be promoted to error once proven. Phase 0 implements only schema-validation errors in the AVPL-D series via tools/validate_data.py. The library and CLI are strictly offline and never bill.",
+  "notes": "Stable identifiers for API and CLI diagnostics. Lint IDs (AVPL-Lxxx) are defined in docs/SPEC.md and must not be reused for a different meaning. Heuristic rules (L103, L106, L122, L134, L138) report confidence=heuristic and default to warning; promote to error once proven. Phase 1 (0.1.0.dev1) implements every lint ID except L129, which is an operational policy and is never emitted. AVPL-L140 (VideoReferenceRecommended) remains a Phase 2 proposal in docs/FINDINGS-2026-11-20.md and is not catalogued here. The library and CLI are strictly offline and never bill, call a model, or touch the network.",
   "exit_codes": {
     "0": "ok (lint warnings and info still exit 0)",
     "1": "lint errors",
@@ -239,6 +239,27 @@
       "meaning": "The estimated cost exceeds the user-supplied --cap. EST_COST is per clip: (duration_seconds x verified per-second rate) + first-frame fee when a start still is used, then summed. If the clip resolution has no verified rate, the estimate is marked unverified. Behavior depends on cost_cap_mode (default stop for this project): in stop mode this is an error (exit 1) with override_available true; an explicit --allow-over-cap (allow_over_cap=True) or a recorded approval (--approval-ref / [[approvals]]) downgrades it to a logged warning with overridden true. In warn mode it is a warning only. Estimate only; the toolkit never bills. Does not fire when no cap is supplied or when no usable pricing is available."
     },
     {
+      "code": "AVPL-L133",
+      "series": "lint",
+      "name": "CameraAntiPushRecommended",
+      "severity": "warning",
+      "meaning": "Video target: CAMERA is static/locked or a truck-left/truck-right move, and neither the CAMERA line nor a KEEP, HOLD, or AVOID rewrite says the camera does not move closer or zoom (for example 'does not move or zoom', 'without moving closer', 'same size in frame'). The compiler still adds the profile [compile] anti-push wording; the warning asks the author to state it in the source. Basis: 2026-11-20 field test, single run (FINDINGS F2)."
+    },
+    {
+      "code": "AVPL-L134",
+      "series": "lint",
+      "name": "StoppingPoseNeedsFacing",
+      "severity": "warning",
+      "meaning": "Heuristic (confidence=heuristic). A person or @ref mover travels toward a named screen side (screen-left/screen-right), it has a stopping pose (end:, END, or HOLD), and none of those restate facing (for example 'still facing screen-right'). Body parts and groups are skipped. Does not fire when there is no stopping pose at all (AVPL-L105/L121 apply). Basis: FINDINGS F4, single run."
+    },
+    {
+      "code": "AVPL-L135",
+      "series": "lint",
+      "name": "BareNameInPrompt",
+      "severity": "warning",
+      "meaning": "The compiled prompt contains a bare character name from the loaded project sheet, or an @id that could not be expanded because no project sheet is loaded. @ids compile to the character's label, or else the first clause of look. Runs on compile targets only (it inspects the compiled prompt). Basis: FINDINGS F9."
+    },
+    {
       "code": "AVPL-L136",
       "series": "lint",
       "name": "PromptCharWarn",
@@ -251,6 +272,20 @@
       "name": "PromptCharExceeded",
       "severity": "error",
       "meaning": "The compiled prompt length (Unicode code points, per clip) is greater than the effective max_chars cap. Error, exit 1, ok false. There is no override (unlike AVPL-L132): the model would truncate. Config and flags may lower the cap but must not raise it. Does not fire when the profile has no prompt.max_chars. Report char_count, cap, percent, and effective_chars when that informational figure is also exceeded."
+    },
+    {
+      "code": "AVPL-L138",
+      "series": "lint",
+      "name": "HiddenThingNamed",
+      "severity": "warning",
+      "meaning": "Heuristic (confidence=heuristic). A KEEP or HOLD item, or the right-hand side of an AVOID rewrite, names something that must stay hidden or absent (covered, hidden, out of frame, never appears, ...). Add a => rewrite that describes what is visible instead; only the right-hand side is compiled. Items that place a subject off-screen are exempt (FINDINGS F8). Severity is warning by default; config hidden_word_check = \"error\" or --hidden-word-check error makes it an error. Basis: FINDINGS F11."
+    },
+    {
+      "code": "AVPL-L139",
+      "series": "lint",
+      "name": "ImpactNoContactTime",
+      "severity": "warning",
+      "meaning": "A MOVER whose action is an impact verb (vocab group impact: strike, bash, slam, punch, kick, clash, collide, parry) has no explicit contact time (contact: 0.6s field or at= attribute on the MOVER line). Basis: FINDINGS F12, single run."
     },
     {
       "code": "AVPL-P001",
@@ -307,6 +342,27 @@
       "name": "UnknownLanguage",
       "severity": "error",
       "meaning": "The requested language table is not loaded."
+    },
+    {
+      "code": "AVPL-U005",
+      "series": "usage",
+      "name": "TargetNotCompilable",
+      "severity": "error",
+      "meaning": "build/explain was asked to compile for a profile with no [compile] table (a data-only profile). The MVP compiles grok-imagine-still, grok-imagine-video-builtin, and openrouter-grok-imagine-video-1.5-lite. lint still checks data-only targets. Exit 2."
+    },
+    {
+      "code": "AVPL-U006",
+      "series": "usage",
+      "name": "LanguageNotSupported",
+      "severity": "error",
+      "meaning": "The language table is loaded (for example ja or zh, needs_native_review) but has no compile path in the MVP. Use --language en. Exit 2."
+    },
+    {
+      "code": "AVPL-U007",
+      "series": "usage",
+      "name": "CapRaiseRejected",
+      "severity": "error",
+      "meaning": "--prompt-max-chars or config [prompt].max_chars is above the profile [prompt].max_chars. Config and flags may only lower the cap. Exit 2."
     },
     {
       "code": "AVPL-D001",

@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/06-still-portrait.avpl",
+  "target": "grok-imagine-still",
+  "language": "en",
+  "exit_hint": 0,
+  "avoid_strategy": "positive_rewrite",
+  "clips": [
+    {
+      "index": 1,
+      "kind": "still",
+      "target": "grok-imagine-still",
+      "fields": {
+        "KIND": [
+          {
+            "line": 3,
+            "value": "still",
+            "from_header": false
+          }
+        ],
+        "TARGET": [
+          {
+            "line": 4,
+            "value": "grok-imagine-still",
+            "from_header": false
+          }
+        ],
+        "PROJECT": [
+          {
+            "line": 5,
+            "value": "harbor-short",
+            "from_header": false
+          }
+        ],
+        "SUBJECT": [
+          {
+            "line": 6,
+            "value": "@mira, a woman in her thirties with dark hair tied back in a low knot, standing at the edge of a wet stone wharf at night, body angled three-quarters toward screen-right",
+            "from_header": false
+          }
+        ],
+        "DETAILS": [
+          {
+            "line": 7,
+            "value": "she wears a long closed charcoal wool coat with a visible twill weave, a dull-green knit scarf tucked inside the collar, and dark boots. Her right hand holds a small copper lantern with a dim warm flame behind glass. One person only, framed from mid-thigh up.",
+            "from_header": false
+          }
+        ],
+        "SETTING": [
+          {
+            "line": 8,
+            "value": "a small night harbor behind her, black water, a distant row of low shed roofs, wet stone underfoot reflecting the lantern",
+            "from_header": false
+          }
+        ],
+        "COMPOSITION": [
+          {
+            "line": 9,
+            "value": "medium shot | eye-level | three-quarter view | 50mm-feel | @mira sharp, harbor slightly softer",
+            "from_header": false
+          }
+        ],
+        "LIGHT": [
+          {
+            "line": 10,
+            "value": "dim lantern light on her face and coat from below-right, soft cool fill from the harbor night, readable exposure, gentle shadows",
+            "from_header": false
+          }
+        ],
+        "COLOR": [
+          {
+            "line": 11,
+            "value": "charcoal coat, dull-green scarf, warm lantern amber, cool blue-black water",
+            "from_header": false
+          }
+        ],
+        "KEEP": [
+          {
+            "line": 12,
+            "value": "@mira.look | closed coat | one lantern | no printed text in the frame",
+            "from_header": false
+          }
+        ],
+        "AVOID": [
+          {
+            "line": 13,
+            "value": "extra people => only @mira in frame",
+            "from_header": false
+          },
+          {
+            "line": 14,
+            "value": "a modern city skyline => only a small harbor with low sheds behind her",
+            "from_header": false
+          },
+          {
+            "line": 15,
+            "value": "a bright lamp or a second lantern => only the one dim copper lantern in her right hand",
+            "from_header": false
+          }
+        ]
+      },
+      "compiled": true,
+      "lines": [
+        {
+          "text": "The woman in the charcoal coat, a woman in her thirties with dark hair tied back in a low knot, standing at the edge of a wet stone wharf at night, body angled three-quarters toward screen-right.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SUBJECT",
+              "line": 6
+            }
+          ],
+          "rules": [
+            "compile.still.subject",
+            "F9.ref-expansion"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "She wears a long closed charcoal wool coat with a visible twill weave, a dull-green knit scarf tucked inside the collar, and dark boots. Her right hand holds a small copper lantern with a dim warm flame behind glass. One person only, framed from mid-thigh up.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "DETAILS",
+              "line": 7
+            }
+          ],
+          "rules": [
+            "compile.still.details"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "A small night harbor behind her, black water, a distant row of low shed roofs, wet stone underfoot reflecting the lantern.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SETTING",
+              "line": 8
+            }
+          ],
+          "rules": [
+            "compile.still.setting"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Lighting: dim lantern light on her face and coat from below-right, soft cool fill from the harbor night, readable exposure, gentle shadows.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "LIGHT",
+              "line": 10
+            }
+          ],
+          "rules": [
+            "compile.still.light"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Colors: charcoal coat, dull-green scarf, warm lantern amber, cool blue-black water.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "COLOR",
+              "line": 11
+            }
+          ],
+          "rules": [
+            "compile.still.color"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Composition: medium shot, eye level, three-quarter view, 50mm feel, the woman in the charcoal coat sharp, harbor slightly softer.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "COMPOSITION",
+              "line": 9
+            }
+          ],
+          "rules": [
+            "compile.still.composition"
+          ],
+          "vocab": [
+            "medium-shot",
+            "eye-level",
+            "50mm-feel"
+          ]
+        },
+        {
+          "text": "Keep: A woman in her thirties, dark hair in a low knot, long closed charcoal wool coat, dull-green knit scarf tucked at the collar, dark boots. Often carries a small copper lantern in her right hand; closed coat; one lantern; no printed text in the frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 12
+            }
+          ],
+          "rules": [
+            "compile.keep",
+            "F9.ref-expansion"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The woman in the charcoal coat: the lantern stays in her right hand throughout.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SUBJECT",
+              "line": 6
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.handedness"
+            }
+          ],
+          "rules": [
+            "F6.handedness"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The charcoal coat stays closed and unchanged.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SUBJECT",
+              "line": 6
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Plain clothing with no printing.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SUBJECT",
+              "line": 6
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "She carries only the one copper lantern.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SUBJECT",
+              "line": 6
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the woman in the charcoal coat in frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 13
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only a small harbor with low sheds behind her.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 14
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the one dim copper lantern in her right hand.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 15
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        }
+      ],
+      "prompt": "The woman in the charcoal coat, a woman in her thirties with dark hair tied back in a low knot, standing at the edge of a wet stone wharf at night, body angled three-quarters toward screen-right. She wears a long closed charcoal wool coat with a visible twill weave, a dull-green knit scarf tucked inside the collar, and dark boots. Her right hand holds a small copper lantern with a dim warm flame behind glass. One person only, framed from mid-thigh up. A small night harbor behind her, black water, a distant row of low shed roofs, wet stone underfoot reflecting the lantern. Lighting: dim lantern light on her face and coat from below-right, soft cool fill from the harbor night, readable exposure, gentle shadows. Colors: charcoal coat, dull-green scarf, warm lantern amber, cool blue-black water. Composition: medium shot, eye level, three-quarter view, 50mm feel, the woman in the charcoal coat sharp, harbor slightly softer. Keep: A woman in her thirties, dark hair in a low knot, long closed charcoal wool coat, dull-green knit scarf tucked at the collar, dark boots. Often carries a small copper lantern in her right hand; closed coat; one lantern; no printed text in the frame. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the woman in the charcoal coat in frame. Only a small harbor with low sheds behind her. Only the one dim copper lantern in her right hand.",
+      "char_count": 1532,
+      "omitted": [],
+      "notes": []
+    }
+  ],
+  "rewrites": [
+    {
+      "from": "extra people",
+      "to": "only @mira in frame",
+      "strategy": "positive_rewrite",
+      "line": 13,
+      "key": "AVOID",
+      "clip": 1
+    },
+    {
+      "from": "a modern city skyline",
+      "to": "only a small harbor with low sheds behind her",
+      "strategy": "positive_rewrite",
+      "line": 14,
+      "key": "AVOID",
+      "clip": 1
+    },
+    {
+      "from": "a bright lamp or a second lantern",
+      "to": "only the one dim copper lantern in her right hand",
+      "strategy": "positive_rewrite",
+      "line": 15,
+      "key": "AVOID",
+      "clip": 1
+    }
+  ],
+  "vocab_used": [
+    "medium-shot",
+    "eye-level",
+    "50mm-feel"
+  ],
+  "profile": {
+    "id": "grok-imagine-still",
+    "kind": "still",
+    "status": "active",
+    "compile_target": true,
+    "frames": [],
+    "max_chars": 8000,
+    "warn_ratio": 0.6,
+    "limit_ref": "grok-imagine-image"
+  },
+  "notes": [],
+  "diagnostics": [],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}

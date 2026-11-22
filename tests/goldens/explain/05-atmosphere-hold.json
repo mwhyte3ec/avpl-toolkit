@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/05-atmosphere-hold.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 0,
+  "avoid_strategy": "positive_rewrite",
+  "clips": [
+    {
+      "index": 1,
+      "kind": "video",
+      "target": "openrouter-grok-imagine-video-1.5-lite",
+      "fields": {
+        "KIND": [
+          {
+            "line": 3,
+            "value": "video",
+            "from_header": false
+          }
+        ],
+        "TARGET": [
+          {
+            "line": 4,
+            "value": "openrouter-grok-imagine-video-1.5-lite",
+            "from_header": false
+          }
+        ],
+        "DURATION": [
+          {
+            "line": 5,
+            "value": "8s",
+            "from_header": false
+          }
+        ],
+        "PROJECT": [
+          {
+            "line": 6,
+            "value": "harbor-short",
+            "from_header": false
+          }
+        ],
+        "FRAME": [
+          {
+            "line": 8,
+            "value": "camera POV",
+            "from_header": false
+          }
+        ],
+        "START": [
+          {
+            "line": 9,
+            "value": "file=harbor-fog-start.jpg | the inner harbor at blue hour, a single row of moored dinghies, fog just off the water, a dim lamp on the far shed",
+            "from_header": false
+          }
+        ],
+        "END": [
+          {
+            "line": 10,
+            "value": "stopping pose | slightly closer on the shed lamp, fog still low, boats still moored in the same order",
+            "from_header": false
+          }
+        ],
+        "MOVER 1": [
+          {
+            "line": 11,
+            "value": "fog | drift | low across the water, screen-left -> screen-right | thin layer, stays below the shed roofline | 0.0-7.0s slow | end: still a low layer, not a wall",
+            "from_header": false
+          }
+        ],
+        "MOVER 2": [
+          {
+            "line": 12,
+            "value": "lamp | hold | stays on the far shed | constant dim warmth | 0.0-8.0s | end: same dim level, does not brighten",
+            "from_header": false
+          }
+        ],
+        "STAGGER": [
+          {
+            "line": 13,
+            "value": "fog and lamp both from 0.0s; lamp is a hold, fog is the only traveling atmosphere",
+            "from_header": false
+          }
+        ],
+        "CAMERA": [
+          {
+            "line": 14,
+            "value": "pan-right | across the moored dinghies toward the shed lamp | small, horizon level | 0.0-7.0s slow ease in/out | lens: 35mm-feel",
+            "from_header": false
+          }
+        ],
+        "HOLD": [
+          {
+            "line": 15,
+            "value": "last 1.0s | camera settles on the shed lamp, fog still low",
+            "from_header": false
+          }
+        ],
+        "KEEP": [
+          {
+            "line": 16,
+            "value": "blue hour | one shed lamp, constant dim glow | the same row of dinghies, same order | no new structures",
+            "from_header": false
+          }
+        ],
+        "AVOID": [
+          {
+            "line": 17,
+            "value": "fog becoming a solid wall => the fog stays a thin low layer on the water",
+            "from_header": false
+          },
+          {
+            "line": 18,
+            "value": "boats untie or drift away => the dinghies stay moored in the same order",
+            "from_header": false
+          },
+          {
+            "line": 19,
+            "value": "the lamp flaring or going out => the lamp stays at a constant dim glow",
+            "from_header": false
+          }
+        ]
+      },
+      "compiled": true,
+      "lines": [
+        {
+          "text": "First, fog drifts low across the water, from screen-left to screen-right, thin layer, stays below the shed roofline, slow, over the first 7 s, then still a low layer, not a wall.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "MOVER 1",
+              "line": 11
+            },
+            {
+              "origin": "document",
+              "key": "STAGGER",
+              "line": 13
+            }
+          ],
+          "rules": [
+            "compile.mover",
+            "F9.stagger-order-words"
+          ],
+          "vocab": [
+            "drift"
+          ]
+        },
+        {
+          "text": "At the same time, lamp holds, stays on the far shed, constant dim warmth, over the first 8 s, then same dim level, does not brighten.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "MOVER 2",
+              "line": 12
+            },
+            {
+              "origin": "document",
+              "key": "STAGGER",
+              "line": 13
+            }
+          ],
+          "rules": [
+            "compile.mover",
+            "F9.stagger-order-words"
+          ],
+          "vocab": [
+            "hold"
+          ]
+        },
+        {
+          "text": "Lamp is a hold, fog is the only traveling atmosphere.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "STAGGER",
+              "line": 13
+            }
+          ],
+          "rules": [
+            "F9.stagger-order-words"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The camera pans right across the moored dinghies toward the shed lamp, small, horizon level, slow ease in/out, over the first 7 s.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CAMERA",
+              "line": 14
+            }
+          ],
+          "rules": [
+            "compile.camera"
+          ],
+          "vocab": [
+            "pan-right"
+          ]
+        },
+        {
+          "text": "End on a held stopping pose: slightly closer on the shed lamp, fog still low, boats still moored in the same order.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 10
+            }
+          ],
+          "rules": [
+            "compile.stopping-pose"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "In the last 1 s, camera settles on the shed lamp, fog still low.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 15
+            }
+          ],
+          "rules": [
+            "compile.hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Keep: blue hour; one shed lamp, constant dim glow; the same row of dinghies, same order; no new structures.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 16
+            }
+          ],
+          "rules": [
+            "compile.keep"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The fog stays a thin low layer on the water.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 17
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The dinghies stay moored in the same order.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 18
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The lamp stays at a constant dim glow.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 19
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        }
+      ],
+      "prompt": "First, fog drifts low across the water, from screen-left to screen-right, thin layer, stays below the shed roofline, slow, over the first 7 s, then still a low layer, not a wall. At the same time, lamp holds, stays on the far shed, constant dim warmth, over the first 8 s, then same dim level, does not brighten. Lamp is a hold, fog is the only traveling atmosphere. The camera pans right across the moored dinghies toward the shed lamp, small, horizon level, slow ease in/out, over the first 7 s. End on a held stopping pose: slightly closer on the shed lamp, fog still low, boats still moored in the same order. In the last 1 s, camera settles on the shed lamp, fog still low. Keep: blue hour; one shed lamp, constant dim glow; the same row of dinghies, same order; no new structures. The fog stays a thin low layer on the water. The dinghies stay moored in the same order. The lamp stays at a constant dim glow.",
+      "char_count": 914,
+      "omitted": [
+        {
+          "line": 14,
+          "key": "CAMERA",
+          "field": "lens",
+          "reason": "constant lens feel is carried by the start still (motion-only)"
+        }
+      ],
+      "notes": [
+        "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family)."
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "from": "fog becoming a solid wall",
+      "to": "the fog stays a thin low layer on the water",
+      "strategy": "positive_rewrite",
+      "line": 17,
+      "key": "AVOID",
+      "clip": 1
+    },
+    {
+      "from": "boats untie or drift away",
+      "to": "the dinghies stay moored in the same order",
+      "strategy": "positive_rewrite",
+      "line": 18,
+      "key": "AVOID",
+      "clip": 1
+    },
+    {
+      "from": "the lamp flaring or going out",
+      "to": "the lamp stays at a constant dim glow",
+      "strategy": "positive_rewrite",
+      "line": 19,
+      "key": "AVOID",
+      "clip": 1
+    }
+  ],
+  "vocab_used": [
+    "drift",
+    "hold",
+    "pan-right"
+  ],
+  "profile": {
+    "id": "openrouter-grok-imagine-video-1.5-lite",
+    "kind": "video",
+    "status": "active",
+    "compile_target": true,
+    "frames": [
+      "first"
+    ],
+    "max_chars": 4096,
+    "warn_ratio": 0.6,
+    "limit_ref": "grok-imagine-video",
+    "stagger": "order_words",
+    "supports_video_reference": "unknown"
+  },
+  "cost_estimate": {
+    "currency": "USD",
+    "total": 0.25,
+    "status": "verified",
+    "resolution": "720p",
+    "per_second": 0.03,
+    "first_frame_fee": 0.01,
+    "formula": "seconds x per-second rate + first-frame fee (8 x 0.03 + 0.01)",
+    "source": "OpenRouter pricing listing and observed jobs",
+    "note": "Estimate only, 720p verified 2026-11-19. The library and CLI never bill, call a model, or touch the network. 1080p and 480p rates are not verified; an estimate at those tiers would be marked unverified.",
+    "per_clip": [
+      {
+        "clip": 1,
+        "duration_seconds": 8,
+        "estimate": 0.25
+      }
+    ]
+  },
+  "notes": [
+    "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family)."
+  ],
+  "diagnostics": [],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}

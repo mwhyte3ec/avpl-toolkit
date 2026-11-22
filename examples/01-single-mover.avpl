@@ -9,10 +9,8 @@ PROJECT: harbor-short
 FRAME: camera POV
 START: file=mira-wharf-start.jpg | @mira stands at the edge of the stone wharf, lantern in her right hand, coat closed, facing screen-right toward the harbor mouth
 END: stopping pose | @mira still, feet planted, lantern lowered to hip height, gaze on the water
-MOVER 1: @mira | walk | screen-left -> screen-right along the wharf, two steps then a short settle | about two paces | 0.0-3.5s steady, ease-out | end: stands still, lantern at hip, looking at the water
+MOVER 1: @mira | walk | screen-left -> screen-right along the wharf, two steps then a short settle | about two paces | 0.0-3.5s steady, ease-out | end: stands still, lantern at hip, looking at the water, still facing screen-right
 CAMERA: push-in | toward @mira and the harbor mouth | small, chest height | 0.0-4.0s slow ease in/out | lens: 50mm-feel
 HOLD: last 1.0s | @mira frozen in the stopping pose, camera nearly still
-KEEP: @mira.look | closed dark coat | one lantern, dim warm glow, stays in her right hand | wet stone underfoot | night harbor, no added boats
+KEEP: @mira.look | closed dark coat | one lantern, dim warm glow | wet stone underfoot | night harbor, no added boats
 AVOID: extra people => only @mira in frame
-AVOID: lantern leaving her hand => the lantern stays in her right hand
-AVOID: coat opening or changing => the coat stays closed and unchanged

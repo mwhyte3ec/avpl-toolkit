@@ -1,9 +1,13 @@
-# AVPL specification (Phase 0 draft)
+# AVPL specification (Phase 1 MVP draft)
 
-Status: **draft** (Phase 0 revision: TIME/CUE/TEXT, clip lists, CUT, heuristic
-rules, cost/asset rules, performance vocab). This document defines the
-language, the data files, and the lint catalog. A parser, linter, and
-renderer are not part of Phase 0. Schema validation of the data files is.
+Status: **draft**, implemented by package `0.1.0.dev1` (Phase 1 MVP: parser,
+linter, compiler for three targets, `explain`, and a JSON CLI). Phase 0 added
+TIME/CUE/TEXT, clip lists, CUT, heuristic rules, cost/asset rules, and
+performance vocab. Phase 1 adds the 2026-11-20 field-test rules
+(`AVPL-L133`–`AVPL-L135`, `AVPL-L138`, `AVPL-L139`), the `[compile]` profile
+table, `OFFSCREEN`, `RESOLUTION`, `contact:` on movers, `=>` on `KEEP` and
+`HOLD` items, and character `label` / `handedness`. This document defines
+the language, the data files, and the lint catalog.
 The library and CLI specified here are strictly **offline**: they never bill,
 never call a model, and never touch the network.
 
@@ -15,9 +19,11 @@ Package and command name: `avpl`. Repository name: `avpl-toolkit`.
   can parse, lint, and compile to a model-specific prompt.
 - Keep model knowledge, vocabulary, and language renderings in data files so
   a new profile or term needs no code change.
-- Compile first to Grok Imagine stills and to OpenRouter
-  `x-ai/grok-imagine-video-1.5-lite` (start-frame / first-frame only). Suno is
-  a stub profile only.
+- Compile first to Grok Imagine stills, built-in Grok Imagine video
+  (`grok-imagine-video-builtin`), and OpenRouter
+  `x-ai/grok-imagine-video-1.5-lite` (start-frame / first-frame only). Other
+  profiles are data-only: `lint` checks them, `build` refuses them
+  (`AVPL-U005`). Suno is a stub profile only.
 - Stay usable by agents: JSON results, stable error codes, no interactive
   prompts, documented exit codes.
 - Stay offline. Cost figures are estimates from profile pricing only.
@@ -93,7 +99,23 @@ Notes:
   Phase 0; rephrase instead.
 - `->` inside a field is ordinary text (a direction), not a grammar token.
 - `=>` inside an `AVOID` value splits the banned item from its positive
-  rewrite. It may appear at most once per `AVOID` line.
+  rewrite. It may appear at most once per `AVOID` line. Since Phase 1 a
+  `KEEP` or `HOLD` **item** (one `|` field) may also carry one `=>`: the
+  left side records intent ("the sun stays hidden"), and only the right side
+  is compiled ("an even overcast sky with no bright patch"). This is the
+  hidden-thing rewrite for `AVPL-L138`. A second `=>` in the same line
+  (AVOID) or field (KEEP/HOLD) is `AVPL-P001`.
+- On a `MOVER` line, a field `contact: 0.6s` (or an `at=0.6s` attribute)
+  gives the contact time of an impact (`AVPL-L139`). A field `end: <pose>`
+  gives the mover's end state.
+- `---` is an optional divider. In a film file it closes the current clip;
+  any statement after it (or after a `SCENE` line) and before the next
+  `CLIP` is a parse error (`AVPL-P001`). In a single-clip file it is a no-op.
+- Parse errors carry a 1-based line and column: `AVPL-P001` (missing `:`,
+  more than one `=>`, a bad `DURATION` or `CLIP` number, a statement
+  outside a clip in a film), `AVPL-P002` (malformed key, `MOVER` without a
+  number), `AVPL-P003` (empty attribute value such as `file=`), `AVPL-P004`
+  (no statements). A UTF-8 BOM and CRLF line endings are accepted.
 - `@ident` is a reference to a character or set id on a loaded project sheet.
   `@ident.look` refers to that entry's `look` (or a named keep).
 - Any numeric camera **distance** (`10 m`, `25 ft`) or **lens** number
@@ -124,6 +146,7 @@ Fields below are grouped by use. Unknown keys are linted (`AVPL-L128`).
 | `CLIP` | integer ≥ 1 | Starts a new clip. Later statements apply to that clip until the next `CLIP`, `SCENE`, or `---`. |
 | `LAYERED` | `true` / `yes` / `false` | Per-clip flag. On a first+last-frame target, a large camera move is allowed without a `MID` key if `LAYERED: true` (a layered camera pass). See `AVPL-L130`. |
 | `NOTES` | free text | Human/agent notes. Not compiled into the model prompt. |
+| `RESOLUTION` | `480p` \| `720p` \| `1080p` | Optional (Phase 1). Selects the pricing tier for the cost estimate. When omitted, the profile's verified native tier is used. Not compiled. |
 
 ### 4.2 Shared motion fields (video)
 
@@ -133,13 +156,14 @@ Fields below are grouped by use. Unknown keys are linted (`AVPL-L128`).
 | `START` | optional `file=...`, then a description of the first still | For image-to-video, `file=` names the first-frame still. The description should identify what is already in that still, not restyle it. |
 | `END` | optional `file=...`, optional `stopping pose`, then a description | A **description** of the stopping pose is allowed on first-frame-only targets and is recommended. `file=` pins a last frame and is an error on profiles that do not support `last` (`AVPL-L117`). |
 | `MID` | optional `file=...`, optional `at=...`, justification | Mid keyframes are for a turn, impact, reveal, or a state change the model misses (`AVPL-L111`). Also used with `LAYERED` to cover a large first-to-last camera move (`AVPL-L130`). Error if the profile does not support `mid` (`AVPL-L117`). |
-| `MOVER n` | subject \| action \| direction \| amount \| timing/easing \| end state | One action beat per mover (`AVPL-L101`). End with `end: <pose>` when a hold matters. Numbering starts at 1. |
+| `MOVER n` | subject \| action \| direction \| amount \| timing/easing \| optional `contact: Ns` \| end state | One action beat per mover (`AVPL-L101`). End with `end: <pose>` when a hold matters; restate facing for a directional mover (`AVPL-L134`). Impact verbs need `contact:` or `at=` (`AVPL-L139`). Numbering starts at 1. |
 | `STAGGER` | timing relationships among movers | Required when a crowd or several groups move (`AVPL-L108`). Recommended when two or more movers travel (`AVPL-L119`). |
 | `CAMERA` | one move \| direction \| amount \| timing/easing \| lens | At most one camera move per clip (`AVPL-L102`). `static` / `locked` is a valid zero-move choice and must not also name a move (`AVPL-L123`). |
 | `TRANSFORM` | subject \| from state \| to state \| type \| direction of spread \| duration | `type` should be a `transforms` vocab id. Large changes must be split into CLIP 1 / CLIP 2 with an explicit CUT (`AVPL-L107`). |
-| `HOLD` | duration or "last Ns", then what stays frozen | Required, together with a stopping pose, on start-frame-only profiles (`AVPL-L105`). |
-| `KEEP` | one or more constants, piped or on repeated lines | Always compiled as positive holds. Recommended on motion clips (`AVPL-L118`). Header and clip `KEEP` accumulate; see §4.6. |
-| `AVOID` | `item` or `item => positive rewrite` | Repeatable. See §6. Separate from `KEEP`. Header and clip `AVOID` accumulate; see §4.6. |
+| `HOLD` | duration or "last Ns", then what stays frozen | Required, together with a stopping pose, on start-frame-only profiles (`AVPL-L105`). An item may use `=>` like `KEEP`. |
+| `KEEP` | one or more constants, piped or on repeated lines; an item may be `intent => visible rewrite` | Always compiled as positive holds. Recommended on motion clips (`AVPL-L118`). Do not name a hidden thing without a `=>` rewrite (`AVPL-L138`). Header and clip `KEEP` accumulate; see §4.5. |
+| `AVOID` | `item` or `item => positive rewrite` | Repeatable. See §6. Separate from `KEEP`. Header and clip `AVOID` accumulate; see §4.5. |
+| `OFFSCREEN` | subject \| side (`left`, `right`, `above`, `behind camera`, ...) | Optional (Phase 1). Something the clip reacts to that stays out of frame. Compiled with the staging vocab wording, for example "The drill sergeant stays off-screen right." Exempt from `AVPL-L138` (findings F8). |
 | `TIME` | span in the final cut, `0:42.0-0:47.0` (optional hours: `1:02:03.0-1:02:08.0`) | Optional. Timeline placement of this clip in the assembled film, not the model duration. |
 | `CUE` | free text, plus optional `bar=` / `beat=` / `lyric=` | Optional. The lyric line or music beat the clip lands on. |
 | `TEXT` | `text \| position \| timing` | Optional on-screen text card, for example `TEXT: HARBOR SHORT \| lower-third \| 0.0-2.0s`. |
@@ -265,6 +289,15 @@ unit = "second"
 status = "verified"
 checked = "2026-11-19"
 
+[compile]                     # Phase 1: present = a compile target
+target = true
+anti_push = "The camera does not move or zoom; subjects stay the same size in frame."
+truck = "The camera slides sideways to the {side} without moving closer"
+stagger = "order_words"       # First, / A beat later, / At the same time, / Last,
+framing_amounts = true        # push/pull amounts as shot-size changes
+camera_creep_margin = 0.15    # observed; assembly note to frame wider
+supports_video_reference = "unknown"
+
 [lint.large_camera_move]
 push_meters = 3
 arc_degrees = 30
@@ -297,9 +330,11 @@ apply instead. Do not describe an unverified chart number as official.
 ```toml
 [[characters]]
 id = "mira"
-name = "Mira"
-look = "..."
-never = ["..."]
+name = "Mira"                 # never compiled; a bare name in the prompt is AVPL-L135
+label = "the woman in the charcoal coat"   # optional; what @mira compiles to
+look = "..."                  # @mira.look; its first clause is the fallback label
+handedness = "the lantern stays in her right hand throughout"  # optional hold
+never = ["a second lantern => she carries only the one copper lantern"]  # => side is compiled
 
 [[sets]]
 id = "wharf"
@@ -346,6 +381,9 @@ First-phase targets:
   OpenRouter request schema has no `negative_prompt` field, and public
   prompt-guide language for Grok Imagine video says negative prompts are
   ignored.
+- `grok-imagine-video-builtin` (Phase 1) — `positive_rewrite`, start frame
+  only, built from the 2026-11-20 field test (`docs/FINDINGS-2026-11-20.md`).
+  Pricing is unverified, so cost estimates for it are marked unverified.
 - `suno` — `unsupported` (stub, unverified).
 - `grok-imagine-video-1.5` and `kling-v3.0-pro-reference` — reference / lint
   profiles only, not Phase 0 compile targets. Kling supports first+last frames
@@ -392,6 +430,35 @@ not hard-stop a profile that has `[prompt].max_chars`. A 2026-11-20
 built-in Grok Imagine video field test followed 568–666 English
 characters with no sign of truncation; that was not a limit test, and
 those lengths sit well under the 2458-character warning threshold.
+
+### 7.1 Compile rules (Phase 1)
+
+`avpl build` compiles each clip deterministically from the document, the
+project sheet, the profile `[compile]` table, and vocab. `avpl explain`
+lists each output sentence with its source lines and the rule ids below.
+
+- **Video order:** text-to-video setup (no start still only), movers, STAGGER
+  clauses, TRANSFORM, CAMERA, END ("End on a held stopping pose: ..."), HOLD
+  ("In the last N s, ..."), one merged "Keep: a; b." sentence, set
+  constants, character handedness and never rewrites, OFFSCREEN, AVOID
+  rewrites. `STYLE`, a constant lens feel, `TIME`, `CUE`, `TEXT`, and `CUT`
+  are not compiled on video; `TIME`, `CUE`, `TEXT`, `CUT`, and the profile's
+  assembly notes are returned in `notes`.
+- **Still order:** SUBJECT, DETAILS, SETTING, STYLE, "Lighting:", "Colors:",
+  "Composition:", holds, then a `TEXT` card if present.
+- `F2.anti-push` / `F2.truck-wording`: a static camera compiles to the
+  profile `anti_push` sentence; a truck uses the `truck` template.
+- `F3.framing-change`: push/pull amounts become shot-size changes
+  ("subjects end about 20% larger in frame"; "medium wide to medium shot").
+- `F9.order-words`: on profiles with order-word stagger, numeric offsets
+  become "First, / A beat later, / At the same time, / Last,".
+- `F9.ref-expansion`: `@id` compiles to `label`, else the first clause of
+  `look`. With no project sheet the bare id stays and `AVPL-L135` fires.
+- `F6` / `F7`: `handedness` and `never` items (right side of `=>`) are
+  compiled as holds for every character in the clip.
+- `F8`: `OFFSCREEN` uses the staging vocab wording.
+- `F11.hidden-rewrite`: only the right side of a `KEEP` / `HOLD` `=>` item is
+  compiled.
 
 ## 8. Lint rule catalog
 
@@ -445,24 +512,43 @@ paraphrased here as lint IDs; no private project canon is included.
 | `AVPL-L130` | LargeCameraMoveNeedsMid | warning | On a first+last-frame target, a large camera move (push, arc, or lens change at or above the profile's `lint.large_camera_move` thresholds, or qualitative language such as large, long push, or wide arc) is used with no `MID` key and no `LAYERED` flag. Thresholds default to 3 m / 30 degrees / 15 mm and are **unverified** and profile-tunable. |
 | `AVPL-L131` | StartAssetUnapproved | warning | A project sheet is loaded and a `START file=` is missing from `[[assets]]` or has `status` other than `approved`. Skipped when no project is loaded. |
 | `AVPL-L132` | CostCapExceeded | error in `cost_cap_mode=stop` (project default); warning in `warn` mode, or when a stop is explicitly overridden | A user-supplied `--cap` is set, a usable profile `[pricing]` rate is available, and the estimated total exceeds the cap. Per clip, `EST_COST` = (seconds × per-second rate) + first-frame fee when a start still is used; then sum the clips. The rate must come from a verified resolution tier (lite: 720p at 0.03 USD/s + 0.01 first-frame, checked 2026-11-19). If the clip's resolution has no verified rate, the estimate is marked unverified. In stop mode the finding is an error (exit 1) with `override_available: true`. Continuing is allowed only with `--allow-over-cap` (`allow_over_cap=True`) or a recorded approval (`--approval-ref` or `[[approvals]]` on the project sheet), which downgrades L132 to a logged warning (`overridden: true`, approval source recorded). In warn mode it is a warning only. An override is not permission to spend. The toolkit never bills. Does not fire when no cap is supplied or when no usable pricing is available. |
+| `AVPL-L133` | CameraAntiPushRecommended | warning | Video target. `CAMERA` is `static` / `locked` or `truck-left` / `truck-right`, and no anti-push wording ("does not move or zoom", "without moving closer", "same size in frame", ...) appears on the CAMERA line or in a KEEP, HOLD, or AVOID rewrite. The compiler still adds the profile wording; the warning asks the source to say it. Basis: 2026-11-20 field test, single run (F2). |
+| `AVPL-L134` | StoppingPoseNeedsFacing | warning (heuristic) | A person or `@ref` mover travels toward a named screen side, has a stopping pose (`end:`, `END`, or `HOLD`), and none restates facing ("still facing screen-right"). Body parts and groups are skipped; no stopping pose at all is `AVPL-L105` / `AVPL-L121` instead. `confidence: heuristic` (F4). |
+| `AVPL-L135` | BareNameInPrompt | warning | Compile targets only. The compiled prompt contains a character `name` from the loaded project sheet, or an `@id` left unexpanded because no project sheet is loaded. The model does not know names (F9). |
 | `AVPL-L136` | PromptCharWarn | warning | Compiled prompt length (Unicode code points, per clip) is at or above `ceil(warn_ratio × max_chars)` (default `warn_ratio` 0.6) and at or below the effective cap. Reports `char_count`, cap, percent, and `effective_chars` when that informational figure is also exceeded. ja/zh use the same numeric cap. Does not fire when length is greater than the cap (`AVPL-L137` applies instead), or when the profile has no `[prompt].max_chars`. Config / `--warn-ratio` may change the ratio; config / `--prompt-max-chars` may only lower the cap. |
 | `AVPL-L137` | PromptCharExceeded | error (exit 1); no override | Compiled prompt length is greater than the effective `max_chars` cap. The model would truncate. Unlike `AVPL-L132`, there is no `--allow-over-cap` or approval path. Config and flags may lower the cap but must not raise it. Does not fire when the profile has no `[prompt].max_chars`. Reports `char_count`, cap, percent, and `effective_chars` when that informational figure is also exceeded. |
 
 
 
+| `AVPL-L138` | HiddenThingNamed | warning (heuristic); error with `hidden_word_check = "error"` | A `KEEP` or `HOLD` item, or the right side of an `AVOID` rewrite, names something meant to stay hidden or absent (covered, hidden, out of frame, never appears, ...). Add `=>` with what is visible instead. Off-screen placement is exempt (F8). Config `hidden_word_check = "warn" \| "error"` or `--hidden-word-check` sets the severity. `confidence: heuristic` (F11). |
+| `AVPL-L139` | ImpactNoContactTime | warning | A `MOVER` action is an impact verb (vocab group `impact`) and the line has no `contact:` field and no `at=` attribute (F12). |
+
+The proposed `L140` VideoReferenceRecommended stays a Phase 2 proposal in
+`docs/FINDINGS-2026-11-20.md`; it is not catalogued or emitted.
+`AVPL-L129` is an operational policy and is never emitted by the linter.
+
 Parse, usage, data, and internal failures use the `AVPL-P`, `AVPL-U`,
 `AVPL-D`, and `AVPL-I` series in `docs/error-codes.json`. They are not lint
 findings.
 
-## 9. Intended library and CLI (not implemented in Phase 0)
+## 9. Library and CLI (Phase 1 MVP)
 
-Python 3.12, standard library only. Public API in `avpl.api`:
+Python 3.12, standard library only. Public API in `avpl.api` (keyword
+arguments after the first):
 
-- `load_project(path) -> Project`
-- `parse(text_or_path, *, project=None) -> Document`
-- `lint(document, *, target, project=None, cap=None, cost_cap_mode="stop", allow_over_cap=False, approval_ref=None) -> LintResult`
-- `build(document, *, target, language="en", project=None) -> BuildResult`
-- `explain(document, *, target, project=None) -> ExplainResult`
+- `load_project(path, *, root=None) -> Project`
+- `parse(text_or_path, *, source=None) -> Document` (raises `ParseError`)
+- `lint(document, *, target=None, project=None, cap=None, cost_cap_mode=None, allow_over_cap=False, approval_ref=None, warn_ratio=None, prompt_max_chars=None, hidden_word_check=None, config=None, language="en", root=None, source=None) -> LintResult`
+- `build(document, *, ...same keywords as lint...) -> BuildResult`
+- `explain(document, *, target=None, project=None, config=None, language="en", root=None, source=None, warn_ratio=None, prompt_max_chars=None, hidden_word_check=None) -> ExplainResult`
+
+`document` may be a `Document`, a path, or AVPL text. `target` overrides the
+document `TARGET`. Results have `.ok`, `.exit_code`, `.to_dict()`, and
+`.to_json()`; parse errors come back as a result with `ok: false` and exit 1.
+Usage and data problems raise `UsageError` (exit 2) or `DataError` (exit 3).
+`build` returns `prompt: null` for every clip when lint has errors, and
+refuses data-only profiles (`AVPL-U005`). MVP output language is `en`;
+`ja` / `zh` tables exist but `build` refuses them (`AVPL-U006`).
 
 Results are JSON-serializable, include `schema_version`, and use the schemas
 in `schemas/*-result.schema.json`. `lint` and `build` may include a
@@ -487,11 +573,21 @@ only; the toolkit never bills.
 The `avpl` CLI is a non-interactive wrapper over that API:
 
 ```
-avpl lint | build | explain | validate-data | list-profiles | list-vocab
-avpl lint PATH [--target ID] [--project PATH] [--language LANG] [--cap AMOUNT]
-            [--cost-cap-mode stop|warn] [--allow-over-cap]
-            [--approval-ref ID]
+avpl lint | build | explain | validate-data | list-profiles | list-vocab | version
+avpl lint PATH [--target ID] [--project PATH] [--config PATH] [--root PATH]
+            [--language en] [--cap AMOUNT] [--cost-cap-mode stop|warn]
+            [--allow-over-cap] [--approval-ref ID] [--warn-ratio R]
+            [--prompt-max-chars N] [--hidden-word-check warn|error]
+            [--json | --text]
+python -m avpl ...            (same CLI)
 ```
+
+Config is read from `--config`, else `$AVPL_CONFIG`, else
+`./avpl.config.toml` when present. Data (`schemas/`, `profiles/`, `vocab/`,
+`lang/`, `data/`) is read from `--root`, else `$AVPL_ROOT`, else the source
+checkout the package runs from, else the current directory and its parents.
+A `--prompt-max-chars` or config cap above the profile cap is `AVPL-U007`
+(exit 2): caps may only be lowered.
 
 `--cap` is a lint input, not a document field. `cost_cap_mode` comes from
 config (`examples/avpl.config.example.toml`; this project's default is
@@ -510,9 +606,11 @@ approval on the lint result so it appears in the log. In warn mode, over-cap
 is a warning only (`ok` stays true, exit 0). The toolkit still never bills
 or goes online. An override is not permission to spend.
 
-JSON is the default when stdout is not a TTY. Exit codes: `0` ok, `1` lint
-errors (warnings alone still exit `0`), `2` usage, `3` data or schema error,
-`4` internal.
+JSON is the default when stdout is not a TTY (`--json` forces it; `--text`
+prints a short human summary). Usage, data, and internal failures are also
+printed as a result-shaped JSON object with one diagnostic. Exit codes: `0`
+ok, `1` lint or parse errors (warnings alone still exit `0`), `2` usage, `3`
+data or schema error, `4` internal.
 
 **Offline rule (hard).** The library and the CLI are strictly offline. They
 never bill, never call a model, and never touch the network. They do not read
@@ -523,11 +621,11 @@ under-cap estimate as permission to spend (`AVPL-L129`).
 
 ## 10. Versioning
 
-- `schema_version = 1` on all Phase 0 data files and result objects.
+- `schema_version = 1` on all data files and result objects.
 - Language changes that would break existing documents need a new
   `schema_version` and a migration note in this spec.
 - Lint IDs are never reused for a different meaning.
-- The Python package version (`0.1.0.dev0` in `pyproject.toml` and
+- The Python package version (`0.1.0.dev1` in `pyproject.toml` and
   `avpl/__init__.py`) is independent of `schema_version`. Release
   process and the MVP tag gate are in `docs/MVP.md` and
   `CONTRIBUTING.md`. History is in `CHANGELOG.md`.

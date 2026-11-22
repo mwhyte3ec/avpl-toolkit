@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "note": "Per-file arguments used to produce each *.expected.json lint golden. Keys are avpl.api.lint keyword arguments; the CLI flag is the same name with dashes (cost_cap_mode -> --cost-cap-mode). config paths are relative to the repository root. Files not listed are linted with no extra arguments and no config. Estimates only: nothing here bills or calls a model.",
+  "files": {
+    "bad-l132-over-cap.avpl": {"cap": 0.05, "cost_cap_mode": "stop"},
+    "bad-l132-over-cap-warn.avpl": {"cap": 0.05, "cost_cap_mode": "warn"},
+    "bad-l132-over-cap-overridden.avpl": {"cap": 0.05, "cost_cap_mode": "stop", "approval_ref": "cap-demo-2026-11-19"},
+    "bad-l136-prompt-warn.avpl": {"config": "examples/lint-fail/configs/prompt-cap-600.toml"},
+    "bad-l137-prompt-over-max.avpl": {"config": "examples/lint-fail/configs/prompt-cap-300.toml"},
+    "bad-l138-hidden-named-error.avpl": {"hidden_word_check": "error"}
+  }
+}

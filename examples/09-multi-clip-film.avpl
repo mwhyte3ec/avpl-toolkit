@@ -23,11 +23,10 @@ DURATION: 5s
 FRAME: camera POV
 START: file=mira-wharf-start.jpg | @mira stands at the edge of the stone wharf, lantern in her right hand, facing screen-right
 END: stopping pose | @mira still, lantern at hip height, gaze on the water
-MOVER 1: @mira | walk | screen-left -> screen-right along the wharf, two steps then a short settle | about two paces | 0.0-3.5s steady, ease-out | end: stands still, lantern at hip, looking at the water
+MOVER 1: @mira | walk | screen-left -> screen-right along the wharf, two steps then a short settle | about two paces | 0.0-3.5s steady, ease-out | end: stands still, lantern at hip, looking at the water, still facing screen-right
 CAMERA: push-in | toward @mira and the harbor mouth | small, chest height | 0.0-4.0s slow ease in/out | lens: 50mm-feel
 HOLD: last 1.0s | @mira frozen in the stopping pose, camera nearly still
 KEEP: @mira.look | closed charcoal coat | one copper lantern, constant dim glow, stays in her right hand
-AVOID: lantern leaving her hand => the lantern stays in her right hand
 CUT: dissolve
 
 CLIP: 2
@@ -56,7 +55,7 @@ FRAME: camera POV
 START: file=mira-lantern-hand-start.jpg | close-up of @mira's hands at the copper lantern, the glass door still closed
 END: stopping pose | both hands still, the lantern door held open about a hand's width, the small flame visible and steady
 MOVER 1: @mira's right hand | open | the lantern door swings screen-right a short way | about a hand's width | 0.0-2.5s steady, ease-out | end: the door held open, fingers still on the edge
-CAMERA: static | locked close-up | none | hold | lens: 50mm-feel
+CAMERA: static | locked close-up, does not move or zoom | none | hold | lens: 50mm-feel
 HOLD: last 1.0s | hands and open door still, flame steady, constant dim glow
 KEEP: close-up on the hands and lantern | one small flame | constant dim glow
 AVOID: a second pair of hands => only @mira's two hands
