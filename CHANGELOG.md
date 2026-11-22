@@ -7,7 +7,71 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Version `0.1.0.dev1`: Phase 1 MVP implementation (branch `phase1-mvp`,
+not tagged).
+
 ### Added
+
+- Library `avpl.api`: `load_project`, `parse`, `lint`, `build`,
+  `explain`, with result objects (`ok`, `exit_code`, `to_dict`,
+  `to_json`). Python 3.12 standard library only; offline; no billing.
+- Parser for single-clip and film files: every per-clip field,
+  attributes, `=>` on `AVOID` lines and `KEEP` / `HOLD` items, `---`,
+  BOM and CRLF input, and `AVPL-P001`–`AVPL-P004` with line and column.
+- Linter: `AVPL-L101`–`AVPL-L139` (L129 is policy and never emitted),
+  including the field-test rules `AVPL-L133` CameraAntiPushRecommended,
+  `AVPL-L134` StoppingPoseNeedsFacing, `AVPL-L135` BareNameInPrompt,
+  `AVPL-L138` HiddenThingNamed (config / flag `hidden_word_check` warn or
+  error), and `AVPL-L139` ImpactNoContactTime, now in
+  `docs/error-codes.json` and `docs/SPEC.md`. `AVPL-L140` stays a Phase 2
+  proposal.
+- Compiler for `grok-imagine-still`, `grok-imagine-video-builtin` (new
+  profile), and `openrouter-grok-imagine-video-1.5-lite`, driven by a new
+  profile `[compile]` table: anti-push and truck wording, framing
+  amounts, order-word stagger, facing, `@id` labels, handedness and
+  `never` holds, `OFFSCREEN`, hidden-thing rewrites, contact times, and
+  assembly notes. Other profiles refuse to build (`AVPL-U005`).
+- `explain`: each prompt sentence with its source lines and compile rule
+  ids, plus rewrites, vocab used, omitted fields, and notes.
+- CLI `avpl` (`python -m avpl`; console script `avpl.cli:main`): `lint`,
+  `build`, `explain`, `validate-data` (alias `validate`), `list-profiles`,
+  `list-vocab`, `version`; JSON on stdout; exit codes 0–4; flags for
+  target, project, config, root, cost cap, approvals, warn ratio, prompt
+  cap (lower only), and hidden-word check.
+- Usage codes `AVPL-U005` TargetNotCompilable, `AVPL-U006`
+  LanguageNotSupported, `AVPL-U007` CapRaiseRejected.
+- Keys `OFFSCREEN` and `RESOLUTION`; mover field `contact:`; project
+  character fields `label` and `handedness`; config `hidden_word_check`.
+- Vocab: `impact` group (strike, bash, slam, punch, kick, clash, collide,
+  parry), `staging` group (off-screen target, anti-push), and `wave`.
+- Examples `10-builtin-staggered-strike` and `11-builtin-truck-then-push`
+  with a generic `drill-yard` project sheet; lint-fail files for L133,
+  L134, L135, L138 (warn and error), and L139; `golden-args.json` and two
+  fixture configs.
+- Tests: parser, rules, byte-exact goldens (lint, build, explain),
+  CLI exit codes, schema conformance, CRLF input, pathlib-only and
+  no-network checks. `tools/regen_goldens.py` regenerates or checks them.
+- `docs/DECISIONS.md`: choices made where the spec was ambiguous.
+
+### Changed
+
+- Version `0.1.0.dev0` to `0.1.0.dev1`.
+- Schema validator moved into the package (`avpl/validate.py`);
+  `tools/validate_data.py` is now a shim. It also validates the build
+  and explain goldens.
+- Result schemas match the shipped output (`clips`, `counts`,
+  `exit_hint`, `prompt_lengths`, explain `lines` and sources); `target`
+  is optional on build results.
+- Phase 0 lint goldens regenerated from the implementation (line numbers
+  corrected; fixtures trimmed so each fires only its own rule). The
+  L136 and L137 fixtures use fixture configs (caps 600 and 300) because
+  their compiled prompt is 371 characters.
+- Showcase examples and the `harbor-short` sheet updated for the new
+  rules (facing, anti-push wording, labels, `never` rewrites).
+- README, `docs/AGENTS.md`, `llms.txt`, `docs/MVP.md`, and `docs/SPEC.md`
+  describe the working library and CLI.
+
+### Earlier in this cycle (Phase 0 follow-ups)
 
 - Field-test findings for built-in Grok Imagine video (start frame
   only, 2026-11-20), proposed for Phase 1: compile wording for camera,

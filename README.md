@@ -2,90 +2,135 @@
 
 ## Status
 
-> **Status: pre-release, Phase 0 data/spec; Phase 1 MVP planned.**
+> **Status: pre-release, Phase 1 MVP in development (`0.1.0.dev1`).**
 
-Current version: `0.1.0.dev0` (`pyproject.toml`, `avpl/__init__.py`).
-This tree is a specification and data drop, not a working compiler.
-There is no parser, linter, or renderer yet. The only executable code
-is `tools/validate_data.py`. The approved first-implementation scope,
-including compile targets and the `v0.1.0` release gate, is in
-`docs/MVP.md`. Changes are listed in `CHANGELOG.md`.
+Current version: `0.1.0.dev1` (`pyproject.toml`, `avpl/__init__.py`).
+The parser, linter, compiler, `explain`, and the JSON CLI work for the
+three MVP targets. The scope and the `v0.1.0` release gate are in
+`docs/MVP.md`; changes are in `CHANGELOG.md`; judgment calls are in
+`docs/DECISIONS.md`.
 
-Public examples live in `examples/projects/` and are tracked. A local
-`/projects/` directory and `.env` stay untracked so canon and secrets
-stay out of git. Text files are committed as LF (`.gitattributes`:
-`* text=auto eol=lf`). Licensed under Apache-2.0.
+Public examples live in `examples/` and `examples/projects/` and are
+tracked. A local `/projects/` directory and `.env` stay untracked so canon
+and secrets stay out of git. Text files are committed as LF
+(`.gitattributes`: `* text=auto eol=lf`). Licensed under Apache-2.0.
 
-AVPL is a line-oriented language for still and motion prompts. A later
-library (Python package `avpl`, Python 3.12, standard library only)
-will parse a document, lint it against a model profile, and compile it
-into a target prompt. The Phase 1 MVP compile targets are Grok Imagine
-stills and Grok Imagine video (start frame only: built-in profile and
-OpenRouter lite). Suno and other chart models stay data-only. A thin
-non-interactive CLI will wrap the same API.
+AVPL is a line-oriented language for still and motion prompts. The Python
+package `avpl` (Python 3.12+, standard library only) parses a document,
+lints it against a model profile, and compiles it into a target prompt.
+MVP compile targets:
+
+- `grok-imagine-still`
+- `grok-imagine-video-builtin` (built-in Grok Imagine video, start frame only)
+- `openrouter-grok-imagine-video-1.5-lite` (start frame only)
+
+Other profiles (Suno, Kling, `grok-imagine-video-1.5`) are data-only:
+`avpl lint` checks them and `avpl build` refuses them (`AVPL-U005`).
+Everything is offline: no network, no model calls, no billing. Cost
+figures are estimates from local profile data.
 
 This project is meant to be used by humans and by agents. See
 `docs/AGENTS.md` and `llms.txt`.
 
-## Quickstart (Phase 0)
+## Quick start
 
-Requires Python 3.12 or newer (the box and this draft also run on 3.13).
-Standard library only; no package install is required for validation.
+Requires Python 3.12 or newer. No dependencies. Run from the repo root
+(Windows: use `py` or `python` instead of `python3`).
 
 ```bash
-# from the avpl-toolkit repo root (python3 or python, 3.12+)
-python3 tools/validate_data.py
-python3 -m unittest discover -s tests -v
+python3 -m avpl lint examples/01-single-mover.avpl       # JSON lint result
+python3 -m avpl build examples/10-builtin-staggered-strike.avpl
+python3 -m avpl explain examples/11-builtin-truck-then-push.avpl --text
+python3 -m avpl validate-data                             # data files vs schemas
+python3 -m unittest discover -s tests -v                  # the test suite
 ```
 
-Exit codes for the validator: `0` if every data file matches its schema, `3`
-if a data or schema error is found. (The future `avpl` CLI uses a wider set of
-exit codes; see below.)
+Optional: `pip install -e .` registers the same CLI as `avpl`. The data
+(`schemas/`, `profiles/`, `vocab/`, `lang/`, `data/`) is read from this
+checkout; outside it, pass `--root PATH` or set `AVPL_ROOT`.
+
+Example (`avpl lint`, trimmed):
+
+```bash
+python3 -m avpl lint examples/lint-fail/bad-l139-impact-no-contact.avpl
+```
+
+```json
+{
+  "ok": true,
+  "source": "examples/lint-fail/bad-l139-impact-no-contact.avpl",
+  "target": "grok-imagine-video-builtin",
+  "exit_hint": 0,
+  "char_count": 669,
+  "char_cap": 4096,
+  "warn_at": 2458,
+  "diagnostics": [
+    {
+      "code": "AVPL-L139",
+      "severity": "warning",
+      "line": 13,
+      "column": 1,
+      "path": "MOVER 1",
+      "message": "Mover 1 is an impact (strike) with no explicit contact time.",
+      "hint": "Add contact: 0.6s (or at=0.6s) to the MOVER line ..."
+    }
+  ],
+  "counts": { "error": 0, "warning": 1, "info": 0 }
+}
+```
+
+Library:
+
+```python
+from avpl import api
+
+result = api.build("examples/10-builtin-staggered-strike.avpl")
+print(result.ok, result.exit_code)
+print(result.data["clips"][0]["prompt"])
+```
+
+Commands: `lint`, `build`, `explain`, `validate-data` (alias `validate`), `list-profiles`,
+`list-vocab`, `version`. Common flags: `--target`, `--project`, `--config`,
+`--root`, `--cap`, `--cost-cap-mode stop|warn`, `--allow-over-cap`,
+`--approval-ref`, `--warn-ratio`, `--prompt-max-chars` (lower only),
+`--hidden-word-check warn|error`, `--json` / `--text`. JSON is printed when
+stdout is not a terminal. Exit codes: `0` ok (warnings allowed), `1` lint
+or parse errors, `2` usage, `3` data or schema error, `4` internal.
 
 To explore the language, start with:
 
-- `docs/SPEC.md` — grammar, fields, lint rules, AVOID handling
+- `docs/SPEC.md` — grammar, fields, lint rules, compile rules, AVOID handling
 - `examples/01-single-mover.avpl` — one action, one camera move, stopping pose
 - `examples/09-multi-clip-film.avpl` — a three-clip film with TIME, CUE, TEXT, and CUT
-- `examples/lint-fail/` — deliberately invalid files, one major rule each, with
-  `*.expected.json` goldens for a later linter
+- `examples/10-builtin-staggered-strike.avpl` — the 2026-11-20 field-test compile rules
+- `examples/lint-fail/` — one deliberately bad file per rule, with
+  `*.expected.json` goldens (per-file flags in `golden-args.json`)
 - `profiles/` — model targets (data files; add a model with no code change)
-- `examples/projects/harbor-short.toml` — a generic project spec sheet
+- `examples/projects/` — generic project spec sheets
 
-## What ships in Phase 0
+## What ships
 
 | Path | Role |
 | --- | --- |
-| `docs/MVP.md` | Approved Phase 1 MVP scope and `v0.1.0` release gate |
+| `avpl/` | Library: `api` (load_project, parse, lint, build, explain), parser, linter, compiler, cost estimate, CLI (`avpl.cli:main`, `python -m avpl`), schema validator |
+| `docs/MVP.md` | Phase 1 MVP scope, checklist, and `v0.1.0` release gate |
+| `docs/DECISIONS.md` | Choices made where the spec was ambiguous |
 | `CHANGELOG.md` | Keep a Changelog history (SemVer) |
-| `pyproject.toml` / `avpl/__init__.py` | Package name `avpl`, version `0.1.0.dev0` (no CLI entry point yet) |
-| `docs/SPEC.md` | Grammar (EBNF-ish), field catalog, lint rule IDs, compile notes |
-| `docs/AGENTS.md` | Intended agent loop and JSON output shapes (draft) |
+| `docs/SPEC.md` | Grammar (EBNF-ish), field catalog, lint rule IDs, compile rules |
+| `docs/AGENTS.md` / `llms.txt` | Agent loop, commands, and JSON output shapes |
 | `docs/error-codes.json` | Stable machine-readable codes |
-| `docs/SOURCES.md` | Research attribution (paraphrased, not copied) and a leads section |
+| `docs/FINDINGS-2026-11-20.md` | Field-test findings behind L133–L135, L138, L139 and the built-in profile |
+| `docs/SOURCES.md` | Research attribution (paraphrased, not copied) and leads |
 | `schemas/` | JSON Schemas for profiles, vocab, language tables, projects, results, config, and prompt-limit catalogs |
 | `data/prompt-limits.toml` | Model-family prompt character caps (all `verified = false` as of the 2026-11-20 chart) |
-| `profiles/` | `grok-imagine-still` (cap 8000), `openrouter-grok-imagine-video-1.5-lite` (cap 4096; 720p pricing verified 2026-11-19), `grok-imagine-video-1.5` (first+last reference / lint, cap 4096), `kling-v3.0-pro-reference` (first+last, negative_prompt; cap 5000; observed 5 s price only), `suno` (stub, no family cap) |
-| `vocab/` | Camera moves, shot sizes, lens terms, motion verbs, speed/ease, lighting, transforms |
-| `lang/` | Starter Japanese and Chinese phrase tables (`needs_native_review = true`) |
+| `profiles/` | Compile targets: `grok-imagine-still` (cap 8000), `grok-imagine-video-builtin` (cap 4096; pricing unverified), `openrouter-grok-imagine-video-1.5-lite` (cap 4096; 720p pricing verified 2026-11-19). Data-only: `grok-imagine-video-1.5`, `kling-v3.0-pro-reference`, `suno` (stub) |
+| `vocab/` | Camera moves, shot sizes, lens terms, motion verbs, impact verbs, staging, speed/ease, lighting, transforms |
+| `lang/` | Starter Japanese and Chinese phrase tables (`needs_native_review = true`; not compiled in the MVP) |
 | `examples/` | Generic still and start-frame video samples, plus lint-fail goldens |
-| `examples/projects/` | One generic project sheet (includes a sample `[[approvals]]` entry) |
 | `examples/avpl.config.example.toml` | Example config (`cost_cap_mode = "stop"`) |
-| `tools/validate_data.py` | Schema-subset validator for the data files |
-| `tests/` | Minimal unittest that runs the validator on this tree |
-
-## What is not built yet
-
-The public library API and the CLI are specified, not implemented:
-
-- `avpl.api`: `load_project`, `parse`, `lint`, `build`, `explain`
-- Results are JSON-serializable, carry `schema_version`, and use codes from
-  `docs/error-codes.json`
-- CLI: `avpl lint | build | explain | validate-data | list-profiles | list-vocab`
-- JSON output by default when stdout is not a TTY
-- Exit codes: `0` ok, `1` lint errors, `2` usage, `3` data/schema error, `4` internal
-
-Do not call those commands yet; they are not in this draft.
+| `tools/validate_data.py` | Thin wrapper over `avpl.validate` (kept for Phase 0 scripts) |
+| `tools/regen_goldens.py` | Regenerate (or `--check`) the lint, build, and explain goldens |
+| `tests/` | unittest suite: parser, rules, goldens (byte-exact), CLI exit codes, schema conformance, portability |
 
 ## Design rules
 
@@ -96,7 +141,7 @@ Do not call those commands yet; they are not in this draft.
 - **KEEP and AVOID are separate fields.** Profiles decide how AVOID is sent: as
   `negative_prompt` when the model has one, or as positive `=>` rewrites in the
   prompt when it does not. Lite and Grok Imagine stills use positive rewrites.
-- **Offline.** The specified library and CLI never bill, call a model, or
+- **Offline.** The library and CLI never bill, call a model, or
   touch the network. `EST_COST` and `--cap` are local estimates.
   Over-cap behavior is configurable (`cost_cap_mode = "stop"` is this
   project's default; see `examples/avpl.config.example.toml`). A stop can

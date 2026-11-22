@@ -1,21 +1,23 @@
 # avpl-toolkit (package/command: avpl)
 
-> Status: pre-release, Phase 0 data/spec; Phase 1 MVP planned.
-> Version 0.1.0.dev0 (avpl/__init__.py, pyproject.toml).
-> No parser, linter, or renderer is implemented. The only runnable tool
-> is `python tools/validate_data.py` (exit 0 ok, 3 data/schema).
+> Status: pre-release, Phase 1 MVP (0.1.0.dev1; avpl/__init__.py, pyproject.toml).
+> Parser, linter, compiler, explain, and a JSON CLI are implemented for
+> grok-imagine-still, grok-imagine-video-builtin, and
+> openrouter-grok-imagine-video-1.5-lite. Not tagged yet.
 
 AVPL is a line-oriented Audio Visual Prompting Language. Documents use
-`KEY: field | field` lines. A later Python 3.12 stdlib library (`avpl.api`)
-will parse, lint, and compile them into model prompts. The `avpl` CLI will be
-a thin non-interactive wrapper around that API.
+`KEY: field | field` lines. The Python 3.12 stdlib library (`avpl.api`)
+parses, lints, and compiles them into model prompts. The `avpl` CLI
+(`python -m avpl`) is a thin non-interactive wrapper around that API.
 
 ## Read first
 
-- docs/MVP.md — approved Phase 1 MVP scope and v0.1.0 release gate
-- docs/SPEC.md — grammar, fields, lint catalog, AVOID handling
-- docs/AGENTS.md — intended agent loop and JSON shapes
+- docs/AGENTS.md — agent loop, commands, JSON shapes
+- docs/MVP.md — Phase 1 scope, checklist, v0.1.0 release gate
+- docs/SPEC.md — grammar, fields, lint catalog, compile rules (§7.1), AVOID handling
 - docs/error-codes.json — stable codes (AVPL-Lxxx lint, also P/U/D/I)
+- docs/DECISIONS.md — choices made where the spec was ambiguous
+- docs/FINDINGS-2026-11-20.md — field-test basis for L133-L135, L138, L139
 - docs/SOURCES.md — attribution; paraphrase published prompts, never copy
 - CHANGELOG.md — SemVer history (Keep a Changelog)
 
@@ -28,29 +30,39 @@ a thin non-interactive wrapper around that API.
 - examples/projects/*.toml — generic project sheets (schemas/project.schema.json)
 - Local private sheets belong in an untracked projects/ directory
 
-## First compile targets (Phase 1 MVP; not implemented yet)
+## Compile targets (Phase 1 MVP)
 
 - grok-imagine-still — stills; style allowed; AVOID => positive rewrite
-- Grok Imagine video, start frame only: openrouter-grok-imagine-video-1.5-lite
-  and the built-in profile drafted in docs/FINDINGS-2026-11-20.md
-- suno, kling-v3.0-pro-reference, grok-imagine-video-1.5, and other chart
-  families stay data-only; not MVP compile targets (see docs/MVP.md)
+- grok-imagine-video-builtin — built-in Grok Imagine video, start frame only (findings wording)
+- openrouter-grok-imagine-video-1.5-lite — start frame only (findings wording)
+- suno, kling-v3.0-pro-reference, grok-imagine-video-1.5: data-only. lint checks
+  them; build/explain refuse with AVPL-U005 (exit 2)
 
-## Intended CLI (not implemented in Phase 0)
+## CLI
 
-avpl lint | build | explain | validate-data | list-profiles | list-vocab
-avpl lint PATH --cap AMOUNT [--cost-cap-mode stop|warn] [--allow-over-cap] [--approval-ref ID]
-           [--warn-ratio RATIO] [--prompt-max-chars N]
-JSON default when stdout is not a TTY.
-Exit: 0 ok, 1 lint errors, 2 usage, 3 data/schema, 4 internal.
+python -m avpl lint FILE        # or: avpl lint FILE (after pip install -e .)
+python -m avpl build FILE
+python -m avpl explain FILE
+python -m avpl validate-data | list-profiles | list-vocab [--group G] | version
+Flags: --target ID --project PATH --config PATH --root PATH --language en
+       --cap AMOUNT --cost-cap-mode stop|warn --allow-over-cap --approval-ref ID
+       --warn-ratio R --prompt-max-chars N --hidden-word-check warn|error --json|--text
+JSON on stdout when not a TTY. Errors are JSON too (ok false, exit_hint, one diagnostic).
+Exit: 0 ok (warnings allowed), 1 lint/parse errors, 2 usage, 3 data/schema, 4 internal.
 The toolkit is strictly offline: no network, no model calls, no billing.
 cost_cap_mode defaults to stop: over-cap is L132 error unless --allow-over-cap or a recorded approval is supplied (then a logged warning).
-Prompt caps: warn at ~60% of [prompt].max_chars (AVPL-L136); error with no override when the compiled prompt (Unicode code points, per clip) is longer than the cap (AVPL-L137). --prompt-max-chars / config may only lower the cap.
+Prompt caps: warn at ceil(warn_ratio x max_chars) (AVPL-L136, ratio 0.6); error with no override when the compiled prompt (Unicode code points, per clip) is longer than the cap (AVPL-L137). --prompt-max-chars / config may only lower the cap (raising is AVPL-U007).
 
-## Intended API (not implemented in Phase 0)
+## API
 
-avpl.api: load_project, parse, lint, build, explain
-Results include schema_version and diagnostics with codes from error-codes.json.
+from avpl import api
+api.load_project(path); api.parse(text_or_path)
+api.lint(doc, target=None, project=None, cap=None, cost_cap_mode=None, allow_over_cap=False,
+         approval_ref=None, warn_ratio=None, prompt_max_chars=None, hidden_word_check=None,
+         config=None, language="en", root=None, source=None) -> LintResult
+api.build(doc, ...same...) -> BuildResult   (clips[].prompt; null when lint has errors)
+api.explain(doc, ...) -> ExplainResult      (clips[].lines[] with sources and rules)
+Results: .ok, .exit_code, .to_dict(), .to_json(); schema_version 1; schemas/*-result.schema.json.
 
 ## Rules agents must follow
 
@@ -64,7 +76,12 @@ Results include schema_version and diagnostics with codes from error-codes.json.
 - Film files may have a header (USE/STYLE/SET/CHARACTERS/RULES) plus CLIP
   blocks, TIME/CUE/TEXT, and CUT: hard|dissolve|match|flash. Clip fields
   override header; KEEP and AVOID accumulate. Single-clip files stay valid.
-- L103, L106, L122 are heuristic warnings (confidence: heuristic).
+- L103, L106, L122, L134, L138 are heuristic warnings (confidence: heuristic).
+  L138 becomes an error with hidden_word_check = "error" (config or flag).
+- Built-in / lite video (findings rules): restate facing on directional movers
+  (L134), say the camera does not move or zoom on static/truck shots (L133),
+  use @ids with a project label, never a bare name (L135), rewrite hidden
+  things with => in KEEP/HOLD (L138), give impact movers contact: 0.6s (L139).
 - Large first+last camera moves need a MID key or LAYERED: true (AVPL-L130).
 - START file= should be an approved asset on the loaded project sheet (AVPL-L131).
 - KEEP and AVOID are separate. If profile avoid.strategy is positive_rewrite,

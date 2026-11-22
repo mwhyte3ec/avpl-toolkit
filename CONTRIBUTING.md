@@ -53,9 +53,14 @@ prompt-limit family, or a project sheet by dropping a TOML file in the
 right directory. Validate before you commit:
 
 ```bash
-python tools/validate_data.py
+python -m avpl validate-data            # or: python tools/validate_data.py
 python -m unittest discover -s tests -v
+python tools/regen_goldens.py --check   # goldens match the implementation
 ```
+
+If a change alters lint, build, or explain output on purpose, run
+`python tools/regen_goldens.py`, review every changed golden, and commit
+the goldens with the change.
 
 ### Model profiles (`profiles/*.toml`)
 
@@ -145,7 +150,7 @@ package version lives in two places and must match:
 - `pyproject.toml` — `[project].version`
 - `avpl/__init__.py` — `__version__`
 
-The current development version is `0.1.0.dev0`. A tagged release uses
+The current development version is `0.1.0.dev1`. A tagged release uses
 a `vX.Y.Z` tag and a matching version with no `.dev` suffix.
 
 To cut a release (for example `v0.1.0`):

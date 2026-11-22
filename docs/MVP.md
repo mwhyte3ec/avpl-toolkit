@@ -1,8 +1,9 @@
 # AVPL MVP plan
 
-> **Status: pre-release, Phase 0 data/spec; Phase 1 MVP planned.**
+> **Status: pre-release, Phase 1 MVP implemented on branch `phase1-mvp`
+> (`0.1.0.dev1`); awaiting the owner's review. Not tagged.**
 
-Current package version: `0.1.0.dev0` (`pyproject.toml` and
+Current package version: `0.1.0.dev1` (`pyproject.toml` and
 `avpl/__init__.py`). This note is the approved scope for the first
 implementation milestone, tagged `v0.1.0` when the release gate below
 is met. It does not authorize a billed batch, a push, or a tag.
@@ -25,10 +26,12 @@ pass is not permission to spend.
     and `openrouter-grok-imagine-video-1.5-lite`
 - Single-clip files and multi-clip film files, with header inheritance
   and `KEEP` / `AVOID` accumulation, as specified in `docs/SPEC.md`.
-- Lint: the Phase 0 rule catalog, plus the field-test proposals
-  `AVPL-L133`–`AVPL-L135` in the findings doc, plus prompt-cap rules
-  `AVPL-L136` (warn at 60% of the cap) and `AVPL-L137` (hard stop when
-  the compiled prompt exceeds the cap; no override).
+- Lint: the Phase 0 rule catalog, plus the field-test rules
+  `AVPL-L133`–`AVPL-L135`, `AVPL-L138` (with `hidden_word_check`
+  warn|error), and `AVPL-L139` from the findings doc, plus prompt-cap
+  rules `AVPL-L136` (warn at `ceil(warn_ratio × max_chars)`) and
+  `AVPL-L137` (hard stop when the compiled prompt exceeds the cap; no
+  override; config may only lower the cap).
 - English only for the MVP compiler.
 
 ## Out of scope
@@ -47,6 +50,38 @@ pass is not permission to spend.
   cap; it does not ship a reviewed ja/zh compile path in the MVP.
 - The toolkit does not submit prompts, open a network socket, or bill.
   `EST_COST` stays an estimate from local profile data.
+
+## Phase 1 checklist
+
+Implemented on `phase1-mvp` (see `CHANGELOG.md` [Unreleased]):
+
+- [x] `avpl.api`: `load_project`, `parse`, `lint`, `build`, `explain`;
+      results with `ok`, `exit_code`, `to_dict()`, `to_json()`
+- [x] Parser: every per-clip field, film files (header, `SCENE`, `CLIP`,
+      `CUT`, `---`), attributes, `=>` on AVOID/KEEP/HOLD, BOM and CRLF,
+      parse errors `AVPL-P001`–`AVPL-P004` with line and column
+- [x] Linter: `AVPL-L101`–`AVPL-L139` (L129 is policy and never emitted);
+      `AVPL-L140` stays a Phase 2 proposal
+- [x] Compiler: `grok-imagine-still`, `grok-imagine-video-builtin`,
+      `openrouter-grok-imagine-video-1.5-lite`, with the findings compile
+      wording (profile `[compile]` tables); other profiles refuse with
+      `AVPL-U005`
+- [x] `explain`: each output sentence mapped to its source lines and rules
+- [x] CLI `avpl` (`python -m avpl`, console script `avpl.cli:main`):
+      `lint`, `build`, `explain`, `validate-data` / `validate`,
+      `list-profiles`, `list-vocab`, `version`; JSON on stdout; exit codes
+      0–4
+- [x] Cost: estimate only (`EST_COST`, `--cap`, stop/warn, override with
+      `--allow-over-cap` or `--approval-ref`)
+- [x] Tests (unittest): parser, rules, byte-exact goldens (lint-fail, build,
+      explain), CLI exit codes, schema conformance, pathlib-only, CRLF input
+- [x] A working example per feature: `examples/01`–`11`, plus one lint-fail
+      file per rule in `examples/lint-fail/`
+- [x] Docs: README quick start, `docs/AGENTS.md`, `llms.txt`, SPEC,
+      error codes, `docs/DECISIONS.md`
+- [ ] the owner's review of `docs/DECISIONS.md` and the compiled wording
+- [ ] Tests confirmed on Windows and Linux on the review machine
+- [ ] Merge, then tag `v0.1.0` (the owner's step)
 
 ## Release gate for v0.1.0
 
@@ -73,20 +108,19 @@ The project follows [Semantic Versioning](https://semver.org/) and
 version.
 
 `0.0.1` in the changelog is the Phase 0 specification and data drop
-(PR #1). `0.1.0.dev0` is the development version on the way to the
-MVP tag. A tagged release drops the `.dev0` suffix.
+(PR #1). `0.1.0.dev0` was the Phase 0 development version; `0.1.0.dev1`
+is the first working MVP build. A tagged release drops the `.devN`
+suffix.
 
-### Console script (declared later)
+### Console script
 
-`pyproject.toml` does **not** yet declare
+`pyproject.toml` declares
 
 ```toml
 [project.scripts]
 avpl = "avpl.cli:main"
 ```
 
-`avpl.cli` does not exist in Phase 0. Adding that entry point now
-would let an editable or wheel install register an `avpl` command
-that immediately fails on import. The line should be added when the
-Phase 1 CLI module lands, in the same change that implements
-`avpl.cli:main`.
+`python -m avpl` runs the same CLI without an install. The package does
+not bundle its data files; run from a checkout, or pass `--root` / set
+`AVPL_ROOT` (see `docs/DECISIONS.md`).
