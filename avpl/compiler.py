@@ -53,7 +53,7 @@ PREPOSITIONS = frozenset({
     "over", "under", "past", "around", "away", "up", "down", "back", "forward", "out",
     "in", "low", "high", "behind", "beside", "off", "out",
 })
-MOTION_GROUPS = ("motion_verbs", "performance", "prop_contact", "impact", "transforms",
+MOTION_GROUPS = ("motion_verbs", "performance", "prop_contact", "impact", "combat", "transforms",
                  "speed_ease", "light_states")
 
 
@@ -121,17 +121,28 @@ def sentence(text: str) -> str:
     return text
 
 
-def third_person(verb: str) -> str:
-    low = verb.lower()
+def third_person(verb: str, *, authored: bool = False) -> str:
+    """Third-person singular of a verb; keeps trailing punctuation.
+
+    authored=True means the word comes from the author's text, which may
+    already be conjugated ("walks", "swings"); those are left alone.
+    """
+    m = re.match(r"^(.*?)([,.;:!?]*)$", verb)
+    word, punct = (m.group(1), m.group(2)) if m else (verb, "")
+    low = word.lower()
+    if not low:
+        return verb
+    if authored and re.search(r"[^su]s$", low) and not low.endswith("ss"):
+        return verb
     if low in {"be", "is"}:
-        return "is"
+        return "is" + punct
     if low == "have":
-        return "has"
+        return "has" + punct
     if re.search(r"[^aeiou]y$", low):
-        return verb[:-1] + "ies"
+        return word[:-1] + "ies" + punct
     if re.search(r"(s|sh|ch|x|z|o)$", low):
-        return verb + "es"
-    return verb + "s"
+        return word + "es" + punct
+    return word + "s" + punct
 
 
 def strip_parens(text: str) -> str:
@@ -322,9 +333,10 @@ class Compiler:
         vocab_ids: list[str] = []
         if term is not None:
             vocab_ids.append(term["id"])
-            base = term["en"] if norm_eq(text, term["en"]) or norm_eq(text, term["id"]) else text
+            use_en = norm_eq(text, term["en"]) or norm_eq(text, term["id"])
+            base = term["en"] if use_en else text
             words = base.split(" ", 1)
-            words[0] = third_person(words[0])
+            words[0] = third_person(words[0], authored=not use_en)
             return " ".join(words), vocab_ids
         first, _, rest = text.partition(" ")
         if self.vocab.lookup(first, MOTION_GROUPS) is not None and norm_eq(

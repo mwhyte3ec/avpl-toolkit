@@ -58,7 +58,7 @@ ATMOS_VERBS = frozenset({"drift", "flutter", "sway", "roll-in", "breathe", "sett
                          "stand", "sit", "blink", "constant-dim-glow", "glow-fades-out", "pulse-once"})
 OSCILLATING = frozenset({"sway", "breathe", "flutter", "nod", "blink", "sway-to-beat"})
 END_STATE_VERBS = frozenset({"stop", "settle", "stand", "hold", "settle-end", "holds"})
-ACTION_GROUPS = ("motion_verbs", "performance", "prop_contact", "impact")
+ACTION_GROUPS = ("motion_verbs", "performance", "prop_contact", "impact", "combat")
 HIDE_RE = re.compile(
     r"\b(covered|hidden|hides?|hiding|concealed|obscured|out of (?:sight|view|frame|shot)|"
     r"never (?:appears?|visible|seen|shows?)|stays? out of|invisible|not (?:visible|seen|shown))\b", re.I)

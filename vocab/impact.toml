@@ -55,3 +55,23 @@ id = 'parry'
 definition = 'A weapon or shield meets and deflects an incoming blow.'
 en = 'parry'
 aliases = ['parries', 'blocks a blow', 'block the blow']
+
+[[terms]]
+id = 'throw'
+definition = 'An object is thrown, arcs across the frame, and lands on or near a target. The landing is the contact moment.'
+en = 'throw the object so it arcs in and lands'
+aliases = ['throws', 'toss', 'tosses', 'hurl', 'hurls', 'lob', 'lobs']
+notes = 'Give the landing time as contact: or at= (AVPL-L139).'
+
+[[terms]]
+id = 'shove'
+definition = 'Open hands push a target back a step; no weapon or shield involved (bash is a shield or shoulder).'
+en = 'shove with both hands'
+aliases = ['shoves', 'pushes away', 'push away', 'push back', 'pushes back']
+
+[[terms]]
+id = 'grapple'
+definition = 'The subject closes in and takes hold of a target, then holds on.'
+en = 'grapple, closing in and holding on'
+aliases = ['grapples', 'grabs and holds', 'grab and hold', 'wrestles', 'wrestle', 'tackles', 'tackle']
+notes = 'The contact time is the moment the hold lands.'

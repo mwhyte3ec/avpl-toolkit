@@ -30,7 +30,9 @@
         "prop_contact",
         "transitions",
         "impact",
-        "staging"
+        "staging",
+        "combat",
+        "entrances"
       ]
     },
     "status": {

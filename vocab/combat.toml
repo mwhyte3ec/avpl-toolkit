@@ -1,0 +1,55 @@
+# Controlled vocabulary: combat and aid beats without a single hit moment.
+# Generic and setting-neutral (also used by tabletop combat text generators).
+# Impact beats that need a contact time (strike, throw, shove, grapple, ...)
+# live in vocab/impact.toml so AVPL-L139 applies to them.
+# Wording is untested on video models (no field test yet).
+
+schema_version = 1
+group = "combat"
+status = "starter"
+notes = "One beat per mover (AVPL-L101). These terms have no contact moment; add at= only if a beat must land on a cue. Japanese and Chinese renderings are not yet provided."
+
+[[terms]]
+id = 'flinch'
+definition = 'A quick involuntary recoil from a blow, a near miss, or a flash, then the subject steadies.'
+en = 'flinch back'
+aliases = ['flinches', 'recoil', 'recoils', 'flinches back']
+
+[[terms]]
+id = 'collapse'
+definition = 'The subject falls to the ground and ends lying still.'
+en = 'collapse to the ground, ending motionless'
+aliases = ['collapses', 'crumple', 'crumples', 'falls and lies still', 'falls down', 'fall down']
+notes = 'Pair with a stopping pose that says how the body lies (side, back, face down).'
+
+[[terms]]
+id = 'cast'
+definition = 'A short casting gesture: hands or a focus item move once and the effect starts.'
+en = 'cast with a short hand gesture'
+aliases = ['casts', 'casts a spell', 'cast a spell', 'channel', 'channels']
+notes = 'Describe the visible effect (light, sparks, mist) in a separate field or TRANSFORM; keep the gesture short.'
+
+[[terms]]
+id = 'kneel'
+definition = 'The subject kneels beside someone and steadies them with a hand.'
+en = 'kneel to steady an ally'
+aliases = ['kneels', 'kneels beside', 'kneel beside', 'drops to one knee']
+
+[[terms]]
+id = 'bandage'
+definition = 'The subject wraps a cloth strip around a wound.'
+en = 'bandage a wound with a strip of cloth'
+aliases = ['bandages', 'wraps a wound', 'wrap a wound', 'dresses a wound']
+
+[[terms]]
+id = 'bind'
+definition = 'The subject ties a cord or rope around wrists, a bundle, or a post and pulls it tight.'
+en = 'bind with a cord, wrapping it tight'
+aliases = ['binds', 'tie up', 'ties up', 'ties', 'tie']
+
+[[terms]]
+id = 'miss'
+definition = 'A swing or thrust passes its target cleanly without touching it.'
+en = 'swing wide, missing cleanly'
+aliases = ['misses', 'swings and misses', 'swing and miss', 'whiffs', 'a clean miss']
+notes = 'Say where the blow passes (over the head, past the shoulder) so the model does not turn it into a hit.'
