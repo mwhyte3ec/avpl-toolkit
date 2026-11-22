@@ -150,7 +150,7 @@ package version lives in two places and must match:
 - `pyproject.toml` — `[project].version`
 - `avpl/__init__.py` — `__version__`
 
-The current development version is `0.1.0.dev1`. A tagged release uses
+The current development version is `0.1.0.dev2`. A tagged release uses
 a `vX.Y.Z` tag and a matching version with no `.dev` suffix.
 
 To cut a release (for example `v0.1.0`):

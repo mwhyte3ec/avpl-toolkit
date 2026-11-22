@@ -7,6 +7,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Version `0.1.0.dev2`: owner review round (DECISIONS items 38-43). Branch
+`phase1-mvp`, not tagged. All changes are additive for `avpl.api`
+consumers.
+
+### Added
+
+- `ENTER` and `EXIT` keys (A2) with `from=`, `to=`, `via=`, `at=`, effect
+  detail, and `end:`; viewer-relative sides; theatre stage directions
+  mapped (stage-right -> screen-left); `via` defaults to walk. New vocab
+  group `entrances` (walk, run, fly, drop, rise, portal, teleport, beam,
+  fade, materialize, shadow). Lint `AVPL-L141` OffscreenWithoutEnter,
+  `AVPL-L142` EntranceEffectNoEndState, `AVPL-L143` StageDirectionMapped
+  (info). Example `12-builtin-enter-exit`. Untested wordings; heuristic.
+- `AVPL-L138` also checks project `never` items without a `=>` rewrite
+  (A4). Profile `[lint].negation_sensitivity` and config
+  `never_rewrite_check` set the severity.
+- Best-guess price for `grok-imagine-video-builtin` (A5): 0.015 USD/s at
+  720p plus 0.005 USD per first frame (50% of the verified OpenRouter lite
+  rates). Profile pricing fields `estimate_basis` and `basis`;
+  `cost_estimate.confidence` and `basis` in results. EST_COST and
+  `AVPL-L132` now work on the built-in target.
+- Combat vocab: impact `throw`, `shove`, `grapple`; new `combat` group
+  `flinch`, `collapse`, `cast`, `kneel`, `bandage`, `bind`, `miss`.
+- `docs/AGENTS.md` stability contract for `result.data` (0.1.x, additive
+  only) and `tests/test_api_contract.py`.
+- Lint-fail fixtures for L132 (built-in best guess), L138 (never item),
+  L141, L142, and L143.
+
+### Changed
+
+- Version `0.1.0.dev1` to `0.1.0.dev2`.
+- Built-in build and explain goldens now include `cost_estimate`.
+- Verb conjugation keeps punctuation and leaves already-conjugated author
+  text alone.
+- `drill-yard` sample sheet: new `runner` and `scout` characters.
+
+## 0.1.0.dev1 (Phase 1 MVP, not tagged)
+
 Version `0.1.0.dev1`: Phase 1 MVP implementation (branch `phase1-mvp`,
 not tagged).
 

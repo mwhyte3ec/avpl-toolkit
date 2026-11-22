@@ -1,6 +1,6 @@
 # avpl-toolkit (package/command: avpl)
 
-> Status: pre-release, Phase 1 MVP (0.1.0.dev1; avpl/__init__.py, pyproject.toml).
+> Status: pre-release, Phase 1 MVP (0.1.0.dev2; avpl/__init__.py, pyproject.toml).
 > Parser, linter, compiler, explain, and a JSON CLI are implemented for
 > grok-imagine-still, grok-imagine-video-builtin, and
 > openrouter-grok-imagine-video-1.5-lite. Not tagged yet.

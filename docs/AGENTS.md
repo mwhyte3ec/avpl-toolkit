@@ -1,7 +1,7 @@
 # Agent guide (Phase 1 MVP)
 
 This note is for agents (and for humans who want the same contract). It
-describes the shipped library and CLI in package `0.1.0.dev1`.
+describes the shipped library and CLI in package `0.1.0.dev2`.
 
 Repository: `avpl-toolkit`. Package and command: `avpl`. Version:
 `avpl.__version__` (also in `pyproject.toml`). Scope, checklist, and the

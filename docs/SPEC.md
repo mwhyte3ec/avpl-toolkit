@@ -326,6 +326,11 @@ checked = "2026-11-19"        # ISO date the rates were checked
 # if the clip uses a start still. Resolution must be a verified tier
 # (for lite, 720p); otherwise the estimate is marked unverified.
 # Do not invent rates for missing tiers.
+# estimate_basis = "best_guess" (0.1.0.dev2) marks documented placeholder
+# rates (the built-in profile: 50% of the lite rates). Results then carry
+# cost_estimate.confidence = "best_guess" and basis; never read it as a price.
+# [lint].negation_sensitivity = high | medium | low | unknown sets the
+# AVPL-L138 severity for project never items without => (high = warning).
 
 [pricing.first_frame]
 amount = 0.01

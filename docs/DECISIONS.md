@@ -26,9 +26,11 @@ golden update (`python tools/regen_goldens.py`) plus a changelog line.
 5. **Lint JSON omits cost fields unless `--cap` is given.** Without a cap
    there is nothing to check; `build` and `explain` still report
    `cost_estimate` when the profile has usable pricing.
-6. **No usable pricing means no `cost_estimate`.** The built-in profile's
-   pricing is `unverified` with no rate, so its estimate is omitted (not
-   zero) and `--cap` cannot fire `AVPL-L132` on it.
+6. **No usable pricing means no `cost_estimate`.** A profile with no rate
+   gets no estimate (not zero). *Resolved 2026-11-22 (A5):* the built-in
+   profile now has a documented best-guess rate, so it gets an estimate
+   marked `confidence: "best_guess"` and `--cap` can fire `AVPL-L132`; see
+   item 38.
 7. **Films:** `build` returns `clips[]` for every document; the top-level
    `prompt` is set only for single-clip files (`null` for films). Lint's
    top-level `char_*` fields describe the clip with the highest percentage
@@ -67,7 +69,8 @@ golden update (`python tools/regen_goldens.py`) plus a changelog line.
     **Review.**
 17. **New keys `OFFSCREEN` and `RESOLUTION`.** `OFFSCREEN: subject | side`
     compiles with the staging vocab wording (F8). `RESOLUTION` picks the
-    pricing tier and is not compiled. **Review.**
+    pricing tier and is not compiled. *Resolved 2026-11-22 (A2):* kept,
+    and `ENTER` / `EXIT` were added for entrances and exits; see item 39.
 18. **`contact: 0.6s`** is a mover field (like `end:`); `at=0.6s` on any
     mover field also counts for `AVPL-L139`.
 19. **`---` in a single-clip file is a no-op.** In a film it closes the clip;
@@ -86,7 +89,8 @@ golden update (`python tools/regen_goldens.py`) plus a changelog line.
     only its own rule: static cameras say "does not move or zoom", directional
     movers restate facing, `@mira` files load `harbor-short`, and
     `bad-l101` uses an approved start still. The primary rule, severity,
-    and `ok` of every Phase 0 golden are unchanged. **Review** the diff.
+    and `ok` of every Phase 0 golden are unchanged. *Approved 2026-11-22
+    (A1).*
 22. **L136/L137 fixtures** compile to 371 characters (the Phase 0 comment
     estimated 205). They now use fixture configs
     `examples/lint-fail/configs/prompt-cap-600.toml` (warn at 360) and
@@ -118,7 +122,8 @@ golden update (`python tools/regen_goldens.py`) plus a changelog line.
 31. **Lite gets the findings wording too** (anti-push, truck template,
     order-word stagger, facing, framing amounts), on the assumption that it
     is the same Grok Imagine video family. Its `supports_video_reference`
-    is `unknown`. **Review:** the field test ran on the built-in path only.
+    is `unknown`. *Approved 2026-11-22 (A3);* the field test ran on the
+    built-in path only, so lite stays marked as assumed.
 32. **`TEXT` on video is an assembly note**, not compiled (the model would
     try to render letters). On stills a `TEXT` card is compiled.
 33. **One "Keep:" sentence per clip.** Header and clip `KEEP` items are
@@ -130,9 +135,67 @@ golden update (`python tools/regen_goldens.py`) plus a changelog line.
 35. **`never` items** compile from the right side of `=>` when present.
     Without a rewrite they compile as "<label>: never <item>", which still
     names the thing; the sample sheets now give every `never` item a
-    rewrite. **Review:** whether L138 should also check `never` items.
+    rewrite. *Resolved 2026-11-22 (A4):* `AVPL-L138` now checks them, with
+    a severity that depends on the model; see item 40.
 36. **Constant lens feel** on a motion-only target is omitted (the start
     still carries it) and listed under `omitted` in `explain`.
 37. **`camera_creep_margin`** (0.15, observed once) is reported as an
     assembly note on the built-in profile only; nothing is cropped or
     rescaled by the toolkit.
+
+## Owner review, 2026-11-22 (`0.1.0.dev2`)
+
+the owner's answers: A1 (item 21) and A3 (item 31) approved. A2, A4, and A5
+are resolved below. Everything here is heuristic or a best guess; none of
+the new wordings has been field-tested.
+
+38. **Built-in price is a best guess (A5).** Rule from the owner: 50% of
+    the cheapest per-second cost recorded for any other Grok Imagine video
+    channel, labelled a best guess. The only Grok video rate in the repo is
+    OpenRouter `grok-imagine-video-1.5-lite` at 720p: 0.03 USD/s plus 0.01
+    USD per first frame (verified 2026-11-19). `grok-imagine-video-1.5`
+    records no rate, and Kling is not Grok. So the built-in profile has
+    0.015 USD/s at 720p plus 0.005 USD per first frame (the 50% applied to
+    both parts), `status = "unverified"`, `estimate_basis = "best_guess"`,
+    and a `basis` with the formula and source. A 5 s clip with a start
+    still estimates 0.08 USD. Output adds `cost_estimate.confidence`
+    (`verified` | `observed` | `unverified` | `best_guess`, the weakest
+    across clips) and `basis`; the note and the `AVPL-L132` message say
+    "best guess". Replace the numbers when a verified rate exists.
+39. **`ENTER` / `EXIT` (A2).** `ENTER: subject | from= | via= | at= |
+    detail | end:`; `EXIT` uses `to=`. Sides are viewer-relative, with
+    `screen-left` / `screen-right` canonical. Theatre stage directions are
+    mapped, not rejected: `stage-right` is the actor's right, which is
+    `screen-left`, so `stage-right` -> `screen-left` and `stage-left` ->
+    `screen-right`, with `AVPL-L143` (info) suggesting the screen form.
+    `via` defaults to `walk`. Methods (vocab `entrances`): walk, run, fly,
+    drop, rise, portal, teleport, beam, fade, materialize, shadow. A
+    missing side is taken from the subject's `OFFSCREEN` line, and an
+    `OFFSCREEN` subject that enters in the same clip compiles as "starts
+    off-screen". New heuristic lint: `AVPL-L141` OffscreenWithoutEnter
+    (an `OFFSCREEN` or `EXIT` subject reappears with no `ENTER` and no
+    `CUT`), `AVPL-L142` EntranceEffectNoEndState (portal, teleport, beam,
+    or materialize without `end:`), `AVPL-L143` StageDirectionMapped.
+    `from=`, `via=`, and `to=` are new attribute names.
+40. **`never` items without `=>` (A4).** `AVPL-L138` also reports them,
+    once per character item. The profile field `[lint].negation_sensitivity`
+    (`high` | `medium` | `low` | `unknown`) sets the severity: `high` is a
+    warning; anything else, or a missing value, is info. Built-in video is
+    `high` (F11); lite is `high` by assumption (same family, untested);
+    Grok stills are `unknown` (info: stills were not tested, and a still
+    has no time for an object to drift into frame). Config
+    `never_rewrite_check = "auto" | "off" | "info" | "warn" | "error"`
+    overrides. The `drill-yard` sheet gained a `scout` whose `never` item
+    deliberately has no rewrite, for the lint-fail fixture.
+41. **Combat vocab.** Impact group (so `AVPL-L139` asks for a contact time):
+    `throw` (the landing is the contact), `shove` (open hands; `bash` stays
+    shield or shoulder), `grapple`. New `combat` group with no contact
+    moment: `flinch`, `collapse`, `cast`, `kneel`, `bandage`, `bind`,
+    `miss`. Aliases avoid bare words that collide with other terms
+    ("fall", "push"). Generic wording, for any setting.
+42. **Verb conjugation fix.** The compiler no longer adds a second "s" to
+    author text that is already third person ("swings and misses"), and it
+    keeps trailing punctuation ("grapples, closing in").
+43. **API contract.** `result.data` keys are stable for 0.1.x, additive
+    only (`docs/AGENTS.md`, `tests/test_api_contract.py`).
+

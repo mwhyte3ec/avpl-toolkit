@@ -196,6 +196,13 @@ listing and observed jobs: **0.03 USD per generated second at 720p**, plus
 `kling-v3.0-pro-reference` profile records one **observed** data point:
 about 0.56 USD for a 5 s first+last clip (observed 2026-11-19). That is not
 a published rate, and no per-second figure is claimed from it.
+
+The built-in path (`grok-imagine-video-builtin`) has **no** official or
+verified rate. On 2026-11-22 the owner set a **best guess**: 50% of the
+cheapest Grok Imagine video rate recorded here, which is the lite 720p rate
+above, giving 0.015 USD/s plus 0.005 USD per first frame. It is marked
+`estimate_basis = "best_guess"` and `cost_estimate.confidence =
+"best_guess"`; it is not a source-backed price (DECISIONS item 38).
 - **note:** paraphrased, not copied.
 
 The working character budgets (800 English / 300 Japanese / 300 Chinese) are

@@ -14,7 +14,7 @@ class VersionTests(unittest.TestCase):
         import avpl
 
         data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-        self.assertEqual(avpl.__version__, "0.1.0.dev1")
+        self.assertEqual(avpl.__version__, "0.1.0.dev2")
         self.assertEqual(data["project"]["version"], avpl.__version__)
         self.assertEqual(data["project"]["name"], "avpl")
         self.assertEqual(data["project"].get("dependencies", []), [])
