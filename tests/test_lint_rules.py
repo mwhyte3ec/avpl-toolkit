@@ -150,6 +150,21 @@ class CoreRuleTests(unittest.TestCase):
         lines = replace(GOOD, "CAMERA:", "CAMERA: pan-right, then a push-in | mixed | x | 0-4s")
         self.assertIn("AVPL-L102", codes(clip(*lines)))
 
+    def test_l102_compound_term_is_one_move(self) -> None:
+        for move in ("arc-rise", "dutch-push", "push-in-lens-drift", "top-down-spiral"):
+            with self.subTest(move=move):
+                lines = replace(GOOD, "CAMERA:", f"CAMERA: {move} | around the subject | small | slow ease in/out")
+                self.assertNotIn("AVPL-L102", codes(clip(*lines)))
+                self.assertNotIn("AVPL-L120", codes(clip(*lines)))
+
+    def test_l102_still_fires_when_components_are_named_separately(self) -> None:
+        lines = replace(GOOD, "CAMERA:", "CAMERA: arc, then pedestal-up | around the subject | small | slow")
+        self.assertIn("AVPL-L102", codes(clip(*lines)))
+
+    def test_l102_compound_plus_another_move_still_fails(self) -> None:
+        lines = replace(GOOD, "CAMERA:", "CAMERA: arc-rise and a whip-pan | mixed | x | 0-4s")
+        self.assertIn("AVPL-L102", codes(clip(*lines)))
+
     def test_l104_missing_frame(self) -> None:
         self.assertIn("AVPL-L104", codes(clip(*replace(GOOD, "FRAME:", None))))
 

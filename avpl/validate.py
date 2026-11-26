@@ -361,6 +361,53 @@ def check_duplicate_ids(root: Path) -> list[str]:
     return errors
 
 
+
+def check_vocab_refs(root: Path) -> list[str]:
+    """components must be camera_moves ids; related must name an existing term."""
+    errors: list[str] = []
+    vocab_dir = root / "vocab"
+    if not vocab_dir.is_dir():
+        return errors
+    files: list[tuple[str, dict]] = []
+    known: dict[str, str] = {}
+    for path in sorted(vocab_dir.glob("*.toml")):
+        rel = path.relative_to(root).as_posix()
+        try:
+            data = load_toml(path)
+        except ValueError as exc:
+            errors.append(f"{rel}: {exc}")
+            continue
+        group = data.get("group")
+        files.append((rel, data))
+        for term in data.get("terms") or []:
+            if isinstance(term, dict) and term.get("id"):
+                known[term["id"]] = str(group)
+    for rel, data in files:
+        group = data.get("group")
+        for term in data.get("terms") or []:
+            if not isinstance(term, dict) or not term.get("id"):
+                continue
+            ident = term["id"]
+            for comp in term.get("components") or []:
+                if comp == ident:
+                    errors.append(f"{rel}: {ident} lists itself in components")
+                elif comp not in known:
+                    errors.append(f"{rel}: {ident} components id {comp!r} is not a vocab term")
+                elif known[comp] != "camera_moves":
+                    errors.append(
+                        f"{rel}: {ident} component {comp!r} must be a camera_moves id "
+                        f"(it is in {known[comp]})"
+                    )
+            if term.get("components") and group != "camera_moves":
+                errors.append(f"{rel}: components is only for camera_moves terms ({ident})")
+            for rel_id in term.get("related") or []:
+                if rel_id == ident:
+                    errors.append(f"{rel}: {ident} lists itself in related")
+                elif rel_id not in known:
+                    errors.append(f"{rel}: {ident} related id {rel_id!r} is not a vocab term")
+    return errors
+
+
 def load_prompt_limit_families(root: Path) -> dict[str, dict[str, Any]]:
     """Return family id -> family table from data/prompt-limits.toml, or {}."""
     path = root / "data" / "prompt-limits.toml"
@@ -494,6 +541,11 @@ def run(root: Path) -> dict[str, Any]:
     if dupes:
         result["ok"] = False
         result["errors"].append({"file": None, "messages": dupes})
+
+    ref_errors = check_vocab_refs(root)
+    if ref_errors:
+        result["ok"] = False
+        result["errors"].append({"file": None, "messages": ref_errors})
 
     limit_errors = check_prompt_limits(root)
     if limit_errors:

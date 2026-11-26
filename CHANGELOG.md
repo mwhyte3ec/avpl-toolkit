@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Version `0.1.0.dev3`: Seedance-derived camera, angle, and lens vocabulary
+(owner answers 2026-11-26). Branch `phase1-mvp`, not tagged. Additive for
+`avpl.api` consumers.
+
+### Added
+
+- 19 camera-move terms in `vocab/camera_moves.toml` (including hyphenated
+  combined moves `arc-rise`, `dutch-push`, `top-down-spiral`,
+  `bullet-time-orbit`, `crash-zoom`, and `push-in-lens-drift` now carrying
+  a `components` list). Combined terms count as one named move for
+  `AVPL-L102`.
+- New vocab group `angles` (`vocab/angles.toml`): profile, dutch,
+  height terms, peephole, trunk-shot, and other framing/composition
+  terms. True shot sizes stay in `shot_sizes`.
+- Lens term `fisheye`.
+- Optional term fields `components` (part-of, camera moves only) and
+  `related` (see-also, any group), used consistently on the new terms
+  and on reciprocal links (`tracking` ↔ `pov-walk` /
+  `ground-level-walk`; `pov` → `pov-walk`).
+- Source id `seedance-2-5-berati` in `docs/SOURCES.md`. Japanese and
+  Chinese on the new terms are blank (TODO: native review).
+
+### Changed
+
+- Version `0.1.0.dev2` to `0.1.0.dev3`.
+- `AVPL-L102` treats a `components` term as one move and says so in the
+  hint, SPEC, and error catalog. Naming the components as separate
+  moves on the same CAMERA line still fails.
+- Still compilation looks up `angles` on `COMPOSITION` / `CAMERA`.
+- Explain golden for `examples/06-still-portrait.avpl` now lists the new `three-quarter` angles term.
+
+## 0.1.0.dev2 (owner review round, not tagged)
+
 Version `0.1.0.dev2`: owner review round (DECISIONS items 38-43). Branch
 `phase1-mvp`, not tagged. All changes are additive for `avpl.api`
 consumers.

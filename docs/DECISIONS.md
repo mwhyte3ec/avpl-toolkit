@@ -217,3 +217,19 @@ the new wordings has been field-tested.
     `SUBJECT` / `START`. The original text lives in `docs/third-party/`
     with its own terms; it is never described as a guarantee.
 
+45. **Seedance camera vocabulary (owner request, 2026-11-26).** Merge the
+    reviewed camera-move draft into the live vocab: 19 new `camera_moves`
+    terms and `fisheye` in `lens`. New angle/composition terms go in a
+    new `angles` group, not `shot_sizes`. Combined moves use a
+    hyphenated id (`arc-rise`, `dutch-push`) and a `components` list of
+    the camera-move ids they combine; `AVPL-L102` counts the compound
+    as one named move and still errors if the components are named as
+    separate moves. `ground-level-walk` and `pov-walk` stay their own
+    terms, with a `related` see-also link to `tracking` (and the reverse
+    on `tracking`). `related` is a schema field on every vocab term;
+    `components` is only valid on `camera_moves`. ja/zh on the new terms
+    are left blank pending native review (TODO in notes). No extra copy
+    was made for a downstream tool; that bot already uses this toolkit. The
+    upstream Seedance template `STORY03-TheGap` appears to duplicate
+    `STORY02-DiveToShutter` (same title and synopsis in the source
+    README) and is not a vocab term; it is flagged in `docs/SOURCES.md`.

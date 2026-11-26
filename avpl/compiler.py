@@ -41,8 +41,20 @@ CAMERA_VERBS = {
     "whip-pan": "whip-pans", "rack-focus": "racks focus", "roll": "rolls",
     "push-in-lens-drift": "pushes in with a slight lens drift",
     "tilt-up-reveal": "tilts up to reveal", "parallax-slide": "slides with parallax",
+    "crash-zoom": "crash-zooms", "whip-tilt": "whip-tilts",
+    "barrel-roll": "barrel-rolls", "pan-reveal": "pans to reveal",
+    "arc-rise": "arcs and rises", "dutch-push": "pushes in on a dutch angle",
+    "snorricam": "is body-mounted, snorricam-style",
+    "bullet-time-orbit": "orbits in bullet time",
+    "fall-drop": "drops with the fall", "fpv": "flies FPV",
+    "drone-dive": "dives from the air", "drone-rise": "rises from the air",
+    "through-doorway": "travels through the doorway",
+    "fly-through": "flies through", "wipe-reveal": "wipes to reveal",
+    "top-down-spiral": "spirals from above", "glambot": "drops in on a glambot path",
+    "pov-walk": "walks as a point of view",
+    "ground-level-walk": "tracks at ground level",
 }
-IN_MOVES = frozenset({"push-in", "dolly-in", "zoom-in", "push-in-lens-drift"})
+IN_MOVES = frozenset({"push-in", "dolly-in", "zoom-in", "push-in-lens-drift", "dutch-push", "crash-zoom", "glambot"})
 OUT_MOVES = frozenset({"pull-back", "dolly-out", "zoom-out"})
 TRUCK_MOVES = {"truck-left": "left", "truck-right": "right"}
 SIZE_WORDS = (
@@ -586,11 +598,19 @@ class Compiler:
         amount = rest[2].without_attrs() if len(rest) > 2 else ""
         timing = rest[3].without_attrs() if len(rest) > 3 else ""
         moves = self.vocab.find(move_field, ["camera_moves"])
-        move = moves[0].id if moves else None
+        # Prefer a combined term (arc-rise) over a component (arc) that
+        # might also match inside the same field; see Vocab.effective_move_ids.
+        effective = self.vocab.effective_move_ids([m.id for m in moves])
+        chosen = None
+        for match in sorted(moves, key=lambda m: (-(m.end - m.start), m.start)):
+            if match.id in effective:
+                chosen = match
+                break
+        move = chosen.id if chosen else (effective[0] if effective else None)
         vocab_ids = [move] if move else []
         rules = ["compile.camera"]
-        if moves:
-            leftover = (move_field[: moves[0].start] + move_field[moves[0].end:]).strip(" ,")
+        if chosen is not None:
+            leftover = (move_field[: chosen.start] + move_field[chosen.end:]).strip(" ,")
             if leftover:
                 direction = (leftover + (", " + direction if direction else "")).strip()
         if move == "static":
@@ -794,7 +814,7 @@ class Compiler:
                 txt = fld.without_attrs()
                 if txt.lower().startswith("lens:"):
                     txt = txt[5:].strip()
-                term = self.vocab.lookup(txt, ["shot_sizes", "lens", "camera_moves"])
+                term = self.vocab.lookup(txt, ["shot_sizes", "angles", "lens", "camera_moves"])
                 if term is not None:
                     vocab_ids.append(term["id"])
                     parts.append(term["en"])

@@ -164,7 +164,7 @@ Fields below are grouped by use. Unknown keys are linted (`AVPL-L128`).
 | `MID` | optional `file=...`, optional `at=...`, justification | Mid keyframes are for a turn, impact, reveal, or a state change the model misses (`AVPL-L111`). Also used with `LAYERED` to cover a large first-to-last camera move (`AVPL-L130`). Error if the profile does not support `mid` (`AVPL-L117`). |
 | `MOVER n` | subject \| action \| direction \| amount \| timing/easing \| optional `contact: Ns` \| end state | One action beat per mover (`AVPL-L101`). End with `end: <pose>` when a hold matters; restate facing for a directional mover (`AVPL-L134`). Impact verbs need `contact:` or `at=` (`AVPL-L139`). Numbering starts at 1. |
 | `STAGGER` | timing relationships among movers | Required when a crowd or several groups move (`AVPL-L108`). Recommended when two or more movers travel (`AVPL-L119`). |
-| `CAMERA` | one move \| direction \| amount \| timing/easing \| lens | At most one camera move per clip (`AVPL-L102`). `static` / `locked` is a valid zero-move choice and must not also name a move (`AVPL-L123`). |
+| `CAMERA` | one move \| direction \| amount \| timing/easing \| lens | At most one camera move per clip (`AVPL-L102`). A combined term with a `components` list (for example `arc-rise`) counts as that one named move. `static` / `locked` is a valid zero-move choice and must not also name a move (`AVPL-L123`). |
 | `TRANSFORM` | subject \| from state \| to state \| type \| direction of spread \| duration | `type` should be a `transforms` vocab id. Large changes must be split into CLIP 1 / CLIP 2 with an explicit CUT (`AVPL-L107`). |
 | `HOLD` | duration or "last Ns", then what stays frozen | Required, together with a stopping pose, on start-frame-only profiles (`AVPL-L105`). An item may use `=>` like `KEEP`. |
 | `KEEP` | one or more constants, piped or on repeated lines; an item may be `intent => visible rewrite` | Always compiled as positive holds. Recommended on motion clips (`AVPL-L118`). Do not name a hidden thing without a `=>` rewrite (`AVPL-L138`). Header and clip `KEEP` accumulate; see §4.5. |
@@ -343,7 +343,7 @@ All configurable knowledge lives in TOML, read with the standard library
 | --- | --- | --- |
 | `profiles/` | `profile.schema.json` | Model capabilities, limits, AVOID strategy, frame support |
 | `data/prompt-limits.toml` | `prompt-limits.schema.json` | Model-family prompt character caps (`max_chars`, optional effective/recommended/range-low, `warn_ratio`) |
-| `vocab/` | `vocab.schema.json` | Controlled terms (`id`, `definition`, `en`, optional `ja`/`zh`/`aliases`/`source`) |
+| `vocab/` | `vocab.schema.json` | Controlled terms (`id`, `definition`, `en`, optional `ja`/`zh`/`aliases`/`source`/`components`/`related`). Groups include `camera_moves`, `shot_sizes`, `angles`, and `lens`. |
 | `lang/` | `lang.schema.json` | Phrase tables and term renderings for a language |
 | project sheets | `project.schema.json` | Optional characters, sets, and canon rules |
 
@@ -600,7 +600,7 @@ paraphrased here as lint IDs; no private project canon is included.
 | ID | Name | Default severity | When it fires |
 | --- | --- | --- | --- |
 | `AVPL-L101` | OneActionPerMover | error | A `MOVER` line contains more than one action beat. |
-| `AVPL-L102` | OneCameraMove | error | A clip names more than one camera move. |
+| `AVPL-L102` | OneCameraMove | error | A clip names more than one camera move. A single combined term with a `components` list (for example `arc-rise`) counts as one named move; naming those components as separate moves on the same line still fails. |
 | `AVPL-L103` | MotionOnly | warning (heuristic) | Keyword/field-level check: motion fields appear to re-describe style or the look of the still. `confidence: heuristic`. Promote to error once proven. |
 | `AVPL-L104` | FramePOVRequired | error | Direction words are used and `FRAME` is missing or is not `camera POV` / `character POV`. |
 | `AVPL-L105` | StoppingPoseRequired | error on start-frame-only profiles; warning otherwise | No `HOLD`, no `END` stopping-pose description, and no mover `end:` state. |

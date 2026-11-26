@@ -254,6 +254,29 @@ in `docs/SUNO-FIELD-NOTES-2026-11-20.md`. Those notes are practice
 observations, **unverified**, and out of MVP scope (see `docs/MVP.md`).
 They do not change `profiles/suno.toml`.
 
+
+### Sirio Berati, AI filmmaking camera control (Seedance 2.5 templates)
+
+- **id:** `seedance-2-5-berati`
+- **url:** https://github.com/sirioberati/ai-filmmaking-camera-control-seedance-2-5
+- **commit checked:** `602aa2348b0ae67589ce533fff571adced724811` (7 November 2026)
+- **licence:** MIT, Copyright (c) 2026 Sirio Berati, covering the code,
+  prompts, notes, and pill blockout clips. Film names in the upstream
+  "famous shot" notes are trademarks of their owners. Some example
+  videos show a person's likeness; that likeness is not licensed here.
+- **learned:** A larger set of named cinematic camera moves, plus
+  angle/height/composition terms, mapped onto AVPL's existing CAMERA
+  line (one named move, qualitative lens language). Combined moves are
+  written as one hyphenated term with a `components` list. Prompt
+  wording was paraphrased into model-agnostic phrases; Seedance and
+  Tein syntax was not copied. Pill clips and preview GIFs were not
+  added to this repository (link to the upstream templates instead).
+- **note:** paraphrased, not copied. The upstream template
+  `STORY03-TheGap` reuses the `STORY02-DiveToShutter` title, synopsis,
+  and README body (comments still say STORY02). Treat it as an
+  unverified duplicate until the source repo publishes a distinct shot
+  list; it is not an AVPL vocab term.
+
 ## Additional leads
 
 This section is a placeholder for later published-prompt leads (official docs

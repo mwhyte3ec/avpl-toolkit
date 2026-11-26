@@ -91,5 +91,28 @@ class Vocab:
                         return term
         return None
 
+
+    def effective_move_ids(self, move_ids: list[str]) -> list[str]:
+        """Collapse a find() result to the named moves that count for L102.
+
+        A term with a non-empty ``components`` list is one combined move
+        (for example ``arc-rise`` lists ``arc`` and ``pedestal-up``). If
+        find() also matched a component inside that compound name, drop
+        the component so L102 does not treat the compound as two moves.
+        Any other named move that is not merely a listed component still
+        counts, so ``arc-rise`` plus ``whip-pan`` remains two moves.
+        """
+        unique = list(dict.fromkeys(move_ids))
+        component_ids: set[str] = set()
+        compounds: set[str] = set()
+        for ident in unique:
+            comps = list((self.terms.get(ident) or {}).get("components") or [])
+            if comps:
+                compounds.add(ident)
+                component_ids.update(comps)
+        if not compounds:
+            return unique
+        return [ident for ident in unique if ident in compounds or ident not in component_ids]
+
     def en(self, ident: str) -> str:
         return self.terms[ident]["en"]

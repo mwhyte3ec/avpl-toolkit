@@ -106,6 +106,7 @@ zh = '主观镜头'
 aliases = ['POV', 'POV shot', 'character POV']
 source = 'veo-camera-list'
 notes = 'If direction words use character POV, set FRAME to character POV.'
+related = ['pov-walk']
 
 [[terms]]
 id = 'low-angle'

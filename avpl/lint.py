@@ -362,14 +362,15 @@ class Linter:
         if len(camera_stmts) > 1:
             self.add("AVPL-L102", ctx, camera_stmts[1],
                      f"This clip has {len(camera_stmts)} CAMERA lines; a clip may name one camera move.",
-                     "Keep at most one camera move per clip. Split the second move into another clip and cut on a beat.")
+                     "Keep at most one CAMERA line per clip. A combined term such as arc-rise belongs on one line, not two.")
         camera = camera_stmts[-1] if camera_stmts else None
         move_ids: list[str] = []
         if camera is not None:
             head = camera.fields[0].text if camera.fields else ""
             moves = self.vocab.find(head, ["camera_moves"])
             move_ids = [m.id for m in moves]
-            unique = list(dict.fromkeys(move_ids))
+            # Compound terms (components=) count as one named move; see Vocab.effective_move_ids.
+            unique = self.vocab.effective_move_ids(move_ids)
             if not moves and head:
                 self.add("AVPL-L120", ctx, camera, f"Camera move {head!r} is not a vocab id or alias.",
                          "Use a camera_moves term such as static, push-in, pan-left, or truck-right.")
@@ -381,7 +382,7 @@ class Linter:
             elif len(unique) > 1:
                 self.add("AVPL-L102", ctx, camera,
                          f"This clip names more than one camera move ({' and '.join(unique)}).",
-                         "Keep at most one camera move per clip. Split the second move into another clip and cut on a beat.")
+                         "Keep at most one camera move per clip. A hyphenated combined term such as arc-rise counts as one named move. Naming its components separately (arc, then pedestal-up) is two moves: split the second into another clip and cut on a beat.")
             elif camera.fields and len(camera.fields) > 1 and "static" in unique:
                 second = self.vocab.find(camera.fields[1].text, ["camera_moves"])
                 others = [m.id for m in second if m.id != "static"]

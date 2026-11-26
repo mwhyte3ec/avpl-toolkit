@@ -49,6 +49,43 @@ class VocabTests(unittest.TestCase):
                 prompt = api.build(BASE.format(action=action), config={}).data["clips"][0]["prompt"]
                 self.assertIn(expected, prompt)
 
+    def test_angles_group_and_fisheye(self) -> None:
+        vocab = load_repo(None).vocab
+        self.assertIn("angles", vocab.groups)
+        self.assertEqual(vocab.group_of["dutch"], "angles")
+        self.assertEqual(vocab.group_of["fisheye"], "lens")
+        self.assertEqual(vocab.group_of["arc-rise"], "camera_moves")
+        self.assertNotIn("dutch", {t["id"] for t in vocab.groups["shot_sizes"]})
+        self.assertNotIn("profile", {t["id"] for t in vocab.groups["shot_sizes"]})
+
+    def test_compound_components_and_related(self) -> None:
+        vocab = load_repo(None).vocab
+        arc_rise = vocab.terms["arc-rise"]
+        self.assertEqual(arc_rise["components"], ["arc", "pedestal-up"])
+        self.assertEqual(vocab.terms["pov-walk"]["related"], ["tracking", "pov"])
+        self.assertEqual(vocab.terms["ground-level-walk"]["related"], ["tracking", "ground-level"])
+        self.assertIn("pov-walk", vocab.terms["tracking"]["related"])
+        self.assertIn("ground-level-walk", vocab.terms["tracking"]["related"])
+        collapsed = vocab.effective_move_ids(["arc", "arc-rise", "pedestal-up"])
+        self.assertEqual(collapsed, ["arc-rise"])
+        self.assertEqual(vocab.effective_move_ids(["arc", "pedestal-up"]), ["arc", "pedestal-up"])
+        self.assertEqual(vocab.effective_move_ids(["arc-rise", "whip-pan"]), ["arc-rise", "whip-pan"])
+
+    def test_compound_compiles_as_one_phrase(self) -> None:
+        text = (
+            "KIND: video\nTARGET: grok-imagine-video-builtin\nDURATION: 4s\nPROJECT: drill-yard\n"
+            "FRAME: camera POV\nSTART: file=yard-drill-start.jpg | @cadet at the post\n"
+            "END: stopping pose | @cadet still\n"
+            "CAMERA: arc-rise | around @cadet | small | slow ease in/out | lens: 35mm-feel\n"
+            "HOLD: last 1s | @cadet still\nKEEP: one post\n"
+            "MOVER 1: @cadet | stand | toward the post | once | 0-1.5s | end: still\n"
+        )
+        built = api.build(text, config={})
+        prompt = built.data["clips"][0]["prompt"]
+        self.assertIn("arcs and rises", prompt)
+        self.assertNotIn("AVPL-L102", [d["code"] for d in api.lint(text, config={}).diagnostics])
+
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -22,7 +22,7 @@
       "column": 1,
       "path": "CAMERA",
       "message": "This clip names more than one camera move (pan-right and push-in).",
-      "hint": "Keep at most one camera move per clip. Split the second move into another clip and cut on a beat."
+      "hint": "Keep at most one camera move per clip. A hyphenated combined term such as arc-rise counts as one named move. Naming its components separately (arc, then pedestal-up) is two moves: split the second into another clip and cut on a beat."
     }
   ],
   "counts": {
