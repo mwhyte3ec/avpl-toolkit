@@ -23,7 +23,7 @@
       "series": "lint",
       "name": "OneCameraMove",
       "severity": "error",
-      "meaning": "A clip names more than one camera move."
+      "meaning": "A clip names more than one camera move. A single combined term with a components list (for example arc-rise) counts as one named move."
     },
     {
       "code": "AVPL-L103",

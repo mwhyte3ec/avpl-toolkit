@@ -19,6 +19,7 @@
       "enum": [
         "camera_moves",
         "shot_sizes",
+        "angles",
         "lens",
         "motion_verbs",
         "speed_ease",
@@ -97,6 +98,28 @@
         },
         "notes": {
           "type": "string"
+        },
+        "components": {
+          "type": "array",
+          "description": "For a combined camera move, the camera_moves ids it is built from. The compound id still counts as one named move for AVPL-L102.",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        },
+        "related": {
+          "type": "array",
+          "description": "See-also term ids in any vocab group (not a part-of list; use components for that).",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
         }
       }
     }

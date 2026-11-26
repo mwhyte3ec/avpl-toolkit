@@ -1,0 +1,152 @@
+# Controlled vocabulary: camera angles, height, and composition (not shot size).
+# These belong on stills and on COMPOSITION lines. They are not camera moves.
+# A locked dutch frame is COMPOSITION: dutch with CAMERA: static, not CAMERA: dutch.
+# Japanese and Chinese renderings are blank (TODO: native review).
+
+schema_version = 1
+group = "angles"
+status = "starter"
+notes = "Angle, height, and composition terms. Keep true shot sizes in shot_sizes. TODO: ja/zh need native review."
+
+[[terms]]
+id = 'profile'
+definition = 'The camera looks at the subject from the side, in profile.'
+en = 'profile'
+ja = ''
+zh = ''
+aliases = ['side view', 'in profile']
+source = 'seedance-2-5-berati'
+notes = 'TODO: ja/zh need native review.'
+[[terms]]
+id = 'three-quarter'
+definition = 'The camera looks at the subject from an angle between front and profile.'
+en = 'three-quarter view'
+ja = ''
+zh = ''
+aliases = ['three-quarter', '3/4']
+source = 'seedance-2-5-berati'
+notes = 'TODO: ja/zh need native review.'
+[[terms]]
+id = 'from-behind'
+definition = "The camera looks at the subject's back, often following their eyeline into the space."
+en = 'from behind'
+ja = ''
+zh = ''
+aliases = ['from the back']
+source = 'seedance-2-5-berati'
+notes = 'TODO: ja/zh need native review.'
+[[terms]]
+id = 'dutch'
+definition = 'The horizon is rolled so the frame is tilted, often to show unease or a world off-balance.'
+en = 'dutch angle'
+ja = ''
+zh = ''
+aliases = ['dutch tilt', 'canted angle', 'oblique angle']
+source = 'seedance-2-5-berati'
+related = ['dutch-push', 'roll']
+notes = 'TODO: ja/zh need native review.'
+[[terms]]
+id = 'upside-down'
+definition = 'The frame is inverted, with the ground at the top.'
+en = 'upside down'
+ja = ''
+zh = ''
+aliases = ['inverted frame']
+source = 'seedance-2-5-berati'
+related = ['roll', 'barrel-roll']
+notes = 'TODO: ja/zh need native review.'
+[[terms]]
+id = 'hip-level'
+definition = 'The camera sits at about hip height.'
+en = 'hip level'
+ja = ''
+zh = ''
+aliases = ['hip-height']
+source = 'seedance-2-5-berati'
+notes = 'TODO: ja/zh need native review.'
+[[terms]]
+id = 'knee-level'
+definition = 'The camera sits at about knee height.'
+en = 'knee level'
+ja = ''
+zh = ''
+aliases = ['knee-height']
+source = 'seedance-2-5-berati'
+notes = 'TODO: ja/zh need native review.'
+[[terms]]
+id = 'ground-level'
+definition = 'The camera sits on or very near the ground, looking along the floor plane.'
+en = 'ground level'
+ja = ''
+zh = ''
+aliases = ['ground-height', 'floor level']
+source = 'seedance-2-5-berati'
+related = ['ground-level-walk']
+notes = 'TODO: ja/zh need native review.'
+[[terms]]
+id = 'shoulder-level'
+definition = 'The camera sits at about shoulder height, often a touch below standing eye level.'
+en = 'shoulder level'
+ja = ''
+zh = ''
+aliases = ['shoulder-height']
+source = 'seedance-2-5-berati'
+notes = 'TODO: ja/zh need native review.'
+[[terms]]
+id = 'over-the-head'
+definition = "A tight view from just above the subject's head, looking down or slightly forward."
+en = 'over the head'
+ja = ''
+zh = ''
+aliases = ['above the head']
+source = 'seedance-2-5-berati'
+related = ['birds-eye']
+notes = 'TODO: ja/zh need native review.'
+[[terms]]
+id = 'peephole'
+definition = 'A framed view as if through a peephole or a small aperture, often with strong edge vignette and wide distortion.'
+en = 'peephole'
+ja = ''
+zh = ''
+aliases = ['spyhole', 'through the peephole']
+source = 'seedance-2-5-berati'
+related = ['fisheye']
+notes = 'TODO: ja/zh need native review.'
+[[terms]]
+id = 'security-cam'
+definition = 'A high, slightly wide, fixed surveillance angle, often looking down into a room or corridor.'
+en = 'security camera'
+ja = ''
+zh = ''
+aliases = ['CCTV', 'surveillance angle']
+source = 'seedance-2-5-berati'
+related = ['high-angle']
+notes = 'TODO: ja/zh need native review.'
+[[terms]]
+id = 'frame-in-frame'
+definition = 'The subject is composed inside a doorway, a window, or another hard frame within the picture.'
+en = 'frame within a frame'
+ja = ''
+zh = ''
+aliases = ['framed shot', 'doorway frame']
+source = 'seedance-2-5-berati'
+notes = 'TODO: ja/zh need native review.'
+[[terms]]
+id = 'symmetrical'
+definition = 'The composition is balanced around a central axis.'
+en = 'symmetrical'
+ja = ''
+zh = ''
+aliases = ['centered symmetry']
+source = 'seedance-2-5-berati'
+notes = 'TODO: ja/zh need native review.'
+[[terms]]
+id = 'trunk-shot'
+definition = 'The camera looks out from inside an open car trunk (or a similar enclosed boot) toward the people standing over it.'
+en = 'trunk shot'
+ja = ''
+zh = ''
+aliases = ['from the trunk', 'boot shot']
+source = 'seedance-2-5-berati'
+related = ['low-angle']
+notes = 'TODO: ja/zh need native review.'

@@ -6,7 +6,7 @@
 schema_version = 1
 group = "camera_moves"
 status = "starter"
-notes = "One named move per clip is the AVPL default. Static/locked is a valid zero-move choice."
+notes = "One named move per clip is the AVPL default. Static/locked is a valid zero-move choice. A term with components is one combined move and counts as one named move for AVPL-L102. New seedance-2-5-berati terms have blank ja/zh (TODO: native review)."
 
 [[terms]]
 id = 'static'
@@ -134,6 +134,7 @@ ja = 'トラッキングショット'
 zh = '跟踪镜头'
 aliases = ['follow shot', 'following']
 source = 'xai-imagine-video-prompt'
+related = ['ground-level-walk', 'pov-walk']
 
 [[terms]]
 id = 'orbit'
@@ -254,6 +255,7 @@ ja = 'プッシュインしながら焦点距離がわずかに変わる'
 zh = '推进同时轻微变焦'
 aliases = ['push in with lens drift', 'push-in and lens drift']
 source = 'avpl-convention'
+components = ['push-in', 'zoom-in']
 notes = "Counts as the clip's one camera move. A numeric lens change still needs source= (AVPL-L114). On a first+last target, a large combined move may also trigger AVPL-L130."
 
 [[terms]]
@@ -291,3 +293,198 @@ ja = '視差の横移動'
 zh = '视差横移'
 aliases = ['parallax', 'slide with parallax']
 source = 'avpl-convention'
+
+[[terms]]
+id = 'crash-zoom'
+definition = 'A very fast zoom-in used as an accent, often on an impact or a sudden realisation. The camera body stays put.'
+en = 'crash zoom'
+ja = ''
+zh = ''
+aliases = ['punch zoom', 'snap zoom']
+source = 'seedance-2-5-berati'
+components = ['zoom-in']
+related = ['zoom-in']
+notes = "Use the speed_ease term crash on the timing field, or this named move. Counts as the clip's one camera move. TODO: ja/zh need native review."
+[[terms]]
+id = 'whip-tilt'
+definition = 'An extremely fast tilt that blurs the frame, the vertical counterpart of a whip pan.'
+en = 'whip tilt'
+ja = ''
+zh = ''
+aliases = ['swish tilt']
+source = 'seedance-2-5-berati'
+related = ['whip-pan', 'tilt-up', 'tilt-down']
+notes = "Counts as the clip's one camera move. TODO: ja/zh need native review."
+[[terms]]
+id = 'barrel-roll'
+definition = 'The camera rotates a full turn around its lens axis, rolling the horizon all the way around.'
+en = 'barrel roll'
+ja = ''
+zh = ''
+aliases = ['full roll']
+source = 'seedance-2-5-berati'
+related = ['roll']
+notes = 'A slight horizon tilt is roll, and a locked rolled frame is the angles term dutch, not this move. TODO: ja/zh need native review.'
+[[terms]]
+id = 'pan-reveal'
+definition = 'A pan that starts on one subject or a withheld edge and settles on something previously out of frame.'
+en = 'pan reveal'
+ja = ''
+zh = ''
+aliases = ['pan to reveal']
+source = 'seedance-2-5-berati'
+related = ['pan-left', 'pan-right', 'tilt-up-reveal']
+notes = 'Sister term to tilt-up-reveal. Put pan-left or pan-right in the direction field, not as a second move. TODO: ja/zh need native review.'
+[[terms]]
+id = 'arc-rise'
+definition = 'The camera travels an arc around the subject while rising, treated as one combined move.'
+en = 'arc-rise'
+ja = ''
+zh = ''
+aliases = ['arc and rise', 'arc-and-rise', 'arc with rise']
+source = 'seedance-2-5-berati'
+components = ['arc', 'pedestal-up']
+related = ['arc', 'pedestal-up', 'crane-up']
+notes = "Hyphenated combined move. Counts as the clip's one camera move for AVPL-L102. Naming arc and pedestal-up as two moves on the same CAMERA line is still L102. A large first-to-last change may also need MID or LAYERED (AVPL-L130). TODO: ja/zh need native review."
+[[terms]]
+id = 'dutch-push'
+definition = 'A push-in on a rolled (dutch) horizon, treated as one combined move. The roll is framing and stays constant unless the document also names a roll.'
+en = 'dutch push-in'
+ja = ''
+zh = ''
+aliases = ['dutch push', 'dutch push in']
+source = 'seedance-2-5-berati'
+components = ['push-in']
+related = ['push-in', 'dutch']
+notes = "The angles term dutch is framing, not a second camera move. Counts as the clip's one camera move for AVPL-L102. TODO: ja/zh need native review."
+[[terms]]
+id = 'snorricam'
+definition = 'A body-mounted camera fixed to the subject so the figure stays centred and the world swings around them.'
+en = 'snorricam'
+ja = ''
+zh = ''
+aliases = ['body-mount', 'chest-cam']
+source = 'seedance-2-5-berati'
+notes = 'Specialty mount. Easy to sicken the viewer; keep it short. TODO: ja/zh need native review.'
+[[terms]]
+id = 'bullet-time-orbit'
+definition = 'A slow orbit around a subject while the world is nearly frozen, so the camera walks around a held instant.'
+en = 'bullet-time orbit'
+ja = ''
+zh = ''
+aliases = ['bullet time', 'frozen orbit']
+source = 'seedance-2-5-berati'
+components = ['orbit']
+related = ['orbit']
+notes = 'The freeze is a world/time effect plus an orbit, still treated as one named move. TODO: ja/zh need native review.'
+[[terms]]
+id = 'fall-drop'
+definition = 'The camera drops sharply with a falling subject, often widening slightly as the floor rushes up.'
+en = 'fall drop'
+ja = ''
+zh = ''
+aliases = ['drop with', 'falling camera']
+source = 'seedance-2-5-berati'
+related = ['crane-down', 'pedestal-down']
+notes = 'Faster and more vertical than a crane-down. Not for a gentle pedestal. TODO: ja/zh need native review.'
+[[terms]]
+id = 'fpv'
+definition = 'A first-person flying camera that banks and dives with the path, closer to a flown rig than a stable aerial.'
+en = 'FPV'
+ja = ''
+zh = ''
+aliases = ['FPV fly-through', 'first-person flying']
+source = 'seedance-2-5-berati'
+related = ['aerial', 'fly-through']
+notes = 'Distinct from a stable aerial or drone rise. TODO: ja/zh need native review.'
+[[terms]]
+id = 'drone-dive'
+definition = 'An aerial camera dives steeply from a high vantage toward a subject or a landing.'
+en = 'drone dive'
+ja = ''
+zh = ''
+aliases = ['aerial dive']
+source = 'seedance-2-5-berati'
+related = ['aerial', 'fpv']
+notes = 'A downward aerial path, not a pedestal-down from eye height. TODO: ja/zh need native review.'
+[[terms]]
+id = 'drone-rise'
+definition = 'An aerial camera climbs from a lower vantage to show scale, often pulling back slightly as it rises.'
+en = 'drone rise'
+ja = ''
+zh = ''
+aliases = ['aerial rise']
+source = 'seedance-2-5-berati'
+related = ['aerial', 'crane-up']
+notes = 'Higher and wider than a crane-up; the path is flown. TODO: ja/zh need native review.'
+[[terms]]
+id = 'through-doorway'
+definition = 'The camera travels through a doorway or threshold, revealing the space beyond as it crosses.'
+en = 'through the doorway'
+ja = ''
+zh = ''
+aliases = ['doorway push', 'threshold cross']
+source = 'seedance-2-5-berati'
+related = ['fly-through', 'push-in']
+notes = 'The threshold is the point of the move. A small ease as it crosses helps. TODO: ja/zh need native review.'
+[[terms]]
+id = 'fly-through'
+definition = 'The camera flies through an opening (a window, a gap, a probe path) and continues into the space beyond.'
+en = 'fly-through'
+ja = ''
+zh = ''
+aliases = ['probe fly-through', 'through the window']
+source = 'seedance-2-5-berati'
+related = ['through-doorway', 'fpv']
+notes = 'More path-driven than a through-doorway walk. Often FPV or a probe lens. TODO: ja/zh need native review.'
+[[terms]]
+id = 'wipe-reveal'
+definition = 'A lateral move that uses a foreground object as a wipe, revealing the next subject as the occluder passes.'
+en = 'wipe reveal'
+ja = ''
+zh = ''
+aliases = ['foreground wipe']
+source = 'seedance-2-5-berati'
+related = ['truck-left', 'truck-right', 'parallax-slide']
+notes = 'The camera path is usually a truck or a short track; the wipe is the point of it, so this counts as the one named move. TODO: ja/zh need native review.'
+[[terms]]
+id = 'top-down-spiral'
+definition = 'A descending (or ascending) spiral from a steep overhead view, combining orbit and a drop or rise.'
+en = 'top-down spiral'
+ja = ''
+zh = ''
+aliases = ['overhead spiral', 'spiral down']
+source = 'seedance-2-5-berati'
+components = ['orbit', 'pedestal-down']
+related = ['orbit', 'pedestal-down', 'birds-eye']
+notes = 'Counts as one combined move for AVPL-L102. A large height change may need MID or LAYERED (AVPL-L130). TODO: ja/zh need native review.'
+[[terms]]
+id = 'glambot'
+definition = 'A fast descending arm move that arrives on a posed close-up, often settling into a slower finish.'
+en = 'glambot'
+ja = ''
+zh = ''
+aliases = ['glam-bot', 'red-carpet arm']
+source = 'seedance-2-5-berati'
+related = ['push-in', 'crane-down']
+notes = 'Product and fashion specialty. Treat as one named move. TODO: ja/zh need native review.'
+[[terms]]
+id = 'pov-walk'
+definition = "A walking point-of-view: the frame is the character's eyes as they move through the space."
+en = 'POV walk'
+ja = ''
+zh = ''
+aliases = ['walking POV']
+source = 'seedance-2-5-berati'
+related = ['tracking', 'pov']
+notes = 'Set FRAME to character POV. This stays its own term; see also tracking. TODO: ja/zh need native review.'
+[[terms]]
+id = 'ground-level-walk'
+definition = 'A very low tracking move that travels with a walker, skimming the ground.'
+en = 'ground-level walk'
+ja = ''
+zh = ''
+aliases = ['ground-level track']
+source = 'seedance-2-5-berati'
+related = ['tracking', 'ground-level']
+notes = 'Height is ground-level (angles vocab); the path is a track. This stays its own term; see also tracking. TODO: ja/zh need native review.'

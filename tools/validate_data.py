@@ -20,6 +20,7 @@ from avpl.validate import *  # noqa: E402,F401,F403
 from avpl.validate import (  # noqa: E402,F401
     SchemaError,
     check_duplicate_ids,
+    check_vocab_refs,
     check_prompt_limits,
     find_repo_root,
     format_text,

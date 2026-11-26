@@ -124,3 +124,14 @@ ja = '85mm風'
 zh = '85mm 观感'
 aliases = ['85 mm feel']
 source = 'avpl-convention'
+
+[[terms]]
+id = 'fisheye'
+definition = 'An ultra-wide lens feel with strong barrel distortion, curving straight edges and stretching the edges of the frame.'
+en = 'fisheye'
+ja = ''
+zh = ''
+aliases = ['fisheye lens', 'fisheye-feel']
+source = 'seedance-2-5-berati'
+related = ['wide-angle']
+notes = 'Qualitative. A numeric fisheye focal length still needs source= (AVPL-L114). TODO: ja/zh need native review.'

@@ -188,6 +188,7 @@
           "vocab": [
             "medium-shot",
             "eye-level",
+            "three-quarter",
             "50mm-feel"
           ]
         },
@@ -356,6 +357,7 @@
   "vocab_used": [
     "medium-shot",
     "eye-level",
+    "three-quarter",
     "50mm-feel"
   ],
   "profile": {
