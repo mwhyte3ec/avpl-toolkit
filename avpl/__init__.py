@@ -11,6 +11,6 @@ cost is an estimate only.
 The CLI is `avpl` (or `python -m avpl`). See README.md, docs/MVP.md, docs/SPEC.md.
 """
 
-__version__ = "0.1.0.dev3"
+__version__ = "0.1.0.dev4"
 
 __all__ = ["__version__"]

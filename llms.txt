@@ -2,7 +2,7 @@
 
 > Status: pre-release, Phase 1 MVP (0.1.0.dev2; avpl/__init__.py, pyproject.toml).
 > Parser, linter, compiler, explain, and a JSON CLI are implemented for
-> grok-imagine-still, grok-imagine-video-builtin, and
+> grok-imagine-still, grok-imagine-video-builtin, grok-imagine-video-builtin-flf, and
 > openrouter-grok-imagine-video-1.5-lite. Not tagged yet.
 
 AVPL is a line-oriented Audio Visual Prompting Language. Documents use
@@ -36,6 +36,7 @@ parses, lints, and compiles them into model prompts. The `avpl` CLI
 
 - grok-imagine-still — stills; style allowed; AVOID => positive rewrite
 - grok-imagine-video-builtin — built-in Grok Imagine video, start frame only (findings wording)
+- grok-imagine-video-builtin-flf — built-in Grok Imagine video, first+last frame, LOOP first-last
 - openrouter-grok-imagine-video-1.5-lite — start frame only (findings wording)
 - suno, kling-v3.0-pro-reference, grok-imagine-video-1.5: data-only. lint checks
   them; build/explain refuse with AVPL-U005 (exit 2)

@@ -77,4 +77,6 @@ note = "Stills may include style, light, and composition. Video motion-only rule
 
 [compile]
 target = true
+identity_lock = true
+face_hold = true
 note = "MVP compile target (stills). Prose in the official stills order: subject, details, art direction, light, color, composition; then positive holds from KEEP, project characters, and AVOID rewrites."

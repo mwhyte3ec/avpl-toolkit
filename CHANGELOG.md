@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Version `0.1.0.dev4`: prompt-ledger refinement (local branch `phase1-ledger-refine`).
+Not tagged. Offline only; the toolkit still never bills or calls a model.
+
+### Added
+
+- `LOOP: first-last` (aliases `first=last`, `seamless`) for seamless loops that
+  pin the same image as first and last frame. Lint `AVPL-L147` is an error on
+  start-frame-only profiles (`grok-imagine-video-builtin`,
+  `openrouter-grok-imagine-video-1.5-lite`).
+- Compile target `grok-imagine-video-builtin-flf` (built-in Grok Imagine,
+  first+last frame) for those loops.
+- Profile `[compile]` flags `identity_lock`, `secondary_motion`, `face_hold`,
+  `small_push_cap`, and `loop_first_last`, used by the Grok Imagine still and
+  video compile targets.
+
+### Changed
+
+- Locked/static and truck wording already emitted an anti-push line; a *small*
+  push-in now also gets a cap line so the model is not asked for a 1.6–2× push.
+- When a project sheet is loaded, video and still compiles add a wardrobe/identity
+  KEEP (signature when present, otherwise "same wardrobe, garment length, and scale").
+  "Exactly N figures, no new people" is emitted only when `CHARACTERS` or MCRF
+  states a closed roster; inferred @ids get "no new people; only the people
+  already in the start frame" so unnamed extras are not erased.
+- When the source already hides the face (back, 3/4-rear, silhouette), the
+  compiler adds "do not turn toward the camera; no new face reveal".
+- Holds compile a hair/cloth/breath micro-motion line when the prompt has none,
+  so a hold is a pose, not a frozen frame. A wardrobe lock that only names
+  "hair" or "cloak" no longer suppresses that line.
+- `@id` references in a project `never` rewrite are expanded to the character
+  label, same as in KEEP / AVOID.
+
+
 Version `0.1.0.dev3`: Seedance-derived camera, angle, and lens vocabulary
 (owner answers 2026-11-26). Branch `phase1-mvp`, not tagged. Additive for
 `avpl.api` consumers.

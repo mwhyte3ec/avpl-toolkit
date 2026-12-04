@@ -22,6 +22,7 @@ MVP compile targets:
 
 - `grok-imagine-still`
 - `grok-imagine-video-builtin` (built-in Grok Imagine video, start frame only)
+- `grok-imagine-video-builtin-flf` (built-in Grok Imagine video, first and last frame, for `LOOP: first-last`)
 - `openrouter-grok-imagine-video-1.5-lite` (start frame only)
 
 Other profiles (Suno, Kling, `grok-imagine-video-1.5`) are data-only:
@@ -133,7 +134,7 @@ To explore the language, start with:
 | `docs/SOURCES.md` | Research attribution (paraphrased, not copied) and leads |
 | `schemas/` | JSON Schemas for profiles, vocab, language tables, projects, results, config, and prompt-limit catalogs |
 | `data/prompt-limits.toml` | Model-family prompt character caps (all `verified = false` as of the 2026-11-20 chart) |
-| `profiles/` | Compile targets: `grok-imagine-still` (cap 8000), `grok-imagine-video-builtin` (cap 4096; pricing unverified), `openrouter-grok-imagine-video-1.5-lite` (cap 4096; 720p pricing verified 2026-11-19). Data-only: `grok-imagine-video-1.5`, `kling-v3.0-pro-reference`, `suno` (stub) |
+| `profiles/` | Compile targets: `grok-imagine-still` (cap 8000), `grok-imagine-video-builtin` (cap 4096; pricing unverified), `grok-imagine-video-builtin-flf` (same path with last-frame pin for loops), `openrouter-grok-imagine-video-1.5-lite` (cap 4096; 720p pricing verified 2026-11-19). Data-only: `grok-imagine-video-1.5`, `kling-v3.0-pro-reference`, `suno` (stub) |
 | `vocab/` | Camera moves, shot sizes, angles, lens terms, motion verbs, impact verbs, staging, speed/ease, lighting, transforms |
 | `lang/` | Starter Japanese and Chinese phrase tables (`needs_native_review = true`; not compiled in the MVP) |
 | `examples/` | Generic still and start-frame video samples, plus lint-fail goldens |

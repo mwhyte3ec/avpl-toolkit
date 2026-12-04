@@ -281,10 +281,61 @@
             "avoid.positive_rewrite"
           ],
           "vocab": []
+        },
+        {
+          "text": "Exactly 1 figure in frame, no new people.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 10
+            }
+          ],
+          "rules": [
+            "compile.identity-lock"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The tall guard in the blue surcoat keeps the same wardrobe, garment length, and scale as in the start frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 10
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.signature"
+            }
+          ],
+          "rules": [
+            "compile.identity-lock"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 21
+            },
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 18
+            }
+          ],
+          "rules": [
+            "compile.secondary-motion"
+          ],
+          "vocab": []
         }
       ],
-      "prompt": "The tall guard in the blue surcoat walks from screen-left to screen-right along the fence, four paces, steady, ease out, over the first 3 s, then stops at the gate, spear upright, still facing screen-right. The camera slides sideways to the right without moving closer, alongside the tall guard in the blue surcoat at the same distance, matches the walk, steady, over the first 3 s. End on a held stopping pose: the tall guard in the blue surcoat stopped at the fence gate, still facing screen-right. In the last 1 s, the tall guard in the blue surcoat still at the gate. Keep: the timber fence line stays straight. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. Only the guard in frame.",
-      "char_count": 949,
+      "prompt": "The tall guard in the blue surcoat walks from screen-left to screen-right along the fence, four paces, steady, ease out, over the first 3 s, then stops at the gate, spear upright, still facing screen-right. The camera slides sideways to the right without moving closer, alongside the tall guard in the blue surcoat at the same distance, matches the walk, steady, over the first 3 s. End on a held stopping pose: the tall guard in the blue surcoat stopped at the fence gate, still facing screen-right. In the last 1 s, the tall guard in the blue surcoat still at the gate. Keep: the timber fence line stays straight. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. Only the guard in frame. Exactly 1 figure in frame, no new people. The tall guard in the blue surcoat keeps the same wardrobe, garment length, and scale as in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "char_count": 1202,
       "omitted": [],
       "notes": [
         "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",
@@ -545,10 +596,61 @@
             "avoid.positive_rewrite"
           ],
           "vocab": []
+        },
+        {
+          "text": "Exactly 1 figure in frame, no new people.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 10
+            }
+          ],
+          "rules": [
+            "compile.identity-lock"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The tall guard in the blue surcoat keeps the same wardrobe, garment length, and scale as in the start frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "CHARACTERS",
+              "line": 10
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.signature"
+            }
+          ],
+          "rules": [
+            "compile.identity-lock"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 30
+            },
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 28
+            }
+          ],
+          "rules": [
+            "compile.secondary-motion"
+          ],
+          "vocab": []
         }
       ],
-      "prompt": "The camera pushes in toward the tall guard in the blue surcoat, framing goes from medium wide to medium shot, slow ease in/out, from 0.5 s to 4 s. End on a held stopping pose: the tall guard in the blue surcoat still at the gate, framed in a medium shot. In the last 1 s, the tall guard in the blue surcoat and the gate still, camera settled. Keep: the timber fence line stays straight; the gate stays closed. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. Only the guard in frame.",
-      "char_count": 743,
+      "prompt": "The camera pushes in toward the tall guard in the blue surcoat, framing goes from medium wide to medium shot, slow ease in/out, from 0.5 s to 4 s. End on a held stopping pose: the tall guard in the blue surcoat still at the gate, framed in a medium shot. In the last 1 s, the tall guard in the blue surcoat and the gate still, camera settled. Keep: the timber fence line stays straight; the gate stays closed. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. Only the guard in frame. Exactly 1 figure in frame, no new people. The tall guard in the blue surcoat keeps the same wardrobe, garment length, and scale as in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "char_count": 996,
       "omitted": [],
       "notes": [
         "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",

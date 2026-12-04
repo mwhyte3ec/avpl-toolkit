@@ -631,6 +631,27 @@
           "type": "boolean",
           "description": "Restate facing on a directional character mover's stopping pose (findings F4)."
         },
+        "identity_lock": {
+          "type": "boolean",
+          "description": "Compile a roster count and a concrete wardrobe/identity KEEP from the project sheet (prompt ledger retrospective, 2026-11-30)."
+        },
+        "secondary_motion": {
+          "type": "boolean",
+          "description": "A hold or ending pose stays still as a pose, not a frozen frame; emit hair/cloth/breath micro-motion if the prompt has none."
+        },
+        "face_hold": {
+          "type": "boolean",
+          "description": "When the source already hides the face (back, 3/4-rear, silhouette), compile 'do not turn toward the camera; no new face reveal'."
+        },
+        "small_push_cap": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Extra wording on a small/slight push-in so the model does not treat it as a 1.6-2x push (findings F2, T1)."
+        },
+        "loop_first_last": {
+          "type": "boolean",
+          "description": "This profile may pin the same image as first and last frame (LOOP: first-last)."
+        },
         "framing_amounts": {
           "type": "boolean",
           "description": "Compile qualitative push/pull amounts as a framing change (findings F3)."

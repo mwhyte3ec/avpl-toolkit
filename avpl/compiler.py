@@ -57,6 +57,21 @@ CAMERA_VERBS = {
 IN_MOVES = frozenset({"push-in", "dolly-in", "zoom-in", "push-in-lens-drift", "dutch-push", "crash-zoom", "glambot"})
 OUT_MOVES = frozenset({"pull-back", "dolly-out", "zoom-out"})
 TRUCK_MOVES = {"truck-left": "left", "truck-right": "right"}
+
+FACE_HIDE_RE = re.compile(
+    r"\b(from behind|rear[- ]facing|3/4[- ]back|three[- ]quarter(?:s)?[- ](?:rear|back)|"
+    r"back[- ]view|viewed from the back|back to (?:the )?camera|"
+    r"silhouette|faces?\s+(?:stay |are |stays )?(?:hidden|unreadable|covered)|"
+    r"head turned away|away from (?:the )?camera|hair (?:covers|covering|hides))\b",
+    re.I,
+)
+# Require a motion verb near cloth/hair words so a wardrobe "dark hair" lock
+# does not suppress the micro-motion line.
+SECONDARY_RE = re.compile(
+    r"\b(?:hair|cloth|cloak|robe|dress|hem|linen).{0,40}\b(?:mov(?:e|es|ing)|drift|flutter|settle|sway|breeze|wind)\b"
+    r"|\b(?:breath(?:e|ing)?|breeze|wind)\b",
+    re.I,
+)
 SIZE_WORDS = (
     (re.compile(r"\b(?:small|slight|gentle|subtle|short|little)\b(?:\s+(?:approach|push(?:-in)?|move))?", re.I), 20),
     (re.compile(r"\b(?:modest|moderate|medium)\b(?:\s+(?:approach|push(?:-in)?|move))?", re.I), 40),
@@ -349,6 +364,10 @@ class Compiler:
 
         self._mcrf(clip, cb, "video")
         self._holds(clip, cb, still=False, first_side=first_side)
+        self._identity_lock(clip, profile, cb)
+        self._face_hold(clip, profile, cb)
+        self._loop_wording(clip, profile, cb)
+        self._secondary_motion(clip, profile, cb)
 
     # ------------------------------------------------------------------ MCRF
     def mcrf_roster(self, clip: Clip) -> list[tuple[dict[str, Any], Statement]]:
@@ -664,6 +683,13 @@ class Compiler:
                 cb.meta.setdefault("omitted", []).append(
                     {"line": line, "key": "CAMERA", "field": "lens",
                      "reason": "constant lens feel is carried by the start still (motion-only)"})
+        cap = comp.get("small_push_cap")
+        if cap and move in IN_MOVES:
+            amount_l = (amount or "").lower()
+            small = bool(re.search(r"\b(small|slight|gentle|subtle)\b", amount_l)) or "20%" in text
+            if small and not re.search(r"stay nearly the same size|does not move or zoom", text, re.I):
+                text += ", " + cap
+                rules.append("compile.small-push-cap")
         return Segment(sentence(text), [Source("CAMERA", line)], rules, vocab_ids)
 
     def _hold_segment(self, stmt: Statement, cb: ClipBuild) -> Segment | None:
@@ -749,7 +775,7 @@ class Compiler:
             for item in char.get("never", []):
                 left, right = rewrite_parts(item)
                 if right is not None:
-                    text = right
+                    text = self.expand(right, cb, stmt.line)
                 else:
                     text = f"{label}: never {left}"
                     cb.meta.setdefault("never_without_rewrite", []).append(char["id"])
@@ -824,12 +850,135 @@ class Compiler:
                                 [Source(key, stmt.line)], [f"compile.still.{key.lower()}"], vocab_ids))
         self._mcrf(clip, cb, "still")
         self._holds(clip, cb, still=True, first_side=None)
+        self._identity_lock(clip, profile, cb)
+        self._face_hold(clip, profile, cb)
         for text_stmt in clip.all("TEXT"):
             fields = [f.text for f in text_stmt.fields]
             card = fields[0] if fields else ""
             where = f" ({fields[1]})" if len(fields) > 1 and fields[1] else ""
             segs.append(Segment(f'The image contains the text "{card}"{where}.',
                                 [Source("TEXT", text_stmt.line)], ["compile.still.text-card"]))
+
+
+    # ------------------------------------------------------------------ ledger-refine wording
+    def _loop_mode(self, clip: Clip) -> str | None:
+        stmt = clip.get("LOOP")
+        if stmt is None or not stmt.value:
+            return None
+        raw = stmt.value.strip().lower().replace("_", "-").replace(" ", "-")
+        raw = raw.replace("first=last", "first-last")
+        if raw in {"first-last", "firstlast", "seamless", "flf", "loop"}:
+            return "first-last"
+        return raw
+
+    def _identity_lock(self, clip: Clip, profile: dict[str, Any], cb: ClipBuild) -> None:
+        comp = profile.get("compile") or {}
+        if not comp.get("identity_lock"):
+            return
+        chars_stmt = clip.get("CHARACTERS")
+        roster = self.mcrf_roster(clip) or self.characters_in_clip(clip)
+        existing = " ".join(seg.text for seg in cb.segments)
+        # An exact head-count is only safe when CHARACTERS (or MCRF) states a closed roster.
+        # Inferred @ids miss unnamed extras (a mid-ground pair, a platform crowd).
+        closed = chars_stmt is not None or (self.mcrf_mode(clip)[0] is not None and bool(roster))
+        if chars_stmt is not None and chars_stmt.value.strip().lower() == "none":
+            text = "no people in frame"
+            if "no people" not in existing.lower():
+                cb.segments.append(Segment(sentence(text), [Source("CHARACTERS", chars_stmt.line)], ["compile.identity-lock"]))
+                existing += " " + text
+        elif closed and roster:
+            n = len(roster)
+            word = "figure" if n == 1 else "figures"
+            text = f"exactly {n} {word} in frame, no new people"
+            if not re.search(r"\bexactly \d+ figures?\b", existing, re.I):
+                srcs = [Source("CHARACTERS", chars_stmt.line)] if chars_stmt is not None else [Source(roster[0][1].key, roster[0][1].line)]
+                cb.segments.append(Segment(sentence(text), srcs, ["compile.identity-lock"]))
+                existing += " " + text
+        elif roster or any(s.key in {"START", "SUBJECT", "END"} for s in clip.statements):
+            text = "no new people; only the people already in the start frame"
+            if "no new people" not in existing.lower() and "only the people already" not in existing.lower():
+                srcs = [Source(roster[0][1].key, roster[0][1].line)] if roster else [Source("START", None)]
+                cb.segments.append(Segment(sentence(text), srcs, ["compile.identity-lock"]))
+                existing += " " + text
+        for char, stmt in roster:
+            label = self.label(char)
+            sig = char.get("signature")
+            if isinstance(sig, list):
+                sig = "; ".join(sig)
+            if sig:
+                text = (
+                    f"{label} keeps this wardrobe and identity: {sig}. "
+                    "Do not change garment length or type."
+                )
+            else:
+                text = (
+                    f"{label} keeps the same wardrobe, garment length, and scale as in the start frame"
+                )
+            if any(norm_eq(text, seg.text.rstrip(".")) or sig and sig.lower() in seg.text.lower()
+                   for seg in cb.segments):
+                continue
+            cb.segments.append(Segment(
+                sentence(text),
+                [Source(stmt.key, stmt.line), Source(f"characters.{char['id']}.signature", None, "project")],
+                ["compile.identity-lock"]))
+
+    def _face_hold(self, clip: Clip, profile: dict[str, Any], cb: ClipBuild) -> None:
+        comp = profile.get("compile") or {}
+        if not comp.get("face_hold"):
+            return
+        blob = " ".join(s.value for s in clip.statements)
+        if not FACE_HIDE_RE.search(blob):
+            return
+        text = "keep the existing facing; do not turn toward the camera; no new face reveal"
+        if any(norm_eq(text, seg.text.rstrip(".")) or "no new face reveal" in seg.text.lower()
+               for seg in cb.segments):
+            return
+        srcs = []
+        for key in ("START", "KEEP", "HOLD", "END", "COMPOSITION", "SUBJECT"):
+            stmt = clip.get(key)
+            if stmt is not None and FACE_HIDE_RE.search(stmt.value):
+                srcs.append(Source(key, stmt.line))
+        if not srcs:
+            srcs.append(Source(clip.statements[0].key, clip.statements[0].line))
+        cb.segments.append(Segment(sentence(text), srcs, ["compile.face-hold"]))
+
+    def _loop_wording(self, clip: Clip, profile: dict[str, Any], cb: ClipBuild) -> None:
+        mode = self._loop_mode(clip)
+        if mode != "first-last":
+            return
+        cb.meta["loop"] = "first-last"
+        supports = (profile.get("frames") or {}).get("supports") or []
+        stmt = clip.get("LOOP")
+        srcs = [Source("LOOP", stmt.line)] if stmt is not None else []
+        if "last" in supports:
+            text = (
+                "This is a seamless loop: use the same image as the first frame and the last frame. "
+                "End exactly on the starting pose"
+            )
+            cb.segments.append(Segment(sentence(text), srcs, ["compile.loop-first-last"]))
+        # start-frame-only: do not claim a last-frame pin; L147 will error.
+
+    def _secondary_motion(self, clip: Clip, profile: dict[str, Any], cb: ClipBuild) -> None:
+        comp = profile.get("compile") or {}
+        if not comp.get("secondary_motion"):
+            return
+        if cb.kind == "still":
+            return
+        existing = " ".join(seg.text for seg in cb.segments)
+        if SECONDARY_RE.search(existing):
+            return
+        text = (
+            "the ending pose holds still; hair, cloth, and breath keep a little motion "
+            "so the frame is not frozen"
+        )
+        srcs = []
+        for key in ("HOLD", "END", "LOOP"):
+            stmt = clip.get(key)
+            if stmt is not None:
+                srcs.append(Source(key, stmt.line))
+        if not srcs:
+            return
+        cb.segments.append(Segment(sentence(text), srcs, ["compile.secondary-motion"]))
 
     # ------------------------------------------------------------------ notes
     def _assembly_notes(self, clip: Clip, profile: dict[str, Any], cb: ClipBuild) -> None:
@@ -863,6 +1012,16 @@ class Compiler:
             label = term["id"] if term else cut.value
             cb.notes.append(f"CUT after clip {clip.index}: {label} (line {cut.line}); assembly note, not compiled.")
             cb.meta["cut"] = label
+        if cb.meta.get("loop") == "first-last":
+            if "last" in (profile.get("frames") or {}).get("supports", []):
+                cb.notes.append(
+                    "LOOP first-last: pass the same image as the first frame and the last frame. "
+                    "Do not ping-pong a walk or a one-direction action."
+                )
+            else:
+                cb.notes.append(
+                    "LOOP first-last was requested, but this target is start-frame only and cannot pin last=first."
+                )
         if cb.meta.get("never_without_rewrite"):
             ids = ", ".join(sorted(set(cb.meta["never_without_rewrite"])))
             cb.notes.append(

@@ -202,10 +202,42 @@
             "avoid.positive_rewrite"
           ],
           "vocab": []
+        },
+        {
+          "text": "No new people; only the people already in the start frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START"
+            }
+          ],
+          "rules": [
+            "compile.identity-lock"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 12
+            },
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 10
+            }
+          ],
+          "rules": [
+            "compile.secondary-motion"
+          ],
+          "vocab": []
         }
       ],
-      "prompt": "The camera dollies in toward the lighthouse door along the breakwater, subjects end about 40% larger in frame, horizon level, slow ease in/out, over the first 5 s. End on a held stopping pose: closer framing on the lighthouse door and lower tower, horizon still level. In the last 1 s, camera nearly still on the door and lower tower. Keep: one lighthouse; same stone texture; overcast light, same direction; empty breakwater, no added boats or figures. No people in frame. Only the one lighthouse already in the start frame. The horizon stays level.",
-      "char_count": 550,
+      "prompt": "The camera dollies in toward the lighthouse door along the breakwater, subjects end about 40% larger in frame, horizon level, slow ease in/out, over the first 5 s. End on a held stopping pose: closer framing on the lighthouse door and lower tower, horizon still level. In the last 1 s, camera nearly still on the door and lower tower. Keep: one lighthouse; same stone texture; overcast light, same direction; empty breakwater, no added boats or figures. No people in frame. Only the one lighthouse already in the start frame. The horizon stays level. No new people; only the people already in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "char_count": 711,
       "omitted": [
         {
           "line": 11,

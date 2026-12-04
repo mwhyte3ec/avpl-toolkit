@@ -64,7 +64,7 @@ KNOWN_KEYS = frozenset({
     "SCENE", "CLIP", "LAYERED", "NOTES", "FRAME", "START", "END", "MID", "MOVER", "STAGGER",
     "CAMERA", "TRANSFORM", "HOLD", "KEEP", "AVOID", "TIME", "CUE", "TEXT", "CUT",
     "SUBJECT", "DETAILS", "SETTING", "COMPOSITION", "LIGHT", "COLOR", "RESOLUTION", "OFFSCREEN",
-    "ENTER", "EXIT", "FIDELITY",
+    "ENTER", "EXIT", "FIDELITY", "LOOP",
 })
 STILL_ONLY = ("SUBJECT", "DETAILS", "SETTING", "COMPOSITION", "LIGHT", "COLOR")
 VIDEO_ONLY = ("FRAME", "MOVER", "STAGGER", "HOLD", "TRANSFORM", "TIME", "CUE", "CUT")
@@ -536,10 +536,23 @@ class Linter:
                 self.add("AVPL-L117", ctx, end,
                          f"END pins a last-frame file, but {profile.get('id', 'the target')} supports {_frames_text(frames)}.",
                          "Drop the END file= pin. Keep END as a stopping-pose description, and let the model arrive there from the first frame.")
-            elif not EDIT_RE.search(" ".join(f.text for f in description_fields(end))):
+            elif not _same_start_end_loop(start, end, clip) and not EDIT_RE.search(" ".join(f.text for f in description_fields(end))):
                 self.add("AVPL-L113", ctx, end,
                          "The END still is not described as an edit of the start still.",
-                         "Make the end still from the start (same lens, light, palette, outfit, background) and say so, for example 'an edit of the start, same light'.")
+                         "Make the end still from the start (same lens, light, palette, outfit, background) and say so, for example 'an edit of the start, same light'. For a seamless loop, set LOOP: first-last and use the same file= on START and END.")
+
+        # L147: LOOP first-last is a last-frame pin; refuse it on start-frame-only profiles.
+        loop = clip.get("LOOP")
+        if loop is not None:
+            mode = _loop_mode(loop.value)
+            if mode != "first-last":
+                self.add("AVPL-L147", ctx, loop,
+                         f"LOOP {loop.value!r} is not a known mode.",
+                         "Use LOOP: first-last (aliases: first=last, seamless) for a loop that pins the same image as first and last frame.")
+            elif "last" not in frames:
+                self.add("AVPL-L147", ctx, loop,
+                         f"LOOP is first-last, but {profile.get('id', 'the target')} supports {_frames_text(frames)} and cannot pin last=first.",
+                         "Use grok-imagine-video-builtin-flf (or another profile whose frames.supports includes last) and pass the same file as first and last. On a start-frame-only target, describe a return to the start pose in END text; do not claim a seamless last-frame pin.")
 
         # L112 start still advisory (without a project sheet; with one, L131 checks the asset status)
         if self.project is None and start is not None and has_file(start) and DRAFT_RE.search(start.value):
@@ -1078,3 +1091,22 @@ def _dedupe(diags: list[Diagnostic]) -> list[Diagnostic]:
         seen.add(key)
         out.append(d)
     return out
+
+def _loop_mode(value: str) -> str | None:
+    raw = (value or "").strip().lower().replace("_", "-").replace(" ", "-")
+    raw = raw.replace("first=last", "first-last")
+    if raw in {"first-last", "firstlast", "seamless", "flf", "loop"}:
+        return "first-last"
+    return raw or None
+
+
+def _same_start_end_loop(start, end, clip) -> bool:
+    """True when LOOP is first-last and START/END name the same file."""
+    loop = clip.get("LOOP")
+    if loop is None or _loop_mode(loop.value) != "first-last":
+        return False
+    if start is None or end is None:
+        return False
+    a = (start.attrs().get("file") or "").strip()
+    b = (end.attrs().get("file") or "").strip()
+    return bool(a) and a == b

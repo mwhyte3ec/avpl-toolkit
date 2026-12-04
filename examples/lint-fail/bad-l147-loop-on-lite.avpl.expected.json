@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "source": "examples/lint-fail/bad-l147-loop-on-lite.avpl",
+  "target": "openrouter-grok-imagine-video-1.5-lite",
+  "language": "en",
+  "exit_hint": 1,
+  "char_count": 982,
+  "char_cap": 4096,
+  "warn_ratio": 0.6,
+  "warn_at": 2458,
+  "char_percent": 24.0,
+  "limit_ref": "grok-imagine-video",
+  "char_cap_source": "profile",
+  "effective_chars": null,
+  "effective_exceeded": false,
+  "diagnostics": [
+    {
+      "code": "AVPL-L147",
+      "severity": "error",
+      "line": 11,
+      "column": 1,
+      "path": "LOOP",
+      "message": "LOOP is first-last, but openrouter-grok-imagine-video-1.5-lite supports first frames only and cannot pin last=first.",
+      "hint": "Use grok-imagine-video-builtin-flf (or another profile whose frames.supports includes last) and pass the same file as first and last. On a start-frame-only target, describe a return to the start pose in END text; do not claim a seamless last-frame pin."
+    }
+  ],
+  "counts": {
+    "error": 1,
+    "warning": 0,
+    "info": 0
+  }
+}

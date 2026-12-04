@@ -345,10 +345,79 @@
             "avoid.positive_rewrite"
           ],
           "vocab": []
+        },
+        {
+          "text": "No new people; only the people already in the start frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 19
+            }
+          ],
+          "rules": [
+            "compile.identity-lock"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The young cadet in the gray tunic keeps the same wardrobe, garment length, and scale as in the start frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 19
+            },
+            {
+              "origin": "project",
+              "key": "characters.cadet.signature"
+            }
+          ],
+          "rules": [
+            "compile.identity-lock"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The tall guard in the blue surcoat keeps the same wardrobe, garment length, and scale as in the start frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "OFFSCREEN",
+              "line": 23
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.signature"
+            }
+          ],
+          "rules": [
+            "compile.identity-lock"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 22
+            },
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 21
+            }
+          ],
+          "rules": [
+            "compile.secondary-motion"
+          ],
+          "vocab": []
         }
       ],
-      "prompt": "The young cadet in the gray tunic strikes, one short step toward the practice post, one strike, fast, then settle, over the first 1.5 s, contact at 0.6 s, then practice sword held low, feet planted, still facing screen-right. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: the young cadet in the gray tunic set after the strike, still facing screen-right. In the last 1.5 s, the young cadet in the gray tunic still. Keep: the practice post stays upright. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The young cadet in the gray tunic: the practice sword stays in the cadet's right hand throughout. Only the wooden practice sword. The left hand stays empty. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. The tall guard in the blue surcoat stays off-screen left. Only the figures named in each clip.",
-      "char_count": 1069,
+      "prompt": "The young cadet in the gray tunic strikes, one short step toward the practice post, one strike, fast, then settle, over the first 1.5 s, contact at 0.6 s, then practice sword held low, feet planted, still facing screen-right. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: the young cadet in the gray tunic set after the strike, still facing screen-right. In the last 1.5 s, the young cadet in the gray tunic still. Keep: the practice post stays upright. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The young cadet in the gray tunic: the practice sword stays in the cadet's right hand throughout. Only the wooden practice sword. The left hand stays empty. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. The tall guard in the blue surcoat stays off-screen left. Only the figures named in each clip. No new people; only the people already in the start frame. The young cadet in the gray tunic keeps the same wardrobe, garment length, and scale as in the start frame. The tall guard in the blue surcoat keeps the same wardrobe, garment length, and scale as in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "char_count": 1447,
       "omitted": [],
       "notes": [
         "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",
@@ -724,10 +793,97 @@
             "avoid.positive_rewrite"
           ],
           "vocab": []
+        },
+        {
+          "text": "No new people; only the people already in the start frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 27
+            }
+          ],
+          "rules": [
+            "compile.identity-lock"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The young cadet in the gray tunic keeps the same wardrobe, garment length, and scale as in the start frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 27
+            },
+            {
+              "origin": "project",
+              "key": "characters.cadet.signature"
+            }
+          ],
+          "rules": [
+            "compile.identity-lock"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The messenger in the green cloak keeps the same wardrobe, garment length, and scale as in the start frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "START",
+              "line": 27
+            },
+            {
+              "origin": "project",
+              "key": "characters.runner.signature"
+            }
+          ],
+          "rules": [
+            "compile.identity-lock"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The tall guard in the blue surcoat keeps the same wardrobe, garment length, and scale as in the start frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "ENTER",
+              "line": 28
+            },
+            {
+              "origin": "project",
+              "key": "characters.guard.signature"
+            }
+          ],
+          "rules": [
+            "compile.identity-lock"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 31
+            },
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 30
+            }
+          ],
+          "rules": [
+            "compile.secondary-motion"
+          ],
+          "vocab": []
         }
       ],
-      "prompt": "The young cadet in the gray tunic stands at the practice post facing screen-right, the messenger in the green cloak waits at screen-right. At about one second a ring of light opens at frame left and the tall guard in the blue surcoat steps through, then the ring closes and is gone. At about two and a half seconds the messenger in the green cloak walks out of frame on the right. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: the young cadet in the gray tunic and the tall guard in the blue surcoat still beside the post, facing screen-right; the right side of the yard is empty. In the last 1.5 s, the young cadet in the gray tunic and the tall guard in the blue surcoat still. Keep: the practice post stays upright. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The young cadet in the gray tunic: the practice sword stays in the cadet's right hand throughout. Only the wooden practice sword. The left hand stays empty. Both hands empty, the satchel strap in the right hand. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. Only the figures named in each clip.",
-      "char_count": 1331,
+      "prompt": "The young cadet in the gray tunic stands at the practice post facing screen-right, the messenger in the green cloak waits at screen-right. At about one second a ring of light opens at frame left and the tall guard in the blue surcoat steps through, then the ring closes and is gone. At about two and a half seconds the messenger in the green cloak walks out of frame on the right. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: the young cadet in the gray tunic and the tall guard in the blue surcoat still beside the post, facing screen-right; the right side of the yard is empty. In the last 1.5 s, the young cadet in the gray tunic and the tall guard in the blue surcoat still. Keep: the practice post stays upright. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The young cadet in the gray tunic: the practice sword stays in the cadet's right hand throughout. Only the wooden practice sword. The left hand stays empty. Both hands empty, the satchel strap in the right hand. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. Only the figures named in each clip. No new people; only the people already in the start frame. The young cadet in the gray tunic keeps the same wardrobe, garment length, and scale as in the start frame. The messenger in the green cloak keeps the same wardrobe, garment length, and scale as in the start frame. The tall guard in the blue surcoat keeps the same wardrobe, garment length, and scale as in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "char_count": 1816,
       "omitted": [],
       "notes": [
         "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",

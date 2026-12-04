@@ -5,9 +5,9 @@
   "target": "grok-imagine-still",
   "language": "en",
   "exit_hint": 0,
-  "prompt": "A single stone lighthouse at the end of a wet breakwater, overcast late day, no people. The tower is weathered grey stone with a dark door at the base and a small gallery under the lantern room. One lighthouse only. The breakwater runs from the lower left toward the tower. Sea on both sides, low chop, no boats in the foreground. A rocky coast under a pale overcast sky, late day, the horizon level and low in the frame. Lighting: overcast, soft and even, weak shadows, cool daylight, bright enough to read the stone. Colors: grey stone, dull green-grey water, pale overcast sky. Composition: wide shot, eye-level, slightly below the gallery, establishing shot, 35mm feel, everything from the near stones to the tower readable. Keep: one lighthouse; empty breakwater; overcast light; no text, no flags with writing. No people in frame. Only the one lighthouse and the rocks. Keep pale overcast late-day light.",
+  "prompt": "A single stone lighthouse at the end of a wet breakwater, overcast late day, no people. The tower is weathered grey stone with a dark door at the base and a small gallery under the lantern room. One lighthouse only. The breakwater runs from the lower left toward the tower. Sea on both sides, low chop, no boats in the foreground. A rocky coast under a pale overcast sky, late day, the horizon level and low in the frame. Lighting: overcast, soft and even, weak shadows, cool daylight, bright enough to read the stone. Colors: grey stone, dull green-grey water, pale overcast sky. Composition: wide shot, eye-level, slightly below the gallery, establishing shot, 35mm feel, everything from the near stones to the tower readable. Keep: one lighthouse; empty breakwater; overcast light; no text, no flags with writing. No people in frame. Only the one lighthouse and the rocks. Keep pale overcast late-day light. No new people; only the people already in the start frame.",
   "negative_prompt": null,
-  "char_count": 910,
+  "char_count": 969,
   "char_budget": {
     "language": "en",
     "max_chars": 8000,
@@ -26,9 +26,9 @@
       "clip": 1,
       "target": "grok-imagine-still",
       "kind": "still",
-      "prompt": "A single stone lighthouse at the end of a wet breakwater, overcast late day, no people. The tower is weathered grey stone with a dark door at the base and a small gallery under the lantern room. One lighthouse only. The breakwater runs from the lower left toward the tower. Sea on both sides, low chop, no boats in the foreground. A rocky coast under a pale overcast sky, late day, the horizon level and low in the frame. Lighting: overcast, soft and even, weak shadows, cool daylight, bright enough to read the stone. Colors: grey stone, dull green-grey water, pale overcast sky. Composition: wide shot, eye-level, slightly below the gallery, establishing shot, 35mm feel, everything from the near stones to the tower readable. Keep: one lighthouse; empty breakwater; overcast light; no text, no flags with writing. No people in frame. Only the one lighthouse and the rocks. Keep pale overcast late-day light.",
+      "prompt": "A single stone lighthouse at the end of a wet breakwater, overcast late day, no people. The tower is weathered grey stone with a dark door at the base and a small gallery under the lantern room. One lighthouse only. The breakwater runs from the lower left toward the tower. Sea on both sides, low chop, no boats in the foreground. A rocky coast under a pale overcast sky, late day, the horizon level and low in the frame. Lighting: overcast, soft and even, weak shadows, cool daylight, bright enough to read the stone. Colors: grey stone, dull green-grey water, pale overcast sky. Composition: wide shot, eye-level, slightly below the gallery, establishing shot, 35mm feel, everything from the near stones to the tower readable. Keep: one lighthouse; empty breakwater; overcast light; no text, no flags with writing. No people in frame. Only the one lighthouse and the rocks. Keep pale overcast late-day light. No new people; only the people already in the start frame.",
       "negative_prompt": null,
-      "char_count": 910,
+      "char_count": 969,
       "frames": {
         "first": null,
         "last": null,

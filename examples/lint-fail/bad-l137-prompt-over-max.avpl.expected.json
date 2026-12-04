@@ -5,11 +5,11 @@
   "target": "grok-imagine-still",
   "language": "en",
   "exit_hint": 1,
-  "char_count": 371,
+  "char_count": 430,
   "char_cap": 300,
   "warn_ratio": 0.6,
   "warn_at": 180,
-  "char_percent": 123.7,
+  "char_percent": 143.3,
   "limit_ref": "grok-imagine-image",
   "char_cap_source": "config",
   "effective_chars": 4000,
@@ -19,7 +19,7 @@
       "code": "AVPL-L137",
       "severity": "error",
       "path": "prompt",
-      "message": "Compiled prompt is 371 characters, which exceeds the cap of 300 (123.7%). The model would truncate. There is no override (unlike the cost cap). Count is Unicode code points of the final compiled prompt per clip.",
+      "message": "Compiled prompt is 430 characters, which exceeds the cap of 300 (143.3%). The model would truncate. There is no override (unlike the cost cap). Count is Unicode code points of the final compiled prompt per clip.",
       "hint": "Shorten the compiled prompt to at most 300 characters. This stop cannot be overridden; the model would truncate past the cap."
     }
   ],

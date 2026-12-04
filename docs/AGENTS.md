@@ -1,7 +1,7 @@
 # Agent guide (Phase 1 MVP)
 
 This note is for agents (and for humans who want the same contract). It
-describes the shipped library and CLI in package `0.1.0.dev3`.
+describes the shipped library and CLI in package `0.1.0.dev4`.
 
 Repository: `avpl-toolkit`. Package and command: `avpl`. Version:
 `avpl.__version__` (also in `pyproject.toml`). Scope, checklist, and the
@@ -50,7 +50,7 @@ avpl version
 
 `python -m avpl ...` is the same CLI without an install. `--target`
 overrides the document `TARGET`. `build` and `explain` compile only
-`grok-imagine-still`, `grok-imagine-video-builtin`, and
+`grok-imagine-still`, `grok-imagine-video-builtin`, `grok-imagine-video-builtin-flf`, and
 `openrouter-grok-imagine-video-1.5-lite`; any other profile is
 `AVPL-U005` (exit 2). `lint` checks every profile.
 

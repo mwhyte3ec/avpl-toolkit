@@ -31,11 +31,11 @@
       }
     ]
   },
-  "char_count": 730,
+  "char_count": 996,
   "char_cap": 4096,
   "warn_ratio": 0.6,
   "warn_at": 2458,
-  "char_percent": 17.8,
+  "char_percent": 24.3,
   "limit_ref": "grok-imagine-video",
   "char_cap_source": "profile",
   "effective_chars": null,
