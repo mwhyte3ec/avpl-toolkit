@@ -1,0 +1,19 @@
+# Generic lyric-video idle still with a layer plan and its provenance (0.1.0.dev5, SPEC 4.8).
+# The compiled prompt describes only the still. LAYERS, SPLIT and PROVENANCE are data for a
+# local compositor and the asset log: they are not added to the prompt.
+# Layers are listed BACK-TO-FRONT: the first name is the farthest back.
+
+KIND: still
+TARGET: grok-imagine-still
+PROJECT: harbor-short
+SUBJECT: @mira, a woman in her thirties with dark hair tied back in a low knot, seated by a window at dusk, facing the viewer, hands resting in her lap
+DETAILS: she wears a closed charcoal wool coat and a dull-green knit scarf; a single loose strand of hair falls over one shoulder. One person only, framed from the waist up.
+SETTING: a quiet room with a tall window, a plain wall behind her, a faint harbor glow outside the glass
+COMPOSITION: medium shot | eye-level | front view | 50mm-feel | @mira sharp, window slightly softer
+LIGHT: soft dusk light from the window on her face and coat, gentle shadows, readable exposure
+COLOR: charcoal coat, dull-green scarf, warm window amber, cool blue-grey wall
+KEEP: @mira.look | closed coat | no printed text in the frame
+AVOID: extra people => only @mira in frame
+LAYERS: file=verse2-idle.png | order: background, back_hair, body, arms, face, mouth, eyes, front_hair | motion: front_hair=sway, eyes=blink, background=parallax-slow
+SPLIT: eyes | order: sclera, iris, lashes | motion: iris=drift
+PROVENANCE: file=verse2-idle.png | generator: grok-imagine | prompt_ref: prompts/verse2-idle.txt | settings: seed=1234 size=1280x720 | license: own

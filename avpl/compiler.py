@@ -26,7 +26,7 @@ from .analysis import (
 from .data import Project, Repo
 from .errors import DataError
 from .model import Clip, Document, Field, Statement
-from . import mcrf
+from . import layers, mcrf
 from .staging import SIDE_PHRASES, moment_words, parse_entrance, subject_key, term_id
 
 CAMERA_VERBS = {
@@ -980,6 +980,19 @@ class Compiler:
             return
         cb.segments.append(Segment(sentence(text), srcs, ["compile.secondary-motion"]))
 
+    # ------------------------------------------------------------------ layers
+    def _layer_plan(self, clip: Clip, cb: ClipBuild) -> None:
+        """Record the clip's LAYERS / SPLIT plan in meta. Nothing is added to the prompt."""
+        analysis = layers.analyze(clip.statements)
+        lookup = lambda text: self.vocab.lookup(text, ["layers"])  # noqa: E731 - bound to the layers group
+        plan = layers.build_plan(analysis, clip.index, lookup)
+        if plan is None:
+            return
+        cb.meta["layers"] = plan
+        cb.notes.append(
+            f"LAYERS (line {analysis.layers.stmt.line}): {plan['layer_count']} layer(s), {plan['order_direction']}: "
+            f"{', '.join(plan['stack'])}. Not compiled into the prompt; see the layers result for the local-motion plan.")
+
     # ------------------------------------------------------------------ notes
     def _assembly_notes(self, clip: Clip, profile: dict[str, Any], cb: ClipBuild) -> None:
         comp = profile.get("compile") or {}
@@ -1012,6 +1025,7 @@ class Compiler:
             label = term["id"] if term else cut.value
             cb.notes.append(f"CUT after clip {clip.index}: {label} (line {cut.line}); assembly note, not compiled.")
             cb.meta["cut"] = label
+        self._layer_plan(clip, cb)
         if cb.meta.get("loop") == "first-last":
             if "last" in (profile.get("frames") or {}).get("supports", []):
                 cb.notes.append(

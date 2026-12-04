@@ -1,0 +1,15 @@
+# A PROVENANCE record exists, but another referenced file has none. Expected lint: AVPL-L153 warning on the LAYERS line.
+
+KIND: still
+TARGET: grok-imagine-still
+PROJECT: harbor-short
+SUBJECT: @mira, a woman in her thirties with dark hair tied back, seated by a window at dusk, facing the viewer
+DETAILS: closed charcoal wool coat, dull-green scarf. One person only, framed from the waist up.
+SETTING: a quiet room with a tall window and a plain wall behind her
+COMPOSITION: medium shot | eye-level | front view | 50mm-feel | @mira sharp
+LIGHT: soft dusk light from the window, gentle shadows
+COLOR: charcoal coat, dull-green scarf, cool blue-grey wall
+KEEP: @mira.look | closed coat
+AVOID: extra people => only @mira in frame
+LAYERS: file=idle.png | order: background, body, face
+PROVENANCE: file=other.png | generator: grok-imagine | prompt_ref: prompts/other.txt

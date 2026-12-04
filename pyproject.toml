@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "avpl"
-version = "0.1.0.dev4"
+version = "0.1.0.dev5"
 description = "Audio Visual Prompting Language: parse, lint, and compile still and motion prompts."
 readme = "README.md"
 license = { file = "LICENSE" }

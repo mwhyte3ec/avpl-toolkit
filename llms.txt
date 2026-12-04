@@ -19,8 +19,11 @@ parses, lints, and compiles them into model prompts. The `avpl` CLI
 - docs/DECISIONS.md — choices made where the spec was ambiguous
 - docs/FINDINGS-2026-11-20.md — field-test basis for L133-L135, L138, L139
 - docs/SOURCES.md — attribution; paraphrase published prompts, never copy
+- docs/REFERENCES.md — bibliography with licenses for adopted ideas (layer plans, provenance)
+- docs/HABIT-NOTES.md — habit-only notes from unlicensed sources; not code; review before public release
 - docs/third-party/MCRF-v1.0-community.md — MCRF v1.0 (Cmdr. Gloval), own terms, not Apache-2.0;
   FIDELITY: mcrf (SPEC §4.7). Helps, does not guarantee consistency
+- LAYERS / SPLIT / PROVENANCE (SPEC §4.8) — layer plan (back-to-front) and asset recipe; data only, never compiled into a prompt
 - CHANGELOG.md — SemVer history (Keep a Changelog)
 
 ## Data files (extend with no code change)

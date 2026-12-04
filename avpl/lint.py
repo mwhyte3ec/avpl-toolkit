@@ -1,6 +1,6 @@
 """AVPL linter: the rule catalog in docs/SPEC.md section 8.
 
-Implemented: AVPL-L101 to L128, L130 to L139 (L129 is an operational
+Implemented: AVPL-L101 to L128, L130 to L139, L141 to L153 (L129 is an operational
 policy that is never inferred from a document; L140 is a Phase 2
 proposal). Heuristic rules carry "confidence": "heuristic".
 """
@@ -30,7 +30,7 @@ from .data import Project, Repo, is_compile_target
 from .errors import Diagnostic, UsageError
 from .model import Clip, Document, Statement
 from .parser import parse_seconds
-from . import mcrf
+from . import layers, mcrf
 from .staging import parse_entrance, subject_key
 
 _PROPS = ("sword", "spear", "shield", "bow", "staff", "axe", "hammer", "dagger", "baton", "rifle", "pistol",
@@ -64,8 +64,10 @@ KNOWN_KEYS = frozenset({
     "SCENE", "CLIP", "LAYERED", "NOTES", "FRAME", "START", "END", "MID", "MOVER", "STAGGER",
     "CAMERA", "TRANSFORM", "HOLD", "KEEP", "AVOID", "TIME", "CUE", "TEXT", "CUT",
     "SUBJECT", "DETAILS", "SETTING", "COMPOSITION", "LIGHT", "COLOR", "RESOLUTION", "OFFSCREEN",
-    "ENTER", "EXIT", "FIDELITY", "LOOP",
+    "ENTER", "EXIT", "FIDELITY", "LOOP", "LAYERS", "SPLIT", "PROVENANCE",
 })
+# Layer-plan issue kinds (avpl/layers.py) and the lint code each one reports under.
+LAYER_ISSUE_CODES = {"order": "AVPL-L148", "split": "AVPL-L149", "motion": "AVPL-L150"}
 STILL_ONLY = ("SUBJECT", "DETAILS", "SETTING", "COMPOSITION", "LIGHT", "COLOR")
 VIDEO_ONLY = ("FRAME", "MOVER", "STAGGER", "HOLD", "TRANSFORM", "TIME", "CUE", "CUT")
 DIRECTION_RE = re.compile(
@@ -135,6 +137,7 @@ class LintOutcome:
     fields: dict[str, Any]
     target: str | None
     approval: dict[str, Any] | None = None
+    doc: Document | None = None
 
     @property
     def counts(self) -> dict[str, int]:
@@ -191,6 +194,7 @@ class Linter:
         for ctx in contexts:
             self._lint_clip(ctx)
         self._lint_entrances(contexts)
+        self._lint_provenance()
         if self.opt.mcrf_stage and any(ctx.kind != "still" for ctx in contexts):
             raise UsageError("--mcrf-stage applies to stills only (KIND: still); MCRF on video uses FIDELITY alone.",
                              code="AVPL-U008")
@@ -210,7 +214,7 @@ class Linter:
         diags = _dedupe(self.diags)
         diags.sort(key=lambda d: d.sort_key())
         doc_target = self.opt.target or _doc_target(self.doc)
-        return LintOutcome(diags, builds, contexts, fields, doc_target, approval)
+        return LintOutcome(diags, builds, contexts, fields, doc_target, approval, self.doc)
 
     def _context(self, clip: Clip) -> ClipContext:
         target = self.opt.target
@@ -268,6 +272,7 @@ class Linter:
         if ctx.kind == "video":
             self._video_rules(ctx, stmts)
         self._common_rules(ctx, stmts)
+        self._layer_rules(ctx)
 
     def _video_rules(self, ctx: ClipContext, stmts: list[Statement]) -> None:
         clip = ctx.clip
@@ -671,6 +676,38 @@ class Linter:
         self._lint_never_items(ctx)
 
     # ------------------------------------------------------------ ENTER / EXIT (A2)
+    def _layer_rules(self, ctx: ClipContext) -> None:
+        """L148 to L151: the LAYERS / SPLIT plan of one clip (proposals 14 to 16).
+
+        Only the clip's own statements are read, so a film-header line is not
+        reported once per clip. Nothing here depends on the target profile: the
+        plan is data for a local compositor, not a model prompt.
+        """
+        if ctx.clip.index == self.doc.clips[0].index:
+            for stmt in ctx.clip.header:
+                if stmt.key in ("LAYERS", "SPLIT"):
+                    self.add("AVPL-L148", ctx, stmt, f"{stmt.key} in a film header has no effect.",
+                             "Put LAYERS and SPLIT inside the CLIP they describe; each clip has its own stack.")
+        analysis = layers.analyze(ctx.clip.statements)
+        for issue in analysis.issues:
+            self.add(LAYER_ISSUE_CODES[issue.kind], ctx, issue.stmt, issue.message, issue.hint)
+        count = layers.top_level_count(analysis)
+        if analysis.layers is not None and count > layers.COARSE_LAYER_LIMIT:
+            self.add("AVPL-L151", ctx, analysis.layers.stmt,
+                     f"LAYERS lists {count} top-level layers (more than about {layers.COARSE_LAYER_LIMIT}).",
+                     "Split coarse first: list about a dozen parts, then use SPLIT: <part> | order: ... "
+                     "to split one part again.")
+
+    def _lint_provenance(self) -> None:
+        """L152 and L153: PROVENANCE records (proposal 17), read once over the whole document."""
+        records, issues = layers.provenance_records(self.doc.statements)
+        for issue in issues:
+            self.add("AVPL-L152", None, issue.stmt, issue.message, issue.hint)
+        for name, stmt in layers.missing_provenance(self.doc.statements, records):
+            self.add("AVPL-L153", None, stmt,
+                     f"{name} is used here but has no PROVENANCE record.",
+                     f"Add PROVENANCE: file={name} | generator: <tool> | prompt_ref: <saved prompt file>.")
+
     def _lint_entrances(self, contexts: list[ClipContext]) -> None:
         offscreen: dict[str, tuple[int, Statement]] = {}
         for ctx in contexts:

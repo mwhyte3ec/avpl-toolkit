@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/lint-fail/bad-l151-too-many-layers.avpl",
+  "target": "grok-imagine-still",
+  "language": "en",
+  "exit_hint": 0,
+  "char_count": 1119,
+  "char_cap": 8000,
+  "warn_ratio": 0.6,
+  "warn_at": 4800,
+  "char_percent": 14.0,
+  "limit_ref": "grok-imagine-image",
+  "char_cap_source": "profile",
+  "effective_chars": 4000,
+  "effective_exceeded": false,
+  "diagnostics": [
+    {
+      "code": "AVPL-L151",
+      "severity": "info",
+      "line": 14,
+      "column": 1,
+      "path": "LAYERS",
+      "message": "LAYERS lists 14 top-level layers (more than about 12).",
+      "hint": "Split coarse first: list about a dozen parts, then use SPLIT: <part> | order: ... to split one part again."
+    }
+  ],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 1
+  }
+}

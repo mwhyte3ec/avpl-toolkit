@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/lint-fail/bad-l152-provenance-home-path.avpl",
+  "target": "grok-imagine-still",
+  "language": "en",
+  "exit_hint": 0,
+  "char_count": 1119,
+  "char_cap": 8000,
+  "warn_ratio": 0.6,
+  "warn_at": 4800,
+  "char_percent": 14.0,
+  "limit_ref": "grok-imagine-image",
+  "char_cap_source": "profile",
+  "effective_chars": 4000,
+  "effective_exceeded": false,
+  "diagnostics": [
+    {
+      "code": "AVPL-L152",
+      "severity": "warning",
+      "line": 14,
+      "column": 1,
+      "path": "PROVENANCE",
+      "message": "PROVENANCE prompt_ref: '~/prompts/idle.txt' is an absolute or home-relative path.",
+      "hint": "Use a project-relative path with forward slashes (prompts/mira-face.txt), so the record is portable and holds no personal path."
+    }
+  ],
+  "counts": {
+    "error": 0,
+    "warning": 1,
+    "info": 0
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/14-still-layer-plan.avpl",
+  "target": "grok-imagine-still",
+  "language": "en",
+  "exit_hint": 0,
+  "prompt": "The woman in the charcoal coat, a woman in her thirties with dark hair tied back in a low knot, seated by a window at dusk, facing the viewer, hands resting in her lap. She wears a closed charcoal wool coat and a dull-green knit scarf; a single loose strand of hair falls over one shoulder. One person only, framed from the waist up. A quiet room with a tall window, a plain wall behind her, a faint harbor glow outside the glass. Lighting: soft dusk light from the window on her face and coat, gentle shadows, readable exposure. Colors: charcoal coat, dull-green scarf, warm window amber, cool blue-grey wall. Composition: medium shot, eye level, front view, 50mm feel, the woman in the charcoal coat sharp, window slightly softer. Keep: A woman in her thirties, dark hair in a low knot, long closed charcoal wool coat, dull-green knit scarf tucked at the collar, dark boots. Often carries a small copper lantern in her right hand; closed coat; no printed text in the frame. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the woman in the charcoal coat in frame. No new people; only the people already in the start frame. The woman in the charcoal coat keeps the same wardrobe, garment length, and scale as in the start frame.",
+  "negative_prompt": null,
+  "char_count": 1385,
+  "char_budget": {
+    "language": "en",
+    "max_chars": 8000,
+    "warn_ratio": 0.6,
+    "warn_at": 4800,
+    "limit_ref": "grok-imagine-image"
+  },
+  "frames": {
+    "first": null,
+    "last": null,
+    "mid": []
+  },
+  "duration_seconds": null,
+  "clips": [
+    {
+      "clip": 1,
+      "target": "grok-imagine-still",
+      "kind": "still",
+      "prompt": "The woman in the charcoal coat, a woman in her thirties with dark hair tied back in a low knot, seated by a window at dusk, facing the viewer, hands resting in her lap. She wears a closed charcoal wool coat and a dull-green knit scarf; a single loose strand of hair falls over one shoulder. One person only, framed from the waist up. A quiet room with a tall window, a plain wall behind her, a faint harbor glow outside the glass. Lighting: soft dusk light from the window on her face and coat, gentle shadows, readable exposure. Colors: charcoal coat, dull-green scarf, warm window amber, cool blue-grey wall. Composition: medium shot, eye level, front view, 50mm feel, the woman in the charcoal coat sharp, window slightly softer. Keep: A woman in her thirties, dark hair in a low knot, long closed charcoal wool coat, dull-green knit scarf tucked at the collar, dark boots. Often carries a small copper lantern in her right hand; closed coat; no printed text in the frame. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the woman in the charcoal coat in frame. No new people; only the people already in the start frame. The woman in the charcoal coat keeps the same wardrobe, garment length, and scale as in the start frame.",
+      "negative_prompt": null,
+      "char_count": 1385,
+      "frames": {
+        "first": null,
+        "last": null,
+        "mid": []
+      },
+      "duration_seconds": null,
+      "notes": [
+        "LAYERS (line 17): 10 layer(s), back-to-front: background, back_hair, body, arms, face, mouth, sclera, iris, lashes, front_hair. Not compiled into the prompt; see the layers result for the local-motion plan."
+      ]
+    }
+  ],
+  "notes": [
+    "LAYERS (line 17): 10 layer(s), back-to-front: background, back_hair, body, arms, face, mouth, sclera, iris, lashes, front_hair. Not compiled into the prompt; see the layers result for the local-motion plan."
+  ],
+  "layers": {
+    "clips": [
+      {
+        "clip": 1,
+        "file": "verse2-idle.png",
+        "order_direction": "back-to-front",
+        "order": [
+          "background",
+          "back_hair",
+          "body",
+          "arms",
+          "face",
+          "mouth",
+          "eyes",
+          "front_hair"
+        ],
+        "splits": [
+          {
+            "from": "eyes",
+            "order": [
+              "sclera",
+              "iris",
+              "lashes"
+            ]
+          }
+        ],
+        "stack": [
+          "background",
+          "back_hair",
+          "body",
+          "arms",
+          "face",
+          "mouth",
+          "sclera",
+          "iris",
+          "lashes",
+          "front_hair"
+        ],
+        "layer_count": 10,
+        "local_plan": [
+          {
+            "layer": "background",
+            "depth": 0,
+            "motion": "parallax_slow",
+            "term": "layer-motion-parallax-slow"
+          },
+          {
+            "layer": "back_hair",
+            "depth": 1,
+            "motion": "none"
+          },
+          {
+            "layer": "body",
+            "depth": 2,
+            "motion": "none"
+          },
+          {
+            "layer": "arms",
+            "depth": 3,
+            "motion": "none"
+          },
+          {
+            "layer": "face",
+            "depth": 4,
+            "motion": "none"
+          },
+          {
+            "layer": "mouth",
+            "depth": 5,
+            "motion": "none"
+          },
+          {
+            "layer": "sclera",
+            "depth": 6,
+            "motion": "blink",
+            "term": "layer-motion-blink",
+            "parent": "eyes",
+            "motion_from": "eyes"
+          },
+          {
+            "layer": "iris",
+            "depth": 7,
+            "motion": "drift",
+            "term": "layer-motion-drift",
+            "parent": "eyes"
+          },
+          {
+            "layer": "lashes",
+            "depth": 8,
+            "motion": "blink",
+            "term": "layer-motion-blink",
+            "parent": "eyes",
+            "motion_from": "eyes"
+          },
+          {
+            "layer": "front_hair",
+            "depth": 9,
+            "motion": "sway",
+            "term": "layer-motion-sway"
+          }
+        ]
+      }
+    ],
+    "order_direction": "back-to-front",
+    "attribution": "Layer-plan ideas credit: Ming-Image-0.2-Design-Layer by inclusionAI (MIT) and the Ming FineQuant ComfyUI pack by StudioYebisu (MIT); asset-provenance idea credit: Scenario 3D Collection by Scenario (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Ideas only: no code, weights, data or images from those projects are included. See docs/REFERENCES.md.",
+    "note": "LAYERS, SPLIT and PROVENANCE are not compiled into a model prompt; the layer plan and the provenance records are returned as data for a local compositor and for the asset log."
+  },
+  "provenance": {
+    "records": [
+      {
+        "file": "verse2-idle.png",
+        "generator": "grok-imagine",
+        "prompt_ref": "prompts/verse2-idle.txt",
+        "license": "own",
+        "settings": {
+          "seed": "1234",
+          "size": "1280x720"
+        }
+      }
+    ],
+    "attribution": "Layer-plan ideas credit: Ming-Image-0.2-Design-Layer by inclusionAI (MIT) and the Ming FineQuant ComfyUI pack by StudioYebisu (MIT); asset-provenance idea credit: Scenario 3D Collection by Scenario (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Ideas only: no code, weights, data or images from those projects are included. See docs/REFERENCES.md.",
+    "note": "LAYERS, SPLIT and PROVENANCE are not compiled into a model prompt; the layer plan and the provenance records are returned as data for a local compositor and for the asset log."
+  },
+  "diagnostics": [],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}

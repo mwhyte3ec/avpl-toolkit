@@ -10,7 +10,8 @@ If a claim about a model limit is not taken from an official document, the
 matching profile field is marked `status = "unverified"`.
 
 Source ids on vocab terms (`source = "..."`) refer to the short ids in the
-tables below.
+tables below. A paper-style bibliography with licenses is in
+`docs/REFERENCES.md`.
 
 ## Official model documentation
 
@@ -275,6 +276,38 @@ They do not change `profiles/suno.toml`.
   and README body (comments still say STORY02). Treat it as an
   unverified duplicate until the source repo publishes a distinct shot
   list; it is not an AVPL vocab term.
+
+### Layer plans and asset provenance (A9a, proposals 14 to 17)
+
+Added in 0.1.0.dev5. These three ids are the sources of the `layers` vocab
+group and of the `LAYERS`, `SPLIT` and `PROVENANCE` keys (`docs/SPEC.md`
+§4.8). Full bibliography entries, with licenses, are in `docs/REFERENCES.md`.
+Only ideas were used, **paraphrased, not copied**: no code, weights, data,
+images or prompts.
+
+- **id:** `ming-design-layer`
+- **url:** https://huggingface.co/inclusionAI/Ming-Image-0.2-Design-Layer
+- **licence:** MIT (inclusionAI). Reference R12.
+- **learned:** A character can be split into semantic parts kept in a
+  front-to-back occlusion order for 2D animation. AVPL keeps the idea and
+  fixes its own direction, back-to-front.
+
+- **id:** `studioyebisu-fquant`
+- **url:** https://huggingface.co/StudioYebisu-ship-it/Ming-Image-0.2-Design-Layer-FineQuant-ComfyUI/
+- **licence:** MIT (carries the unmodified upstream license). Reference R15.
+- **learned:** A rigging split of about a dozen named parts is common, and
+  a part that needs more detail can be split again afterwards (the author's
+  stated plan, not a verified workflow).
+
+- **id:** `scenario-3d-collection`
+- **url:** https://huggingface.co/datasets/scenario-labs/3d-collection
+- **licence:** CC BY 4.0, credit "Scenario". Reference R16.
+- **learned:** Keep an asset's input, prompt, model and exact settings with
+  the asset. AVPL's `PROVENANCE` key does this in its own field names.
+
+Ideas 18 to 25 of the same batch came from unlicensed, non-commercial or
+paid sources. They are kept only as flagged habit notes in
+`docs/HABIT-NOTES.md`, with no code and no copied text.
 
 ## Additional leads
 

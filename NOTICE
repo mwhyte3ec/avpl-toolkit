@@ -26,3 +26,26 @@ and sharing for personal and commercial projects are permitted; it must not
 be presented as a guarantee of character consistency or as validated on
 every platform. The compact MCRF directive, stage lines, and review
 checklist in avpl/mcrf.py are adapted wording based on it.
+
+Credited ideas (no code or data copied)
+---------------------------------------
+
+The layer-plan keys (LAYERS, SPLIT) and the PROVENANCE key, and the
+"layers" vocabulary group, adopt ideas from published work. Only the ideas
+are used; nothing was copied.
+
+- Ming-Image-0.2-Design-Layer, by inclusionAI (MIT License):
+  https://huggingface.co/inclusionAI/Ming-Image-0.2-Design-Layer
+- Ming-Image-0.2-Design-Layer FineQuant ComfyUI pack, by StudioYebisu
+  (MIT License):
+  https://huggingface.co/StudioYebisu-ship-it/Ming-Image-0.2-Design-Layer-FineQuant-ComfyUI/
+- Scenario 3D Collection, by Scenario, licensed under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/):
+  https://huggingface.co/datasets/scenario-labs/3d-collection
+  Credit: "Scenario". AVPL contains none of the dataset's data; its
+  PROVENANCE key only adopts the practice of keeping an asset's recipe with
+  the asset.
+
+Full entries with dates and licenses are in docs/REFERENCES.md. Notes on
+ideas from unlicensed or non-commercial sources are in docs/HABIT-NOTES.md
+and are flagged for review before any public release.

@@ -337,6 +337,48 @@
       "meaning": "LOOP is first-last (or an unknown LOOP mode) on a profile whose frames.supports does not include last, or the LOOP value is not a known mode. Start-frame-only targets (grok-imagine-video-builtin, openrouter-grok-imagine-video-1.5-lite) cannot pin last=first. Use grok-imagine-video-builtin-flf, or describe a return to the start pose in END text without claiming a last-frame pin."
     },
     {
+      "code": "AVPL-L148",
+      "series": "lint",
+      "name": "LayerOrderInvalid",
+      "severity": "error",
+      "meaning": "A LAYERS line has no order:, repeats a layer id, uses an id that is not lower_snake_case or is a reserved attribute word, appears twice in a clip, or sits in a film header. Layer order is back-to-front (proposals 14 and 16)."
+    },
+    {
+      "code": "AVPL-L149",
+      "series": "lint",
+      "name": "LayerSplitInvalid",
+      "severity": "error",
+      "meaning": "A SPLIT names no parent, has no order:, splits a part that is not currently in the stack (or was already split), reuses an existing layer id, or has no LAYERS line in the clip (proposal 15)."
+    },
+    {
+      "code": "AVPL-L150",
+      "series": "lint",
+      "name": "LayerMotionUnknownLayer",
+      "severity": "warning",
+      "meaning": "A motion: entry names a layer that is not in the plan, or is not written layer=motion (proposal 14)."
+    },
+    {
+      "code": "AVPL-L151",
+      "series": "lint",
+      "name": "LayerCountHigh",
+      "severity": "info",
+      "meaning": "LAYERS lists more than about 12 top-level layers. Split coarse first, then use SPLIT on a part that needs more detail (proposal 15)."
+    },
+    {
+      "code": "AVPL-L152",
+      "series": "lint",
+      "name": "ProvenanceIncomplete",
+      "severity": "warning",
+      "meaning": "A PROVENANCE line has no file=, no generator:, neither prompt_ref: nor input:, repeats a file, or records a path that is absolute, home-relative, uses backslashes, or climbs out with '..' (proposal 17)."
+    },
+    {
+      "code": "AVPL-L153",
+      "series": "lint",
+      "name": "ProvenanceMissing",
+      "severity": "warning",
+      "meaning": "The document has at least one PROVENANCE line (it opted in), but a file= used by START, END, MID or LAYERS has no record (proposal 17)."
+    },
+    {
       "code": "AVPL-P001",
       "series": "parse",
       "name": "SyntaxError",

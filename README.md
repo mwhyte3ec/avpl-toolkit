@@ -2,9 +2,9 @@
 
 ## Status
 
-> **Status: pre-release, Phase 1 MVP in development (`0.1.0.dev2`).**
+> **Status: pre-release, Phase 1 MVP in development (`0.1.0.dev5`).**
 
-Current version: `0.1.0.dev2` (`pyproject.toml`, `avpl/__init__.py`).
+Current version: `0.1.0.dev5` (`pyproject.toml`, `avpl/__init__.py`).
 The parser, linter, compiler, `explain`, and the JSON CLI work for the
 three MVP targets. The scope and the `v0.1.0` release gate are in
 `docs/MVP.md`; changes are in `CHANGELOG.md`; judgment calls are in

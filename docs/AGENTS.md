@@ -1,7 +1,7 @@
 # Agent guide (Phase 1 MVP)
 
 This note is for agents (and for humans who want the same contract). It
-describes the shipped library and CLI in package `0.1.0.dev4`.
+describes the shipped library and CLI in package `0.1.0.dev5`.
 
 Repository: `avpl-toolkit`. Package and command: `avpl`. Version:
 `avpl.__version__` (also in `pyproject.toml`). Scope, checklist, and the
@@ -119,8 +119,9 @@ Downstream tools (for example a prompt desk or a game-master assistant) read
 - The top-level keys of `lint`, `build`, and `explain` `.data`, and the
   per-clip keys of `build` `.data["clips"]`, keep their names, types, and
   meaning. Changes are **additive only**: new optional keys may appear (for
-  example `cost_estimate.confidence` and `basis` in 0.1.0.dev2, or `mcrf` when
-  a document opts into MCRF); no key is removed or renamed.
+  example `cost_estimate.confidence` and `basis` in 0.1.0.dev2, `mcrf` when
+  a document opts into MCRF, or `layers` and `provenance` in 0.1.0.dev5 when it
+  uses LAYERS, SPLIT or PROVENANCE); no key is removed or renamed.
 - Optional keys stay optional: `cost_estimate` appears only when a price is
   known; the cap keys (`cap`, `cost_cap_mode`, ...) only when a cap is given.
 - Diagnostic objects always have `code`, `severity`, and `message`; `hint`,
@@ -284,6 +285,26 @@ text and terms in `docs/third-party/MCRF-v1.0-community.md`.
 5. Check each result against `mcrf.clips[].checklist` in the build or explain
    JSON. Never report MCRF as a guarantee; it is not validated on every
    platform.
+
+## Layer plans and asset provenance (0.1.0.dev5)
+
+For a lyric-video idle still that will be animated locally (not by a video
+model), describe the stack with `LAYERS` and finer parts with `SPLIT`; keep
+the recipe of each generated asset with `PROVENANCE` (SPEC §4.8). None of
+these keys is compiled into a prompt. `build` and `explain` return the data
+as optional top-level `layers` (per-clip `order`, `stack`, and a `local_plan`
+with one row per layer) and `provenance` (`records`) objects.
+
+1. List layers **back-to-front**: the first name is the farthest back.
+2. Start coarse (about a dozen parts or fewer, `AVPL-L151`), then `SPLIT` a
+   part that needs more: `SPLIT: eyes | order: sclera, iris, lashes`.
+3. Name only layers that exist in `motion:` (`AVPL-L150`).
+4. Once a document has any `PROVENANCE` line, give every `file=` it uses one
+   (`AVPL-L153`). Write `prompt_ref:` and `input:` as project-relative paths
+   with forward slashes (`AVPL-L152`); never an absolute or personal path.
+5. Credits for the underlying ideas are in `docs/REFERENCES.md` and `NOTICE`;
+   habit-only notes (proposals 18 to 25) are in `docs/HABIT-NOTES.md` and are
+   not implemented.
 
 ## Writing documents that lint clean
 

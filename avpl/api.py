@@ -311,6 +311,12 @@ def build(
     mcrf_out = _mcrf_for(outcome)
     if mcrf_out is not None:
         data["mcrf"] = mcrf_out
+    layers_out = _layers_for(outcome)
+    if layers_out is not None:
+        data["layers"] = layers_out
+    provenance_out = _provenance_for(outcome)
+    if provenance_out is not None:
+        data["provenance"] = provenance_out
     data["diagnostics"] = lint_data["diagnostics"]
     data["counts"] = lint_data["counts"]
     return BuildResult(data)
@@ -327,6 +333,23 @@ def _mcrf_for(outcome: LintOutcome) -> dict[str, Any] | None:
     return {"protocol": "MCRF v1.0, Community Edition", "mode": clips[0]["mode"],
             "stage": clips[0]["stage"], "clips": clips, "attribution": mcrf.ATTRIBUTION,
             "disclaimer": mcrf.DISCLAIMER}
+
+
+def _layers_for(outcome: LintOutcome) -> dict[str, Any] | None:
+    """Layer plans (LAYERS / SPLIT) for the clips that have one; else None. Added in 0.1.0.dev5."""
+    from . import layers
+
+    return layers.layers_result([cb.meta["layers"] for cb in outcome.builds.values() if cb.meta.get("layers")])
+
+
+def _provenance_for(outcome: LintOutcome) -> dict[str, Any] | None:
+    """PROVENANCE records of the document, or None when it has none. Added in 0.1.0.dev5."""
+    from . import layers
+
+    if outcome.doc is None:
+        return None
+    records, _issues = layers.provenance_records(outcome.doc.statements)
+    return layers.provenance_result(records)
 
 
 def _clip_out(cb: ClipBuild, ok: bool, outcome: LintOutcome) -> dict[str, Any]:
@@ -444,6 +467,12 @@ def explain(
     mcrf_out = _mcrf_for(outcome)
     if mcrf_out is not None:
         data["mcrf"] = mcrf_out
+    layers_out = _layers_for(outcome)
+    if layers_out is not None:
+        data["layers"] = layers_out
+    provenance_out = _provenance_for(outcome)
+    if provenance_out is not None:
+        data["provenance"] = provenance_out
     data["notes"] = notes
     data["diagnostics"] = [d.to_dict() for d in outcome.diagnostics]
     data["counts"] = outcome.counts
