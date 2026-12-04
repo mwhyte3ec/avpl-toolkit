@@ -1,6 +1,6 @@
 # AVPL specification (Phase 1 MVP draft)
 
-Status: **draft**, implemented by package `0.1.0.dev1` (Phase 1 MVP: parser,
+Status: **draft**, implemented by package `0.1.0.dev1` (later dev builds add the keys noted in §4) (Phase 1 MVP: parser,
 linter, compiler for three targets, `explain`, and a JSON CLI). Phase 0 added
 TIME/CUE/TEXT, clip lists, CUT, heuristic rules, cost/asset rules, and
 performance vocab. Phase 1 adds the 2026-11-20 field-test rules
@@ -335,6 +335,59 @@ FIDELITY: mcrf | count: 4
 - Compile rule ids in `explain`: `MCRF.roster-lock`, `MCRF.compact`,
   `MCRF.full`, `MCRF.stage-composition`, `MCRF.stage-refine`.
 
+### 4.8 Layer plans and asset provenance (`LAYERS`, `SPLIT`, `PROVENANCE`)
+
+Added in 0.1.0.dev5 (owner decision A9a, 2026-12-04; proposals 14 to 17).
+These three keys carry **data for a local compositor and an asset log**.
+They are never compiled into a model prompt: a build adds a note, and the
+plan and records appear in the optional top-level `layers` and `provenance`
+result objects. They work in still and video documents. Credits for the ideas
+are in `docs/REFERENCES.md` (R12, R15, R16) and `NOTICE`.
+
+| Key | Fields | Notes |
+| --- | --- | --- |
+| `LAYERS` | `file=<still>`, `order: a, b, c`, optional `motion: a=sway, b=blink` | One per clip (the last wins; an earlier one is `AVPL-L148`). Splits a finished still into transparent parts so each part can be animated locally (parallax, sway, blink) instead of asking a video model to invent depth. `file=` names the still being split. |
+| `SPLIT` | the layer to split, `order: x, y, z`, optional `motion:` | Splits one current part again, after a coarse first pass. Applied in document order; a child can be split again. Child ids must be new. |
+| `PROVENANCE` | `file=<asset>`, `generator:`, optional `version:`, `prompt_ref:`, `input:`, `settings: k=v k=v`, `license:` | Keeps the recipe with the asset. Document-wide (header or clip). One record per asset file. |
+
+**Order is back-to-front.** In `order:` the first name is painted first and
+is the farthest back; the last name is in front. A front-hair layer over the
+face and a back-hair layer behind the body are different layers and both
+appear. Layer ids are lower_snake_case (`back_hair`); spaces and hyphens are
+normalised to underscores. The ids `file`, `source`, `at`, `project`, `bar`,
+`beat`, `lyric`, `contact`, `from`, `via`, `to` are reserved. Common part and
+motion names are in vocab group `layers`; other ids are allowed.
+
+```
+KIND: still
+TARGET: grok-imagine-still
+SUBJECT: ...
+LAYERS: file=verse2-idle.png | order: background, back_hair, body, arms, face, mouth, eyes, front_hair | motion: front_hair=sway, eyes=blink, background=parallax_slow
+SPLIT: eyes | order: sclera, iris, lashes | motion: iris=drift
+PROVENANCE: file=verse2-idle.png | generator: grok-imagine | prompt_ref: prompts/verse2-idle.txt | settings: seed=1234 size=1024x1024 | license: own
+```
+
+- **Result.** `layers.clips[]` holds `file`, `order`, `splits`, `stack` (the
+  final back-to-front leaf stack with splits applied in place),
+  `layer_count`, and `local_plan[]` (per layer: `depth` 0 = farthest back,
+  `motion`, the vocab `term` when known, `parent`, and `motion_from` when a
+  child follows its parent's motion). `provenance.records[]` holds `file`,
+  `generator`, and the optional `version`, `prompt_ref`, `input`, `settings`
+  (an object), and `license`. Both carry an `attribution` string.
+- **Provenance is opt-in.** A document with no `PROVENANCE` line reports
+  nothing. Once it has one, any `file=` used by `START`, `END`, `MID`, or
+  `LAYERS` without a record is `AVPL-L153`.
+- **Portable paths.** `prompt_ref:` and `input:` are project-relative with
+  forward slashes. An absolute path, a drive letter, `~`, a backslash, or a
+  `..` segment is `AVPL-L152`, so records hold no personal path and read the
+  same on Windows and Linux.
+- **Lint.** `AVPL-L148` LayerOrderInvalid, `AVPL-L149` LayerSplitInvalid,
+  `AVPL-L150` LayerMotionUnknownLayer, `AVPL-L151` LayerCountHigh (more than
+  about 12 top-level layers: split coarse first), `AVPL-L152`
+  ProvenanceIncomplete, `AVPL-L153` ProvenanceMissing.
+- Not to be confused with `LAYERED` (§4.1), a per-clip flag for a layered
+  camera pass on a first+last-frame target.
+
 ## 5. Data files
 
 All configurable knowledge lives in TOML, read with the standard library
@@ -344,7 +397,7 @@ All configurable knowledge lives in TOML, read with the standard library
 | --- | --- | --- |
 | `profiles/` | `profile.schema.json` | Model capabilities, limits, AVOID strategy, frame support |
 | `data/prompt-limits.toml` | `prompt-limits.schema.json` | Model-family prompt character caps (`max_chars`, optional effective/recommended/range-low, `warn_ratio`) |
-| `vocab/` | `vocab.schema.json` | Controlled terms (`id`, `definition`, `en`, optional `ja`/`zh`/`aliases`/`source`/`components`/`related`). Groups include `camera_moves`, `shot_sizes`, `angles`, and `lens`. |
+| `vocab/` | `vocab.schema.json` | Controlled terms (`id`, `definition`, `en`, optional `ja`/`zh`/`aliases`/`source`/`components`/`related`). Groups include `camera_moves`, `shot_sizes`, `angles`, `lens`, and `layers` (part and local-motion names for §4.8). |
 | `lang/` | `lang.schema.json` | Phrase tables and term renderings for a language |
 | project sheets | `project.schema.json` | Optional characters, sets, and canon rules |
 
@@ -649,6 +702,12 @@ paraphrased here as lint IDs; no private project canon is included.
 | `AVPL-L145` | McrfLookAlike | warning (heuristic) | MCRF is on and two roster characters have near-identical `label` / `look` text or share a similar prop (sword, shield, helmet, coat, ...), and their signatures do not tell them apart (F5). |
 | `AVPL-L146` | McrfRosterCountMismatch | warning (heuristic) | MCRF is on and the stated count (`FIDELITY ... count: N`, or "four crew members" in `SUBJECT` / `START`) differs from the roster, or the frame references an `@id` the `CHARACTERS` roster does not list. |
 | `AVPL-L147` | LoopPinOnStartFrameOnly | error | `LOOP` is `first-last` (or an unknown `LOOP` mode) on a profile whose `frames.supports` does not include `last`. Start-frame-only targets cannot pin last=first. Use `grok-imagine-video-builtin-flf`, or describe a return to the start pose in `END` text. |
+| `AVPL-L148` | LayerOrderInvalid | error | A `LAYERS` line has no `order:`, repeats a layer id, uses an id that is not lower_snake_case or is a reserved attribute word, appears twice in a clip, or sits in a film header (§4.8). |
+| `AVPL-L149` | LayerSplitInvalid | error | A `SPLIT` names no parent, has no `order:`, splits a part that is not currently in the stack (or was already split), reuses an existing layer id, or has no `LAYERS` line in its clip (§4.8). |
+| `AVPL-L150` | LayerMotionUnknownLayer | warning | A `motion:` entry names a layer that is not in the plan, or is not written `layer=motion` (§4.8). |
+| `AVPL-L151` | LayerCountHigh | info | `LAYERS` lists more than about 12 top-level layers. Split coarse first, then `SPLIT` the part that needs more detail (§4.8). |
+| `AVPL-L152` | ProvenanceIncomplete | warning | A `PROVENANCE` line has no `file=`, no `generator:`, neither `prompt_ref:` nor `input:`, repeats a file, or records a path that is absolute, home-relative, uses backslashes, or contains `..` (§4.8). |
+| `AVPL-L153` | ProvenanceMissing | warning | The document has at least one `PROVENANCE` line, but a `file=` used by `START`, `END`, `MID`, or `LAYERS` has no record (§4.8). |
 
 The proposed `L140` VideoReferenceRecommended stays a Phase 2 proposal in
 `docs/FINDINGS-2026-11-20.md`; it is not catalogued or emitted.

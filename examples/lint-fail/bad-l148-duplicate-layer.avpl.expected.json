@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "source": "examples/lint-fail/bad-l148-duplicate-layer.avpl",
+  "target": "grok-imagine-still",
+  "language": "en",
+  "exit_hint": 1,
+  "char_count": 1119,
+  "char_cap": 8000,
+  "warn_ratio": 0.6,
+  "warn_at": 4800,
+  "char_percent": 14.0,
+  "limit_ref": "grok-imagine-image",
+  "char_cap_source": "profile",
+  "effective_chars": 4000,
+  "effective_exceeded": false,
+  "diagnostics": [
+    {
+      "code": "AVPL-L148",
+      "severity": "error",
+      "line": 14,
+      "column": 1,
+      "path": "LAYERS",
+      "message": "LAYERS order lists 'body' more than once.",
+      "hint": "Each layer appears once. Order is back-to-front, so a name cannot be in two places."
+    }
+  ],
+  "counts": {
+    "error": 1,
+    "warning": 0,
+    "info": 0
+  }
+}

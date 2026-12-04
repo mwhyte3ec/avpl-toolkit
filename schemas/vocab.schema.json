@@ -33,7 +33,8 @@
         "impact",
         "staging",
         "combat",
-        "entrances"
+        "entrances",
+        "layers"
       ]
     },
     "status": {

@@ -7,6 +7,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Version `0.1.0.dev5`: layer plans, split-again, occlusion order, and asset
+provenance (owner decision A9a, 2026-12-04; proposals 14 to 17). Local branch
+`phase1-a9-proposals`, based on `phase1-ledger-refine` (`0.1.0.dev4`). Not
+tagged, not pushed. Offline only; the toolkit still never bills or calls a model.
+Additive for `avpl.api` consumers.
+
+### Added
+
+- `LAYERS` (a clip's named layer stack, **back-to-front**, with a local-motion
+  plan) and `SPLIT` (split one part again, after a coarse first pass). They are
+  data for a local compositor and are never compiled into a model prompt
+  (SPEC §4.8; proposals 14, 15, 16).
+- `PROVENANCE` (keep an asset's generator, prompt reference, settings and
+  license with the asset; proposal 17). Opt-in: a document with no
+  `PROVENANCE` line is not checked.
+- Optional top-level `layers` and `provenance` objects on `build` and `explain`
+  results (schemas updated; present only when the document uses the keys).
+- Lint `AVPL-L148` LayerOrderInvalid, `AVPL-L149` LayerSplitInvalid,
+  `AVPL-L150` LayerMotionUnknownLayer, `AVPL-L151` LayerCountHigh,
+  `AVPL-L152` ProvenanceIncomplete (also flags absolute, home-relative,
+  backslash and `..` paths), `AVPL-L153` ProvenanceMissing.
+- Vocab group `layers` (`vocab/layers.toml`): common part and local-motion names.
+- `docs/REFERENCES.md` (bibliography with licenses; R12, R15, R16), source ids
+  `ming-design-layer`, `studioyebisu-fquant` and `scenario-3d-collection` in
+  `docs/SOURCES.md`, and credits in `NOTICE` (MIT for the first two, CC BY 4.0
+  credit "Scenario" for the third). Only ideas are used; nothing was copied.
+- `docs/HABIT-NOTES.md`: proposals 18 to 25 as flagged habit-only notes (no
+  code, no copied text; sources are unlicensed, non-commercial, or paid).
+  Items 19 and 20 depend on batch 1 items 1 and 2, which are not merged.
+- Example `examples/14-still-layer-plan.avpl`, six lint-fail fixtures, goldens,
+  and `tests/test_layers.py`.
+
+### Changed
+
+- Version `0.1.0.dev4` to `0.1.0.dev5`.
+
 Version `0.1.0.dev4`: prompt-ledger refinement (local branch `phase1-ledger-refine`).
 Not tagged. Offline only; the toolkit still never bills or calls a model.
 

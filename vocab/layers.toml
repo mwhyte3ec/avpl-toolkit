@@ -1,0 +1,128 @@
+# Controlled vocabulary: layer-plan part names and local motions (LAYERS and SPLIT keys).
+# Added in 0.1.0.dev5 from the A9 proposals 14 to 17. Part names are ordinary 2D
+# character-rigging words; the credited sources show the same split in their own
+# showcase (see docs/REFERENCES.md R12 and R15). Only the ideas are used: no
+# text, weights, images or code were copied. The ids are open-ended: LAYERS and
+# SPLIT accept any layer id, and this file only names the common ones.
+#
+# Order is BACK-TO-FRONT in AVPL (the first listed layer is the farthest back).
+# The credited sources list parts front-to-back; AVPL states its own direction.
+
+schema_version = 1
+group = "layers"
+status = "starter"
+notes = "Part names (layer-*) and local-motion words (layer-motion-*) for the layer plan. Motions are untested on any generator: the plan is for a local compositor, not a model prompt. Japanese and Chinese renderings are not yet provided."
+
+[[terms]]
+id = 'layer-background'
+definition = 'The farthest-back layer: the scene or backdrop behind everything else.'
+en = 'background layer'
+source = 'ming-design-layer'
+
+[[terms]]
+id = 'layer-back-hair'
+definition = 'Hair that sits behind the body and head (a different layer from hair in front of the face).'
+en = 'back hair layer'
+source = 'studioyebisu-fquant'
+
+[[terms]]
+id = 'layer-body'
+definition = 'The torso and clothing base, in front of back hair and the background.'
+en = 'body layer'
+source = 'avpl-convention'
+
+[[terms]]
+id = 'layer-arms'
+definition = 'Arms and hands as one part.'
+en = 'arms and hands layer'
+source = 'studioyebisu-fquant'
+
+[[terms]]
+id = 'layer-face'
+definition = 'The face or head base, without the eyes and mouth if those are split out.'
+en = 'face layer'
+source = 'studioyebisu-fquant'
+
+[[terms]]
+id = 'layer-eyes'
+definition = 'The eyes, so a blink can be animated on its own.'
+en = 'eyes layer'
+source = 'studioyebisu-fquant'
+
+[[terms]]
+id = 'layer-eyebrows'
+definition = 'The eyebrows as their own part.'
+en = 'eyebrows layer'
+source = 'studioyebisu-fquant'
+
+[[terms]]
+id = 'layer-mouth'
+definition = 'The mouth, so lip or mouth motion can be animated on its own.'
+en = 'mouth layer'
+source = 'studioyebisu-fquant'
+
+[[terms]]
+id = 'layer-front-hair'
+definition = 'Hair that falls in front of the face; the frontmost layer of a head.'
+en = 'front hair layer'
+source = 'studioyebisu-fquant'
+
+[[terms]]
+id = 'layer-topwear'
+definition = 'Upper-body clothing as its own part.'
+en = 'topwear layer'
+source = 'studioyebisu-fquant'
+
+[[terms]]
+id = 'layer-bottomwear'
+definition = 'Lower-body clothing as its own part.'
+en = 'bottomwear layer'
+source = 'studioyebisu-fquant'
+
+[[terms]]
+id = 'layer-legs-footwear'
+definition = 'Legs and footwear as one part.'
+en = 'legs and footwear layer'
+source = 'studioyebisu-fquant'
+
+[[terms]]
+id = 'layer-motion-sway'
+definition = 'A slow side-to-side sway of this layer about its anchor (hair, cloth, foliage).'
+en = 'layer sway motion'
+source = 'avpl-convention'
+
+[[terms]]
+id = 'layer-motion-blink'
+definition = 'A short, periodic blink; the layer closes and reopens (eyes).'
+en = 'layer blink motion'
+source = 'avpl-convention'
+
+[[terms]]
+id = 'layer-motion-breathe'
+definition = 'A slight rise and fall, as in breathing.'
+en = 'layer breathe motion'
+source = 'avpl-convention'
+
+[[terms]]
+id = 'layer-motion-drift'
+definition = 'A slow, small translation that eases back to rest.'
+en = 'layer drift motion'
+source = 'avpl-convention'
+
+[[terms]]
+id = 'layer-motion-parallax-slow'
+definition = 'The layer slides slowly against the others to suggest depth.'
+en = 'layer parallax slow motion'
+source = 'avpl-convention'
+
+[[terms]]
+id = 'layer-motion-parallax-fast'
+definition = 'The layer slides faster against the others; use for near layers.'
+en = 'layer parallax fast motion'
+source = 'avpl-convention'
+
+[[terms]]
+id = 'layer-motion-none'
+definition = 'The layer is held still.'
+en = 'layer none motion'
+source = 'avpl-convention'

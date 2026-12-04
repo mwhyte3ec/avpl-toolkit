@@ -263,6 +263,12 @@
     },
     "mcrf": {
       "$ref": "#/$defs/mcrf"
+    },
+    "layers": {
+      "$ref": "#/$defs/layers"
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
     }
   },
   "$defs": {
@@ -559,6 +565,191 @@
               "checklist": {
                 "type": "array",
                 "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "layers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clips",
+        "order_direction",
+        "attribution",
+        "note"
+      ],
+      "description": "Present only when a clip has a LAYERS line. Added in 0.1.0.dev5. Data for a local compositor; never compiled into a prompt.",
+      "properties": {
+        "order_direction": {
+          "type": "string",
+          "const": "back-to-front"
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "clips": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "clip",
+              "file",
+              "order_direction",
+              "order",
+              "splits",
+              "stack",
+              "layer_count",
+              "local_plan"
+            ],
+            "properties": {
+              "clip": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "file": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "order_direction": {
+                "type": "string",
+                "const": "back-to-front"
+              },
+              "order": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "splits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "from",
+                    "order"
+                  ],
+                  "properties": {
+                    "from": {
+                      "type": "string"
+                    },
+                    "order": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "stack": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "layer_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "local_plan": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "layer",
+                    "depth",
+                    "motion"
+                  ],
+                  "properties": {
+                    "layer": {
+                      "type": "string"
+                    },
+                    "depth": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "motion": {
+                      "type": "string"
+                    },
+                    "term": {
+                      "type": "string"
+                    },
+                    "parent": {
+                      "type": "string"
+                    },
+                    "motion_from": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "records",
+        "attribution",
+        "note"
+      ],
+      "description": "Present only when the document has a PROVENANCE line. Added in 0.1.0.dev5.",
+      "properties": {
+        "attribution": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "file",
+              "generator"
+            ],
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "generator": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "version": {
+                "type": "string"
+              },
+              "prompt_ref": {
+                "type": "string"
+              },
+              "input": {
+                "type": "string"
+              },
+              "license": {
+                "type": "string"
+              },
+              "settings": {
+                "type": "object",
+                "additionalProperties": {
                   "type": "string"
                 }
               }

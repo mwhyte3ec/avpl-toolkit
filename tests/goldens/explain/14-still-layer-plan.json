@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/14-still-layer-plan.avpl",
+  "target": "grok-imagine-still",
+  "language": "en",
+  "exit_hint": 0,
+  "avoid_strategy": "positive_rewrite",
+  "clips": [
+    {
+      "index": 1,
+      "kind": "still",
+      "target": "grok-imagine-still",
+      "fields": {
+        "KIND": [
+          {
+            "line": 6,
+            "value": "still",
+            "from_header": false
+          }
+        ],
+        "TARGET": [
+          {
+            "line": 7,
+            "value": "grok-imagine-still",
+            "from_header": false
+          }
+        ],
+        "PROJECT": [
+          {
+            "line": 8,
+            "value": "harbor-short",
+            "from_header": false
+          }
+        ],
+        "SUBJECT": [
+          {
+            "line": 9,
+            "value": "@mira, a woman in her thirties with dark hair tied back in a low knot, seated by a window at dusk, facing the viewer, hands resting in her lap",
+            "from_header": false
+          }
+        ],
+        "DETAILS": [
+          {
+            "line": 10,
+            "value": "she wears a closed charcoal wool coat and a dull-green knit scarf; a single loose strand of hair falls over one shoulder. One person only, framed from the waist up.",
+            "from_header": false
+          }
+        ],
+        "SETTING": [
+          {
+            "line": 11,
+            "value": "a quiet room with a tall window, a plain wall behind her, a faint harbor glow outside the glass",
+            "from_header": false
+          }
+        ],
+        "COMPOSITION": [
+          {
+            "line": 12,
+            "value": "medium shot | eye-level | front view | 50mm-feel | @mira sharp, window slightly softer",
+            "from_header": false
+          }
+        ],
+        "LIGHT": [
+          {
+            "line": 13,
+            "value": "soft dusk light from the window on her face and coat, gentle shadows, readable exposure",
+            "from_header": false
+          }
+        ],
+        "COLOR": [
+          {
+            "line": 14,
+            "value": "charcoal coat, dull-green scarf, warm window amber, cool blue-grey wall",
+            "from_header": false
+          }
+        ],
+        "KEEP": [
+          {
+            "line": 15,
+            "value": "@mira.look | closed coat | no printed text in the frame",
+            "from_header": false
+          }
+        ],
+        "AVOID": [
+          {
+            "line": 16,
+            "value": "extra people => only @mira in frame",
+            "from_header": false
+          }
+        ],
+        "LAYERS": [
+          {
+            "line": 17,
+            "value": "file=verse2-idle.png | order: background, back_hair, body, arms, face, mouth, eyes, front_hair | motion: front_hair=sway, eyes=blink, background=parallax-slow",
+            "from_header": false
+          }
+        ],
+        "SPLIT": [
+          {
+            "line": 18,
+            "value": "eyes | order: sclera, iris, lashes | motion: iris=drift",
+            "from_header": false
+          }
+        ],
+        "PROVENANCE": [
+          {
+            "line": 19,
+            "value": "file=verse2-idle.png | generator: grok-imagine | prompt_ref: prompts/verse2-idle.txt | settings: seed=1234 size=1280x720 | license: own",
+            "from_header": false
+          }
+        ]
+      },
+      "compiled": true,
+      "lines": [
+        {
+          "text": "The woman in the charcoal coat, a woman in her thirties with dark hair tied back in a low knot, seated by a window at dusk, facing the viewer, hands resting in her lap.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SUBJECT",
+              "line": 9
+            }
+          ],
+          "rules": [
+            "compile.still.subject",
+            "F9.ref-expansion"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "She wears a closed charcoal wool coat and a dull-green knit scarf; a single loose strand of hair falls over one shoulder. One person only, framed from the waist up.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "DETAILS",
+              "line": 10
+            }
+          ],
+          "rules": [
+            "compile.still.details"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "A quiet room with a tall window, a plain wall behind her, a faint harbor glow outside the glass.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SETTING",
+              "line": 11
+            }
+          ],
+          "rules": [
+            "compile.still.setting"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Lighting: soft dusk light from the window on her face and coat, gentle shadows, readable exposure.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "LIGHT",
+              "line": 13
+            }
+          ],
+          "rules": [
+            "compile.still.light"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Colors: charcoal coat, dull-green scarf, warm window amber, cool blue-grey wall.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "COLOR",
+              "line": 14
+            }
+          ],
+          "rules": [
+            "compile.still.color"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Composition: medium shot, eye level, front view, 50mm feel, the woman in the charcoal coat sharp, window slightly softer.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "COMPOSITION",
+              "line": 12
+            }
+          ],
+          "rules": [
+            "compile.still.composition"
+          ],
+          "vocab": [
+            "medium-shot",
+            "eye-level",
+            "50mm-feel"
+          ]
+        },
+        {
+          "text": "Keep: A woman in her thirties, dark hair in a low knot, long closed charcoal wool coat, dull-green knit scarf tucked at the collar, dark boots. Often carries a small copper lantern in her right hand; closed coat; no printed text in the frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "KEEP",
+              "line": 15
+            }
+          ],
+          "rules": [
+            "compile.keep",
+            "F9.ref-expansion"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The woman in the charcoal coat: the lantern stays in her right hand throughout.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SUBJECT",
+              "line": 9
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.handedness"
+            }
+          ],
+          "rules": [
+            "F6.handedness"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The charcoal coat stays closed and unchanged.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SUBJECT",
+              "line": 9
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Plain clothing with no printing.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SUBJECT",
+              "line": 9
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "She carries only the one copper lantern.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SUBJECT",
+              "line": 9
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.never"
+            }
+          ],
+          "rules": [
+            "F7.never-hold"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "Only the woman in the charcoal coat in frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "AVOID",
+              "line": 16
+            }
+          ],
+          "rules": [
+            "avoid.positive_rewrite"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "No new people; only the people already in the start frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SUBJECT",
+              "line": 9
+            }
+          ],
+          "rules": [
+            "compile.identity-lock"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The woman in the charcoal coat keeps the same wardrobe, garment length, and scale as in the start frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "SUBJECT",
+              "line": 9
+            },
+            {
+              "origin": "project",
+              "key": "characters.mira.signature"
+            }
+          ],
+          "rules": [
+            "compile.identity-lock"
+          ],
+          "vocab": []
+        }
+      ],
+      "prompt": "The woman in the charcoal coat, a woman in her thirties with dark hair tied back in a low knot, seated by a window at dusk, facing the viewer, hands resting in her lap. She wears a closed charcoal wool coat and a dull-green knit scarf; a single loose strand of hair falls over one shoulder. One person only, framed from the waist up. A quiet room with a tall window, a plain wall behind her, a faint harbor glow outside the glass. Lighting: soft dusk light from the window on her face and coat, gentle shadows, readable exposure. Colors: charcoal coat, dull-green scarf, warm window amber, cool blue-grey wall. Composition: medium shot, eye level, front view, 50mm feel, the woman in the charcoal coat sharp, window slightly softer. Keep: A woman in her thirties, dark hair in a low knot, long closed charcoal wool coat, dull-green knit scarf tucked at the collar, dark boots. Often carries a small copper lantern in her right hand; closed coat; no printed text in the frame. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the woman in the charcoal coat in frame. No new people; only the people already in the start frame. The woman in the charcoal coat keeps the same wardrobe, garment length, and scale as in the start frame.",
+      "char_count": 1385,
+      "omitted": [],
+      "notes": [
+        "LAYERS (line 17): 10 layer(s), back-to-front: background, back_hair, body, arms, face, mouth, sclera, iris, lashes, front_hair. Not compiled into the prompt; see the layers result for the local-motion plan."
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "from": "extra people",
+      "to": "only @mira in frame",
+      "strategy": "positive_rewrite",
+      "line": 16,
+      "key": "AVOID",
+      "clip": 1
+    }
+  ],
+  "vocab_used": [
+    "medium-shot",
+    "eye-level",
+    "50mm-feel"
+  ],
+  "profile": {
+    "id": "grok-imagine-still",
+    "kind": "still",
+    "status": "active",
+    "compile_target": true,
+    "frames": [],
+    "max_chars": 8000,
+    "warn_ratio": 0.6,
+    "limit_ref": "grok-imagine-image"
+  },
+  "layers": {
+    "clips": [
+      {
+        "clip": 1,
+        "file": "verse2-idle.png",
+        "order_direction": "back-to-front",
+        "order": [
+          "background",
+          "back_hair",
+          "body",
+          "arms",
+          "face",
+          "mouth",
+          "eyes",
+          "front_hair"
+        ],
+        "splits": [
+          {
+            "from": "eyes",
+            "order": [
+              "sclera",
+              "iris",
+              "lashes"
+            ]
+          }
+        ],
+        "stack": [
+          "background",
+          "back_hair",
+          "body",
+          "arms",
+          "face",
+          "mouth",
+          "sclera",
+          "iris",
+          "lashes",
+          "front_hair"
+        ],
+        "layer_count": 10,
+        "local_plan": [
+          {
+            "layer": "background",
+            "depth": 0,
+            "motion": "parallax_slow",
+            "term": "layer-motion-parallax-slow"
+          },
+          {
+            "layer": "back_hair",
+            "depth": 1,
+            "motion": "none"
+          },
+          {
+            "layer": "body",
+            "depth": 2,
+            "motion": "none"
+          },
+          {
+            "layer": "arms",
+            "depth": 3,
+            "motion": "none"
+          },
+          {
+            "layer": "face",
+            "depth": 4,
+            "motion": "none"
+          },
+          {
+            "layer": "mouth",
+            "depth": 5,
+            "motion": "none"
+          },
+          {
+            "layer": "sclera",
+            "depth": 6,
+            "motion": "blink",
+            "term": "layer-motion-blink",
+            "parent": "eyes",
+            "motion_from": "eyes"
+          },
+          {
+            "layer": "iris",
+            "depth": 7,
+            "motion": "drift",
+            "term": "layer-motion-drift",
+            "parent": "eyes"
+          },
+          {
+            "layer": "lashes",
+            "depth": 8,
+            "motion": "blink",
+            "term": "layer-motion-blink",
+            "parent": "eyes",
+            "motion_from": "eyes"
+          },
+          {
+            "layer": "front_hair",
+            "depth": 9,
+            "motion": "sway",
+            "term": "layer-motion-sway"
+          }
+        ]
+      }
+    ],
+    "order_direction": "back-to-front",
+    "attribution": "Layer-plan ideas credit: Ming-Image-0.2-Design-Layer by inclusionAI (MIT) and the Ming FineQuant ComfyUI pack by StudioYebisu (MIT); asset-provenance idea credit: Scenario 3D Collection by Scenario (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Ideas only: no code, weights, data or images from those projects are included. See docs/REFERENCES.md.",
+    "note": "LAYERS, SPLIT and PROVENANCE are not compiled into a model prompt; the layer plan and the provenance records are returned as data for a local compositor and for the asset log."
+  },
+  "provenance": {
+    "records": [
+      {
+        "file": "verse2-idle.png",
+        "generator": "grok-imagine",
+        "prompt_ref": "prompts/verse2-idle.txt",
+        "license": "own",
+        "settings": {
+          "seed": "1234",
+          "size": "1280x720"
+        }
+      }
+    ],
+    "attribution": "Layer-plan ideas credit: Ming-Image-0.2-Design-Layer by inclusionAI (MIT) and the Ming FineQuant ComfyUI pack by StudioYebisu (MIT); asset-provenance idea credit: Scenario 3D Collection by Scenario (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Ideas only: no code, weights, data or images from those projects are included. See docs/REFERENCES.md.",
+    "note": "LAYERS, SPLIT and PROVENANCE are not compiled into a model prompt; the layer plan and the provenance records are returned as data for a local compositor and for the asset log."
+  },
+  "notes": [
+    "LAYERS (line 17): 10 layer(s), back-to-front: background, back_hair, body, arms, face, mouth, sclera, iris, lashes, front_hair. Not compiled into the prompt; see the layers result for the local-motion plan."
+  ],
+  "diagnostics": [],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}
