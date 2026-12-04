@@ -120,9 +120,15 @@ class PromptCapTests(unittest.TestCase):
     def test_l136_warn_at_is_ceil(self) -> None:
         build = api.build(clip(*GOOD), config={})
         n = build.data["clips"][0]["char_count"]
-        cap = math.ceil(n / 0.6)  # warn_at = ceil(0.6 * cap) <= n
+        # warn_at = ceil(0.6 * cap). Need warn_at <= n < cap. Raising cap
+        # also raises warn_at, so start from floor(n/0.6) and step down if needed.
+        cap = math.floor(n / 0.6)
+        while cap > n and math.ceil(0.6 * cap) > n:
+            cap -= 1
         res = api.lint(clip(*GOOD), config={}, prompt_max_chars=cap)
         self.assertEqual(res.data["warn_at"], math.ceil(0.6 * cap))
+        self.assertLessEqual(res.data["warn_at"], n)
+        self.assertLess(n, cap)
         self.assertIn("AVPL-L136", [d["code"] for d in res.diagnostics])
         self.assertTrue(res.ok)
 

@@ -127,6 +127,10 @@ anti_push = "the camera does not move or zoom; subjects stay the same size in fr
 truck = "the camera slides sideways to the {side} without moving closer"
 stagger = "order_words"
 facing = true
+identity_lock = true
+secondary_motion = true
+face_hold = true
+small_push_cap = "keep the push slight; do not keep moving closer; subjects stay nearly the same size in frame"
 framing_amounts = true
 assembly_notes = [
   "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family).",

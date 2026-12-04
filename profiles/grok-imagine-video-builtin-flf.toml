@@ -1,0 +1,134 @@
+# AVPL model profile — Phase 1 MVP compile target.
+# Built-in Grok Imagine video, start frame only, 720p.
+# Promoted from the draft in docs/FINDINGS-2026-11-20.md section 5.
+# Distinct from grok-imagine-video-1.5 (first+last reference / lint)
+# and from openrouter-grok-imagine-video-1.5-lite (OpenRouter path).
+
+schema_version = 1
+id = "grok-imagine-video-builtin-flf"
+display_name = "Built-in Grok Imagine video (first and last frame, loops)"
+kind = "video"
+status = "active"
+provider = "xai"
+model = "grok-imagine-video"
+notes = """Built-in Grok Imagine video with first and last frame pinned to the
+same image, for seamless idle and walk loops. The Fall v3 Grok Imagine idles
+(I31, I33, and similar) used this path. It was not part of the 2026-11-20
+start-frame-only field test. Distinct from grok-imagine-video-builtin
+(start frame only) and from openrouter-grok-imagine-video-1.5-lite (Lite
+rejects a last frame).
+
+Compile wording comes from the [compile] table below (findings F2-F4, F9,
+F10, F12). It is based on single-run observations, not verified caps.
+
+Duration range and USD pricing are unverified for this path. The
+prompt cap is 4096 characters (limit_ref grok-imagine-video, unverified
+chart, same family as lite); warn at 60% (2458). Do not copy OpenRouter
+per-second rates here. The toolkit never calls this model or bills."""
+sources = [
+  "https://docs.x.ai/developers/model-capabilities/video/overview",
+  "https://docs.x.ai/developers/model-capabilities/video/image-to-video",
+]
+
+aspect_ratios = ["16:9"]
+resolutions = ["720p"]
+
+[frames]
+supports = ["first", "last"]
+note = "Pass the same file as first and last frame for LOOP: first-last. Mid keyframes are not part of this profile. Last-frame support is from production use on built-in GenerateVideo, not from the 2026-11-20 start-frame-only field test."
+
+[prompt]
+negative = false
+style_in_prompt = false
+languages = ["en", "ja", "zh"]
+form = "prose"
+max_chars = 4096
+warn_ratio = 0.6
+limit_ref = "grok-imagine-video"
+note = "Image-to-video: motion-only prose. Negative-prompt support is unverified; use positive rewrites. Hard cap is 4096 (same family as other Grok Imagine video paths, unverified chart); warn at 60% (2458)."
+
+[avoid]
+strategy = "positive_rewrite"
+note = "No verified negative_prompt parameter on this path. Rewrite every AVOID item with => into a positive hold."
+
+[limits.max_chars.en]
+value = 800
+status = "unverified"
+note = "Working budget only, not the hard stop. The model-family cap is [prompt].max_chars = 4096 (AVPL-L136 / AVPL-L137). A 2026-11-20 run followed 568-666 English characters with no sign of truncation; that was not a limit test, and those lengths are under the 2458 warning threshold."
+
+[limits.max_chars.ja]
+value = 300
+status = "unverified"
+note = "Working budget only. Not published, and not tested on this path."
+
+[limits.max_chars.zh]
+value = 300
+status = "unverified"
+note = "Working budget only. Not published, and not tested on this path."
+
+[limits.recommended_duration_seconds]
+action_min = 3
+action_max = 5
+atmosphere_min = 5
+atmosphere_max = 10
+status = "unverified"
+note = "Working convention, not an official model limit. This test ran 4 s and 5 s action clips and one 6 s atmosphere clip."
+
+[limits.resolution]
+values = ["720p"]
+native = "720p"
+status = "unverified"
+note = "720p was used in the 2026-11-20 built-in test. Other resolutions are not recorded for this path and must not be invented."
+
+[lint]
+negation_sensitivity = "high"  # F11: a named hidden object appeared in 2 of 2 runs; drives AVPL-L138 for never items without =>
+motion_only = true
+require_stopping_pose = true
+require_avoid_rewrite = true
+note = "First+last: LOOP first-last may pin the same file on START and END. L117 allows END file= on this profile. L133-L135, L138, L139, and L147 apply."
+
+[compile]
+target = true
+anti_push = "the camera does not move or zoom; subjects stay the same size in frame"
+truck = "the camera slides sideways to the {side} without moving closer"
+stagger = "order_words"
+facing = true
+identity_lock = true
+secondary_motion = true
+face_hold = true
+loop_first_last = true
+small_push_cap = "keep the push slight; do not keep moving closer; subjects stay nearly the same size in frame"
+framing_amounts = true
+camera_creep_margin = 0.15
+camera_creep_status = "observed"
+assembly_notes = [
+  "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",
+  "LOOP first-last: pass the same image_path as last_frame_path. Do not ping-pong a walk or a one-direction action.",
+]
+supports_video_reference = "unknown"
+note = "camera_creep_margin 0.15 is a single-run observation (findings F12): even with the anti-push line the camera crept in about 10-15%. Frame start stills about 15% wider than the intended crop and crop in post. Not a verified constant."
+
+[pricing]
+currency = "USD"
+status = "unverified"
+estimate_basis = "best_guess"
+checked = "2026-11-22"
+source = "Best guess derived from profiles/openrouter-grok-imagine-video-1.5-lite.toml (OpenRouter listing, verified 2026-11-19)"
+basis = "50% of the cheapest per-second rate recorded for any other Grok Imagine video channel in this repo: OpenRouter grok-imagine-video-1.5-lite 720p at 0.03 USD/s plus 0.01 USD per first frame (verified 2026-11-19), so 0.015 USD/s plus 0.005 USD per first frame. The only other Grok video profile (grok-imagine-video-1.5) records no rate. Owner decision 2026-11-22 (DECISIONS.md A5)."
+note = """This path uses Grok compute, not the OpenRouter per-second listing. No official or verified rate is recorded.
+The amounts below are a documented best guess so that EST_COST and the cost cap (AVPL-L132) can work; they are not a price.
+Output marks them cost_estimate.confidence = "best_guess". Replace them when a verified rate is recorded.
+The toolkit only estimates; it never bills or calls a model."""
+
+[pricing.first_frame]
+amount = 0.005
+status = "unverified"
+checked = "2026-11-22"
+note = "Best guess: 50% of the verified OpenRouter lite first-frame fee (0.01 USD). Added once per clip that uses a start still."
+
+[pricing.resolutions.720p]
+amount = 0.015
+unit = "second"
+status = "unverified"
+checked = "2026-11-22"
+note = "Best guess: 50% of the verified OpenRouter lite 720p rate (0.03 USD/s)."

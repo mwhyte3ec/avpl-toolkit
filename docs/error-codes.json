@@ -330,6 +330,13 @@
       "meaning": "Heuristic (confidence=heuristic). MCRF is on and the stated character count (FIDELITY count: N, or a phrase such as 'four crew members' in SUBJECT or START) differs from the roster, or the frame references an @id that the CHARACTERS roster does not list."
     },
     {
+      "code": "AVPL-L147",
+      "series": "lint",
+      "name": "LoopPinOnStartFrameOnly",
+      "severity": "error",
+      "meaning": "LOOP is first-last (or an unknown LOOP mode) on a profile whose frames.supports does not include last, or the LOOP value is not a known mode. Start-frame-only targets (grok-imagine-video-builtin, openrouter-grok-imagine-video-1.5-lite) cannot pin last=first. Use grok-imagine-video-builtin-flf, or describe a return to the start pose in END text without claiming a last-frame pin."
+    },
+    {
       "code": "AVPL-P001",
       "series": "parse",
       "name": "SyntaxError",

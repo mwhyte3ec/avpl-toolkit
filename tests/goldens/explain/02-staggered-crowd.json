@@ -348,10 +348,47 @@
             "avoid.positive_rewrite"
           ],
           "vocab": []
+        },
+        {
+          "text": "The man with the messenger bag keeps the same wardrobe, garment length, and scale as in the start frame.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "MOVER",
+              "line": 12
+            },
+            {
+              "origin": "project",
+              "key": "characters.kai.signature"
+            }
+          ],
+          "rules": [
+            "compile.identity-lock"
+          ],
+          "vocab": []
+        },
+        {
+          "text": "The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+          "sources": [
+            {
+              "origin": "document",
+              "key": "HOLD",
+              "line": 17
+            },
+            {
+              "origin": "document",
+              "key": "END",
+              "line": 11
+            }
+          ],
+          "rules": [
+            "compile.secondary-motion"
+          ],
+          "vocab": []
         }
       ],
-      "prompt": "First, the man with the messenger bag walks from screen-right to mid-frame toward the nearest bench, a few steps, steady, ease out, over the first 3 s, then stops beside the bench, bag still on the shoulder, facing screen-left. A beat later, the mid-ground pair walks along the platform toward screen-right, same direction as the train line, a few steps, steady, finishing by 3.5 s, then mid-stride slowing, still on the platform. Last, the background group drifts along the platform toward screen-right, farther from camera, short travel, mass stays behind the foreground, slow, finishing by 4 s, then slower drift, no one steps into the foreground. The man with the messenger bag stops first. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: foreground figures settled, background group still in motion but slower, no new arrivals in front. In the last 1 s, the man with the messenger bag still at the bench, bag on the shoulder; camera locked. Keep: dusk platform layout; bench in the same place; same wardrobe on the man with the messenger bag; no new signage. The messenger bag stays on his right shoulder. The navy pea coat stays the same color. Only the people already in the start frame, with the man with the messenger bag readable in front. Keep a few distinct figures in the foreground, mass stays in the background. Each person's wardrobe and bags stay the same.",
-      "char_count": 1426,
+      "prompt": "First, the man with the messenger bag walks from screen-right to mid-frame toward the nearest bench, a few steps, steady, ease out, over the first 3 s, then stops beside the bench, bag still on the shoulder, facing screen-left. A beat later, the mid-ground pair walks along the platform toward screen-right, same direction as the train line, a few steps, steady, finishing by 3.5 s, then mid-stride slowing, still on the platform. Last, the background group drifts along the platform toward screen-right, farther from camera, short travel, mass stays behind the foreground, slow, finishing by 4 s, then slower drift, no one steps into the foreground. The man with the messenger bag stops first. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: foreground figures settled, background group still in motion but slower, no new arrivals in front. In the last 1 s, the man with the messenger bag still at the bench, bag on the shoulder; camera locked. Keep: dusk platform layout; bench in the same place; same wardrobe on the man with the messenger bag; no new signage. The messenger bag stays on his right shoulder. The navy pea coat stays the same color. Only the people already in the start frame, with the man with the messenger bag readable in front. Keep a few distinct figures in the foreground, mass stays in the background. Each person's wardrobe and bags stay the same. The man with the messenger bag keeps the same wardrobe, garment length, and scale as in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "char_count": 1633,
       "omitted": [],
       "notes": [
         "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family)."

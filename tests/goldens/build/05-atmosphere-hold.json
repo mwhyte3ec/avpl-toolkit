@@ -5,9 +5,9 @@
   "target": "openrouter-grok-imagine-video-1.5-lite",
   "language": "en",
   "exit_hint": 0,
-  "prompt": "First, fog drifts low across the water, from screen-left to screen-right, thin layer, stays below the shed roofline, slow, over the first 7 s, then still a low layer, not a wall. At the same time, lamp holds, stays on the far shed, constant dim warmth, over the first 8 s, then same dim level, does not brighten. Lamp is a hold, fog is the only traveling atmosphere. The camera pans right across the moored dinghies toward the shed lamp, small, horizon level, slow ease in/out, over the first 7 s. End on a held stopping pose: slightly closer on the shed lamp, fog still low, boats still moored in the same order. In the last 1 s, camera settles on the shed lamp, fog still low. Keep: blue hour; one shed lamp, constant dim glow; the same row of dinghies, same order; no new structures. The fog stays a thin low layer on the water. The dinghies stay moored in the same order. The lamp stays at a constant dim glow.",
+  "prompt": "First, fog drifts low across the water, from screen-left to screen-right, thin layer, stays below the shed roofline, slow, over the first 7 s, then still a low layer, not a wall. At the same time, lamp holds, stays on the far shed, constant dim warmth, over the first 8 s, then same dim level, does not brighten. Lamp is a hold, fog is the only traveling atmosphere. The camera pans right across the moored dinghies toward the shed lamp, small, horizon level, slow ease in/out, over the first 7 s. End on a held stopping pose: slightly closer on the shed lamp, fog still low, boats still moored in the same order. In the last 1 s, camera settles on the shed lamp, fog still low. Keep: blue hour; one shed lamp, constant dim glow; the same row of dinghies, same order; no new structures. The fog stays a thin low layer on the water. The dinghies stay moored in the same order. The lamp stays at a constant dim glow. No new people; only the people already in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
   "negative_prompt": null,
-  "char_count": 914,
+  "char_count": 1075,
   "char_budget": {
     "language": "en",
     "max_chars": 4096,
@@ -26,9 +26,9 @@
       "clip": 1,
       "target": "openrouter-grok-imagine-video-1.5-lite",
       "kind": "video",
-      "prompt": "First, fog drifts low across the water, from screen-left to screen-right, thin layer, stays below the shed roofline, slow, over the first 7 s, then still a low layer, not a wall. At the same time, lamp holds, stays on the far shed, constant dim warmth, over the first 8 s, then same dim level, does not brighten. Lamp is a hold, fog is the only traveling atmosphere. The camera pans right across the moored dinghies toward the shed lamp, small, horizon level, slow ease in/out, over the first 7 s. End on a held stopping pose: slightly closer on the shed lamp, fog still low, boats still moored in the same order. In the last 1 s, camera settles on the shed lamp, fog still low. Keep: blue hour; one shed lamp, constant dim glow; the same row of dinghies, same order; no new structures. The fog stays a thin low layer on the water. The dinghies stay moored in the same order. The lamp stays at a constant dim glow.",
+      "prompt": "First, fog drifts low across the water, from screen-left to screen-right, thin layer, stays below the shed roofline, slow, over the first 7 s, then still a low layer, not a wall. At the same time, lamp holds, stays on the far shed, constant dim warmth, over the first 8 s, then same dim level, does not brighten. Lamp is a hold, fog is the only traveling atmosphere. The camera pans right across the moored dinghies toward the shed lamp, small, horizon level, slow ease in/out, over the first 7 s. End on a held stopping pose: slightly closer on the shed lamp, fog still low, boats still moored in the same order. In the last 1 s, camera settles on the shed lamp, fog still low. Keep: blue hour; one shed lamp, constant dim glow; the same row of dinghies, same order; no new structures. The fog stays a thin low layer on the water. The dinghies stay moored in the same order. The lamp stays at a constant dim glow. No new people; only the people already in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
       "negative_prompt": null,
-      "char_count": 914,
+      "char_count": 1075,
       "frames": {
         "first": "harbor-fog-start.jpg",
         "last": null,

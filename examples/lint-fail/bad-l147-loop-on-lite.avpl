@@ -1,0 +1,16 @@
+# LOOP first-last on a start-frame-only profile (OpenRouter Lite rejects last_frame).
+# Expected lint: AVPL-L147 error on the LOOP line. ok false; exit 1.
+
+KIND: video
+TARGET: openrouter-grok-imagine-video-1.5-lite
+DURATION: 4s
+PROJECT: drill-yard
+FRAME: camera POV
+START: file=guard-gate-start.jpg | @guard stands at the fence gate, facing screen-right
+END: stopping pose | @guard still at the gate, facing screen-right, same stride as the start
+LOOP: first-last
+MOVER 1: @guard | breathe | in place | slight | 0.0-4.0s slow | end: stands still at the gate, facing screen-right
+CAMERA: static | locked medium-wide, does not move or zoom | none | hold
+HOLD: last 1.0s | @guard still, facing screen-right
+KEEP: the gate stays closed | subjects stay the same size in frame
+AVOID: extra people => only the guard in frame
