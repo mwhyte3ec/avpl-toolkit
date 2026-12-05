@@ -50,6 +50,8 @@ _SPLIT_RE = re.compile(r"[,;]")
 _PAIR_RE = re.compile(r"^\s*([A-Za-z][\w -]*?)\s*=\s*([A-Za-z0-9_-]+)\s*$")
 _KV_RE = re.compile(r"([A-Za-z_][\w-]*)=(\S+)")
 _WINDOWS_DRIVE_RE = re.compile(r"^[A-Za-z]:[\\/]")
+_UNC_PREFIX = chr(92) * 2  # two backslashes: a UNC path (\\server\share)
+_ROOT_PREFIX = chr(92)  # a single leading backslash is a Windows drive-root path
 PROVENANCE_KEYS = ("generator", "version", "prompt_ref", "input", "settings", "license")
 
 
@@ -147,13 +149,20 @@ def _id_issues(ids: Sequence[str], stmt: Statement, where: str) -> list[Issue]:
     """Bad characters, reserved attribute names, and duplicates inside one order list."""
     out: list[Issue] = []
     seen: set[str] = set()
+    reserved = ", ".join(ATTR_NAMES)
     for ident in ids:
-        if not LAYER_ID_RE.match(ident) or ident in ATTR_NAMES:
+        if ident in ATTR_NAMES:
             out.append(Issue(
                 "order",
-                f"{where} names {ident!r}, which is not a usable layer id.",
-                "Use lower-case words with underscores (back_hair, front_hair); avoid the reserved words "
-                f"{', '.join(ATTR_NAMES)}.", stmt))
+                f"{where} names {ident!r}, which is reserved because it is also an attribute name.",
+                f"Choose a different id (for example face_base, not file). Reserved words are {reserved}.",
+                stmt))
+        elif not LAYER_ID_RE.match(ident):
+            out.append(Issue(
+                "order",
+                f"{where} names {ident!r}, which is not a valid layer id.",
+                "Use lower_snake_case starting with a letter (back_hair, front_hair).",
+                stmt))
         elif ident in seen:
             out.append(Issue(
                 "order", f"{where} lists {ident!r} more than once.",
@@ -227,6 +236,8 @@ def analyze(statements: Iterable[Statement]) -> Analysis:
     known: set[str] = set(layers.order)
     applied: list[SplitSpec] = []
     for spec in splits:
+        if not spec.parent or not spec.order:
+            continue  # read_split already reported the missing parent or order
         if spec.parent not in stack:
             reason = ("was already split" if spec.parent in known else "is not a layer in this clip")
             issues.append(Issue("split", f"SPLIT {spec.parent!r} {reason}.",
@@ -242,7 +253,10 @@ def analyze(statements: Iterable[Statement]) -> Analysis:
         stack = _replace(stack, spec.parent, spec.order)
         known |= set(spec.order)
         applied.append(spec)
-    issues += _unknown_motion(layers, splits, known)
+    # If order is missing, AVPL-L148 already explains the real problem;
+    # do not also fire AVPL-L150 for every motion name.
+    if layers.order:
+        issues += _unknown_motion(layers, splits, known)
     return Analysis(layers, tuple(splits), tuple(issues), tuple(applied))
 
 
@@ -362,17 +376,35 @@ def read_provenance(stmt: Statement) -> tuple[Provenance, list[Issue]]:
                       settings, values["license"], stmt), issues
 
 
+def show_path(path: str) -> str:
+    """Quote a path for a lint message without Python-repr backslash doubling."""
+    return '"' + path.replace('"', "'") + '"'
+
+
 def path_problem(path: str | None) -> str | None:
-    """Why a recorded path is not portable, or None. Pure text checks: no filesystem access."""
+    """Why a recorded path is not portable, or None. Pure text checks: no filesystem access.
+
+    The checks are the same on Windows and Linux: a leading slash or a drive
+    letter is always treated as absolute, even if the local OS would not.
+    """
     if not path:
         return None
     p = path.strip()
-    if _WINDOWS_DRIVE_RE.match(p) or p.startswith(("\\\\", "/", "~")):
-        return f"{p!r} is an absolute or home-relative path."
+    shown = show_path(p)
+    if _WINDOWS_DRIVE_RE.match(p):
+        return f"{shown} is a Windows drive path."
+    if p.startswith(_UNC_PREFIX):
+        return f"{shown} is a network (UNC) path."
+    if p.startswith(_ROOT_PREFIX):
+        return f"{shown} is an absolute path."
+    if p.startswith("~"):
+        return f"{shown} is a home-relative path."
+    if p.startswith("/"):
+        return f"{shown} is an absolute path."
     if "\\" in p:
-        return f"{p!r} uses backslashes."
+        return f"{shown} uses backslashes."
     if ".." in p.split("/"):
-        return f"{p!r} climbs out of the project with '..'."
+        return f"{shown} climbs out of the project with '..'."
     return None
 
 

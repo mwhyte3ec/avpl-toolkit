@@ -2,11 +2,11 @@
 
 ## Status
 
-> **Status: pre-release, Phase 1 MVP in development (`0.1.0.dev5`).**
+> **Status: pre-release, Phase 1 MVP in development (`0.1.0.dev6`).**
 
-Current version: `0.1.0.dev5` (`pyproject.toml`, `avpl/__init__.py`).
+Current version: `0.1.0.dev6` (`pyproject.toml`, `avpl/__init__.py`).
 The parser, linter, compiler, `explain`, and the JSON CLI work for the
-three MVP targets. The scope and the `v0.1.0` release gate are in
+MVP compile targets listed below. The scope and the `v0.1.0` release gate are in
 `docs/MVP.md`; changes are in `CHANGELOG.md`; judgment calls are in
 `docs/DECISIONS.md`.
 
@@ -39,6 +39,13 @@ checklist in the output and a two-stage stills workflow
 character consistency and has not been validated on every platform. See
 `docs/SPEC.md` §4.7 and `docs/third-party/MCRF-v1.0-community.md` (the
 original text, under its author's own terms, not Apache-2.0).
+
+**Layer plans and provenance.** `LAYERS` and `SPLIT` describe a still as a
+back-to-front stack of parts for local motion (lyric-video idles).
+`PROVENANCE` keeps the recipe (generator, prompt file, settings) with an
+asset. None of these keys is compiled into a model prompt; they appear as
+optional `layers` and `provenance` objects on `build` and `explain`. See
+`docs/SPEC.md` §4.8.
 
 This project is meant to be used by humans and by agents. See
 `docs/AGENTS.md` and `llms.txt`.

@@ -369,7 +369,7 @@
       "series": "lint",
       "name": "ProvenanceIncomplete",
       "severity": "warning",
-      "meaning": "A PROVENANCE line has no file=, no generator:, neither prompt_ref: nor input:, repeats a file, or records a path that is absolute, home-relative, uses backslashes, or climbs out with '..' (proposal 17)."
+      "meaning": "A PROVENANCE line has no file=, no generator:, neither prompt_ref: nor input:, repeats a file, or records a path that is a Windows drive path, a UNC path, home-relative, absolute, uses backslashes, or climbs out with '..' (proposal 17)."
     },
     {
       "code": "AVPL-L153",

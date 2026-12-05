@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Version `0.1.0.dev6`: coverage, docs, and clearer lint messages for layer
+plans and provenance (no language change). Local branch `phase1-a9-proposals`.
+Not tagged, not pushed. Offline only.
+
+### Added
+
+- Tests for every L148–L153 case (reserved ids, missing order, film-header
+  `SPLIT`, malformed `motion:`, every non-portable path shape, incomplete
+  and duplicate `PROVENANCE`), plus deeper checks on
+  `examples/14-still-layer-plan.avpl` (explain, prompt left unchanged,
+  back-to-front stack, video clips).
+
+### Changed
+
+- Version `0.1.0.dev5` to `0.1.0.dev6`.
+- Stale version strings in `llms.txt` (still said 0.1.0.dev2) and the
+  README ("three MVP targets") now match the code. README mentions
+  `LAYERS`, `SPLIT`, and `PROVENANCE`.
+- Provenance path lint messages name the kind of path (drive, UNC, home,
+  absolute, backslash, `..`) and quote it without Python-repr doubling.
+  Reserved layer ids and invalid ids have separate messages. A missing
+  `order:` no longer also reports `AVPL-L150` for every motion name.
+
+
 Version `0.1.0.dev5`: layer plans, split-again, occlusion order, and asset
 provenance (owner decision A9a, 2026-12-04; proposals 14 to 17). Local branch
 `phase1-a9-proposals`, based on `phase1-ledger-refine` (`0.1.0.dev4`). Not

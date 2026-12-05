@@ -1,7 +1,7 @@
 # Agent guide (Phase 1 MVP)
 
 This note is for agents (and for humans who want the same contract). It
-describes the shipped library and CLI in package `0.1.0.dev5`.
+describes the shipped library and CLI in package `0.1.0.dev6`.
 
 Repository: `avpl-toolkit`. Package and command: `avpl`. Version:
 `avpl.__version__` (also in `pyproject.toml`). Scope, checklist, and the
@@ -120,7 +120,7 @@ Downstream tools (for example a prompt desk or a game-master assistant) read
   per-clip keys of `build` `.data["clips"]`, keep their names, types, and
   meaning. Changes are **additive only**: new optional keys may appear (for
   example `cost_estimate.confidence` and `basis` in 0.1.0.dev2, `mcrf` when
-  a document opts into MCRF, or `layers` and `provenance` in 0.1.0.dev5 when it
+  a document opts into MCRF, or `layers` and `provenance` (since 0.1.0.dev5) when it
   uses LAYERS, SPLIT or PROVENANCE); no key is removed or renamed.
 - Optional keys stay optional: `cost_estimate` appears only when a price is
   known; the cap keys (`cap`, `cost_cap_mode`, ...) only when a cap is given.

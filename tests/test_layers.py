@@ -58,8 +58,8 @@ class LayerReadingTests(unittest.TestCase):
         for text, fragment in [
             ("LAYERS: file=a.png | motion: x=sway\n", "no order"),
             ("LAYERS: file=a.png | order: a, b, a\n", "more than once"),
-            ("LAYERS: file=a.png | order: a, 9bad\n", "not a usable layer id"),
-            ("LAYERS: file=a.png | order: a, file\n", "not a usable layer id"),  # reserved word
+            ("LAYERS: file=a.png | order: a, 9bad\n", "not a valid layer id"),
+            ("LAYERS: file=a.png | order: a, file\n", "reserved because it is also an attribute name"),
         ]:
             with self.subTest(text=text):
                 a = analysis(text)
@@ -201,11 +201,26 @@ class ProvenanceTests(unittest.TestCase):
                 self.assertTrue(any(fragment in i.message for i in issues), issues)
 
     def test_path_problem_is_pure_text_and_identical_on_every_os(self) -> None:
-        bad = ["C:\\work\\p.txt", "c:/work/p.txt", "\\\\server\\share\\p.txt", "/etc/p.txt", "~/p.txt",
-               "prompts\\p.txt", "../p.txt", "a/../../p.txt"]
-        for path in bad:
+        cases = [
+            ("C:\\work\\p.txt", "Windows drive path"),
+            ("c:/work/p.txt", "Windows drive path"),
+            ("\\\\server\\share\\p.txt", "network (UNC) path"),
+            ("\\relative\\p.txt", "absolute path"),
+            ("/etc/p.txt", "absolute path"),
+            ("~/p.txt", "home-relative path"),
+            ("prompts\\p.txt", "uses backslashes"),
+            ("../p.txt", "climbs out"),
+            ("a/../../p.txt", "climbs out"),
+        ]
+        for path, fragment in cases:
             with self.subTest(path=path):
-                self.assertIsNotNone(layers.path_problem(path))
+                got = layers.path_problem(path)
+                self.assertIsNotNone(got)
+                self.assertIn(fragment, got)
+                self.assertTrue(got.startswith('"'), got)
+                # No Python-repr doubling: a single backslash in the path
+                # must not appear as four backslashes in the message.
+                self.assertNotIn(chr(92) * 4, got)
         for path in ["prompts/p.txt", "p.txt", "a/b/c.txt", "my..file.txt", None, ""]:
             with self.subTest(path=path):
                 self.assertIsNone(layers.path_problem(path))
@@ -321,7 +336,7 @@ class CreditAndHabitFileTests(unittest.TestCase):
                 self.assertIsNone(pattern.search(self.read(rel)))
 
     def test_version_and_changelog_name_the_new_dev_build(self) -> None:
-        self.assertIn("0.1.0.dev5", self.read("CHANGELOG.md"))
+        self.assertIn("0.1.0.dev6", self.read("CHANGELOG.md"))
 
 
 if __name__ == "__main__":

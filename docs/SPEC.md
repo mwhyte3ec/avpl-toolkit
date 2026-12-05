@@ -708,7 +708,7 @@ paraphrased here as lint IDs; no private project canon is included.
 | `AVPL-L149` | LayerSplitInvalid | error | A `SPLIT` names no parent, has no `order:`, splits a part that is not currently in the stack (or was already split), reuses an existing layer id, or has no `LAYERS` line in its clip (§4.8). |
 | `AVPL-L150` | LayerMotionUnknownLayer | warning | A `motion:` entry names a layer that is not in the plan, or is not written `layer=motion` (§4.8). |
 | `AVPL-L151` | LayerCountHigh | info | `LAYERS` lists more than about 12 top-level layers. Split coarse first, then `SPLIT` the part that needs more detail (§4.8). |
-| `AVPL-L152` | ProvenanceIncomplete | warning | A `PROVENANCE` line has no `file=`, no `generator:`, neither `prompt_ref:` nor `input:`, repeats a file, or records a path that is absolute, home-relative, uses backslashes, or contains `..` (§4.8). |
+| `AVPL-L152` | ProvenanceIncomplete | warning | A `PROVENANCE` line has no `file=`, no `generator:`, neither `prompt_ref:` nor `input:`, repeats a file, or records a path that is a Windows drive path, a UNC path, home-relative, absolute, uses backslashes, or contains `..` (§4.8). |
 | `AVPL-L153` | ProvenanceMissing | warning | The document has at least one `PROVENANCE` line, but a `file=` used by `START`, `END`, `MID`, or `LAYERS` has no record (§4.8). |
 
 The proposed `L140` VideoReferenceRecommended stays a Phase 2 proposal in

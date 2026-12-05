@@ -21,7 +21,7 @@
       "line": 14,
       "column": 1,
       "path": "PROVENANCE",
-      "message": "PROVENANCE prompt_ref: '~/prompts/idle.txt' is an absolute or home-relative path.",
+      "message": "PROVENANCE prompt_ref: \"~/prompts/idle.txt\" is a home-relative path.",
       "hint": "Use a project-relative path with forward slashes (prompts/mira-face.txt), so the record is portable and holds no personal path."
     }
   ],
