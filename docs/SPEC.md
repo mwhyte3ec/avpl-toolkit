@@ -351,7 +351,9 @@ are in `docs/REFERENCES.md` (R12, R15, R16) and `NOTICE`.
 | `PROVENANCE` | `file=<asset>`, `generator:`, optional `version:`, `prompt_ref:`, `input:`, `settings: k=v k=v`, `license:` | Keeps the recipe with the asset. Document-wide (header or clip). One record per asset file. |
 
 **Order is back-to-front.** In `order:` the first name is painted first and
-is the farthest back; the last name is in front. A front-hair layer over the
+is the farthest back; the last name is in front. The credited sources list
+parts front-to-back; AVPL keeps its own direction. Owner approved
+back-to-front on 2026-12-04 (see `docs/DECISIONS.md` item 46). A front-hair layer over the
 face and a back-hair layer behind the body are different layers and both
 appear. Layer ids are lower_snake_case (`back_hair`); spaces and hyphens are
 normalised to underscores. The ids `file`, `source`, `at`, `project`, `bar`,

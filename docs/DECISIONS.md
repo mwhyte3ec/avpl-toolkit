@@ -233,3 +233,11 @@ the new wordings has been field-tested.
     upstream Seedance template `STORY03-TheGap` appears to duplicate
     `STORY02-DiveToShutter` (same title and synopsis in the source
     README) and is not a vocab term; it is flagged in `docs/SOURCES.md`.
+
+46. **Layer-plan order is back-to-front (A9a, owner approval 2026-12-04).**
+    `LAYERS` and `SPLIT` list parts back-to-front: the first name is
+    painted first and is the farthest back; the last name sits in front
+    (`docs/SPEC.md` §4.8). The credited sources (R12, R15) list parts
+    front-to-back; AVPL states its own direction once so the two are
+    never mixed. the owner approved keeping back-to-front on 2026-12-04.
+    No language or golden change.

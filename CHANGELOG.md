@@ -42,6 +42,7 @@ Additive for `avpl.api` consumers.
 ### Changed
 
 - Version `0.1.0.dev4` to `0.1.0.dev5`.
+- Owner approved back-to-front layer order on 2026-12-04 (`docs/DECISIONS.md` item 46).
 
 Version `0.1.0.dev4`: prompt-ledger refinement (local branch `phase1-ledger-refine`).
 Not tagged. Offline only; the toolkit still never bills or calls a model.
