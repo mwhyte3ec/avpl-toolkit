@@ -366,6 +366,8 @@ def _clip_out(cb: ClipBuild, ok: bool, outcome: LintOutcome) -> dict[str, Any]:
     if cb.meta.get("cut"):
         out["cut"] = cb.meta["cut"]
     out["notes"] = list(cb.notes)
+    level = (cb.meta.get("motion_specificity") or {}).get("level")
+    out["motion_specificity"] = level
     return out
 
 
@@ -433,6 +435,7 @@ def explain(
         entry["fields"] = _fields(ctx.clip)
         entry["compiled"] = cb is not None
         if cb is not None:
+            entry["motion_specificity"] = (cb.meta.get("motion_specificity") or {}).get("level")
             entry["lines"] = [s.to_dict() for s in cb.segments]
             entry["prompt"] = cb.prompt
             entry["char_count"] = len(cb.prompt)
@@ -501,4 +504,7 @@ def _profile_summary(profile: dict[str, Any]) -> dict[str, Any]:
     for key in ("stagger", "camera_creep_margin", "supports_video_reference"):
         if key in comp:
             out[key] = comp[key]
+    level = profile.get("motion_specificity") or comp.get("motion_specificity")
+    if level:
+        out["motion_specificity"] = level
     return out

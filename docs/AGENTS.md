@@ -1,7 +1,7 @@
 # Agent guide (Phase 1 MVP)
 
 This note is for agents (and for humans who want the same contract). It
-describes the shipped library and CLI in package `0.1.0.dev6`.
+describes the shipped library and CLI in package `0.1.0.dev7`.
 
 Repository: `avpl-toolkit`. Package and command: `avpl`. Version:
 `avpl.__version__` (also in `pyproject.toml`). Scope, checklist, and the
@@ -121,7 +121,7 @@ Downstream tools (for example a prompt desk or a game-master assistant) read
   meaning. Changes are **additive only**: new optional keys may appear (for
   example `cost_estimate.confidence` and `basis` in 0.1.0.dev2, `mcrf` when
   a document opts into MCRF, or `layers` and `provenance` (since 0.1.0.dev5) when it
-  uses LAYERS, SPLIT or PROVENANCE); no key is removed or renamed.
+  uses LAYERS, SPLIT or PROVENANCE; `clips[].motion_specificity` since 0.1.0.dev7); no key is removed or renamed.
 - Optional keys stay optional: `cost_estimate` appears only when a price is
   known; the cap keys (`cap`, `cost_cap_mode`, ...) only when a cap is given.
 - Diagnostic objects always have `code`, `severity`, and `message`; `hint`,
@@ -134,6 +134,22 @@ Downstream tools (for example a prompt desk or a game-master assistant) read
 `tests/test_api_contract.py` pins these keys; a failing pin means the change
 needs a CHANGELOG entry and, if it removes or renames anything, a new minor
 version.
+
+## Motion specificity (0.1.0.dev7)
+
+How detailed compiled motion text is. Levels: `loose` (subject, action,
+mood keywords, camera; no beat-by-beat), `guided` (one start beat and one
+end beat), `choreographed` (full step-by-step, including timing). Grok
+Imagine video profiles default to `loose`. The Kling reference profile
+defaults to `choreographed`. Stills omit the field.
+
+Override with a `MOTION_SPECIFICITY: loose|guided|choreographed` line (clip,
+or after `SCENE` before `CLIP`, or in the film header), the project sheet,
+or config `motion_specificity`. Caps for `AVPL-L154` are in profile
+`[lint.motion_specificity]` and config `[motion_specificity_limits.<level>]`.
+An unknown value is `AVPL-L155` (error). Prefer looser motion lines for Grok
+Imagine; do not pack "then... then... then..." choreography into a `MOVER`
+direction when the target is loose.
 
 ## JSON output shapes
 

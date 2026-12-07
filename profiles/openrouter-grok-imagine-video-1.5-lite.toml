@@ -7,6 +7,7 @@ schema_version = 1
 id = "openrouter-grok-imagine-video-1.5-lite"
 display_name = "OpenRouter Grok Imagine Video 1.5 Lite"
 kind = "video"
+motion_specificity = "loose"
 status = "active"
 provider = "openrouter"
 model = "x-ai/grok-imagine-video-1.5-lite"
@@ -90,7 +91,7 @@ negation_sensitivity = "high"  # assumed from the built-in F11 result (same mode
 motion_only = true
 require_stopping_pose = true
 require_avoid_rewrite = true
-note = "Start-frame-only: require a stopping pose or HOLD. END may describe that pose; END file= (a last-frame pin) is an error."
+note = "Start-frame-only: require a stopping pose or HOLD. END may describe that pose; END file= (a last-frame pin) is an error. Default motion_specificity is loose (subject, action, mood, camera; drop beat-by-beat timing). Override with MOTION_SPECIFICITY, project, or config."
 
 [pricing]
 currency = "USD"

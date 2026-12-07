@@ -257,6 +257,19 @@
             "items": {
               "type": "string"
             }
+          },
+          "motion_specificity": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "loose",
+              "guided",
+              "choreographed",
+              null
+            ],
+            "description": "Effective motion-specificity level used to assemble this clip's motion text. null on stills."
           }
         }
       }

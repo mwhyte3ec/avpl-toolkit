@@ -12,3 +12,18 @@ warn_ratio = 0.6
 # Uncomment to tighten the cap for a project; a value above the profile cap is rejected.
 # max_chars = 2000
 note = "AVPL-L136 warns at warn_ratio of the effective cap. AVPL-L137 errors when the compiled prompt exceeds the cap; there is no override, because the model would truncate."
+
+# Motion-specificity (0.1.0.dev7). Uncomment to override the profile default
+# (Grok Imagine video profiles default to loose; Kling reference to choreographed).
+# A MOTION_SPECIFICITY line in the document still wins.
+# motion_specificity = "loose"
+
+# Optional AVPL-L154 caps. Unset keys keep the toolkit defaults
+# (loose: 2 beats / 0 prose time spans / 8 clauses / 60 words;
+#  guided: 3 / 1 / 12 / 100; choreographed: 16 / 16 / 32 / 250).
+# Structured MOVER timing, contact, and end fields are not counted.
+# [motion_specificity_limits.loose]
+# max_beats = 2
+# max_time_spans = 0
+# max_clauses = 8
+# max_motion_words = 60

@@ -5,11 +5,11 @@
   "target": "grok-imagine-video-builtin",
   "language": "en",
   "exit_hint": 0,
-  "char_count": 1220,
+  "char_count": 1187,
   "char_cap": 4096,
   "warn_ratio": 0.6,
   "warn_at": 2458,
-  "char_percent": 29.8,
+  "char_percent": 29.0,
   "limit_ref": "grok-imagine-video",
   "char_cap_source": "profile",
   "effective_chars": null,
@@ -17,17 +17,17 @@
   "prompt_lengths": [
     {
       "clip": 1,
-      "char_count": 1158,
+      "char_count": 1098,
       "char_cap": 4096,
       "warn_at": 2458,
-      "char_percent": 28.3
+      "char_percent": 26.8
     },
     {
       "clip": 2,
-      "char_count": 1220,
+      "char_count": 1187,
       "char_cap": 4096,
       "warn_at": 2458,
-      "char_percent": 29.8
+      "char_percent": 29.0
     }
   ],
   "diagnostics": [

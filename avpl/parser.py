@@ -190,13 +190,16 @@ def parse_text(text: str, source: str = "<string>") -> Document:
     return doc
 
 
+# MOTION_SPECIFICITY may also appear after SCENE and before CLIP (scene-scoped).
 _KNOWN_UNNUMBERED = frozenset({
     "KIND", "TARGET", "PROJECT", "USE", "STYLE", "SET", "CHARACTERS", "RULES",
     "DURATION", "LAYERED", "NOTES", "FRAME", "START", "END", "MID", "STAGGER",
     "CAMERA", "TRANSFORM", "HOLD", "KEEP", "AVOID", "TIME", "CUE", "TEXT", "CUT",
     "SUBJECT", "DETAILS", "SETTING", "COMPOSITION", "LIGHT", "COLOR",
     "RESOLUTION", "OFFSCREEN", "ENTER", "EXIT", "FIDELITY", "LOOP",
+    "MOTION_SPECIFICITY",
 })
+SCENE_SCOPED_KEYS = frozenset({"MOTION_SPECIFICITY"})
 
 
 def parse_seconds(text: str) -> float | None:
@@ -223,6 +226,7 @@ def _structure(statements: list[Statement], separators: list[int], text: str,
 
     current: Clip | None = None
     scene: str | None = None
+    scene_header: list[Statement] = []
     seen_numbers: dict[int, int] = {}
     sep_iter = sorted(separators)
     closed = False
@@ -236,6 +240,7 @@ def _structure(statements: list[Statement], separators: list[int], text: str,
             scene = _scene_label(stmt)
             current = None
             closed = False
+            scene_header = []
             continue
         if stmt.key == "CLIP":
             number = stmt.number
@@ -262,11 +267,14 @@ def _structure(statements: list[Statement], separators: list[int], text: str,
                 continue
             seen_numbers[number] = stmt.line
             current = Clip(index=number, line=stmt.line, explicit=True, scene=scene,
-                           header=header)
+                           header=list(header) + list(scene_header))
             clips.append(current)
             closed = False
             continue
         if current is None:
+            if stmt.key in SCENE_SCOPED_KEYS and scene is not None and not closed:
+                scene_header.append(stmt)
+                continue
             if clips or closed:
                 diags.append(_diag(
                     "AVPL-P001",

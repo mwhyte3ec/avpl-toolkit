@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/lint-fail/bad-l154-motion-too-specific.avpl",
+  "target": "grok-imagine-video-builtin",
+  "language": "en",
+  "exit_hint": 0,
+  "char_count": 856,
+  "char_cap": 4096,
+  "warn_ratio": 0.6,
+  "warn_at": 2458,
+  "char_percent": 20.9,
+  "limit_ref": "grok-imagine-video",
+  "char_cap_source": "profile",
+  "effective_chars": null,
+  "effective_exceeded": false,
+  "diagnostics": [
+    {
+      "code": "AVPL-L154",
+      "severity": "warning",
+      "line": 13,
+      "column": 1,
+      "path": "MOVER 1",
+      "message": "MOVER 1 motion text is more specific than motion_specificity=loose (5 beats (limit 2)).",
+      "hint": "The compiler drops step-by-step beats and time spans at loose, and keeps one start beat and one end beat at guided. Loosen the action line, raise the level (MOTION_SPECIFICITY, project, or config), or raise the caps in config [motion_specificity_limits] or profile [lint.motion_specificity]."
+    }
+  ],
+  "counts": {
+    "error": 0,
+    "warning": 1,
+    "info": 0
+  }
+}

@@ -1,0 +1,16 @@
+# MOTION_SPECIFICITY must be loose, guided, or choreographed.
+# Expected lint: AVPL-L155 error. ok false; exit 1.
+
+KIND: video
+TARGET: grok-imagine-video-builtin
+DURATION: 4s
+PROJECT: drill-yard
+MOTION_SPECIFICITY: rave
+FRAME: camera POV
+START: file=yard-drill-start.jpg | @cadet at the fence, screen-left
+END: stopping pose | @cadet stopped at the gate, still facing screen-right
+MOVER 1: @cadet | walk | screen-left -> screen-right | four paces | 0.0-3.0s steady | end: stops, still facing screen-right
+CAMERA: static | locked wide, does not move or zoom | none | hold
+HOLD: last 1.0s | @cadet still
+KEEP: the fence line stays straight
+AVOID: extra people => only the cadet in frame

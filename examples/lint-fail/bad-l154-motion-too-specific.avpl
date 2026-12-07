@@ -1,0 +1,17 @@
+# A Grok Imagine clip (default motion_specificity = loose) whose MOVER direction
+# is a five-beat step list. Expected lint: AVPL-L154 warning on the MOVER line.
+# ok true; exit 0 (warnings are allowed). The compiler still trims to loose.
+# Fix: write a looser action line, or set MOTION_SPECIFICITY: guided or choreographed.
+
+KIND: video
+TARGET: grok-imagine-video-builtin
+DURATION: 4s
+PROJECT: drill-yard
+FRAME: camera POV
+START: file=yard-drill-start.jpg | @cadet stands on the yard, open palms toward screen-right
+END: stopping pose | @cadet still, beam held, still facing screen-right
+MOVER 1: @cadet | cast | a gold-white beam surges from open palms, then slams into a practice post, then the post splits in light, then the cadet plants both feet, then dawn glow runs along the beam | toward the post | 0.0-3.5s | end: beam held, feet planted, still facing screen-right
+CAMERA: static | locked wide, does not move or zoom | none | hold
+HOLD: last 0.5s | @cadet still
+KEEP: the practice post stays in frame
+AVOID: extra people => only the cadet in frame

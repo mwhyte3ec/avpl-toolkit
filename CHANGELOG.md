@@ -7,6 +7,53 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Version `0.1.0.dev7`: configurable `motion_specificity` for how detailed
+compiled motion text is (loose / guided / choreographed). Local branch
+`feat/motion-specificity`, based on `phase1-a9-proposals` (`0.1.0.dev6`).
+Not tagged, not pushed. Offline only. Additive for `avpl.api` consumers.
+
+### Added
+
+- Profile field `motion_specificity` (`loose`, `guided`, `choreographed`).
+  Grok Imagine video profiles (`grok-imagine-video-1.5`,
+  `openrouter-grok-imagine-video-1.5-lite`, `grok-imagine-video-builtin`,
+  `grok-imagine-video-builtin-flf`) default to `loose`. Kling v3.0 Pro
+  reference defaults to `choreographed`. Still and audio profiles omit the
+  field (N/A). A video profile that omits the field compiles at
+  `choreographed`, so older wording is unchanged.
+- Overrides, most specific first: clip `MOTION_SPECIFICITY` line, a
+  scene-scoped line (after `SCENE` and before `CLIP`), a film-header line,
+  the project sheet, config `motion_specificity`, then the profile default.
+- The compiler honors the level: `loose` keeps subject, action, path
+  keywords, amount, pace, and camera, and drops time spans, contact times,
+  intermediate "then" steps, and the mover `end:` beat (END/HOLD still
+  carry the stopping pose). `guided` adds one start beat and one end beat.
+  `choreographed` is the previous full wording.
+- Lint `AVPL-L154` MotionSpecificityExceeded (warning) when authored
+  motion *prose* (MOVER action/direction/extra, ENTER/EXIT detail, CAMERA
+  direction) exceeds the level. Structured timing, `contact:`, and `end:`
+  fields are not counted — the compiler maps those. Caps are configurable
+  in profile `[lint.motion_specificity]` and config
+  `[motion_specificity_limits.<level>]`. Defaults: loose 2 beats / 0 prose
+  time spans / 8 clauses / 60 words; guided 3 / 1 / 12 / 100;
+  choreographed 16 / 16 / 32 / 250.
+- Lint `AVPL-L155` MotionSpecificityInvalid (error) for an unknown level.
+- Build and explain clip objects include `motion_specificity` (null on
+  stills). Schemas, `examples/avpl.config.example.toml`, and two lint-fail
+  fixtures.
+
+### Changed
+
+- Version `0.1.0.dev6` to `0.1.0.dev7`.
+- Grok Imagine video compile goldens now use `loose` wording: mover and
+  camera time spans, mover `end:` beats, and "then" step clauses in a
+  direction field are dropped. Still goldens are unchanged. Lint-fail
+  fixtures that compile a prompt (L135–L137 and others) may show a
+  shorter `char_count`. Intended: Grok Imagine follows motion more
+  reliably from loose keyword-style prompts than from beat-by-beat
+  choreography.
+
+
 Version `0.1.0.dev6`: coverage, docs, and clearer lint messages for layer
 plans and provenance (no language change). Local branch `phase1-a9-proposals`.
 Not tagged, not pushed. Offline only.

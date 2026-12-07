@@ -37,7 +37,8 @@
       "duration_seconds": null,
       "notes": [
         "LAYERS (line 17): 10 layer(s), back-to-front: background, back_hair, body, arms, face, mouth, sclera, iris, lashes, front_hair. Not compiled into the prompt; see the layers result for the local-motion plan."
-      ]
+      ],
+      "motion_specificity": null
     }
   ],
   "notes": [

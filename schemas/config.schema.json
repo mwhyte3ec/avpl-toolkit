@@ -62,6 +62,100 @@
         "error"
       ],
       "description": "AVPL-L138 severity for project-sheet 'never' items that have no => rewrite. auto (default) follows the target profile [lint].negation_sensitivity (high -> warning, otherwise info); off skips the check."
+    },
+    "motion_specificity": {
+      "type": "string",
+      "enum": [
+        "loose",
+        "guided",
+        "choreographed"
+      ],
+      "description": "Override the profile default motion-specificity level for this project or user. A document MOTION_SPECIFICITY line (clip, scene, or header) still wins. See AVPL-L154 / AVPL-L155."
+    },
+    "motion_specificity_limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Override default AVPL-L154 caps per level. Profile [lint.motion_specificity] overrides these for that model.",
+      "properties": {
+        "loose": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_beats": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_time_spans": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_clauses": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_motion_words": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "guided": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_beats": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_time_spans": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_clauses": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_motion_words": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "choreographed": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_beats": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_time_spans": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_clauses": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_motion_words": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
     }
   }
 }

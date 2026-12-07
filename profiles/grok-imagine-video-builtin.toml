@@ -8,6 +8,7 @@ schema_version = 1
 id = "grok-imagine-video-builtin"
 display_name = "Built-in Grok Imagine video (start frame only)"
 kind = "video"
+motion_specificity = "loose"
 status = "active"
 provider = "xai"
 model = "grok-imagine-video"
@@ -83,7 +84,7 @@ negation_sensitivity = "high"  # F11: a named hidden object appeared in 2 of 2 r
 motion_only = true
 require_stopping_pose = true
 require_avoid_rewrite = true
-note = "Start-frame-only: require a stopping pose or HOLD. END may describe that pose; END file= (a last-frame pin) is an error. L133-L135, L138, and L139 apply."
+note = "Start-frame-only: require a stopping pose or HOLD. END may describe that pose; END file= (a last-frame pin) is an error. L133-L135, L138, and L139 apply. Default motion_specificity is loose (subject, action, mood, camera; drop beat-by-beat timing). Override with MOTION_SPECIFICITY, project, or config."
 
 [compile]
 target = true

@@ -8,6 +8,7 @@ schema_version = 1
 id = "kling-v3.0-pro-reference"
 display_name = "Kling v3.0 Pro (reference profile)"
 kind = "video"
+motion_specificity = "choreographed"
 status = "active"
 provider = "openrouter"
 model = "kwaivgi/kling-v3.0-pro"
@@ -42,7 +43,7 @@ note = "negative_prompt passthrough is allowed on kling-v3.0-pro. A => rewrite m
 motion_only = true
 require_stopping_pose = false
 require_avoid_rewrite = false
-note = "First+last is supported, so a last-frame pin is allowed. Stopping poses remain useful. AVOID may use the negative prompt channel."
+note = "First+last is supported, so a last-frame pin is allowed. Stopping poses remain useful. AVOID may use the negative prompt channel. Default motion_specificity is choreographed (full step-by-step motion, including timing). Kling handles directed motion and reference video more reliably than Grok Imagine."
 
 [lint.large_camera_move]
 push_meters = 3

@@ -1,6 +1,6 @@
 """AVPL linter: the rule catalog in docs/SPEC.md section 8.
 
-Implemented: AVPL-L101 to L128, L130 to L139, L141 to L153 (L129 is an operational
+Implemented: AVPL-L101 to L128, L130 to L139, L141 to L155 (L129 is an operational
 policy that is never inferred from a document; L140 is a Phase 2
 proposal). Heuristic rules carry "confidence": "heuristic".
 """
@@ -30,7 +30,7 @@ from .data import Project, Repo, is_compile_target
 from .errors import Diagnostic, UsageError
 from .model import Clip, Document, Statement
 from .parser import parse_seconds
-from . import layers, mcrf
+from . import layers, mcrf, motion_specificity as motion_spec
 from .staging import parse_entrance, subject_key
 
 _PROPS = ("sword", "spear", "shield", "bow", "staff", "axe", "hammer", "dagger", "baton", "rifle", "pistol",
@@ -65,6 +65,7 @@ KNOWN_KEYS = frozenset({
     "CAMERA", "TRANSFORM", "HOLD", "KEEP", "AVOID", "TIME", "CUE", "TEXT", "CUT",
     "SUBJECT", "DETAILS", "SETTING", "COMPOSITION", "LIGHT", "COLOR", "RESOLUTION", "OFFSCREEN",
     "ENTER", "EXIT", "FIDELITY", "LOOP", "LAYERS", "SPLIT", "PROVENANCE",
+    "MOTION_SPECIFICITY",
 })
 # Layer-plan issue kinds (avpl/layers.py) and the lint code each one reports under.
 LAYER_ISSUE_CODES = {"order": "AVPL-L148", "split": "AVPL-L149", "motion": "AVPL-L150"}
@@ -158,7 +159,7 @@ class Linter:
         self.project = project
         self.opt = options
         self.diags: list[Diagnostic] = []
-        self.compiler = Compiler(repo, doc, project)
+        self.compiler = Compiler(repo, doc, project, config=options.config)
         self.compiler.mcrf_stage = options.mcrf_stage
         hw = options.hidden_word_check or options.config.get("hidden_word_check") or "warn"
         self.hidden_severity = "error" if hw == "error" else "warning"
@@ -277,6 +278,7 @@ class Linter:
     def _video_rules(self, ctx: ClipContext, stmts: list[Statement]) -> None:
         clip = ctx.clip
         profile = ctx.profile or {}
+        self._motion_specificity_rules(ctx)
         lint_cfg = profile.get("lint") or {}
         frames = (profile.get("frames") or {}).get("supports", [])
         start_only = bool(lint_cfg.get("require_stopping_pose")) or frames == ["first"]
@@ -617,7 +619,43 @@ class Linter:
             return f"qualitative '{m.group(1)}'"
         return None
 
+    def _motion_specificity_rules(self, ctx: ClipContext) -> None:
+        """AVPL-L154 (prose exceeds the level) and AVPL-L155 (invalid level)."""
+        if ctx.kind != "video":
+            return
+        resolved = motion_spec.resolve(
+            ctx.clip, ctx.profile, project=self.project, config=self.opt.config, doc=self.doc)
+        stmt = resolved["statement"]
+        if resolved["invalid"]:
+            where = resolved["source"]
+            self.add(
+                "AVPL-L155", ctx, stmt,
+                f"motion_specificity {resolved['invalid']!r} ({where}) is not a known level.",
+                "Use loose, guided, or choreographed. Stills omit the field.",
+                path=stmt.path if stmt is not None else "MOTION_SPECIFICITY",
+                severity="error",
+            )
+            return
+        level = resolved["level"]
+        if level is None:
+            return
+        caps = motion_spec.limits_for(level, ctx.profile, self.opt.config)
+        for prose, src in motion_spec.clip_motion_sources(ctx.clip):
+            over = motion_spec.exceeds(prose, level, caps)
+            if not over:
+                continue
+            self.add(
+                "AVPL-L154", ctx, src,
+                f"{src.path} motion text is more specific than motion_specificity={level} "
+                f"({motion_spec.describe_over(over)}).",
+                "The compiler drops step-by-step beats and time spans at loose, and keeps "
+                "one start beat and one end beat at guided. Loosen the action line, raise "
+                "the level (MOTION_SPECIFICITY, project, or config), or raise the caps in "
+                "config [motion_specificity_limits] or profile [lint.motion_specificity].",
+            )
+
     def _common_rules(self, ctx: ClipContext, stmts: list[Statement]) -> None:
+
         profile = ctx.profile or {}
         strategy = (profile.get("avoid") or {}).get("strategy")
         # L114 numeric camera values

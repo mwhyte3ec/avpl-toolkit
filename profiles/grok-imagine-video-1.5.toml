@@ -8,6 +8,7 @@ schema_version = 1
 id = "grok-imagine-video-1.5"
 display_name = "Grok Imagine Video 1.5 (first+last reference profile)"
 kind = "video"
+motion_specificity = "loose"
 status = "active"
 provider = "xai"
 model = "grok-imagine-video-1.5"
@@ -87,7 +88,7 @@ note = "Native 1080p on grok-imagine-video-1.5 (unlike lite, which upscales from
 motion_only = true
 require_stopping_pose = false
 require_avoid_rewrite = true
-note = "First+last is supported, so a last-frame pin is allowed. A stopping pose is still useful. Large moves need a MID key or LAYERED (AVPL-L130)."
+note = "First+last is supported, so a last-frame pin is allowed. A stopping pose is still useful. Large moves need a MID key or LAYERED (AVPL-L130). Default motion_specificity is loose (subject, action, mood, camera; drop beat-by-beat timing). Override with MOTION_SPECIFICITY, project, or config."
 
 [lint.large_camera_move]
 push_meters = 3
