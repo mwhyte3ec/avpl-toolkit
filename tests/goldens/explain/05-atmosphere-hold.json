@@ -122,9 +122,10 @@
         ]
       },
       "compiled": true,
+      "motion_specificity": "loose",
       "lines": [
         {
-          "text": "First, fog drifts low across the water, from screen-left to screen-right, thin layer, stays below the shed roofline, slow, over the first 7 s, then still a low layer, not a wall.",
+          "text": "First, fog drifts low across the water, from screen-left to screen-right, thin layer, stays below the shed roofline, slow.",
           "sources": [
             {
               "origin": "document",
@@ -139,14 +140,15 @@
           ],
           "rules": [
             "compile.mover",
-            "F9.stagger-order-words"
+            "F9.stagger-order-words",
+            "compile.motion-specificity-loose"
           ],
           "vocab": [
             "drift"
           ]
         },
         {
-          "text": "At the same time, lamp holds, stays on the far shed, constant dim warmth, over the first 8 s, then same dim level, does not brighten.",
+          "text": "At the same time, lamp holds, stays on the far shed, constant dim warmth.",
           "sources": [
             {
               "origin": "document",
@@ -161,7 +163,8 @@
           ],
           "rules": [
             "compile.mover",
-            "F9.stagger-order-words"
+            "F9.stagger-order-words",
+            "compile.motion-specificity-loose"
           ],
           "vocab": [
             "hold"
@@ -182,7 +185,7 @@
           "vocab": []
         },
         {
-          "text": "The camera pans right across the moored dinghies toward the shed lamp, small, horizon level, slow ease in/out, over the first 7 s.",
+          "text": "The camera pans right across the moored dinghies toward the shed lamp, small, horizon level, slow ease in/out.",
           "sources": [
             {
               "origin": "document",
@@ -191,7 +194,8 @@
             }
           ],
           "rules": [
-            "compile.camera"
+            "compile.camera",
+            "compile.motion-specificity-loose"
           ],
           "vocab": [
             "pan-right"
@@ -314,9 +318,39 @@
           "vocab": []
         }
       ],
-      "prompt": "First, fog drifts low across the water, from screen-left to screen-right, thin layer, stays below the shed roofline, slow, over the first 7 s, then still a low layer, not a wall. At the same time, lamp holds, stays on the far shed, constant dim warmth, over the first 8 s, then same dim level, does not brighten. Lamp is a hold, fog is the only traveling atmosphere. The camera pans right across the moored dinghies toward the shed lamp, small, horizon level, slow ease in/out, over the first 7 s. End on a held stopping pose: slightly closer on the shed lamp, fog still low, boats still moored in the same order. In the last 1 s, camera settles on the shed lamp, fog still low. Keep: blue hour; one shed lamp, constant dim glow; the same row of dinghies, same order; no new structures. The fog stays a thin low layer on the water. The dinghies stay moored in the same order. The lamp stays at a constant dim glow. No new people; only the people already in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
-      "char_count": 1075,
+      "prompt": "First, fog drifts low across the water, from screen-left to screen-right, thin layer, stays below the shed roofline, slow. At the same time, lamp holds, stays on the far shed, constant dim warmth. Lamp is a hold, fog is the only traveling atmosphere. The camera pans right across the moored dinghies toward the shed lamp, small, horizon level, slow ease in/out. End on a held stopping pose: slightly closer on the shed lamp, fog still low, boats still moored in the same order. In the last 1 s, camera settles on the shed lamp, fog still low. Keep: blue hour; one shed lamp, constant dim glow; the same row of dinghies, same order; no new structures. The fog stays a thin low layer on the water. The dinghies stay moored in the same order. The lamp stays at a constant dim glow. No new people; only the people already in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "char_count": 939,
       "omitted": [
+        {
+          "line": 11,
+          "key": "MOVER 1",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        },
+        {
+          "line": 11,
+          "key": "MOVER 1",
+          "field": "end",
+          "reason": "end beat dropped at motion_specificity=loose (END/HOLD carry the stop)"
+        },
+        {
+          "line": 12,
+          "key": "MOVER 2",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        },
+        {
+          "line": 12,
+          "key": "MOVER 2",
+          "field": "end",
+          "reason": "end beat dropped at motion_specificity=loose (END/HOLD carry the stop)"
+        },
+        {
+          "line": 14,
+          "key": "CAMERA",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        },
         {
           "line": 14,
           "key": "CAMERA",
@@ -372,7 +406,8 @@
     "warn_ratio": 0.6,
     "limit_ref": "grok-imagine-video",
     "stagger": "order_words",
-    "supports_video_reference": "unknown"
+    "supports_video_reference": "unknown",
+    "motion_specificity": "loose"
   },
   "cost_estimate": {
     "currency": "USD",

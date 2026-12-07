@@ -24,6 +24,7 @@ from .analysis import (
     travel_side,
 )
 from .data import Project, Repo
+from . import motion_specificity as motion_spec
 from .errors import DataError
 from .model import Clip, Document, Field, Statement
 from . import layers, mcrf
@@ -179,12 +180,15 @@ def strip_parens(text: str) -> str:
 
 
 class Compiler:
-    def __init__(self, repo: Repo, doc: Document, project: Project | None) -> None:
+    def __init__(self, repo: Repo, doc: Document, project: Project | None,
+                 config: dict[str, Any] | None = None) -> None:
         self.repo = repo
         self.vocab = repo.vocab
         self.doc = doc
         self.project = project
+        self.config = config or {}
         self.mcrf_stage: str | None = None  # build --mcrf-stage composition|refine (stills)
+        self._motion_level: str | None = None
 
     # ------------------------------------------------------------------ refs
     def label(self, char: dict[str, Any]) -> str:
@@ -252,6 +256,14 @@ class Compiler:
         kind = (kind_stmt.value.strip().lower() if kind_stmt else profile.get("kind", "video"))
         cb = ClipBuild(clip=clip.index, target=profile["id"], kind=kind, scene=clip.scene)
         self._profile_for_avoid = profile
+        resolved = motion_spec.resolve(clip, profile, project=self.project,
+                                       config=self.config, doc=self.doc)
+        cb.meta["motion_specificity"] = {
+            "level": resolved["level"],
+            "source": resolved["source"],
+            "invalid": resolved["invalid"],
+        }
+        self._motion_level = resolved["level"]
         dur = clip.get("DURATION")
         if dur is not None:
             from .parser import parse_seconds
@@ -471,10 +483,24 @@ class Compiler:
         body = re.sub(r"\s{2,}", " ", body).strip().replace(" ,", ",")
         moment = moment_words(ent.at)
         text = f"{moment} {body}" if moment else body
+        level = self._motion_level
         for detail in ent.details:
-            text += ", " + self.expand(detail, cb, line)
+            detail_text = self.expand(detail, cb, line)
+            if level in {"loose", "guided"}:
+                detail_text = motion_spec.direction_for_level(detail_text, level)
+                if not detail_text:
+                    continue
+            text += ", " + detail_text
+        # ENTER/EXIT end: is a single completion state (and L142 requires it
+        # for portal-like methods), not mover choreography. Keep it at every
+        # level; trim only if the end wording itself is a then-chain.
         if ent.end:
-            text += ", then " + self.expand(ent.end, cb, line)
+            end_text = self.expand(ent.end, cb, line)
+            if level in {"loose", "guided"}:
+                end_text = motion_spec.direction_for_level(end_text, level)
+            text += ", then " + end_text
+        if level:
+            rules.append(f"compile.motion-specificity-{level}")
         return Segment(sentence(text), [Source(stmt.path, line)], rules,
                        [tid] if tid in self.vocab.terms else [])
 
@@ -536,37 +562,71 @@ class Compiler:
             rules.append("F9.ref-expansion")
         action_text, vocab_ids = self._render_action(mp.action.without_attrs()) if mp.action else ("moves", [])
         text = f"{subject} {action_text}"
+        level = self._motion_level
         direction = ""
         if mp.direction:
             direction = self.expand(arrows(mp.direction.without_attrs()), cb, line)
+            if level in {"loose", "guided"}:
+                direction = motion_spec.direction_for_level(direction, level)
         text = self._join_direction(text, direction)
         if mp.amount:
             text += ", " + self.expand(mp.amount.without_attrs(), cb, line)
         for extra in mp.extra:
-            text += ", " + self.expand(extra.without_attrs(), cb, line)
+            extra_text = self.expand(extra.without_attrs(), cb, line)
+            if level in {"loose", "guided"} and motion_spec.clause_has_steps(extra_text):
+                cb.meta.setdefault("omitted", []).append(
+                    {"line": line, "key": mp.stmt.path, "field": "extra",
+                     "reason": f"step-by-step extra dropped at motion_specificity={level}"})
+                continue
+            text += ", " + extra_text
         if mp.timing:
             pace = self._pace(mp.timing.without_attrs())
             span_words = self._span_words(mp.span, order_words)
-            for part in (pace, span_words):
+            parts = [pace]
+            if level == "choreographed" or level is None:
+                parts.append(span_words)
+            elif span_words:
+                cb.meta.setdefault("omitted", []).append(
+                    {"line": line, "key": mp.stmt.path, "field": "timing",
+                     "reason": f"time span dropped at motion_specificity={level}"})
+            for part in parts:
                 if part:
                     text += ", " + part
         if mp.contact is not None:
-            text += f", contact at {fmt_num(mp.contact)} s"
-            rules.append("F12.contact-time")
+            if level == "choreographed" or level is None:
+                text += f", contact at {fmt_num(mp.contact)} s"
+                rules.append("F12.contact-time")
+            else:
+                cb.meta.setdefault("omitted", []).append(
+                    {"line": line, "key": mp.stmt.path, "field": "contact",
+                     "reason": f"contact time dropped at motion_specificity={level}"})
         side = travel_side(mp.direction.text if mp.direction else None)
         directional_char = bool(side) and is_character_subject(mp.subject.text if mp.subject else None)
+        facing_needed = bool(comp.get("facing") and directional_char)
         if mp.end:
             end_text = self.expand(mp.end, cb, line)
-            if comp.get("facing") and directional_char and not FACING_RE.search(mp.end):
+            if facing_needed and not FACING_RE.search(mp.end):
                 end_text += f", still facing {side}"
                 rules.append("F4.facing")
-            text += ", then " + end_text
-        elif comp.get("facing") and directional_char:
+            if level != "loose":
+                text += ", then " + end_text
+            else:
+                if facing_needed:
+                    if "F4.facing" not in rules:
+                        rules.append("F4.facing")
+                    if not FACING_RE.search(text):
+                        text += f", still facing {side}"
+                cb.meta.setdefault("omitted", []).append(
+                    {"line": line, "key": mp.stmt.path, "field": "end",
+                     "reason": "end beat dropped at motion_specificity=loose (END/HOLD carry the stop)"})
+        elif facing_needed:
             text += f", ending still facing {side}"
             rules.append("F4.facing")
         if prefix:
             text = f"{prefix}, {text}"
             rules.append("F9.stagger-order-words")
+        if level:
+            rules.append(f"compile.motion-specificity-{level}")
         return Segment(sentence(text), [Source(mp.stmt.path, line)], rules, vocab_ids)
 
     def _stagger_segments(self, stagger: Statement, order_words: bool, cb: ClipBuild) -> None:
@@ -669,9 +729,19 @@ class Compiler:
         if timing and timing.lower() not in {"hold", "none"}:
             pace = self._pace(timing)
             span_words = self._span_words(parse_span(timing), False)
-            for part in (pace, span_words):
+            level = self._motion_level
+            parts = [pace]
+            if level == "choreographed" or level is None:
+                parts.append(span_words)
+            elif span_words:
+                cb.meta.setdefault("omitted", []).append(
+                    {"line": line, "key": "CAMERA", "field": "timing",
+                     "reason": f"time span dropped at motion_specificity={level}"})
+            for part in parts:
                 if part:
                     text += ", " + part
+            if level:
+                rules.append(f"compile.motion-specificity-{level}")
         if lens:
             changes = bool(re.search(r"\bto\b|->", lens))
             if changes or not motion_only:

@@ -1,6 +1,6 @@
 # avpl-toolkit (package/command: avpl)
 
-> Status: pre-release, Phase 1 MVP (0.1.0.dev6; avpl/__init__.py, pyproject.toml).
+> Status: pre-release, Phase 1 MVP (0.1.0.dev7; avpl/__init__.py, pyproject.toml).
 > Parser, linter, compiler, explain, and a JSON CLI are implemented for
 > grok-imagine-still, grok-imagine-video-builtin, grok-imagine-video-builtin-flf, and
 > openrouter-grok-imagine-video-1.5-lite. Not tagged yet.
@@ -93,6 +93,11 @@ Results: .ok, .exit_code, .to_dict(), .to_json(); schema_version 1; schemas/*-re
 - START file= should be an approved asset on the loaded project sheet (AVPL-L131).
 - KEEP and AVOID are separate. If profile avoid.strategy is positive_rewrite,
   every AVOID item needs `=>` and the right-hand side goes in the prompt.
+- Motion specificity (0.1.0.dev7): loose | guided | choreographed. Grok Imagine
+  video profiles default to loose (subject, action, mood, camera; compiler drops
+  beat-by-beat timing). Kling reference defaults to choreographed. Override with
+  MOTION_SPECIFICITY, project, or config. AVPL-L154 warns when authored motion
+  prose exceeds the level; AVPL-L155 errors on an unknown value. Stills: N/A.
 - One action per mover, at most one camera move per clip.
 - Image-to-video: motion only; do not restyle the still.
 - Start-frame-only targets need a stopping pose (END description and/or HOLD).

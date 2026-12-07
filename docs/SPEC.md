@@ -148,10 +148,11 @@ Fields below are grouped by use. Unknown keys are linted (`AVPL-L128`).
 | `FIDELITY` | `mcrf` \| `mcrf-full` \| `off`, optional `count: N` | Optional (0.1.0.dev2), opt-in. Multi-character reference fidelity (MCRF); see §4.7. Stills and video. |
 | `RULES` | free text or a list | Document- or clip-level rules that add to the project sheet's `[canon].rules`. |
 | `DURATION` | seconds (`5s`, `8 s`, `5`) | Clip length. Checked against official profile max and the working action/atmosphere convention. Also the basis of `EST_COST`. |
-| `SCENE` | optional number and/or title | Groups following clips until the next `SCENE`. A grouping label only; it does not change the compile target. |
+| `SCENE` | optional number and/or title | Groups following clips until the next `SCENE`. A grouping label only; it does not change the compile target. A `MOTION_SPECIFICITY` line immediately after `SCENE` and before the next `CLIP` applies to those clips. |
 | `CLIP` | integer ≥ 1 | Starts a new clip. Later statements apply to that clip until the next `CLIP`, `SCENE`, or `---`. |
 | `LAYERED` | `true` / `yes` / `false` | Per-clip flag. On a first+last-frame target, a large camera move is allowed without a `MID` key if `LAYERED: true` (a layered camera pass). See `AVPL-L130`. |
 | `NOTES` | free text | Human/agent notes. Not compiled into the model prompt. |
+| `MOTION_SPECIFICITY` | `loose` \| `guided` \| `choreographed` | Optional (0.1.0.dev7). How detailed compiled motion text is. `loose`: subject, action, mood keywords, and camera only. `guided`: also one start beat and one end beat. `choreographed`: full step-by-step motion, including timing spans. Overrides the project, config, and profile default for this clip. In a film, a line after `SCENE` and before `CLIP` applies to the following clips until the next `SCENE` or a clip-level line. Invalid values are `AVPL-L155`. Authored motion prose that exceeds the level is `AVPL-L154`. Stills omit this field. |
 | `RESOLUTION` | `480p` \| `720p` \| `1080p` | Optional (Phase 1). Selects the pricing tier for the cost estimate. When omitted, the profile's verified native tier is used. Not compiled. |
 
 ### 4.2 Shared motion fields (video)
@@ -232,7 +233,8 @@ CLIP: 2
 - **`KEEP` accumulates.** Header `KEEP` items apply to every subsequent clip, and clip `KEEP` adds more. A clip cannot drop a header `KEEP` in this version. Put only film-wide constants in the header (for example "no printed logos"); put character- or set-specific holds on the clip.
 - **`AVOID` accumulates** the same way. Header rewrites apply to every clip; clip `AVOID` lines add more.
 - **`RULES` accumulate** with the project sheet's `[canon].rules`. A clip `RULES` line adds clip-specific rules.
-- **`SCENE`** only groups clips for the reader and for assembly notes. It does not reset `KEEP` / `AVOID`.
+- **`SCENE`** only groups clips for the reader and for assembly notes. It does not reset `KEEP` / `AVOID`. A `MOTION_SPECIFICITY` line after `SCENE` and before the next `CLIP` is scene-scoped and is overridden by a clip-level line.
+- **`MOTION_SPECIFICITY`** (0.1.0.dev7) is resolved most-specific first: clip line, scene-scoped line, film header, project sheet, config, profile default. Grok Imagine video profiles default to `loose`; the Kling reference profile defaults to `choreographed`. A video profile that omits the field compiles at `choreographed`. Stills have no level.
 - **`CUT`** belongs to the join after the clip it follows. A converter may emit assembly notes from `CUT` plus each clip's `TIME`.
 - A file with no `CLIP` / `SCENE` / film header is implicit `CLIP 1`.
 
@@ -413,6 +415,7 @@ Result shapes for the future API and CLI are also schema-backed:
 schema_version = 1
 id = "openrouter-grok-imagine-video-1.5-lite"
 kind = "video"
+motion_specificity = "loose"  # loose | guided | choreographed; omit on stills
 
 [frames]
 supports = ["first"]          # first | last | mid | reference
@@ -457,6 +460,9 @@ unit = "second"
 status = "verified"
 checked = "2026-11-19"
 
+# Optional [lint.motion_specificity] overrides AVPL-L154 caps
+# (max_beats, max_time_spans, max_clauses, max_motion_words).
+
 [compile]                     # Phase 1: present = a compile target
 target = true
 anti_push = "The camera does not move or zoom; subjects stay the same size in frame."
@@ -496,6 +502,9 @@ apply instead. Do not describe an unverified chart number as official.
 ### 5.2 Project sheet sketch
 
 ```toml
+# Optional project-wide default; a document MOTION_SPECIFICITY line still wins.
+# motion_specificity = "loose"
+
 [[characters]]
 id = "mira"
 name = "Mira"                 # never compiled; a bare name in the prompt is AVPL-L135
@@ -607,6 +616,13 @@ those lengths sit well under the 2458-character warning threshold.
 project sheet, the profile `[compile]` table, and vocab. `avpl explain`
 lists each output sentence with its source lines and the rule ids below.
 
+- **Motion specificity (0.1.0.dev7):** the compiler trims mover, camera, and
+  entrance wording to the effective level (`compile.motion-specificity-<level>`
+  in `explain`). `loose` drops time spans, contact times, intermediate "then"
+  steps, and the mover `end:` beat (END/HOLD still describe the stopping pose;
+  facing is kept). `guided` keeps one start beat and one end beat and still
+  drops time spans. `choreographed` is the full previous wording. Holds, KEEP,
+  AVOID, identity locks, and camera move/amount/pace stay at every level.
 - **Video order:** text-to-video setup (no start still only), movers, STAGGER
   clauses, TRANSFORM, CAMERA, END ("End on a held stopping pose: ..."), HOLD
   ("In the last N s, ..."), MCRF roster lock and directive when on
@@ -710,6 +726,8 @@ paraphrased here as lint IDs; no private project canon is included.
 | `AVPL-L151` | LayerCountHigh | info | `LAYERS` lists more than about 12 top-level layers. Split coarse first, then `SPLIT` the part that needs more detail (§4.8). |
 | `AVPL-L152` | ProvenanceIncomplete | warning | A `PROVENANCE` line has no `file=`, no `generator:`, neither `prompt_ref:` nor `input:`, repeats a file, or records a path that is a Windows drive path, a UNC path, home-relative, absolute, uses backslashes, or contains `..` (§4.8). |
 | `AVPL-L153` | ProvenanceMissing | warning | The document has at least one `PROVENANCE` line, but a `file=` used by `START`, `END`, `MID`, or `LAYERS` has no record (§4.8). |
+| `AVPL-L154` | MotionSpecificityExceeded | warning | Authored motion *prose* (MOVER action/direction/extra, ENTER/EXIT detail, or CAMERA direction) is more specific than the effective `motion_specificity` level (too many beats, prose time spans, clauses, or motion words). Structured timing, `contact:`, and `end:` fields are not counted; the compiler maps those to the level. Caps are configurable (profile `[lint.motion_specificity]`, config `[motion_specificity_limits]`). Defaults: loose 2/0/8/60, guided 3/1/12/100, choreographed 16/16/32/250. |
+| `AVPL-L155` | MotionSpecificityInvalid | error | A `MOTION_SPECIFICITY` line, project sheet, or config value is not `loose`, `guided`, or `choreographed`. |
 
 The proposed `L140` VideoReferenceRecommended stays a Phase 2 proposal in
 `docs/FINDINGS-2026-11-20.md`; it is not catalogued or emitted.

@@ -241,3 +241,20 @@ the new wordings has been field-tested.
     front-to-back; AVPL states its own direction once so the two are
     never mixed. the owner approved keeping back-to-front on 2026-12-04.
     No language or golden change.
+
+47. **Motion specificity is a configuration (0.1.0.dev7).** Grok Imagine
+    follows motion more reliably from loose keyword-style prompts than from
+    step-by-step choreography (owner request 2026-12-06; matches what we
+    saw on our own test clips, and a public note on overdirecting
+    motion). Levels: `loose` (subject, action, mood, camera), `guided`
+    (one start beat and one end beat), `choreographed` (full timing and
+    steps). Grok Imagine video profiles default to `loose`; Kling
+    reference defaults to `choreographed` (it handles directed motion and
+    reference video better). Stills omit the field. Overrides: clip,
+    scene, header, project, config, then profile. A video profile with no
+    field still compiles at `choreographed` so third-party profiles do not
+    shrink. Lint `AVPL-L154` counts only free-prose motion (not the
+    structured timing / contact / end fields), so ordinary examples stay
+    clean at loose. Build goldens for Grok video examples change because
+    the compiler now trims to loose; still goldens do not.
+

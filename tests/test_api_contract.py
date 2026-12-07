@@ -30,7 +30,7 @@ PINS = {
                          "cost_estimate", "notes"] + TAIL,
 }
 BUILD_CLIP = ["clip", "target", "kind", "prompt", "negative_prompt", "char_count", "frames",
-              "duration_seconds", "notes"]
+              "duration_seconds", "notes", "motion_specificity"]
 DIAG_REQUIRED = {"code", "severity", "message"}
 DIAG_ALLOWED = DIAG_REQUIRED | {"hint", "line", "column", "path", "clip", "confidence", "overridden"}
 COST = {"currency", "total", "status", "resolution", "per_second", "formula", "note", "per_clip"}

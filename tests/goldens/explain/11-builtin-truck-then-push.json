@@ -119,9 +119,10 @@
         ]
       },
       "compiled": true,
+      "motion_specificity": "loose",
       "lines": [
         {
-          "text": "The tall guard in the blue surcoat walks from screen-left to screen-right along the fence, four paces, steady, ease out, over the first 3 s, then stops at the gate, spear upright, still facing screen-right.",
+          "text": "The tall guard in the blue surcoat walks from screen-left to screen-right along the fence, four paces, steady, ease out, still facing screen-right.",
           "sources": [
             {
               "origin": "document",
@@ -131,14 +132,16 @@
           ],
           "rules": [
             "compile.mover",
-            "F9.ref-expansion"
+            "F9.ref-expansion",
+            "F4.facing",
+            "compile.motion-specificity-loose"
           ],
           "vocab": [
             "walk"
           ]
         },
         {
-          "text": "The camera slides sideways to the right without moving closer, alongside the tall guard in the blue surcoat at the same distance, matches the walk, steady, over the first 3 s.",
+          "text": "The camera slides sideways to the right without moving closer, alongside the tall guard in the blue surcoat at the same distance, matches the walk, steady.",
           "sources": [
             {
               "origin": "document",
@@ -148,7 +151,8 @@
           ],
           "rules": [
             "compile.camera",
-            "F2.truck-wording"
+            "F2.truck-wording",
+            "compile.motion-specificity-loose"
           ],
           "vocab": [
             "truck-right"
@@ -334,9 +338,28 @@
           "vocab": []
         }
       ],
-      "prompt": "The tall guard in the blue surcoat walks from screen-left to screen-right along the fence, four paces, steady, ease out, over the first 3 s, then stops at the gate, spear upright, still facing screen-right. The camera slides sideways to the right without moving closer, alongside the tall guard in the blue surcoat at the same distance, matches the walk, steady, over the first 3 s. End on a held stopping pose: the tall guard in the blue surcoat stopped at the fence gate, still facing screen-right. In the last 1 s, the tall guard in the blue surcoat still at the gate. Keep: the timber fence line stays straight. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. Only the guard in frame. Exactly 1 figure in frame, no new people. The tall guard in the blue surcoat keeps the same wardrobe, garment length, and scale as in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
-      "char_count": 1202,
-      "omitted": [],
+      "prompt": "The tall guard in the blue surcoat walks from screen-left to screen-right along the fence, four paces, steady, ease out, still facing screen-right. The camera slides sideways to the right without moving closer, alongside the tall guard in the blue surcoat at the same distance, matches the walk, steady. End on a held stopping pose: the tall guard in the blue surcoat stopped at the fence gate, still facing screen-right. In the last 1 s, the tall guard in the blue surcoat still at the gate. Keep: the timber fence line stays straight. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. Only the guard in frame. Exactly 1 figure in frame, no new people. The tall guard in the blue surcoat keeps the same wardrobe, garment length, and scale as in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "char_count": 1123,
+      "omitted": [
+        {
+          "line": 19,
+          "key": "MOVER 1",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        },
+        {
+          "line": 19,
+          "key": "MOVER 1",
+          "field": "end",
+          "reason": "end beat dropped at motion_specificity=loose (END/HOLD carry the stop)"
+        },
+        {
+          "line": 20,
+          "key": "CAMERA",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        }
+      ],
       "notes": [
         "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",
         "camera_creep_margin 0.15 (observed): the camera may still creep in about 15% even with the anti-push line. Frame the start still about 15% wider than the intended crop and crop in post.",
@@ -446,9 +469,10 @@
         ]
       },
       "compiled": true,
+      "motion_specificity": "loose",
       "lines": [
         {
-          "text": "The camera pushes in toward the tall guard in the blue surcoat, framing goes from medium wide to medium shot, slow ease in/out, from 0.5 s to 4 s.",
+          "text": "The camera pushes in toward the tall guard in the blue surcoat, framing goes from medium wide to medium shot, slow ease in/out.",
           "sources": [
             {
               "origin": "document",
@@ -458,7 +482,8 @@
           ],
           "rules": [
             "compile.camera",
-            "F3.framing-change"
+            "F3.framing-change",
+            "compile.motion-specificity-loose"
           ],
           "vocab": [
             "push-in"
@@ -649,9 +674,16 @@
           "vocab": []
         }
       ],
-      "prompt": "The camera pushes in toward the tall guard in the blue surcoat, framing goes from medium wide to medium shot, slow ease in/out, from 0.5 s to 4 s. End on a held stopping pose: the tall guard in the blue surcoat still at the gate, framed in a medium shot. In the last 1 s, the tall guard in the blue surcoat and the gate still, camera settled. Keep: the timber fence line stays straight; the gate stays closed. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. Only the guard in frame. Exactly 1 figure in frame, no new people. The tall guard in the blue surcoat keeps the same wardrobe, garment length, and scale as in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
-      "char_count": 996,
-      "omitted": [],
+      "prompt": "The camera pushes in toward the tall guard in the blue surcoat, framing goes from medium wide to medium shot, slow ease in/out. End on a held stopping pose: the tall guard in the blue surcoat still at the gate, framed in a medium shot. In the last 1 s, the tall guard in the blue surcoat and the gate still, camera settled. Keep: the timber fence line stays straight; the gate stays closed. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. Only the guard in frame. Exactly 1 figure in frame, no new people. The tall guard in the blue surcoat keeps the same wardrobe, garment length, and scale as in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "char_count": 977,
+      "omitted": [
+        {
+          "line": 29,
+          "key": "CAMERA",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        }
+      ],
       "notes": [
         "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",
         "camera_creep_margin 0.15 (observed): the camera may still creep in about 15% even with the anti-push line. Frame the start still about 15% wider than the intended crop and crop in post."
@@ -694,7 +726,8 @@
     "limit_ref": "grok-imagine-video",
     "stagger": "order_words",
     "camera_creep_margin": 0.15,
-    "supports_video_reference": "unknown"
+    "supports_video_reference": "unknown",
+    "motion_specificity": "loose"
   },
   "cost_estimate": {
     "currency": "USD",

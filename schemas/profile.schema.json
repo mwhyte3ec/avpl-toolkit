@@ -59,6 +59,15 @@
       },
       "uniqueItems": true
     },
+    "motion_specificity": {
+      "type": "string",
+      "enum": [
+        "loose",
+        "guided",
+        "choreographed"
+      ],
+      "description": "Default motion-specificity level for this video profile (0.1.0.dev7). loose: subject, action, mood keywords, and camera only. guided: also one start beat and one end beat. choreographed: full step-by-step motion including timing spans. Omit on still and audio profiles (N/A). A video profile that omits the field compiles at choreographed so older wording is unchanged. Overridable at config, project, document, scene, or clip (MOTION_SPECIFICITY). Lint AVPL-L154 warns when authored motion prose exceeds the level; thresholds are in [lint.motion_specificity] and config [motion_specificity_limits]."
+    },
     "frames": {
       "$ref": "#/$defs/frames"
     },
@@ -418,6 +427,32 @@
             "unknown"
           ],
           "description": "How strongly this model tends to show a thing the prompt names in a negation ('never X', 'no X'). Drives the severity of AVPL-L138 for project 'never' items without a => rewrite: high -> warning; medium, low, unknown, or missing -> info. Config never_rewrite_check overrides. Heuristic (F11)."
+        },
+        "motion_specificity": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Optional AVPL-L154 threshold overrides for this profile. Unset keys use the toolkit defaults (loose: 2 beats / 0 prose time spans / 8 clauses / 60 words; guided: 3 / 1 / 12 / 100; choreographed: 16 / 16 / 32 / 250). Structured MOVER timing, contact, and end fields are not counted.",
+          "properties": {
+            "max_beats": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_time_spans": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_clauses": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_motion_words": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "note": {
+              "type": "string"
+            }
+          }
         }
       }
     },
@@ -690,6 +725,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "motion_specificity": {
+          "type": "string",
+          "enum": [
+            "loose",
+            "guided",
+            "choreographed"
+          ],
+          "description": "Optional duplicate of the top-level motion_specificity field, read if the top-level field is omitted."
         }
       }
     }

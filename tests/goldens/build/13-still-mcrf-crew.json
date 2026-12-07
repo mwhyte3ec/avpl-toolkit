@@ -35,7 +35,8 @@
         "mid": []
       },
       "duration_seconds": null,
-      "notes": []
+      "notes": [],
+      "motion_specificity": null
     }
   ],
   "notes": [],

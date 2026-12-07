@@ -379,6 +379,20 @@
       "meaning": "The document has at least one PROVENANCE line (it opted in), but a file= used by START, END, MID or LAYERS has no record (proposal 17)."
     },
     {
+      "code": "AVPL-L154",
+      "series": "lint",
+      "name": "MotionSpecificityExceeded",
+      "severity": "warning",
+      "meaning": "Authored motion prose (MOVER action/direction/extra, ENTER/EXIT detail, or CAMERA direction) is more specific than the effective motion_specificity level (beats, prose time spans, clauses, or motion words over the cap). Structured timing, contact, and end fields are not counted. The compiler still trims to the level; this warning asks the author to loosen the line or raise the level. Caps are configurable."
+    },
+    {
+      "code": "AVPL-L155",
+      "series": "lint",
+      "name": "MotionSpecificityInvalid",
+      "severity": "error",
+      "meaning": "A motion_specificity value (MOTION_SPECIFICITY line, project sheet, or config) is not loose, guided, or choreographed."
+    },
+    {
       "code": "AVPL-P001",
       "series": "parse",
       "name": "SyntaxError",

@@ -2,9 +2,9 @@
 
 ## Status
 
-> **Status: pre-release, Phase 1 MVP in development (`0.1.0.dev6`).**
+> **Status: pre-release, Phase 1 MVP in development (`0.1.0.dev7`).**
 
-Current version: `0.1.0.dev6` (`pyproject.toml`, `avpl/__init__.py`).
+Current version: `0.1.0.dev7` (`pyproject.toml`, `avpl/__init__.py`).
 The parser, linter, compiler, `explain`, and the JSON CLI work for the
 MVP compile targets listed below. The scope and the `v0.1.0` release gate are in
 `docs/MVP.md`; changes are in `CHANGELOG.md`; judgment calls are in
@@ -46,6 +46,12 @@ back-to-front stack of parts for local motion (lyric-video idles).
 asset. None of these keys is compiled into a model prompt; they appear as
 optional `layers` and `provenance` objects on `build` and `explain`. See
 `docs/SPEC.md` §4.8.
+
+**Motion specificity.** Video profiles set how detailed compiled motion
+text is (`loose`, `guided`, or `choreographed`). Grok Imagine defaults to
+`loose`; Kling reference defaults to `choreographed`. Override with
+`MOTION_SPECIFICITY`, the project sheet, or config. See `docs/SPEC.md`
+§4.1 and §7.1.
 
 This project is meant to be used by humans and by agents. See
 `docs/AGENTS.md` and `llms.txt`.

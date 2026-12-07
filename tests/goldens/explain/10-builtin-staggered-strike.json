@@ -126,9 +126,10 @@
         ]
       },
       "compiled": true,
+      "motion_specificity": "loose",
       "lines": [
         {
-          "text": "First, the young cadet in the gray tunic strikes, one short step toward the practice post, one strike, small wind-up, fast, then settle, over the first 1.5 s, contact at 0.6 s, then practice sword held low after the hit, feet planted, still facing screen-right.",
+          "text": "First, the young cadet in the gray tunic strikes, one short step toward the practice post, one strike, small wind-up, fast, then settle.",
           "sources": [
             {
               "origin": "document",
@@ -144,15 +145,15 @@
           "rules": [
             "compile.mover",
             "F9.ref-expansion",
-            "F12.contact-time",
-            "F9.stagger-order-words"
+            "F9.stagger-order-words",
+            "compile.motion-specificity-loose"
           ],
           "vocab": [
             "strike"
           ]
         },
         {
-          "text": "A beat later, the tall guard in the blue surcoat walks from screen-left to the post line, two paces, steady, ease out, finishing by 2.5 s, then stands planted, spear upright, still facing screen-right.",
+          "text": "A beat later, the tall guard in the blue surcoat walks from screen-left to the post line, two paces, steady, ease out, still facing screen-right.",
           "sources": [
             {
               "origin": "document",
@@ -168,7 +169,9 @@
           "rules": [
             "compile.mover",
             "F9.ref-expansion",
-            "F9.stagger-order-words"
+            "F4.facing",
+            "F9.stagger-order-words",
+            "compile.motion-specificity-loose"
           ],
           "vocab": [
             "walk"
@@ -441,9 +444,40 @@
           "vocab": []
         }
       ],
-      "prompt": "First, the young cadet in the gray tunic strikes, one short step toward the practice post, one strike, small wind-up, fast, then settle, over the first 1.5 s, contact at 0.6 s, then practice sword held low after the hit, feet planted, still facing screen-right. A beat later, the tall guard in the blue surcoat walks from screen-left to the post line, two paces, steady, ease out, finishing by 2.5 s, then stands planted, spear upright, still facing screen-right. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: the young cadet in the gray tunic set after the strike, still facing screen-right; the tall guard in the blue surcoat planted near the post line, still facing screen-right. In the last 1.5 s, both figures still, the same size in frame. Keep: the practice post stays upright; an even overcast sky with no bright patch. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The young cadet in the gray tunic: the practice sword stays in the cadet's right hand throughout. Only the wooden practice sword. The left hand stays empty. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. The drill sergeant stays off-screen right. Only the two figures already in the start frame. No new people; only the people already in the start frame. The young cadet in the gray tunic keeps the same wardrobe, garment length, and scale as in the start frame. The tall guard in the blue surcoat keeps the same wardrobe, garment length, and scale as in the start frame.",
-      "char_count": 1716,
-      "omitted": [],
+      "prompt": "First, the young cadet in the gray tunic strikes, one short step toward the practice post, one strike, small wind-up, fast, then settle. A beat later, the tall guard in the blue surcoat walks from screen-left to the post line, two paces, steady, ease out, still facing screen-right. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: the young cadet in the gray tunic set after the strike, still facing screen-right; the tall guard in the blue surcoat planted near the post line, still facing screen-right. In the last 1.5 s, both figures still, the same size in frame. Keep: the practice post stays upright; an even overcast sky with no bright patch. Keep the set constant: packed dirt underfoot; one wooden practice post; flat overcast light, no hard shadows. The young cadet in the gray tunic: the practice sword stays in the cadet's right hand throughout. Only the wooden practice sword. The left hand stays empty. The tall guard in the blue surcoat: spear in the guard's right hand, rectangular blue shield on the left arm throughout. Carries only the spear and the blue shield. The shield stays on the left arm. The drill sergeant stays off-screen right. Only the two figures already in the start frame. No new people; only the people already in the start frame. The young cadet in the gray tunic keeps the same wardrobe, garment length, and scale as in the start frame. The tall guard in the blue surcoat keeps the same wardrobe, garment length, and scale as in the start frame.",
+      "char_count": 1535,
+      "omitted": [
+        {
+          "line": 16,
+          "key": "MOVER 1",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        },
+        {
+          "line": 16,
+          "key": "MOVER 1",
+          "field": "contact",
+          "reason": "contact time dropped at motion_specificity=loose"
+        },
+        {
+          "line": 16,
+          "key": "MOVER 1",
+          "field": "end",
+          "reason": "end beat dropped at motion_specificity=loose (END/HOLD carry the stop)"
+        },
+        {
+          "line": 17,
+          "key": "MOVER 2",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        },
+        {
+          "line": 17,
+          "key": "MOVER 2",
+          "field": "end",
+          "reason": "end beat dropped at motion_specificity=loose (END/HOLD carry the stop)"
+        }
+      ],
       "notes": [
         "Assembly: Grok Imagine MP4s carry a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10).",
         "camera_creep_margin 0.15 (observed): the camera may still creep in about 15% even with the anti-push line. Frame the start still about 15% wider than the intended crop and crop in post."
@@ -487,7 +521,8 @@
     "limit_ref": "grok-imagine-video",
     "stagger": "order_words",
     "camera_creep_margin": 0.15,
-    "supports_video_reference": "unknown"
+    "supports_video_reference": "unknown",
+    "motion_specificity": "loose"
   },
   "cost_estimate": {
     "currency": "USD",

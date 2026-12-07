@@ -160,9 +160,10 @@
         ]
       },
       "compiled": true,
+      "motion_specificity": "loose",
       "lines": [
         {
-          "text": "The woman in the charcoal coat walks from screen-left to screen-right along the wharf, two steps then a short settle, about two paces, steady, ease out, over the first 3.5 s, then stands still, lantern at hip, looking at the water, still facing screen-right.",
+          "text": "The woman in the charcoal coat walks from screen-left to screen-right along the wharf, about two paces, steady, ease out, still facing screen-right.",
           "sources": [
             {
               "origin": "document",
@@ -172,14 +173,16 @@
           ],
           "rules": [
             "compile.mover",
-            "F9.ref-expansion"
+            "F9.ref-expansion",
+            "F4.facing",
+            "compile.motion-specificity-loose"
           ],
           "vocab": [
             "walk"
           ]
         },
         {
-          "text": "The camera pushes in toward the woman in the charcoal coat and the harbor mouth, subjects end about 20% larger in frame, chest height, slow ease in/out, over the first 4 s, keep the push slight; do not keep moving closer; subjects stay nearly the same size in frame.",
+          "text": "The camera pushes in toward the woman in the charcoal coat and the harbor mouth, subjects end about 20% larger in frame, chest height, slow ease in/out, keep the push slight; do not keep moving closer; subjects stay nearly the same size in frame.",
           "sources": [
             {
               "origin": "document",
@@ -190,6 +193,7 @@
           "rules": [
             "compile.camera",
             "F3.framing-change",
+            "compile.motion-specificity-loose",
             "compile.small-push-cap"
           ],
           "vocab": [
@@ -400,9 +404,27 @@
           "vocab": []
         }
       ],
-      "prompt": "The woman in the charcoal coat walks from screen-left to screen-right along the wharf, two steps then a short settle, about two paces, steady, ease out, over the first 3.5 s, then stands still, lantern at hip, looking at the water, still facing screen-right. The camera pushes in toward the woman in the charcoal coat and the harbor mouth, subjects end about 20% larger in frame, chest height, slow ease in/out, over the first 4 s, keep the push slight; do not keep moving closer; subjects stay nearly the same size in frame. End on a held stopping pose: the woman in the charcoal coat still, lantern at hip height, gaze on the water. In the last 1 s, the woman in the charcoal coat frozen in the stopping pose, camera nearly still. Keep: no printed logos or titles except a TEXT card; the woman in the charcoal coat keeps the same look as in the start frame; closed charcoal coat; one copper lantern, constant dim glow, stays in her right hand. Keep the set constant: wet stone underfoot; night water behind the walking line; no added boats in the near water unless a clip names one. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the people already in the start frame. Exactly 1 figure in frame, no new people. The woman in the charcoal coat keeps the same wardrobe, garment length, and scale as in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
-      "char_count": 1577,
+      "prompt": "The woman in the charcoal coat walks from screen-left to screen-right along the wharf, about two paces, steady, ease out, still facing screen-right. The camera pushes in toward the woman in the charcoal coat and the harbor mouth, subjects end about 20% larger in frame, chest height, slow ease in/out, keep the push slight; do not keep moving closer; subjects stay nearly the same size in frame. End on a held stopping pose: the woman in the charcoal coat still, lantern at hip height, gaze on the water. In the last 1 s, the woman in the charcoal coat frozen in the stopping pose, camera nearly still. Keep: no printed logos or titles except a TEXT card; the woman in the charcoal coat keeps the same look as in the start frame; closed charcoal coat; one copper lantern, constant dim glow, stays in her right hand. Keep the set constant: wet stone underfoot; night water behind the walking line; no added boats in the near water unless a clip names one. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the people already in the start frame. Exactly 1 figure in frame, no new people. The woman in the charcoal coat keeps the same wardrobe, garment length, and scale as in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "char_count": 1447,
       "omitted": [
+        {
+          "line": 26,
+          "key": "MOVER 1",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        },
+        {
+          "line": 26,
+          "key": "MOVER 1",
+          "field": "end",
+          "reason": "end beat dropped at motion_specificity=loose (END/HOLD carry the stop)"
+        },
+        {
+          "line": 27,
+          "key": "CAMERA",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        },
         {
           "line": 27,
           "key": "CAMERA",
@@ -567,9 +589,10 @@
         ]
       },
       "compiled": true,
+      "motion_specificity": "loose",
       "lines": [
         {
-          "text": "The camera dollies in toward the lighthouse door along the breakwater, subjects end about 40% larger in frame, horizon level, slow ease in/out, over the first 7 s.",
+          "text": "The camera dollies in toward the lighthouse door along the breakwater, subjects end about 40% larger in frame, horizon level, slow ease in/out.",
           "sources": [
             {
               "origin": "document",
@@ -579,7 +602,8 @@
           ],
           "rules": [
             "compile.camera",
-            "F3.framing-change"
+            "F3.framing-change",
+            "compile.motion-specificity-loose"
           ],
           "vocab": [
             "dolly-in"
@@ -712,9 +736,15 @@
           "vocab": []
         }
       ],
-      "prompt": "The camera dollies in toward the lighthouse door along the breakwater, subjects end about 40% larger in frame, horizon level, slow ease in/out, over the first 7 s. End on a held stopping pose: closer framing on the lighthouse door and lower tower, horizon still level. In the last 1 s, camera nearly still on the door and lower tower. Keep: no printed logos or titles except a TEXT card; one lighthouse; overcast light, same direction; empty breakwater. Keep the set constant: one lighthouse; horizon level; no people and no foreground boats. Only the people already in the start frame. No people in frame. The horizon stays level. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
-      "char_count": 733,
+      "prompt": "The camera dollies in toward the lighthouse door along the breakwater, subjects end about 40% larger in frame, horizon level, slow ease in/out. End on a held stopping pose: closer framing on the lighthouse door and lower tower, horizon still level. In the last 1 s, camera nearly still on the door and lower tower. Keep: no printed logos or titles except a TEXT card; one lighthouse; overcast light, same direction; empty breakwater. Keep the set constant: one lighthouse; horizon level; no people and no foreground boats. Only the people already in the start frame. No people in frame. The horizon stays level. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "char_count": 713,
       "omitted": [
+        {
+          "line": 41,
+          "key": "CAMERA",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        },
         {
           "line": 41,
           "key": "CAMERA",
@@ -878,9 +908,10 @@
         ]
       },
       "compiled": true,
+      "motion_specificity": "loose",
       "lines": [
         {
-          "text": "The woman in the charcoal coat's right hand opens, the lantern door swings screen-right a short way, about a hand's width, steady, ease out, over the first 2.5 s, then the door held open, fingers still on the edge.",
+          "text": "The woman in the charcoal coat's right hand opens, the lantern door swings screen-right a short way, about a hand's width, steady, ease out.",
           "sources": [
             {
               "origin": "document",
@@ -890,7 +921,8 @@
           ],
           "rules": [
             "compile.mover",
-            "F9.ref-expansion"
+            "F9.ref-expansion",
+            "compile.motion-specificity-loose"
           ],
           "vocab": [
             "open"
@@ -1144,9 +1176,22 @@
           "vocab": []
         }
       ],
-      "prompt": "The woman in the charcoal coat's right hand opens, the lantern door swings screen-right a short way, about a hand's width, steady, ease out, over the first 2.5 s, then the door held open, fingers still on the edge. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: both hands still, the lantern door held open about a hand's width, the small flame visible and steady. In the last 1 s, hands and open door still, flame steady, constant dim glow. Keep: no printed logos or titles except a TEXT card; close-up on the hands and lantern; one small flame; constant dim glow. Keep the set constant: window light from screen-left; one copper lantern unless a clip is a planned before/after pair; tools already in the start frame only. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the people already in the start frame. Only the woman in the charcoal coat's two hands. The flame stays inside the glass. Exactly 1 figure in frame, no new people. The woman in the charcoal coat keeps the same wardrobe, garment length, and scale as in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
-      "char_count": 1353,
-      "omitted": [],
+      "prompt": "The woman in the charcoal coat's right hand opens, the lantern door swings screen-right a short way, about a hand's width, steady, ease out. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: both hands still, the lantern door held open about a hand's width, the small flame visible and steady. In the last 1 s, hands and open door still, flame steady, constant dim glow. Keep: no printed logos or titles except a TEXT card; close-up on the hands and lantern; one small flame; constant dim glow. Keep the set constant: window light from screen-left; one copper lantern unless a clip is a planned before/after pair; tools already in the start frame only. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the people already in the start frame. Only the woman in the charcoal coat's two hands. The flame stays inside the glass. Exactly 1 figure in frame, no new people. The woman in the charcoal coat keeps the same wardrobe, garment length, and scale as in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "char_count": 1279,
+      "omitted": [
+        {
+          "line": 57,
+          "key": "MOVER 1",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        },
+        {
+          "line": 57,
+          "key": "MOVER 1",
+          "field": "end",
+          "reason": "end beat dropped at motion_specificity=loose (END/HOLD carry the stop)"
+        }
+      ],
       "notes": [
         "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family).",
         "TIME 0:13.0-0:17.0 (line 49): assembly note, not compiled.",
@@ -1231,7 +1276,8 @@
     "warn_ratio": 0.6,
     "limit_ref": "grok-imagine-video",
     "stagger": "order_words",
-    "supports_video_reference": "unknown"
+    "supports_video_reference": "unknown",
+    "motion_specificity": "loose"
   },
   "cost_estimate": {
     "currency": "USD",

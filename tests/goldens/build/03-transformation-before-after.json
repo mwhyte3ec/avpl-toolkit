@@ -19,9 +19,9 @@
       "clip": 1,
       "target": "openrouter-grok-imagine-video-1.5-lite",
       "kind": "video",
-      "prompt": "Lantern seam ignites, glow spreads from the base seam upward a short way, hairline only, slow, from 1.5 s to 3.5 s, then a faint warm line at the seam, lantern still closed and whole. Lantern changes from unlit closed shell to hairline seam glow (ignite), upward from the base seam, over 2 s. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: lantern still closed, a first hairline glow just visible at the seam, no break yet. In the last 0.5 s, faint seam glow held, lantern closed. Keep: one lantern; closed copper shell; workbench layout; window light from screen-left. The lantern stays closed and whole. Only the tools already on the bench. No new people; only the people already in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "prompt": "Lantern seam ignites, glow spreads from the base seam upward a short way, hairline only, slow. Lantern changes from unlit closed shell to hairline seam glow (ignite), upward from the base seam, over 2 s. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: lantern still closed, a first hairline glow just visible at the seam, no break yet. In the last 0.5 s, faint seam glow held, lantern closed. Keep: one lantern; closed copper shell; workbench layout; window light from screen-left. The lantern stays closed and whole. Only the tools already on the bench. No new people; only the people already in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
       "negative_prompt": null,
-      "char_count": 857,
+      "char_count": 768,
       "frames": {
         "first": "workshop-lantern-before.jpg",
         "last": null,
@@ -33,15 +33,16 @@
         "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family).",
         "TIME 0:18.0-0:22.0 (line 10): assembly note, not compiled.",
         "CUT after clip 1: flash-cut (line 22); assembly note, not compiled."
-      ]
+      ],
+      "motion_specificity": "loose"
     },
     {
       "clip": 2,
       "target": "openrouter-grok-imagine-video-1.5-lite",
       "kind": "video",
-      "prompt": "Flame settles, stays inside the open lantern, small, steady, slow, over the first 3 s, then constant warm flame, contained. The camera pushes in toward the open lantern, subjects end about 20% larger in frame, slow ease in/out, over the first 3 s, keep the push slight; do not keep moving closer; subjects stay nearly the same size in frame. End on a held stopping pose: open lantern, flame steady, no further spread. In the last 1 s, open lantern and flame held, camera nearly still. Keep: same workbench; same window light direction; copper lantern identity; flame stays inside the lantern. The flame stays inside the lantern. Only one lantern in frame. No new people; only the people already in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "prompt": "Flame settles, stays inside the open lantern, small, steady, slow. The camera pushes in toward the open lantern, subjects end about 20% larger in frame, slow ease in/out, keep the push slight; do not keep moving closer; subjects stay nearly the same size in frame. End on a held stopping pose: open lantern, flame steady, no further spread. In the last 1 s, open lantern and flame held, camera nearly still. Keep: same workbench; same window light direction; copper lantern identity; flame stays inside the lantern. The flame stays inside the lantern. Only one lantern in frame. No new people; only the people already in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
       "negative_prompt": null,
-      "char_count": 816,
+      "char_count": 739,
       "frames": {
         "first": "workshop-lantern-after.jpg",
         "last": null,
@@ -51,7 +52,8 @@
       "notes": [
         "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family).",
         "TIME 0:22.0-0:26.0 (line 25): assembly note, not compiled."
-      ]
+      ],
+      "motion_specificity": "loose"
     }
   ],
   "notes": [

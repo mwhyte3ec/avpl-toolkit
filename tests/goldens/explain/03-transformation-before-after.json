@@ -131,9 +131,10 @@
         ]
       },
       "compiled": true,
+      "motion_specificity": "loose",
       "lines": [
         {
-          "text": "Lantern seam ignites, glow spreads from the base seam upward a short way, hairline only, slow, from 1.5 s to 3.5 s, then a faint warm line at the seam, lantern still closed and whole.",
+          "text": "Lantern seam ignites, glow spreads from the base seam upward a short way, hairline only, slow.",
           "sources": [
             {
               "origin": "document",
@@ -142,7 +143,8 @@
             }
           ],
           "rules": [
-            "compile.mover"
+            "compile.mover",
+            "compile.motion-specificity-loose"
           ],
           "vocab": [
             "ignite"
@@ -284,9 +286,22 @@
           "vocab": []
         }
       ],
-      "prompt": "Lantern seam ignites, glow spreads from the base seam upward a short way, hairline only, slow, from 1.5 s to 3.5 s, then a faint warm line at the seam, lantern still closed and whole. Lantern changes from unlit closed shell to hairline seam glow (ignite), upward from the base seam, over 2 s. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: lantern still closed, a first hairline glow just visible at the seam, no break yet. In the last 0.5 s, faint seam glow held, lantern closed. Keep: one lantern; closed copper shell; workbench layout; window light from screen-left. The lantern stays closed and whole. Only the tools already on the bench. No new people; only the people already in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
-      "char_count": 857,
-      "omitted": [],
+      "prompt": "Lantern seam ignites, glow spreads from the base seam upward a short way, hairline only, slow. Lantern changes from unlit closed shell to hairline seam glow (ignite), upward from the base seam, over 2 s. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: lantern still closed, a first hairline glow just visible at the seam, no break yet. In the last 0.5 s, faint seam glow held, lantern closed. Keep: one lantern; closed copper shell; workbench layout; window light from screen-left. The lantern stays closed and whole. Only the tools already on the bench. No new people; only the people already in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "char_count": 768,
+      "omitted": [
+        {
+          "line": 15,
+          "key": "MOVER 1",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        },
+        {
+          "line": 15,
+          "key": "MOVER 1",
+          "field": "end",
+          "reason": "end beat dropped at motion_specificity=loose (END/HOLD carry the stop)"
+        }
+      ],
       "notes": [
         "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family).",
         "TIME 0:18.0-0:22.0 (line 10): assembly note, not compiled.",
@@ -403,9 +418,10 @@
         ]
       },
       "compiled": true,
+      "motion_specificity": "loose",
       "lines": [
         {
-          "text": "Flame settles, stays inside the open lantern, small, steady, slow, over the first 3 s, then constant warm flame, contained.",
+          "text": "Flame settles, stays inside the open lantern, small, steady, slow.",
           "sources": [
             {
               "origin": "document",
@@ -414,14 +430,15 @@
             }
           ],
           "rules": [
-            "compile.mover"
+            "compile.mover",
+            "compile.motion-specificity-loose"
           ],
           "vocab": [
             "settle"
           ]
         },
         {
-          "text": "The camera pushes in toward the open lantern, subjects end about 20% larger in frame, slow ease in/out, over the first 3 s, keep the push slight; do not keep moving closer; subjects stay nearly the same size in frame.",
+          "text": "The camera pushes in toward the open lantern, subjects end about 20% larger in frame, slow ease in/out, keep the push slight; do not keep moving closer; subjects stay nearly the same size in frame.",
           "sources": [
             {
               "origin": "document",
@@ -432,6 +449,7 @@
           "rules": [
             "compile.camera",
             "F3.framing-change",
+            "compile.motion-specificity-loose",
             "compile.small-push-cap"
           ],
           "vocab": [
@@ -541,9 +559,27 @@
           "vocab": []
         }
       ],
-      "prompt": "Flame settles, stays inside the open lantern, small, steady, slow, over the first 3 s, then constant warm flame, contained. The camera pushes in toward the open lantern, subjects end about 20% larger in frame, slow ease in/out, over the first 3 s, keep the push slight; do not keep moving closer; subjects stay nearly the same size in frame. End on a held stopping pose: open lantern, flame steady, no further spread. In the last 1 s, open lantern and flame held, camera nearly still. Keep: same workbench; same window light direction; copper lantern identity; flame stays inside the lantern. The flame stays inside the lantern. Only one lantern in frame. No new people; only the people already in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
-      "char_count": 816,
+      "prompt": "Flame settles, stays inside the open lantern, small, steady, slow. The camera pushes in toward the open lantern, subjects end about 20% larger in frame, slow ease in/out, keep the push slight; do not keep moving closer; subjects stay nearly the same size in frame. End on a held stopping pose: open lantern, flame steady, no further spread. In the last 1 s, open lantern and flame held, camera nearly still. Keep: same workbench; same window light direction; copper lantern identity; flame stays inside the lantern. The flame stays inside the lantern. Only one lantern in frame. No new people; only the people already in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "char_count": 739,
       "omitted": [
+        {
+          "line": 30,
+          "key": "MOVER 1",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        },
+        {
+          "line": 30,
+          "key": "MOVER 1",
+          "field": "end",
+          "reason": "end beat dropped at motion_specificity=loose (END/HOLD carry the stop)"
+        },
+        {
+          "line": 31,
+          "key": "CAMERA",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        },
         {
           "line": 31,
           "key": "CAMERA",
@@ -609,7 +645,8 @@
     "warn_ratio": 0.6,
     "limit_ref": "grok-imagine-video",
     "stagger": "order_words",
-    "supports_video_reference": "unknown"
+    "supports_video_reference": "unknown",
+    "motion_specificity": "loose"
   },
   "cost_estimate": {
     "currency": "USD",

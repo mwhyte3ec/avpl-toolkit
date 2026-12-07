@@ -98,9 +98,10 @@
         ]
       },
       "compiled": true,
+      "motion_specificity": "loose",
       "lines": [
         {
-          "text": "The woman in the charcoal coat walks from screen-left to screen-right along the wharf, two steps then a short settle, about two paces, steady, ease out, over the first 3.5 s, then stands still, lantern at hip, looking at the water, still facing screen-right.",
+          "text": "The woman in the charcoal coat walks from screen-left to screen-right along the wharf, about two paces, steady, ease out, still facing screen-right.",
           "sources": [
             {
               "origin": "document",
@@ -110,14 +111,16 @@
           ],
           "rules": [
             "compile.mover",
-            "F9.ref-expansion"
+            "F9.ref-expansion",
+            "F4.facing",
+            "compile.motion-specificity-loose"
           ],
           "vocab": [
             "walk"
           ]
         },
         {
-          "text": "The camera pushes in toward the woman in the charcoal coat and the harbor mouth, subjects end about 20% larger in frame, chest height, slow ease in/out, over the first 4 s, keep the push slight; do not keep moving closer; subjects stay nearly the same size in frame.",
+          "text": "The camera pushes in toward the woman in the charcoal coat and the harbor mouth, subjects end about 20% larger in frame, chest height, slow ease in/out, keep the push slight; do not keep moving closer; subjects stay nearly the same size in frame.",
           "sources": [
             {
               "origin": "document",
@@ -128,6 +131,7 @@
           "rules": [
             "compile.camera",
             "F3.framing-change",
+            "compile.motion-specificity-loose",
             "compile.small-push-cap"
           ],
           "vocab": [
@@ -315,9 +319,27 @@
           "vocab": []
         }
       ],
-      "prompt": "The woman in the charcoal coat walks from screen-left to screen-right along the wharf, two steps then a short settle, about two paces, steady, ease out, over the first 3.5 s, then stands still, lantern at hip, looking at the water, still facing screen-right. The camera pushes in toward the woman in the charcoal coat and the harbor mouth, subjects end about 20% larger in frame, chest height, slow ease in/out, over the first 4 s, keep the push slight; do not keep moving closer; subjects stay nearly the same size in frame. End on a held stopping pose: the woman in the charcoal coat still, feet planted, lantern lowered to hip height, gaze on the water. In the last 1 s, the woman in the charcoal coat frozen in the stopping pose, camera nearly still. Keep: the woman in the charcoal coat keeps the same look as in the start frame; closed dark coat; one lantern, dim warm glow; wet stone underfoot; night harbor, no added boats. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the woman in the charcoal coat in frame. No new people; only the people already in the start frame. The woman in the charcoal coat keeps the same wardrobe, garment length, and scale as in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
-      "char_count": 1443,
+      "prompt": "The woman in the charcoal coat walks from screen-left to screen-right along the wharf, about two paces, steady, ease out, still facing screen-right. The camera pushes in toward the woman in the charcoal coat and the harbor mouth, subjects end about 20% larger in frame, chest height, slow ease in/out, keep the push slight; do not keep moving closer; subjects stay nearly the same size in frame. End on a held stopping pose: the woman in the charcoal coat still, feet planted, lantern lowered to hip height, gaze on the water. In the last 1 s, the woman in the charcoal coat frozen in the stopping pose, camera nearly still. Keep: the woman in the charcoal coat keeps the same look as in the start frame; closed dark coat; one lantern, dim warm glow; wet stone underfoot; night harbor, no added boats. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the woman in the charcoal coat in frame. No new people; only the people already in the start frame. The woman in the charcoal coat keeps the same wardrobe, garment length, and scale as in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "char_count": 1313,
       "omitted": [
+        {
+          "line": 12,
+          "key": "MOVER 1",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        },
+        {
+          "line": 12,
+          "key": "MOVER 1",
+          "field": "end",
+          "reason": "end beat dropped at motion_specificity=loose (END/HOLD carry the stop)"
+        },
+        {
+          "line": 13,
+          "key": "CAMERA",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        },
         {
           "line": 13,
           "key": "CAMERA",
@@ -356,7 +378,8 @@
     "warn_ratio": 0.6,
     "limit_ref": "grok-imagine-video",
     "stagger": "order_words",
-    "supports_video_reference": "unknown"
+    "supports_video_reference": "unknown",
+    "motion_specificity": "loose"
   },
   "cost_estimate": {
     "currency": "USD",

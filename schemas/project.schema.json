@@ -29,6 +29,15 @@
     "default_target": {
       "type": "string"
     },
+    "motion_specificity": {
+      "type": "string",
+      "enum": [
+        "loose",
+        "guided",
+        "choreographed"
+      ],
+      "description": "Project-wide motion-specificity default. Overrides the profile and config; a document MOTION_SPECIFICITY line still wins."
+    },
     "characters": {
       "type": "array",
       "items": {

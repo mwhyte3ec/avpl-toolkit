@@ -108,9 +108,10 @@
         ]
       },
       "compiled": true,
+      "motion_specificity": "loose",
       "lines": [
         {
-          "text": "The woman in the charcoal coat's right hand opens, the lantern door swings screen-right a short way, about a hand's width, steady, ease out, over the first 2.5 s, then the door held open, fingers still on the edge.",
+          "text": "The woman in the charcoal coat's right hand opens, the lantern door swings screen-right a short way, about a hand's width, steady, ease out.",
           "sources": [
             {
               "origin": "document",
@@ -120,7 +121,8 @@
           ],
           "rules": [
             "compile.mover",
-            "F9.ref-expansion"
+            "F9.ref-expansion",
+            "compile.motion-specificity-loose"
           ],
           "vocab": [
             "open"
@@ -351,9 +353,22 @@
           "vocab": []
         }
       ],
-      "prompt": "The woman in the charcoal coat's right hand opens, the lantern door swings screen-right a short way, about a hand's width, steady, ease out, over the first 2.5 s, then the door held open, fingers still on the edge. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: both hands still, the lantern door held open about a hand's width, the small flame visible and steady. In the last 1 s, hands and open door still, flame steady. Keep: close-up on the hands and lantern; copper lantern identity; one small flame; workbench quietly in the background. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the woman in the charcoal coat's two hands. The flame stays inside the glass. The frame stays on the hands and lantern. No new people; only the people already in the start frame. The woman in the charcoal coat keeps the same wardrobe, garment length, and scale as in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
-      "char_count": 1187,
-      "omitted": [],
+      "prompt": "The woman in the charcoal coat's right hand opens, the lantern door swings screen-right a short way, about a hand's width, steady, ease out. The camera does not move or zoom; subjects stay the same size in frame. End on a held stopping pose: both hands still, the lantern door held open about a hand's width, the small flame visible and steady. In the last 1 s, hands and open door still, flame steady. Keep: close-up on the hands and lantern; copper lantern identity; one small flame; workbench quietly in the background. The woman in the charcoal coat: the lantern stays in her right hand throughout. The charcoal coat stays closed and unchanged. Plain clothing with no printing. She carries only the one copper lantern. Only the woman in the charcoal coat's two hands. The flame stays inside the glass. The frame stays on the hands and lantern. No new people; only the people already in the start frame. The woman in the charcoal coat keeps the same wardrobe, garment length, and scale as in the start frame. The ending pose holds still; hair, cloth, and breath keep a little motion so the frame is not frozen.",
+      "char_count": 1113,
+      "omitted": [
+        {
+          "line": 11,
+          "key": "MOVER 1",
+          "field": "timing",
+          "reason": "time span dropped at motion_specificity=loose"
+        },
+        {
+          "line": 11,
+          "key": "MOVER 1",
+          "field": "end",
+          "reason": "end beat dropped at motion_specificity=loose (END/HOLD carry the stop)"
+        }
+      ],
       "notes": [
         "Assembly: Grok Imagine MP4s have been seen with a second thumbnail video stream. Map only the first video stream, for example ffmpeg -i clip.mp4 -map 0:v:0 ... (findings F10, observed on the built-in path; assumed for this family)."
       ]
@@ -401,7 +416,8 @@
     "warn_ratio": 0.6,
     "limit_ref": "grok-imagine-video",
     "stagger": "order_words",
-    "supports_video_reference": "unknown"
+    "supports_video_reference": "unknown",
+    "motion_specificity": "loose"
   },
   "cost_estimate": {
     "currency": "USD",
