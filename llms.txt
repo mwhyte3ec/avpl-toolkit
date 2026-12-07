@@ -1,6 +1,6 @@
 # avpl-toolkit (package/command: avpl)
 
-> Status: pre-release, Phase 1 MVP (0.1.0.dev7; avpl/__init__.py, pyproject.toml).
+> Status: pre-release, Phase 1 MVP (0.1.0.dev8; avpl/__init__.py, pyproject.toml).
 > Parser, linter, compiler, explain, and a JSON CLI are implemented for
 > grok-imagine-still, grok-imagine-video-builtin, grok-imagine-video-builtin-flf, and
 > openrouter-grok-imagine-video-1.5-lite. Not tagged yet.
@@ -21,6 +21,7 @@ parses, lints, and compiles them into model prompts. The `avpl` CLI
 - docs/SOURCES.md — attribution; paraphrase published prompts, never copy
 - docs/REFERENCES.md — bibliography with licenses for adopted ideas (layer plans, provenance)
 - docs/HABIT-NOTES.md — habit-only notes from unlicensed sources; not code; review before public release
+- docs/QA-IMAGE-CLIP.md — generic still and clip review checklist (a person, or any bot or other tool)
 - docs/third-party/MCRF-v1.0-community.md — MCRF v1.0 (Cmdr. Gloval), own terms, not Apache-2.0;
   FIDELITY: mcrf (SPEC §4.7). Helps, does not guarantee consistency
 - LAYERS / SPLIT / PROVENANCE (SPEC §4.8) — layer plan (back-to-front) and asset recipe; data only, never compiled into a prompt
@@ -30,7 +31,8 @@ parses, lints, and compiles them into model prompts. The `avpl` CLI
 
 - profiles/*.toml — model targets (schema: schemas/profile.schema.json)
 - data/prompt-limits.toml — model-family prompt caps (schemas/prompt-limits.schema.json)
-- vocab/*.toml — controlled vocabulary (schemas/vocab.schema.json)
+- data/qa-verdicts.toml — image and clip QA verdicts PASS / FIX-LOCAL / REGENERATE / ASK (schemas/qa-verdicts.schema.json)
+- vocab/*.toml — controlled vocabulary (schemas/vocab.schema.json), including poses and garment_lengths
 - lang/*.toml — ja/zh starter phrase tables (schemas/lang.schema.json)
 - examples/projects/*.toml — generic project sheets (schemas/project.schema.json)
 - Local private sheets belong in an untracked projects/ directory

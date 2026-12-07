@@ -1,0 +1,100 @@
+# Controlled vocabulary: dress and skirt hem lengths.
+# Term names only, from public length-reference charts. The charts themselves
+# are unlicensed; this file does not include the images or any copied art.
+# Credit: docs/SOURCES.md (sodaladyx-garment-lengths) and docs/REFERENCES.md
+# (R18), marked "no license, terms only, not images".
+# Data only: the compiler does not yet emit these terms, and there is no
+# lint for an unknown length id.
+
+schema_version = 1
+group = "garment_lengths"
+status = "starter"
+notes = """Hem-length names recorded from two public charts by @sodaladyx: a dress-length chart (R18a) and a skirt-length chart (R18b). Overlapping names are merged into one term. The two charts do not use identical labels: the dress chart says "knee length", "tea length", and "floor length (full length)"; the skirt chart says "on knee", "tea", and "full" for the same hem positions. The skirt chart also has "micro" (shorter than dress "mini") and "below knee" (between the knee and midi). The dress chart also has "mini", "high-low", and "train". Order from shortest to longest, ignoring high-low and train: micro, mini, above-knee, knee-length, below-knee, midi, tea-length, maxi, floor-length. Definitions are AVPL's own words."""
+
+[[terms]]
+id = 'micro'
+definition = 'The shortest hem in this set. On a skirt it sits just below the seat, shorter than mini.'
+en = 'micro length, just below the seat'
+aliases = ['micro length']
+source = 'sodaladyx-garment-lengths'
+notes = 'Skirt chart only (R18b). Shorter than mini.'
+
+[[terms]]
+id = 'mini'
+definition = 'A very short hem, typically high on the thigh and longer than micro.'
+en = 'mini length, very short on the thigh'
+aliases = ['mini length', 'very short']
+source = 'sodaladyx-garment-lengths'
+notes = 'Dress chart only (R18a), labelled "mini (very short)". Not on the skirt chart, which uses micro for a still shorter hem.'
+
+[[terms]]
+id = 'above-knee'
+definition = 'A short hem that ends clearly above the knee, longer than mini and shorter than knee-length.'
+en = 'hem clearly above the knee'
+aliases = ['above knee', 'short']
+source = 'sodaladyx-garment-lengths'
+notes = 'Both charts. The dress chart also labels it "short".'
+
+[[terms]]
+id = 'knee-length'
+definition = 'The hem meets the knee.'
+en = 'hem at the knee'
+aliases = ['knee length', 'on-knee', 'on knee', 'classic']
+source = 'sodaladyx-garment-lengths'
+notes = 'Merged. The dress chart says "knee length (classic)"; the skirt chart says "on knee" for the same position.'
+
+[[terms]]
+id = 'below-knee'
+definition = 'The hem falls just under the knee, longer than knee-length and shorter than midi.'
+en = 'hem just below the knee'
+aliases = ['below knee']
+source = 'sodaladyx-garment-lengths'
+notes = 'Skirt chart only (R18b). The dress chart has no step between knee length and midi.'
+
+[[terms]]
+id = 'midi'
+definition = 'A mid-calf hem, longer than below-knee (or than knee-length, on the dress chart) and shorter than tea-length.'
+en = 'midi, mid-calf hem'
+aliases = ['calf-length', 'calf length']
+source = 'sodaladyx-garment-lengths'
+notes = 'Both charts. The dress chart also labels it "calf-length".'
+
+[[terms]]
+id = 'tea-length'
+definition = 'A mid-calf hem slightly longer than midi and shorter than maxi.'
+en = 'tea length, mid-calf, longer than midi'
+aliases = ['tea length', 'tea', 'mid-calf']
+source = 'sodaladyx-garment-lengths'
+notes = 'Merged. The dress chart says "tea length (mid-calf)"; the skirt chart says "tea". Both place it between midi and maxi.'
+
+[[terms]]
+id = 'maxi'
+definition = 'An ankle-length hem that clears the floor, longer than tea-length and shorter than floor-length.'
+en = 'maxi, ankle-length hem'
+aliases = ['ankle-length', 'ankle length']
+source = 'sodaladyx-garment-lengths'
+notes = 'Both charts. The dress chart also labels it "ankle-length".'
+
+[[terms]]
+id = 'floor-length'
+definition = 'The hem reaches the floor. It may just touch or rest on the ground, with no train extending behind.'
+en = 'floor-length hem, no train'
+aliases = ['floor length', 'full', 'full-length', 'full length']
+source = 'sodaladyx-garment-lengths'
+notes = 'Merged. The dress chart says "floor length (full length)"; the skirt chart says "full" for the same floor-level hem. This is a length, not a fullness or circle-skirt cut. Distinct from train, which continues behind the figure.'
+
+[[terms]]
+id = 'high-low'
+definition = 'An asymmetric hem that is shorter in front and longer in back.'
+en = 'asymmetric high-low hem, shorter in front'
+aliases = ['high low', 'high-low hem', 'asymmetric']
+source = 'sodaladyx-garment-lengths'
+notes = 'Dress chart only (R18a), labelled "high-low (asymmetric)". The skirt chart has no equivalent.'
+
+[[terms]]
+id = 'train'
+definition = 'The hem reaches the floor in front and continues behind the figure as a train on the ground.'
+en = 'floor-length hem with a train behind'
+aliases = ['with train']
+source = 'sodaladyx-garment-lengths'
+notes = 'Dress chart only (R18a), labelled "train (with train)". Distinct from floor-length, which has no trailing extension.'

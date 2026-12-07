@@ -1,0 +1,27 @@
+# Image and clip QA verdicts. Documented in docs/QA-IMAGE-CLIP.md.
+# Data only: the toolkit does not open images, apply a verdict, or call a model.
+
+schema_version = 1
+id = "qa-verdicts"
+title = "AVPL image and clip QA verdicts"
+notes = "Stable identifiers for the four review verdicts. A reviewer (a person, or any bot or other tool) records one after checking a still or clip."
+
+[[verdicts]]
+id = "pass"
+label = "PASS"
+definition = "The still or clip is good enough to keep. Minor notes are allowed if they do not require a remake."
+
+[[verdicts]]
+id = "fix-local"
+label = "FIX-LOCAL"
+definition = "A small, local edit will do (a crop, a spot fix, a colour grade, stripping a logo). Do not remake the whole still or clip."
+
+[[verdicts]]
+id = "regenerate"
+label = "REGENERATE"
+definition = "The still or clip is not usable. Remake it from the same prompt, or from a lightly revised prompt if a specific failure is named."
+
+[[verdicts]]
+id = "ask"
+label = "ASK"
+definition = "The reviewer cannot decide. The issue needs a person (or the project owner) to judge. Use this rather than guessing."

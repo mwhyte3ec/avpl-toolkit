@@ -300,6 +300,7 @@ def iter_data_targets(root: Path) -> list[tuple[Path, Path, str]]:
     extras = [
         (root / "examples" / "avpl.config.example.toml", schemas / "config.schema.json"),
         (root / "data" / "prompt-limits.toml", schemas / "prompt-limits.schema.json"),
+        (root / "data" / "qa-verdicts.toml", schemas / "qa-verdicts.schema.json"),
     ]
     for path, schema_path in extras:
         if path.is_file():

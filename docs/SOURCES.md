@@ -305,6 +305,25 @@ images or prompts.
 - **learned:** Keep an asset's input, prompt, model and exact settings with
   the asset. AVPL's `PROVENANCE` key does this in its own field names.
 
+
+- **id:** `sodababyx-pose-charts`
+- **urls:** https://x.com/sodababyx/status/2128630421609177305 ;
+  https://x.com/sodababyx/status/2129632171463758070
+- **licence:** no license, terms only, not images. Reference R17.
+- **learned:** Front-view names for seated, kneeling, lying, and all-fours
+  body poses, and for arm and torso variations that can combine with them.
+  AVPL stores the names and its own short definitions; it does not store
+  the chart images.
+
+- **id:** `sodaladyx-garment-lengths`
+- **urls:** https://x.com/sodaladyx/status/2129633218861367306 ;
+  https://x.com/sodaladyx/status/2127897000968704280
+- **licence:** no license, terms only, not images. Reference R18.
+- **learned:** Dress and skirt hem-length names. Overlapping labels are
+  merged (knee-length / on-knee, tea-length / tea, floor-length / full)
+  and dress-only or skirt-only steps are kept distinct. AVPL stores the
+  names and its own short definitions; it does not store the chart images.
+
 Ideas 18 to 25 of the same batch came from unlicensed, non-commercial or
 paid sources. They are kept only as flagged habit notes in
 `docs/HABIT-NOTES.md`, with no code and no copied text.
