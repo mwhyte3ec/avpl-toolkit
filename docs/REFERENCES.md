@@ -9,10 +9,14 @@ Rules for this file:
 
 - Every idea is written in AVPL's own words. No code, weights, data, images,
   prompts or long quotes were copied from any entry below.
-- Only entries whose license permits citing with credit appear here. Material
-  that is unlicensed, "all rights reserved" or non-commercial (CC BY-NC) is
-  **not** listed here; it is kept as a flagged habit-only note in
-  `docs/HABIT-NOTES.md`, to be reviewed before any public release.
+- Only entries whose license permits citing with credit appear here, with one
+  exception below. Material that is unlicensed, "all rights reserved" or
+  non-commercial (CC BY-NC) is **not** used as code, copied text, or images.
+  Habit-only notes stay in `docs/HABIT-NOTES.md`, to be reviewed before any
+  public release.
+- Exception: a public chart with no license may be listed when AVPL records
+  only the **term names** and a credit link, never the images or any copied
+  artwork. Those entries are marked **no license, terms only, not images**.
 - Dates are in America/Chicago. "Accessed" is the day the page was read.
   The license line was re-checked on the public page on 2026-12-04.
 
@@ -21,9 +25,12 @@ Rules for this file:
 | R12 | `ming-design-layer` | Layer plan, occlusion order (proposals 14, 16) |
 | R15 | `studioyebisu-fquant` | Layer plan parts, coarse-then-split (proposals 14, 15, 16) |
 | R16 | `scenario-3d-collection` | Asset provenance (proposal 17) |
+| R17 | `sodababyx-pose-charts` | Pose term names only (not images) |
+| R18 | `sodaladyx-garment-lengths` | Dress and skirt length term names only (not images) |
 
 (The ids R12, R15 and R16 continue the numbering of the toolkit's research
-notes, so a later batch can be cross-referenced without renumbering.)
+notes, so a later batch can be cross-referenced without renumbering. R17
+and R18 are term-name credits, not licensed adoptions.)
 
 ## R12. inclusionAI, Ming-Image-0.2-Design-Layer
 
@@ -73,3 +80,47 @@ notes, so a later batch can be cross-referenced without renumbering.)
   of recipe in its own field names.
 - **Not used:** any asset, row, preview or file from the dataset. Examples in
   other datasets from the same publisher have their own licenses.
+
+## R17. @sodababyx, front-view pose reference charts
+
+- **Author:** @sodababyx on X.
+- **Title:** Front View Pose Reference; Front View Pose Reference — Pt 2.
+- **URLs:**
+  https://x.com/sodababyx/status/2128630421609177305 (chart 1, body poses);
+  https://x.com/sodababyx/status/2129632171463758070 (chart 2, arm and torso variations).
+- **Accessed:** 7 December 2026.
+- **License:** **no license, terms only, not images.** The charts are
+  unlicensed public posts. AVPL records only the term names and this
+  credit. The drawings are not in this repository and must not be added.
+- **What AVPL took:** the nine body-pose names on chart 1 (side sit,
+  forearm kneel, seated twist, lying knees up, wide kneel, prone rest,
+  wide sit, on all fours, heel sit) and the nine arm and torso names on
+  chart 2 (arms up, cross arms, one arm up, lean forward, hands together,
+  arms behind, leg up, torso twist, lean down). Each term has a short
+  definition in AVPL's own words in `vocab/poses.toml`.
+- **Not used:** the chart images, any tracing or description of the
+  figure drawings, and any pose not named on the charts.
+
+## R18. @sodaladyx, dress-length and skirt-length charts
+
+- **Author:** @sodaladyx on X.
+- **Title:** Dress Lengths; Skirt Lengths.
+- **URLs:**
+  https://x.com/sodaladyx/status/2129633218861367306 (dress lengths);
+  https://x.com/sodaladyx/status/2127897000968704280 (skirt lengths).
+- **Accessed:** 7 December 2026.
+- **License:** **no license, terms only, not images.** The charts are
+  unlicensed public posts. AVPL records only the term names and this
+  credit. The drawings are not in this repository and must not be added.
+- **What AVPL took:** the dress-length names (mini, above knee, knee
+  length, midi, tea length, maxi, floor length, high-low, train) and the
+  skirt-length names (micro, above knee, on knee, below knee, midi, tea,
+  maxi, full). Overlapping names are merged in `vocab/garment_lengths.toml`
+  with differences noted in that file: dress "knee length" and skirt "on
+  knee" are the same hem; dress "tea length" and skirt "tea" are the same
+  step; dress "floor length (full length)" and skirt "full" are the same
+  floor-level hem (a length, not a fullness cut). Micro and below-knee are
+  skirt-only; mini, high-low, and train are dress-only.
+- **Not used:** the chart images, any tracing or description of the
+  figure drawings, and any length not named on the charts.
+

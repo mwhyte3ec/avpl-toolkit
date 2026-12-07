@@ -401,7 +401,7 @@ All configurable knowledge lives in TOML, read with the standard library
 | --- | --- | --- |
 | `profiles/` | `profile.schema.json` | Model capabilities, limits, AVOID strategy, frame support |
 | `data/prompt-limits.toml` | `prompt-limits.schema.json` | Model-family prompt character caps (`max_chars`, optional effective/recommended/range-low, `warn_ratio`) |
-| `vocab/` | `vocab.schema.json` | Controlled terms (`id`, `definition`, `en`, optional `ja`/`zh`/`aliases`/`source`/`components`/`related`). Groups include `camera_moves`, `shot_sizes`, `angles`, `lens`, and `layers` (part and local-motion names for §4.8). |
+| `vocab/` | `vocab.schema.json` | Controlled terms (`id`, `definition`, `en`, optional `ja`/`zh`/`aliases`/`source`/`components`/`related`). Groups include `camera_moves`, `shot_sizes`, `angles`, `lens`, `layers` (part and local-motion names for §4.8), `poses`, and `garment_lengths` (hem lengths; dress and skirt charts merged where names overlap). `poses` and `garment_lengths` are data only in this version: they are not compiled and there is no unknown-term lint yet. |
 | `lang/` | `lang.schema.json` | Phrase tables and term renderings for a language |
 | project sheets | `project.schema.json` | Optional characters, sets, and canon rules |
 

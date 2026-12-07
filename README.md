@@ -2,9 +2,9 @@
 
 ## Status
 
-> **Status: pre-release, Phase 1 MVP in development (`0.1.0.dev7`).**
+> **Status: pre-release, Phase 1 MVP in development (`0.1.0.dev8`).**
 
-Current version: `0.1.0.dev7` (`pyproject.toml`, `avpl/__init__.py`).
+Current version: `0.1.0.dev8` (`pyproject.toml`, `avpl/__init__.py`).
 The parser, linter, compiler, `explain`, and the JSON CLI work for the
 MVP compile targets listed below. The scope and the `v0.1.0` release gate are in
 `docs/MVP.md`; changes are in `CHANGELOG.md`; judgment calls are in
@@ -124,6 +124,7 @@ or parse errors, `2` usage, `3` data or schema error, `4` internal.
 To explore the language, start with:
 
 - `docs/SPEC.md` — grammar, fields, lint rules, compile rules, AVOID handling
+- `docs/QA-IMAGE-CLIP.md` — generic still and clip review checklist (person or any bot)
 - `examples/01-single-mover.avpl` — one action, one camera move, stopping pose
 - `examples/09-multi-clip-film.avpl` — a three-clip film with TIME, CUE, TEXT, and CUT
 - `examples/10-builtin-staggered-strike.avpl` — the 2026-11-20 field-test compile rules
@@ -145,10 +146,13 @@ To explore the language, start with:
 | `docs/error-codes.json` | Stable machine-readable codes |
 | `docs/FINDINGS-2026-11-20.md` | Field-test findings behind L133–L135, L138, L139 and the built-in profile |
 | `docs/SOURCES.md` | Research attribution (paraphrased, not copied) and leads |
+| `docs/REFERENCES.md` | Bibliography with licenses (and term-only credits marked "no license, terms only, not images") |
+| `docs/QA-IMAGE-CLIP.md` | Generic still and clip review checklist (person or any bot); verdicts in `data/qa-verdicts.toml` |
 | `schemas/` | JSON Schemas for profiles, vocab, language tables, projects, results, config, and prompt-limit catalogs |
 | `data/prompt-limits.toml` | Model-family prompt character caps (all `verified = false` as of the 2026-11-20 chart) |
+| `data/qa-verdicts.toml` | Image and clip QA verdicts (`PASS`, `FIX-LOCAL`, `REGENERATE`, `ASK`) |
 | `profiles/` | Compile targets: `grok-imagine-still` (cap 8000), `grok-imagine-video-builtin` (cap 4096; pricing unverified), `grok-imagine-video-builtin-flf` (same path with last-frame pin for loops), `openrouter-grok-imagine-video-1.5-lite` (cap 4096; 720p pricing verified 2026-11-19). Data-only: `grok-imagine-video-1.5`, `kling-v3.0-pro-reference`, `suno` (stub) |
-| `vocab/` | Camera moves, shot sizes, angles, lens terms, motion verbs, impact verbs, staging, speed/ease, lighting, transforms |
+| `vocab/` | Camera moves, shot sizes, angles, lens terms, motion verbs, impact verbs, staging, speed/ease, lighting, transforms, poses, garment lengths |
 | `lang/` | Starter Japanese and Chinese phrase tables (`needs_native_review = true`; not compiled in the MVP) |
 | `examples/` | Generic still and start-frame video samples, plus lint-fail goldens |
 | `examples/avpl.config.example.toml` | Example config (`cost_cap_mode = "stop"`) |

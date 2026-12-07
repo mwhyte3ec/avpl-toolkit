@@ -34,7 +34,9 @@
         "staging",
         "combat",
         "entrances",
-        "layers"
+        "layers",
+        "poses",
+        "garment_lengths"
       ]
     },
     "status": {

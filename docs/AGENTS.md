@@ -1,7 +1,7 @@
 # Agent guide (Phase 1 MVP)
 
 This note is for agents (and for humans who want the same contract). It
-describes the shipped library and CLI in package `0.1.0.dev7`.
+describes the shipped library and CLI in package `0.1.0.dev8`.
 
 Repository: `avpl-toolkit`. Package and command: `avpl`. Version:
 `avpl.__version__` (also in `pyproject.toml`). Scope, checklist, and the
@@ -12,7 +12,7 @@ judgment calls in `docs/DECISIONS.md`. Status: pre-release, not tagged.
 
 1. Read `llms.txt`, `docs/MVP.md`, and this file. Work from the repo root
    (or pass `--root PATH` / set `AVPL_ROOT`), so profiles, vocab, language
-   tables, `data/prompt-limits.toml`, and schemas load from the checkout.
+   tables, `data/prompt-limits.toml`, `data/qa-verdicts.toml`, and schemas load from the checkout.
 2. `avpl lint FILE` (`api.lint`). The document's `PROJECT` / `USE:
    project=` sheet is found in `projects/` or `examples/projects/` next to
    the file, its parents, or the repo root; `--project PATH` overrides.

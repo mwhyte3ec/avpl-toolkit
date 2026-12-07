@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Version `0.1.0.dev8`: generic still and clip QA checklist, plus pose and
+garment-length controlled vocabulary. Local branch `phase1-a9-proposals`
+(includes `0.1.0.dev7` motion_specificity). Not tagged, not pushed.
+Offline only. Data and docs; no language change.
+
+### Added
+
+- `docs/QA-IMAGE-CLIP.md`, a canon-free still and clip review checklist
+  that a person or any bot or other tool can apply. Verdicts are
+  `PASS`, `FIX-LOCAL`, `REGENERATE`, and `ASK`, also listed in
+  `data/qa-verdicts.toml` (schema `schemas/qa-verdicts.schema.json`).
+  The toolkit does not open images, apply a verdict, or call a model.
+- Vocab group `poses` (`vocab/poses.toml`): 18 term names from two
+  public @sodababyx front-view pose charts (R17). Definitions are AVPL's
+  own words. No chart images are in the repo.
+- Vocab group `garment_lengths` (`vocab/garment_lengths.toml`): hem
+  lengths from @sodaladyx dress and skirt charts (R18). Overlapping
+  names are merged (`knee-length` / `on-knee`, `tea-length` / `tea`,
+  `floor-length` / `full`), and dress-only or skirt-only terms are
+  noted. No chart images are in the repo.
+- Source credits in `docs/REFERENCES.md` and `docs/SOURCES.md`, marked
+  **no license, terms only, not images**.
+
+### Changed
+
+- Version `0.1.0.dev7` to `0.1.0.dev8`. `feat/motion-specificity` had
+  already used `0.1.0.dev7` on top of this branch, so this release does
+  not reuse that number.
+
+
 Version `0.1.0.dev7`: configurable `motion_specificity` for how detailed
 compiled motion text is (loose / guided / choreographed). Local branch
 `feat/motion-specificity`, based on `phase1-a9-proposals` (`0.1.0.dev6`).

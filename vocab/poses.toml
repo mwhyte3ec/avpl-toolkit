@@ -1,0 +1,156 @@
+# Controlled vocabulary: body and limb poses.
+# Term names only, from public pose-reference charts. The charts themselves
+# are unlicensed; this file does not include the images or any copied art.
+# Credit: docs/SOURCES.md (sodababyx-pose-charts) and docs/REFERENCES.md
+# (R17), marked "no license, terms only, not images".
+# Data only: the compiler does not yet emit these terms, and there is no
+# lint for an unknown pose id.
+
+schema_version = 1
+group = "poses"
+status = "starter"
+notes = """Front-view pose names recorded from two public charts by @sodababyx. Chart 1 (R17a) is full-body seated, kneeling, lying, and all-fours poses. Chart 2 (R17b) is arm, hand, and torso variations, often shown on a kneel or sit, and can be combined with a Chart 1 pose. Definitions are AVPL's own words for the geometry, not a copy of the drawings."""
+
+[[terms]]
+id = 'side-sit'
+definition = 'Seated on one hip with both legs folded to the same side. One arm usually braces the floor; the other may rest on the legs.'
+en = 'seated on one hip, legs folded to one side'
+aliases = ['side sit']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 1 (R17a).'
+
+[[terms]]
+id = 'forearm-kneel'
+definition = 'Kneeling with the torso lowered so both forearms rest on the floor, often with the hands together. Weight is on the knees and forearms.'
+en = 'kneeling, torso down, both forearms on the floor'
+aliases = ['forearm kneel']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 1 (R17a).'
+
+[[terms]]
+id = 'seated-twist'
+definition = 'Seated with the torso turned. One leg is usually bent in front and the other folded back; one hand may rest on a raised knee and the other brace the floor behind.'
+en = 'seated, torso turned to one side'
+aliases = ['seated twist']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 1 (R17a). Distinct from torso-twist, which is a kneeling turn.'
+
+[[terms]]
+id = 'lying-knees-up'
+definition = 'Lying on the back with the knees drawn up. The head may be propped on the hands.'
+en = 'lying on the back, knees drawn up'
+aliases = ['lying knees up', 'lying (knees up)']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 1 (R17a).'
+
+[[terms]]
+id = 'wide-kneel'
+definition = 'Kneeling upright with the knees spread and the hands resting on the thighs or the floor just in front of them.'
+en = 'kneeling upright, knees spread'
+aliases = ['wide kneel']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 1 (R17a).'
+
+[[terms]]
+id = 'prone-rest'
+definition = 'Lying face down with the legs extended and the head turned or resting on folded arms.'
+en = 'lying face down, legs extended'
+aliases = ['prone rest']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 1 (R17a).'
+
+[[terms]]
+id = 'wide-sit'
+definition = 'Seated on the floor with the legs open to both sides and the knees out. Hands may rest on the floor or the thighs.'
+en = 'seated on the floor, legs open to both sides'
+aliases = ['wide sit']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 1 (R17a).'
+
+[[terms]]
+id = 'on-all-fours'
+definition = 'Weight on the hands and knees, back roughly level with the floor.'
+en = 'on hands and knees, back level'
+aliases = ['on all fours', 'all fours']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 1 (R17a).'
+
+[[terms]]
+id = 'heel-sit'
+definition = 'Kneeling upright with the seat on the heels and the knees together. Hands usually rest on the thighs.'
+en = 'kneeling upright, seat on the heels'
+aliases = ['heel sit', 'seiza']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 1 (R17a). The alias seiza is a conventional name for a similar seat; it is not a label from the chart.'
+
+[[terms]]
+id = 'arms-up'
+definition = 'Both arms raised, usually with the hands at or behind the head.'
+en = 'both arms raised, hands at or behind the head'
+aliases = ['arms up']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 2 (R17b). An arm and torso variation; often shown on a kneel.'
+
+[[terms]]
+id = 'cross-arms'
+definition = 'Both arms folded across the chest.'
+en = 'arms folded across the chest'
+aliases = ['cross arms', 'arms crossed', 'crossed arms']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 2 (R17b).'
+
+[[terms]]
+id = 'one-arm-up'
+definition = 'One arm raised, usually with that hand at or behind the head, and the other arm lowered.'
+en = 'one arm raised, the other lowered'
+aliases = ['one arm up']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 2 (R17b).'
+
+[[terms]]
+id = 'lean-forward'
+definition = 'The torso pitches forward from a kneel or similar seat, with one or both hands reaching toward or resting on the floor.'
+en = 'torso pitched forward, hands toward the floor'
+aliases = ['lean forward']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 2 (R17b). Distinct from lean-down, which is a deeper bend with both hands planted and the head lowered.'
+
+[[terms]]
+id = 'hands-together'
+definition = 'Both hands brought together in front of the body, often in the lap.'
+en = 'both hands together in front'
+aliases = ['hands together']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 2 (R17b).'
+
+[[terms]]
+id = 'arms-behind'
+definition = 'Both arms placed behind the back or behind the hips.'
+en = 'both arms behind the back'
+aliases = ['arms behind']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 2 (R17b).'
+
+[[terms]]
+id = 'leg-up'
+definition = 'Seated with one knee drawn up, often with a hand resting on that shin, and the other leg folded on the floor.'
+en = 'seated, one knee drawn up'
+aliases = ['leg up']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 2 (R17b).'
+
+[[terms]]
+id = 'torso-twist'
+definition = 'The torso is turned to one side, often from a kneel, with one hand on the hip or waist.'
+en = 'torso turned to one side'
+aliases = ['torso twist']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 2 (R17b). Distinct from seated-twist, which is a seated pose with an asymmetric leg fold.'
+
+[[terms]]
+id = 'lean-down'
+definition = 'Bent forward from a kneel or squat so both hands are planted on the floor and the head is lowered.'
+en = 'bent forward, both hands on the floor, head down'
+aliases = ['lean down']
+source = 'sodababyx-pose-charts'
+notes = 'Chart 2 (R17b). Distinct from lean-forward, which is a milder pitch with the head not necessarily dropped.'
