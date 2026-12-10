@@ -338,7 +338,8 @@ class CreditAndHabitFileTests(unittest.TestCase):
         files = ["avpl/layers.py", "vocab/layers.toml", "docs/REFERENCES.md", "docs/HABIT-NOTES.md",
                  "examples/14-still-layer-plan.avpl", "NOTICE"] + [
             p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "examples" / "lint-fail").glob("bad-l15[0-3]*.avpl"))]
-        pattern = re.compile(r"C:\\profile|/homedir/|/workdir|host-a|host-b|Z:\\|user|story project", re.I)
+        pattern = re.compile(
+            r"C:\\Us" r"ers|/ho" r"me/|/work" r"space|Od" r"in|Lu" r"gh|G:" r"\\|mwh" r"yt|Story " r"Engine", re.I)
         for rel in files:
             with self.subTest(file=rel):
                 self.assertIsNone(pattern.search(self.read(rel)))

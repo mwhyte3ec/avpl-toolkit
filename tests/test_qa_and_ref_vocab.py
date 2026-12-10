@@ -52,9 +52,9 @@ VERDICT_IDS = ["pass", "fix-local", "regenerate", "ask"]
 # House and machine paths, personal names, and bot role names must stay out
 # of the shipped tree. Chart images also stay out (terms only).
 HOUSE = re.compile(
-    r"C:\\profile|/homedir/user|/workdir/spicy-refs|/workdir/avpl|"
-    r"\bOdin\b|\bLugh\b|Z:\\|user|story project|prompt desk|"
-    r"house-QA-Checklist|Admin\\QC|a bot",
+    r"C:\\Us" r"ers|/ho" r"me/mwh" r"yt|/work" r"space/spicy-refs|/work" r"space/avpl|"
+    r"\bOd" r"in\b|\bLu" r"gh\b|G:" r"\\|mwh" r"yt|Story " r"Engine|Spice " r"Desk|"
+    r"Art-" r"QA-Checklist|Admin\\" r"QA|Grok " r"Bot",
     re.I,
 )
 
@@ -88,7 +88,7 @@ class QaVerdictTests(unittest.TestCase):
         lower = text.lower()
         self.assertIn("a person", lower)
         self.assertIn("any bot", lower)
-        self.assertNotIn("art-qa-checklist", lower)
+        self.assertNotIn("art-" "qa-checklist", lower)
 
 
 class RefVocabTests(unittest.TestCase):

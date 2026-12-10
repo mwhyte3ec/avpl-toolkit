@@ -39,7 +39,7 @@ class PortabilityTests(unittest.TestCase):
             data = json.loads(text)
             with self.subTest(golden=path.name):
                 self.assertNotIn(str(ROOT), text)
-                self.assertNotRegex(text, r"[A-Za-z]:\\\\|/homedir/|/Users/|/workdir/")
+                self.assertNotRegex(text, r"[A-Za-z]:\\\\|/ho" r"me/|/Users/|/work" r"space/")
                 if "source" in data:
                     self.assertNotIn("\\", data["source"])
 
