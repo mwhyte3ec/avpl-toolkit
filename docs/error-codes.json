@@ -393,6 +393,13 @@
       "meaning": "A motion_specificity value (MOTION_SPECIFICITY line, project sheet, or config) is not loose, guided, or choreographed."
     },
     {
+      "code": "AVPL-L156",
+      "series": "lint",
+      "name": "ReferenceTermUnknown",
+      "severity": "info",
+      "meaning": "A pose or garment-length term the author marked on purpose (pose: ..., hem: ..., skirt length: ...) is not an id or alias in vocab/poses.toml or vocab/garment_lengths.toml. A hint only: it never fails a run and never changes a compiled prompt. Unmarked prose is not checked."
+    },
+    {
       "code": "AVPL-P001",
       "series": "parse",
       "name": "SyntaxError",

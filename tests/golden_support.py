@@ -49,7 +49,7 @@ def example_sources() -> list[Path]:
 
 def build_cases() -> Iterator[tuple[Path, Path, dict[str, Any]]]:
     for src in example_sources():
-        yield src, GOLDENS / "build" / (src.stem + ".json"), _kwargs({})
+        yield src, GOLDENS / "compiled" / (src.stem + ".json"), _kwargs({})
 
 
 def explain_cases() -> Iterator[tuple[Path, Path, dict[str, Any]]]:

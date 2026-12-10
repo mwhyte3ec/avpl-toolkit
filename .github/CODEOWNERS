@@ -1,0 +1,3 @@
+# Default reviewers for every path. The maintainer list is described in GOVERNANCE.md.
+# When more maintainers join, add them here (for example: *  @mwhyte3ec @new-maintainer).
+*  @mwhyte3ec

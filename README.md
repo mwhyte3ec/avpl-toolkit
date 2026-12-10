@@ -2,11 +2,14 @@
 
 ## Status
 
-> **Status: pre-release, Phase 1 MVP in development (`0.1.0.dev8`).**
+> **Status: `0.1.0`, the first release (Phase 1 MVP).**
 
-Current version: `0.1.0.dev8` (`pyproject.toml`, `avpl/__init__.py`).
+Current version: `0.1.0` (`pyproject.toml`, `avpl/__init__.py`).
+AVPL was started by Malchome and is meant to be maintained by its
+community; see `GOVERNANCE.md`.
+
 The parser, linter, compiler, `explain`, and the JSON CLI work for the
-MVP compile targets listed below. The scope and the `v0.1.0` release gate are in
+MVP compile targets listed below. The scope and the `v0.1.0` release checklist are in
 `docs/MVP.md`; changes are in `CHANGELOG.md`; judgment calls are in
 `docs/DECISIONS.md`.
 
@@ -157,7 +160,7 @@ To explore the language, start with:
 | `examples/` | Generic still and start-frame video samples, plus lint-fail goldens |
 | `examples/avpl.config.example.toml` | Example config (`cost_cap_mode = "stop"`) |
 | `tools/validate_data.py` | Thin wrapper over `avpl.validate` (kept for Phase 0 scripts) |
-| `tools/regen_goldens.py` | Regenerate (or `--check`) the lint, build, and explain goldens |
+| `tools/regen_goldens.py` | Regenerate (or `--check`) the lint, compiled (build-result), and explain goldens |
 | `tests/` | unittest suite: parser, rules, goldens (byte-exact), CLI exit codes, schema conformance, portability |
 
 ## Design rules
@@ -192,8 +195,33 @@ To explore the language, start with:
 - **Generic public examples only.** Private canon belongs in a local
   `projects/` sheet that is not published.
 
+## Known limits / open items
+
+- **Prompt length caps are unverified.** Every cap in
+  `data/prompt-limits.toml` is `verified = false` until a vendor publishes
+  one. The linter warns early and stops only above the recorded cap.
+- **Cost figures are estimates.** The built-in Grok Imagine video estimate
+  (about $0.08 per 5 s clip with a start still) is a labeled best guess
+  (`cost_estimate.confidence = "best_guess"`), not a price. Only the
+  OpenRouter lite 720p rate is verified. The toolkit never bills.
+- **Not yet in AVPL (planned):** reference-clip guidance (lint `AVPL-L140`),
+  a Suno target (a stub profile exists), aspect-ratio handling, audio and
+  fades, and habit-note items 19 and 20 (they depend on proposals not yet
+  merged). Item 21 (game-art gear slots) is on hold. See `docs/MVP.md` and
+  `docs/HABIT-NOTES.md`.
+- **Pose and garment-length vocabulary is a hint, not a rule.** `AVPL-L156`
+  is an info hint for marked terms only; it never fails a run.
+
 ## License and contributing
 
-Licensed under the Apache License, Version 2.0 (see `LICENSE` in the
-`avpl-toolkit` repo). Contributions use a Developer Certificate of Origin
-sign-off; see `CONTRIBUTING.md`.
+Licensed under the Apache License, Version 2.0 (see `LICENSE`). AVPL is one
+shared repository that many people improve, so please send improvements
+upstream instead of keeping a long-lived fork.
+
+- Changes come in as fork or branch pull requests into `main`; nobody pushes
+  to `main` directly. Every commit needs a DCO sign-off (`git commit -s`).
+- Keep pull requests small and focused. Tests and `validate_data` must pass.
+- Data-only and vocabulary changes get a lighter review than changes to the
+  lint, compile, or schema code. Open an issue first for a big change.
+- See `CONTRIBUTING.md` for the full guide and `GOVERNANCE.md` for how
+  maintainers are chosen.

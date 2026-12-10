@@ -226,5 +226,3 @@ __marimo__/
 /projects/
 .env
 
-# AVPL: build-result goldens are test data, not a build output
-!/tests/goldens/build/

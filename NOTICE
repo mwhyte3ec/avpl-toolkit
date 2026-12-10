@@ -28,6 +28,10 @@ be presented as a guarantee of character consistency or as validated on
 every platform. The compact MCRF directive, stage lines, and review
 checklist in avpl/mcrf.py are adapted wording based on it.
 
+The author, Cmdr. Gloval, agreed on 2026-12-09 that the text may be
+redistributed word for word with AVPL, credited to him, under its own terms.
+It is included with the author's permission and will be removed on request.
+
 Credited ideas (no code or data copied)
 ---------------------------------------
 
@@ -47,6 +51,10 @@ are used; nothing was copied.
   PROVENANCE key only adopts the practice of keeping an asset's recipe with
   the asset.
 
-Full entries with dates and licenses are in docs/REFERENCES.md. Notes on
-ideas from unlicensed or non-commercial sources are in docs/HABIT-NOTES.md
-and are flagged for review before any public release.
+Full entries with dates and licenses are in docs/REFERENCES.md. Ideas from
+unlicensed or non-commercial sources are credited there as habit-only (own
+words, no content copied) and written up in docs/HABIT-NOTES.md.
+
+Term names from public charts with no license (pose names by @sodababyx,
+dress and skirt length names by @sodaladyx) are credited in
+docs/REFERENCES.md (R17, R18): "no license, terms only, not images".

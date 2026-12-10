@@ -307,17 +307,25 @@ class CreditAndHabitFileTests(unittest.TestCase):
             self.assertIn(f"`{sid}`", self.read("docs/SOURCES.md"))
 
     def test_nothing_unlicensed_leaks_into_references_or_vocab(self) -> None:
-        refs = self.read("docs/REFERENCES.md") + self.read("vocab/layers.toml")
+        # Habit-only credits (H18 to H25) are listed on purpose after this heading; the licensed
+        # entries above it and the layers vocab must stay free of them.
+        refs = self.read("docs/REFERENCES.md").split("## Habit-only credits")[0] + self.read("vocab/layers.toml")
         for banned in ("Lumitri", "PixelLab", "InkArtlab", "ercankeskinx", "Breajklo", "dextune", "Atlas"):
             self.assertNotIn(banned, refs)
 
     def test_habit_notes_cover_18_to_25_as_notes_only(self) -> None:
         text = self.read("docs/HABIT-NOTES.md")
-        self.assertIn("review before any public release", text.lower().replace("\n", " "))
+        flat = text.lower().replace("\n", " ")
+        self.assertNotIn("before any public release", flat)
+        self.assertNotIn("flagged for review", flat)
+        self.assertIn("habit-only", flat)
+        self.assertIn("docs/references.md", flat)
         for n in range(18, 26):
             self.assertRegex(text, rf"(?m)^\| {n} \|")
         rows = {int(m.group(1)): m.group(0) for m in re.finditer(r"(?m)^\| (\d\d) \|.*$", text)}
         self.assertIn("batch 1 item 1", rows[19])
+        self.assertIn("Planned", rows[19])
+        self.assertIn("Planned", rows[20])
         self.assertIn("batch 1 item 2", rows[20])
         self.assertIn("On hold", rows[21])
         self.assertIn("CC BY-NC", rows[18])

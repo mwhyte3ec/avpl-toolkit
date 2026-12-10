@@ -1,9 +1,9 @@
 # AVPL MVP plan
 
-> **Status: pre-release, Phase 1 MVP implemented on branch `phase1-mvp`
-> (`0.1.0.dev1`); awaiting the owner's review. Not tagged.**
+> **Status: Phase 1 MVP implemented and released as `0.1.0` (tagging and
+> publishing are maintainer steps).**
 
-Current package version: `0.1.0.dev1` (`pyproject.toml` and
+Current package version: `0.1.0` (`pyproject.toml` and
 `avpl/__init__.py`). This note is the approved scope for the first
 implementation milestone, tagged `v0.1.0` when the release gate below
 is met. It does not authorize a billed batch, a push, or a tag.
@@ -73,15 +73,15 @@ Implemented on `phase1-mvp` (see `CHANGELOG.md` [Unreleased]):
       0–4
 - [x] Cost: estimate only (`EST_COST`, `--cap`, stop/warn, override with
       `--allow-over-cap` or `--approval-ref`)
-- [x] Tests (unittest): parser, rules, byte-exact goldens (lint-fail, build,
+- [x] Tests (unittest): parser, rules, byte-exact goldens (lint-fail, compiled,
       explain), CLI exit codes, schema conformance, pathlib-only, CRLF input
 - [x] A working example per feature: `examples/01`–`11`, plus one lint-fail
       file per rule in `examples/lint-fail/`
 - [x] Docs: README quick start, `docs/AGENTS.md`, `llms.txt`, SPEC,
       error codes, `docs/DECISIONS.md`
-- [ ] the owner's review of `docs/DECISIONS.md` and the compiled wording
-- [ ] Tests confirmed on Windows and Linux on the review machine
-- [ ] Merge, then tag `v0.1.0` (the owner's step)
+- [x] Owner review of `docs/DECISIONS.md` and the compiled wording (rounds recorded in `docs/DECISIONS.md`)
+- [x] Tests confirmed on Windows and Linux (Python 3.12 and 3.13)
+- [ ] Merge, then tag `v0.1.0` (a maintainer step)
 
 ## Release gate for v0.1.0
 
@@ -94,8 +94,8 @@ All of the following must be true before the first tag:
 - The agent guide (`docs/AGENTS.md` and `llms.txt`) matches the
   shipped commands and JSON shapes.
 
-Then tag `v0.1.0`. Tagging and pushing are the owner's steps. Repo
-visibility and collaborators are decided by the owner after that tag.
+Then tag `v0.1.0`. Tagging and publishing are maintainer steps. Repo
+visibility and branch protection are set by the repository owner after that tag.
 
 See `CONTRIBUTING.md` for the version bump and changelog steps.
 

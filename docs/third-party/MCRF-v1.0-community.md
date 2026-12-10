@@ -15,6 +15,10 @@ The text below is reproduced verbatim as received (2026-11-21). AVPL's
 compact directive, stage variants, and review checklist (avpl/mcrf.py) are
 adapted wording based on it; `FIDELITY: mcrf-full` inserts Section 2 with
 Markdown markup removed. See NOTICE and docs/SOURCES.md.
+
+Permission: Cmdr. Gloval agreed on 2026-12-09 that this text may be
+redistributed word for word with AVPL, credited to him, under its own terms.
+It is included with the author's permission and will be removed on request.
 -->
 
 # MCRF --- Multi-Character Reference Fidelity Protocol
