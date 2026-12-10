@@ -1,0 +1,13 @@
+# A marked pose term that is not in vocab group poses. Expected lint: AVPL-L156 info on the DETAILS line (the run still passes).
+
+KIND: still
+TARGET: grok-imagine-still
+PROJECT: harbor-short
+SUBJECT: @mira, a woman in her thirties with dark hair tied back, seated by a window at dusk, facing the viewer
+DETAILS: closed charcoal wool coat, dull-green scarf; pose: cross legged. One person only, framed from the waist up.
+SETTING: a quiet room with a tall window and a plain wall behind her
+COMPOSITION: medium shot | eye-level | front view | 50mm-feel | @mira sharp
+LIGHT: soft dusk light from the window, gentle shadows
+COLOR: charcoal coat, dull-green scarf, cool blue-grey wall
+KEEP: @mira.look | closed coat
+AVOID: extra people => only @mira in frame

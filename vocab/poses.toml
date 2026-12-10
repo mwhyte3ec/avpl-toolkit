@@ -3,8 +3,8 @@
 # are unlicensed; this file does not include the images or any copied art.
 # Credit: docs/SOURCES.md (sodababyx-pose-charts) and docs/REFERENCES.md
 # (R17), marked "no license, terms only, not images".
-# Data only: the compiler does not yet emit these terms, and there is no
-# lint for an unknown pose id.
+# The compiler does not emit these terms. The only check is the info hint
+# AVPL-L156 for a marked pose term (see docs/SPEC.md) that is not listed here.
 
 schema_version = 1
 group = "poses"

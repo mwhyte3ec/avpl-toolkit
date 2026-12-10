@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/lint-fail/bad-l156-unknown-pose-term.avpl",
+  "target": "grok-imagine-still",
+  "language": "en",
+  "exit_hint": 0,
+  "char_count": 1139,
+  "char_cap": 8000,
+  "warn_ratio": 0.6,
+  "warn_at": 4800,
+  "char_percent": 14.2,
+  "limit_ref": "grok-imagine-image",
+  "char_cap_source": "profile",
+  "effective_chars": 4000,
+  "effective_exceeded": false,
+  "diagnostics": [
+    {
+      "code": "AVPL-L156",
+      "severity": "info",
+      "line": 7,
+      "column": 1,
+      "path": "DETAILS",
+      "message": "pose 'cross legged' is not in the poses vocabulary.",
+      "hint": "If it is a new pose term, keep it. To get it checked, add it to vocab/poses.toml. Known terms: avpl list-vocab --group poses.",
+      "confidence": "heuristic"
+    }
+  ],
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 1
+  }
+}

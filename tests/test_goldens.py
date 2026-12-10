@@ -48,7 +48,7 @@ class GoldenTests(unittest.TestCase):
     def test_showcase_examples_lint_clean(self) -> None:
         for src in example_sources():
             with self.subTest(source=src.name):
-                golden = ROOT / "tests" / "goldens" / "build" / (src.stem + ".json")
+                golden = ROOT / "tests" / "goldens" / "compiled" / (src.stem + ".json")
                 data = json.loads(golden.read_text(encoding="utf-8"))
                 self.assertTrue(data["ok"])
                 self.assertEqual(data["counts"], {"error": 0, "warning": 0, "info": 0})

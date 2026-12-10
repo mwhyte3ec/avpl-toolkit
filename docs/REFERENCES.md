@@ -9,14 +9,16 @@ Rules for this file:
 
 - Every idea is written in AVPL's own words. No code, weights, data, images,
   prompts or long quotes were copied from any entry below.
-- Only entries whose license permits citing with credit appear here, with one
-  exception below. Material that is unlicensed, "all rights reserved" or
-  non-commercial (CC BY-NC) is **not** used as code, copied text, or images.
-  Habit-only notes stay in `docs/HABIT-NOTES.md`, to be reviewed before any
-  public release.
-- Exception: a public chart with no license may be listed when AVPL records
-  only the **term names** and a credit link, never the images or any copied
-  artwork. Those entries are marked **no license, terms only, not images**.
+- Every idea is credited here with its link. Licensed sources (R12 to R16)
+  are cited under their license. Public charts and posts with no license (R17,
+  R18) are credited for **term names only**. Sources with no license, a
+  non-commercial license, or a paid product's terms (H18 to H25) are credited
+  as **habit-only**: the habit is written in AVPL's own words in
+  `docs/HABIT-NOTES.md`, and no code, text, image, palette, name or catalog
+  entry was copied.
+- Entries marked **no license, terms only, not images** list only term names
+  and a credit link. The drawings are not in this repository and must not be
+  added.
 - Dates are in America/Chicago. "Accessed" is the day the page was read.
   The license line was re-checked on the public page on 2026-12-04.
 
@@ -123,4 +125,22 @@ and R18 are term-name credits, not licensed adoptions.)
   skirt-only; mini, high-low, and train are dress-only.
 - **Not used:** the chart images, any tracing or description of the
   figure drawings, and any length not named on the charts.
+
+## Habit-only credits (H18 to H25)
+
+Each entry is a link to the public post or page that gave AVPL the idea. All
+were accessed on 3 December 2026. **Habit-only, own words, no content
+copied.** Licenses are as stated by the sources; "none stated" means the page
+gives no license. See `docs/HABIT-NOTES.md` for the habits themselves.
+
+| Id | Credit and link | Terms | Habit |
+| --- | --- | --- | --- |
+| H18 | @dextune post; GladosAI "female-appearance-atlas" repository: https://x.com/dextune/status/2128519640657895821 ; https://github.com/GladosAI/female-appearance-atlas | Code MIT; catalog, prompts and images CC BY-NC 4.0 | Character look saved as one card (pattern only) |
+| H19 | Lumitrix post (@Lumitri_x): https://x.com/Lumitri_x/status/2128526945134473329 | None stated | Reference sheet built in steps (planned; needs batch 1 item 1) |
+| H20 | Same Lumitrix post | None stated | Two-pass review of a new sheet (planned; needs batch 1 item 2) |
+| H21 | PixelLab paperdolls post (@PixelLabAI): https://x.com/PixelLabAI/status/2128489440708632803 | Paid product; its terms bar training other models on its output | Bare base plus gear slots (on hold) |
+| H22 | Scenario Motion Loops page, via a post by @yuzzy_ai: https://x.com/yuzzy_ai/status/2128527567795769471 | None stated | Seamless loop from one clock (method only) |
+| H23 | InkArtlab illustration post: https://x.com/InkArtlab/status/2128182908049412570 | None stated | Soft, filled things move volume when pressed |
+| H24 | Smoke-palette poster set by @ercankeskinx: https://x.com/ercankeskinx/status/2128377442435744044 | None stated | Grade carried on a soft drifting texture |
+| H25 | Cosmic-palette poster set by @Breajklo: https://x.com/Breajklo/status/2128468731324256663 | None stated | Grade per story beat, chained |
 

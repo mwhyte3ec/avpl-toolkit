@@ -4,6 +4,46 @@ Thank you for contributing to AVPL. This repository is designed so that most
 additions are data files, not code. Please read `docs/SPEC.md` and this guide
 before opening a change.
 
+AVPL is meant to be **one shared repository that many people improve**, not
+something forked a hundred times. If you find a gap or a bug, please fix it
+here so everyone gets the fix. Upstreaming improvements is preferred over
+long-lived forks.
+
+## How a change gets in
+
+1. **Open an issue first for anything big.** A new key, a lint or compile
+   rule, a schema change, or a rewrite of existing wording should be
+   discussed in an issue before you spend time on it. Small fixes and data
+   additions do not need one.
+2. **Work on a fork or a branch**, and open a pull request into `main`.
+   Nobody pushes to `main` directly, including maintainers.
+3. **Keep the pull request small and focused**: one idea per PR.
+4. **Tests and `validate_data` must pass** (see the commands below), and every
+   commit needs a DCO sign-off (`git commit -s`).
+5. **Update the docs and `CHANGELOG.md`** for any visible change, and fill in
+   the pull request checklist (`.github/pull_request_template.md`).
+6. **A maintainer reviews it.** A pull request into `main` needs one
+   maintainer approval (see `GOVERNANCE.md`).
+
+### How strict is review
+
+Early in the project reviews are fairly strict, within reason, so the data and
+the language stay consistent.
+
+- **Lighter review:** data-only and vocabulary changes (`vocab/*.toml`,
+  `lang/*.toml`, `profiles/*.toml`, `data/*.toml`, examples, and docs). They
+  still need valid data, a credit for any outside source, and passing tests.
+- **Closer review:** changes to the lint, compile, parser, or schema code
+  (`avpl/`, `schemas/`), and anything that changes a golden. A golden change
+  is a behavior change, so explain it in the pull request.
+
+### What must stay out
+
+No canon (private story or character material), no personal paths, names,
+emails, or secrets, and nothing copied from a source without a license that
+allows it. Credit ideas in `docs/REFERENCES.md`; write them in your own words.
+Generic public examples only.
+
 ## Developer Certificate of Origin
 
 This project requires a [Developer Certificate of Origin](https://developercertificate.org/)
@@ -60,7 +100,9 @@ python tools/regen_goldens.py --check   # goldens match the implementation
 
 If a change alters lint, build, or explain output on purpose, run
 `python tools/regen_goldens.py`, review every changed golden, and commit
-the goldens with the change.
+the goldens with the change. Build-result goldens live in
+`tests/goldens/compiled/` (compile output of each example), next to
+`tests/goldens/explain/` and `examples/lint-fail/*.expected.json`.
 
 ### Model profiles (`profiles/*.toml`)
 
@@ -150,8 +192,9 @@ package version lives in two places and must match:
 - `pyproject.toml` — `[project].version`
 - `avpl/__init__.py` — `__version__`
 
-The current development version is `0.1.0.dev2`. A tagged release uses
-a `vX.Y.Z` tag and a matching version with no `.dev` suffix.
+The first release is `0.1.0`. Later work between releases uses a `.devN`
+suffix. A tagged release uses a `vX.Y.Z` tag and a matching version with no
+`.dev` suffix.
 
 To cut a release (for example `v0.1.0`):
 
@@ -164,9 +207,8 @@ To cut a release (for example `v0.1.0`):
    `[X.Y.Z] - YYYY-MM-DD` section, and leave an empty `[Unreleased]`
    heading for later work.
 4. Commit with `git commit -s`.
-5. Tag `vX.Y.Z` and push the commit and the tag. **the owner does
-   tagging and pushing.** Do not tag or push unless he asked for that
-   exact step.
+5. Tag `vX.Y.Z` and push the commit and the tag. **Maintainers do
+   tagging and publishing.** Contributors do not tag or push to `main`.
 
-Repo visibility and collaborators are decided by the owner after the
-`v0.1.0` tag.
+Repository visibility, branch protection, and collaborators are set by the
+repository owner (see `GOVERNANCE.md`).

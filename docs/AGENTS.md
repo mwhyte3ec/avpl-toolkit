@@ -1,12 +1,12 @@
 # Agent guide (Phase 1 MVP)
 
 This note is for agents (and for humans who want the same contract). It
-describes the shipped library and CLI in package `0.1.0.dev8`.
+describes the shipped library and CLI in package `0.1.0`.
 
 Repository: `avpl-toolkit`. Package and command: `avpl`. Version:
 `avpl.__version__` (also in `pyproject.toml`). Scope, checklist, and the
 `v0.1.0` release gate are in `docs/MVP.md`; changes in `CHANGELOG.md`;
-judgment calls in `docs/DECISIONS.md`. Status: pre-release, not tagged.
+judgment calls in `docs/DECISIONS.md`. Status: first release `0.1.0` (tagging is a maintainer step).
 
 ## Loop
 
@@ -151,13 +151,21 @@ An unknown value is `AVPL-L155` (error). Prefer looser motion lines for Grok
 Imagine; do not pack "then... then... then..." choreography into a `MOVER`
 direction when the target is loose.
 
+## Pose and garment-length terms (0.1.0)
+
+Vocab groups `poses` and `garment_lengths` list controlled terms (`avpl
+list-vocab --group poses`). To have a term checked, mark it: `pose: heel sit`,
+`hem: midi`, `skirt length: maxi`. An unknown marked term gets the info hint
+`AVPL-L156` with the closest known terms. It never fails a run and never
+changes a compiled prompt. Unmarked prose is not checked.
+
 ## JSON output shapes
 
 Every result includes `"schema_version": 1`, `ok`, `exit_hint`,
 `diagnostics`, and `counts`. Formal schemas: `schemas/lint-result.schema.json`,
 `schemas/build-result.schema.json`, `schemas/explain-result.schema.json`.
 Goldens: `examples/lint-fail/*.expected.json` (lint),
-`tests/goldens/build/*.json`, and `tests/goldens/explain/*.json`.
+`tests/goldens/compiled/*.json`, and `tests/goldens/explain/*.json`.
 
 ### lint
 
@@ -319,8 +327,8 @@ with one row per layer) and `provenance` (`records`) objects.
    (`AVPL-L153`). Write `prompt_ref:` and `input:` as project-relative paths
    with forward slashes (`AVPL-L152`); never an absolute or personal path.
 5. Credits for the underlying ideas are in `docs/REFERENCES.md` and `NOTICE`;
-   habit-only notes (proposals 18 to 25) are in `docs/HABIT-NOTES.md` and are
-   not implemented.
+   habit-only notes (proposals 18 to 25) are in `docs/HABIT-NOTES.md` (credits in
+   `docs/REFERENCES.md`) and are not implemented.
 
 ## Writing documents that lint clean
 
@@ -367,4 +375,4 @@ must match a catalog id, and `[prompt].max_chars` must equal that family's
 `max_chars`. After a behavior change, run `python tools/regen_goldens.py`
 and review the golden diff. Package version bumps are described in
 `CONTRIBUTING.md` (keep `pyproject.toml` and `avpl/__init__.py` in sync; do
-not tag or push unless the owner asked).
+not tag or push unless a maintainer asked).

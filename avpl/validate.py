@@ -287,7 +287,7 @@ def iter_data_targets(root: Path) -> list[tuple[Path, Path, str]]:
         (root / "lang", "lang.schema.json", "*.toml"),
         (root / "examples" / "projects", "project.schema.json", "*.toml"),
         (root / "examples" / "lint-fail", "lint-result.schema.json", "*.expected.json"),
-        (root / "tests" / "goldens" / "build", "build-result.schema.json", "*.json"),
+        (root / "tests" / "goldens" / "compiled", "build-result.schema.json", "*.json"),
         (root / "tests" / "goldens" / "explain", "explain-result.schema.json", "*.json"),
     ]
     for directory, schema_name, glob in mapping:

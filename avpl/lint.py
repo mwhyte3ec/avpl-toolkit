@@ -1,6 +1,6 @@
 """AVPL linter: the rule catalog in docs/SPEC.md section 8.
 
-Implemented: AVPL-L101 to L128, L130 to L139, L141 to L155 (L129 is an operational
+Implemented: AVPL-L101 to L128, L130 to L139, L141 to L156 (L129 is an operational
 policy that is never inferred from a document; L140 is a Phase 2
 proposal). Heuristic rules carry "confidence": "heuristic".
 """
@@ -30,7 +30,7 @@ from .data import Project, Repo, is_compile_target
 from .errors import Diagnostic, UsageError
 from .model import Clip, Document, Statement
 from .parser import parse_seconds
-from . import layers, mcrf, motion_specificity as motion_spec
+from . import layers, mcrf, motion_specificity as motion_spec, reference_terms
 from .staging import parse_entrance, subject_key
 
 _PROPS = ("sword", "spear", "shield", "bow", "staff", "axe", "hammer", "dagger", "baton", "rifle", "pistol",
@@ -274,6 +274,7 @@ class Linter:
             self._video_rules(ctx, stmts)
         self._common_rules(ctx, stmts)
         self._layer_rules(ctx)
+        self._reference_term_rules(ctx)
 
     def _video_rules(self, ctx: ClipContext, stmts: list[Statement]) -> None:
         clip = ctx.clip
@@ -714,6 +715,32 @@ class Linter:
         self._lint_never_items(ctx)
 
     # ------------------------------------------------------------ ENTER / EXIT (A2)
+    def _reference_term_rules(self, ctx: ClipContext) -> None:
+        """AVPL-L156: a marked pose or garment-length term that is not in the vocabulary.
+
+        Only text the author marked (``pose: ...``, ``hem: ...``, ``skirt length: ...``)
+        is read, so ordinary prose never raises the hint. The result is an ``info``
+        diagnostic: it never fails a run and never changes a compiled prompt.
+        Film-header lines are checked once, with the first clip (as AVPL-L128 does).
+        """
+        skip = {"PROVENANCE", "LAYERS", "SPLIT", "NOTES"}
+        stmts = list(ctx.clip.statements)
+        if ctx.clip.index == self.doc.clips[0].index:
+            stmts += list(ctx.clip.header)
+        for stmt in stmts:
+            if stmt.key in skip:
+                continue
+            for term in reference_terms.find_unknown(stmt.value, self.vocab):
+                kind = reference_terms.describe(term.group)
+                if term.suggestions:
+                    hint = f"Did you mean {', '.join(term.suggestions)}? Known {kind} terms: avpl list-vocab --group {term.group}."
+                else:
+                    hint = (f"If it is a new {kind} term, keep it. To get it checked, add it to "
+                            f"vocab/{term.group}.toml. Known terms: avpl list-vocab --group {term.group}.")
+                self.add("AVPL-L156", ctx, stmt,
+                         f"{kind} {term.raw!r} is not in the {term.group} vocabulary.",
+                         hint, heuristic=True)
+
     def _layer_rules(self, ctx: ClipContext) -> None:
         """L148 to L151: the LAYERS / SPLIT plan of one clip (proposals 14 to 16).
 

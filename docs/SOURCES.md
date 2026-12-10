@@ -325,8 +325,10 @@ images or prompts.
   names and its own short definitions; it does not store the chart images.
 
 Ideas 18 to 25 of the same batch came from unlicensed, non-commercial or
-paid sources. They are kept only as flagged habit notes in
-`docs/HABIT-NOTES.md`, with no code and no copied text.
+paid sources. They are credited as habit-only (own words, no content copied):
+the habits are in `docs/HABIT-NOTES.md` and the links are in
+`docs/REFERENCES.md`, section "Habit-only credits" (H18 to H25). Items 19 and
+20 are planned (they depend on batch 1 items 1 and 2) and item 21 is on hold.
 
 ## Additional leads
 

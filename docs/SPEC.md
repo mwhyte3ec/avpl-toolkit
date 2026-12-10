@@ -401,7 +401,7 @@ All configurable knowledge lives in TOML, read with the standard library
 | --- | --- | --- |
 | `profiles/` | `profile.schema.json` | Model capabilities, limits, AVOID strategy, frame support |
 | `data/prompt-limits.toml` | `prompt-limits.schema.json` | Model-family prompt character caps (`max_chars`, optional effective/recommended/range-low, `warn_ratio`) |
-| `vocab/` | `vocab.schema.json` | Controlled terms (`id`, `definition`, `en`, optional `ja`/`zh`/`aliases`/`source`/`components`/`related`). Groups include `camera_moves`, `shot_sizes`, `angles`, `lens`, `layers` (part and local-motion names for §4.8), `poses`, and `garment_lengths` (hem lengths; dress and skirt charts merged where names overlap). `poses` and `garment_lengths` are data only in this version: they are not compiled and there is no unknown-term lint yet. |
+| `vocab/` | `vocab.schema.json` | Controlled terms (`id`, `definition`, `en`, optional `ja`/`zh`/`aliases`/`source`/`components`/`related`). Groups include `camera_moves`, `shot_sizes`, `angles`, `lens`, `layers` (part and local-motion names for §4.8), `poses`, and `garment_lengths` (hem lengths; dress and skirt charts merged where names overlap). `poses` and `garment_lengths` are not compiled into prompts. Their only effect is the gentle hint `AVPL-L156`, which reads text the author marked on purpose (`pose: ...`, `hem: ...`, `skirt length: ...`). |
 | `lang/` | `lang.schema.json` | Phrase tables and term renderings for a language |
 | project sheets | `project.schema.json` | Optional characters, sets, and canon rules |
 
@@ -482,7 +482,7 @@ note = "Working thresholds for AVPL-L130. Not a vendor cap."
 
 `[prompt].max_chars` is the model-family hard cap, taken from
 `data/prompt-limits.toml` via `limit_ref`. All chart caps currently have
-`verified = false` (source: "the owner's prompt-limit chart, 2026-11-20,
+`verified = false` (source: "The owner's prompt-limit chart, 2026-11-20,
 unverified"). For a published range, `max_chars` is the **top** of the
 range; `effective_chars`, `recommended_chars`, and `range_low_chars` are
 informational. A later lint step warns at `ceil(warn_ratio * max_chars)`
@@ -728,6 +728,7 @@ paraphrased here as lint IDs; no private project canon is included.
 | `AVPL-L153` | ProvenanceMissing | warning | The document has at least one `PROVENANCE` line, but a `file=` used by `START`, `END`, `MID`, or `LAYERS` has no record (§4.8). |
 | `AVPL-L154` | MotionSpecificityExceeded | warning | Authored motion *prose* (MOVER action/direction/extra, ENTER/EXIT detail, or CAMERA direction) is more specific than the effective `motion_specificity` level (too many beats, prose time spans, clauses, or motion words). Structured timing, `contact:`, and `end:` fields are not counted; the compiler maps those to the level. Caps are configurable (profile `[lint.motion_specificity]`, config `[motion_specificity_limits]`). Defaults: loose 2/0/8/60, guided 3/1/12/100, choreographed 16/16/32/250. |
 | `AVPL-L155` | MotionSpecificityInvalid | error | A `MOTION_SPECIFICITY` line, project sheet, or config value is not `loose`, `guided`, or `choreographed`. |
+| `AVPL-L156` | ReferenceTermUnknown | info | A pose or garment-length term the author marked on purpose (`pose: ...`, `hem: ...`, `hemline: ...`, `dress length: ...`, `skirt length: ...`) is not an id or alias in vocab group `poses` or `garment_lengths`. A gentle hint with the closest known terms. It never fails a run (info is not an error) and never changes a compiled prompt. Unmarked prose is never checked. |
 
 The proposed `L140` VideoReferenceRecommended stays a Phase 2 proposal in
 `docs/FINDINGS-2026-11-20.md`; it is not catalogued or emitted.

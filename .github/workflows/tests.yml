@@ -1,0 +1,33 @@
+# Runs the unit tests, the golden check, and data validation on Linux and Windows.
+# NOTE: this workflow has not been run yet; it is untested until it is pushed.
+name: tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Goldens are up to date
+        run: python tools/regen_goldens.py --check
+      - name: Data files match their schemas
+        run: python tools/validate_data.py

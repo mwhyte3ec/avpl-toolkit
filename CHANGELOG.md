@@ -7,6 +7,70 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-09
+
+First release: the Phase 1 MVP. AVPL is a line-oriented language for still
+and motion prompts. The Python 3.12+ stdlib-only package `avpl` parses,
+lints, and compiles documents into model prompts, entirely offline (no
+network, no model calls, no billing). This section summarizes the
+development builds `0.1.0.dev1` to `0.1.0.dev8`, which are listed in full
+below.
+
+### Highlights by build
+
+- **dev1** The parser, linter, compiler, cost estimate, public API
+  (`avpl.api`), and the `avpl` JSON CLI; byte-exact goldens and the test
+  suite.
+- **dev2** Owner review round: ENTER and EXIT, the built-in Grok Imagine
+  video profile with a best-guess price, project `never` checks, combat and
+  aid vocabulary, the pinned `avpl.api` result keys, and MCRF
+  multi-character fidelity.
+- **dev3** Seedance-derived camera, angle, and lens vocabulary.
+- **dev4** Prompt-ledger refinement: first-last loops, identity lock, face
+  hold, small-push cap, the `grok-imagine-video-builtin-flf` profile, and
+  `AVPL-L147`.
+- **dev5** Layer plans (`LAYERS`, `SPLIT`, back-to-front order) and asset
+  provenance (`PROVENANCE`), lint `AVPL-L148` to `AVPL-L153`, credited
+  sources, and habit-only notes for proposals 18 to 25.
+- **dev6** Coverage and clearer lint messages for layer plans and
+  provenance.
+- **dev7** `motion_specificity` (`loose`, `guided`, `choreographed`) with
+  lint `AVPL-L154` and `AVPL-L155`.
+- **dev8** A generic still and clip QA checklist with a verdict catalog, and
+  the pose and garment-length vocabulary (term names only, credited).
+
+### Added in the release pass (since dev8)
+
+- Lint `AVPL-L156` ReferenceTermUnknown (info): a gentle hint when a pose or
+  garment-length term the author marked on purpose (`pose: ...`,
+  `hem: ...`, `skirt length: ...`) is not in `vocab/poses.toml` or
+  `vocab/garment_lengths.toml`. It never fails a run. New module
+  `avpl/reference_terms.py`, one lint-fail fixture, and tests.
+- `GOVERNANCE.md`, an expanded `CONTRIBUTING.md` (fork or branch pull
+  requests into `main`, DCO, small focused changes, lighter review for data
+  and vocabulary), `.github/CODEOWNERS`, a pull request template, and a test
+  workflow (`.github/workflows/tests.yml`, not yet run on GitHub).
+- README "Known limits / open items" and a founder credit line.
+- A note in `NOTICE` and `docs/third-party/` that the MCRF text is
+  redistributed with its author's permission and will be removed on request.
+
+### Changed in the release pass
+
+- Version `0.1.0.dev8` to `0.1.0`.
+- `tests/goldens/build/` is renamed `tests/goldens/compiled/` (a folder named
+  `build` is wiped by some tooling). The goldens' combined digest changes
+  because it includes the path; the golden contents do not.
+- `docs/HABIT-NOTES.md` is approved: the "flagged for review" framing is
+  gone, the source links are regular credits in `docs/REFERENCES.md` (section
+  "Habit-only credits"), items 19 and 20 are labeled planned, and item 21 is
+  on hold.
+- The motion-specificity work (dev7) is part of this release; there is no
+  separate branch for it.
+- `docs/DECISIONS.md` gains the release decisions.
+
+### Development history (folded into 0.1.0)
+
+
 Version `0.1.0.dev8`: generic still and clip QA checklist, plus pose and
 garment-length controlled vocabulary. Local branch `phase1-a9-proposals`
 (includes `0.1.0.dev7` motion_specificity). Not tagged, not pushed.

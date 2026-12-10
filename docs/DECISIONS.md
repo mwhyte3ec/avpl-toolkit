@@ -145,7 +145,7 @@ golden update (`python tools/regen_goldens.py`) plus a changelog line.
 
 ## Owner review, 2026-11-22 (`0.1.0.dev2`)
 
-the owner's answers: A1 (item 21) and A3 (item 31) approved. A2, A4, and A5
+The owner's answers: A1 (item 21) and A3 (item 31) approved. A2, A4, and A5
 are resolved below; item 44 adds MCRF support. Everything here is heuristic or a best guess; none of
 the new wordings has been field-tested.
 
@@ -229,7 +229,7 @@ the new wordings has been field-tested.
     on `tracking`). `related` is a schema field on every vocab term;
     `components` is only valid on `camera_moves`. ja/zh on the new terms
     are left blank pending native review (TODO in notes). No extra copy
-    was made for a downstream tool; that bot already uses this toolkit. The
+    was made for a downstream tool that already uses this toolkit. The
     upstream Seedance template `STORY03-TheGap` appears to duplicate
     `STORY02-DiveToShutter` (same title and synopsis in the source
     README) and is not a vocab term; it is flagged in `docs/SOURCES.md`.
@@ -239,7 +239,7 @@ the new wordings has been field-tested.
     painted first and is the farthest back; the last name sits in front
     (`docs/SPEC.md` §4.8). The credited sources (R12, R15) list parts
     front-to-back; AVPL states its own direction once so the two are
-    never mixed. the owner approved keeping back-to-front on 2026-12-04.
+    never mixed. The owner approved keeping back-to-front on 2026-12-04.
     No language or golden change.
 
 47. **Motion specificity is a configuration (0.1.0.dev7).** Grok Imagine
@@ -257,4 +257,36 @@ the new wordings has been field-tested.
     structured timing / contact / end fields), so ordinary examples stay
     clean at loose. Build goldens for Grok video examples change because
     the compiler now trims to loose; still goldens do not.
+
+## Release pass, 2026-12-09 (`0.1.0`)
+
+48. **Unknown pose and garment-length terms get a hint, not a rule.**
+    `AVPL-L156` ReferenceTermUnknown is `info` severity and reads only text
+    the author marked (`pose: ...`, `hem: ...`, `skirt length: ...`), so
+    ordinary prose can never raise it, and it never fails a run. There is no
+    `--strict` option in AVPL, so nothing escalates it. Owner decision.
+
+49. **`tests/goldens/build` is `tests/goldens/compiled`.** A folder named
+    `build` is wiped by some tooling. Contents are unchanged; the combined
+    golden digest changes because it includes the path. Owner decision.
+
+50. **`seiza` stays as an alias of `heel-sit`.** Owner decision.
+
+51. **The motion-specificity work (dev7) is part of the release**, with no
+    separate branch. Owner decision.
+
+52. **Habit notes are approved and credited.** `docs/HABIT-NOTES.md` is no
+    longer flagged for review; the source links are regular credits in
+    `docs/REFERENCES.md` (habit-only, own words, nothing copied). Items 19
+    and 20 are planned (they need batch 1 items 1 and 2); item 21 is on
+    hold. Owner decision.
+
+53. **MCRF is redistributed with its author's permission.** Cmdr. Gloval
+    agreed (2026-12-09) that the text may be redistributed word for word,
+    credited, under its own terms; it is removed on request.
+
+54. **AVPL is community-maintained.** Contributions come in as fork or
+    branch pull requests into `main`; one maintainer approval; a path to
+    co-maintainer is in `GOVERNANCE.md`. The founder is the initial
+    maintainer only.
 
