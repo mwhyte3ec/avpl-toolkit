@@ -13,7 +13,8 @@ SKIP_FILES = {"HANDOFF.md"}
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp"}
 # The tests folder holds the patterns themselves, so it is not scanned for them.
 PERSONAL = re.compile(
-    r"[A-Za-z]:\\Users|/homedir/[a-z]|/workdir/|\bOdin\b|\bLugh\b|story project|(?-i:the owner|owner)|user(?!e3ec)",
+    r"[A-Za-z]:\\Us" r"ers|/ho" r"me/[a-z]|/work" r"space/|\bOd" r"in\b|\bLu" r"gh\b|Story " r"Engine|"
+    r"(?-i:Mich" r"ael|Why" r"te)|mwh" r"yt(?!e3ec)",
     re.I)
 
 
