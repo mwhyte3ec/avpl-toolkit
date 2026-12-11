@@ -1,0 +1,89 @@
+# Case-study project sheet: the Podmas daily lyric-video series.
+# A shortened, sanitized copy of the series sheet used for the case study in
+# docs/case-studies/podmas.md. It keeps the two recurring characters, the main
+# set, the series rules, and the start-frame assets for day 1.
+#
+# A project sheet is a TOML file that AVPL loads with --project. It holds the
+# things that stay the same across many documents (who the characters are, what
+# the set looks like, what must never change), so each .avpl file can stay short
+# and refer to them by @id.
+
+schema_version = 1
+id = "podmas"
+title = "Podmas"
+default_target = "grok-imagine-video-builtin"
+notes = """Daily 15-30 s cozy anime Christmas lyric videos. Start frames are final
+quality; motion prompts never restyle them."""
+
+# Each character has an id (used as @id in documents), a label (the words the
+# compiler writes into the prompt instead of the name), a look (the full
+# description added after "Keep:"), and never-rules. A never-rule is written
+# "thing to avoid => what should be visible instead"; the compiler adds the
+# positive half to every prompt that lists the character.
+[[characters]]
+id = "holly"
+name = "Holly"
+label = "the girl in the green fur coat"
+look = "A young woman in a long, plush forest-green fur-trimmed coat, a red knit scarf, cream gloves and a small gold bell at her collar. Soft cozy anime look, warm rosy cheeks."
+never = [
+  "a different coat color mid-scene => the green fur coat stays the same",
+  "readable text or logos on clothing => plain clothing with no printing",
+]
+
+[[characters]]
+id = "pudding"
+name = "Pudding"
+label = "the black cat in the Santa hat"
+look = "A small glossy black cat wearing a little red Santa hat with a white pom-pom, bright green eyes."
+never = [
+  "the hat falling off => the red Santa hat stays on the cat's head",
+  "a second cat => only the one black cat",
+]
+
+# A set's constants are added to every clip that names the set with SET:.
+[[sets]]
+id = "lantern-lane"
+name = "Lantern lane"
+look = "A snowy cobbled village lane at dusk, strings of warm paper lanterns overhead, red and gold ribbons on the shopfronts, deep blue sky, soft snowfall."
+constants = [
+  "warm lantern glow, constant brightness",
+  "no readable signs or text",
+  "the same lantern strings, same positions",
+]
+
+# Series rules for people and workflows to follow. AVPL does not compile
+# [canon] rules into prompts; they are written here so every day follows them.
+[canon]
+rules = [
+  "One subject action and at most one camera move per clip.",
+  "Start frames are final quality; motion prompts do not restyle them.",
+  "No readable text, titles or logos in the frame.",
+  "No people other than the ones in the start frame.",
+]
+
+# Assets list the approved start frames. When a clip says START: file=<name>,
+# AVPL warns (AVPL-L131) if <name> is missing here or not status = "approved".
+# The image files themselves are not part of this repository.
+[[assets]]
+id = "d01-start"
+file = "d01-start.jpg"
+status = "approved"
+note = "Day 1 master start still."
+
+[[assets]]
+id = "d01-par-end"
+file = "d01-par-end.png"
+status = "approved"
+note = "Last frame of the local parallax push-in; start frame for clip 1."
+
+[[assets]]
+id = "d01-c1-end"
+file = "d01-c1-end.png"
+status = "approved"
+note = "Last frame of clip 1; chained start frame for clip 2."
+
+[[assets]]
+id = "d01-c2-end"
+file = "d01-c2-end.png"
+status = "approved"
+note = "Last frame of clip 2; chained start frame for clip 3."

@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `docs/case-studies/podmas.md`: a case study of a daily lyric-video series,
+  from the song and project sheet to the start still, the chained clips,
+  `build` and `explain`, and what changed after the first days.
+- `examples/case-study-podmas/`: the case-study project sheet, the day 1
+  start still, and three day 1 clips. All four compile with no diagnostics
+  when built with `--project examples/case-study-podmas/podmas.toml`.
+- `docs/USAGE-TIPS.md`: practical tips for planning, start frames, motion,
+  camera, AVPL documents, and review.
+
 ### Changed
 
 - Dropped the Discord message ID from the MCRF credit. The credit now names only

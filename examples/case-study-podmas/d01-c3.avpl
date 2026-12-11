@@ -1,0 +1,15 @@
+# Day 1, clip 3: pull-out to the wide lane. No subject action, one camera move.
+
+KIND: video
+TARGET: grok-imagine-video-builtin
+DURATION: 6s
+PROJECT: podmas
+SET: lantern-lane
+CHARACTERS: @holly, @pudding
+FRAME: camera POV
+START: file=d01-c2-end.png | @holly and @pudding together under the snowfall, lantern lane at dusk
+END: stopping pose | the whole lantern lane in a wide view, both figures small and still, lanterns glowing
+CAMERA: dolly-out | straight back along the lane, from medium shot to wide | modest, horizon level | 0.0-5.0s slow ease in/out | lens: 35mm-feel
+HOLD: last 1.0s | camera nearly still, snow keeps falling
+KEEP: @holly.look | @pudding.look | constant warm lantern glow, same lantern strings
+AVOID: extra people => only @holly and @pudding in frame
