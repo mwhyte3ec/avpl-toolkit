@@ -16,6 +16,9 @@ No images, video or audio are included here. Results are described in words.
 
 Podmas is a daily holiday prompt event in The Pod community, which is also
 where the MCRF multi-character protocol came from.
+The event's posts on X use the tags
+[#SCU25Podmas](https://x.com/hashtag/SCU25Podmas) and
+[#SCUThePod](https://x.com/hashtag/SCUThePod).
 
 ## 1. What the series needed
 
