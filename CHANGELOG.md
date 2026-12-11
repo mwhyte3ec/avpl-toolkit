@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Dropped the Discord message ID from the MCRF credit. The credit now names only
+  Cmdr. Gloval, the Prompting-general channel, and "The Pod" Discord server.
+  The MCRF text itself is unchanged. The compiled and explain goldens for
+  `13-still-mcrf-crew` were regenerated.
+
 ## [0.1.0] - 2026-12-09
 
 First release: the Phase 1 MVP. AVPL is a line-oriented language for still
