@@ -1,0 +1,17 @@
+# Day 1, clip 1: a snowflake lands on the glove. Starts from the end of the
+# local parallax push-in. One small action, locked camera, held ending.
+
+KIND: video
+TARGET: grok-imagine-video-builtin
+DURATION: 4s
+PROJECT: podmas
+SET: lantern-lane
+CHARACTERS: @holly, @pudding
+FRAME: camera POV
+START: file=d01-par-end.png | @holly in her green fur coat holds one gloved hand out under the snowfall, @pudding sits beside her boots, lantern lane at dusk
+END: stopping pose | @holly looking down at a snowflake resting on her glove, soft smile, still facing the camera
+MOVER 1: @holly | look-down | she lowers her gaze to her open palm as a flake lands on it | small head tilt | 0.0-2.5s soft, ease-out | end: head tilted down at the glove, smiling, still facing the camera
+CAMERA: static | locked medium shot, does not move or zoom | none | hold
+HOLD: last 1.0s | @holly still, snow keeps falling softly
+KEEP: @holly.look | @pudding.look | constant warm lantern glow
+AVOID: extra people => only @holly and @pudding in frame

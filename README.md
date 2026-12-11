@@ -135,6 +135,7 @@ To explore the language, start with:
   `*.expected.json` goldens (per-file flags in `golden-args.json`)
 - `profiles/` — model targets (data files; add a model with no code change)
 - `examples/projects/` — generic project spec sheets
+- `docs/case-studies/podmas.md` — a lyric-video series worked end to end, and `docs/USAGE-TIPS.md` — practical tips from it
 
 ## What ships
 
