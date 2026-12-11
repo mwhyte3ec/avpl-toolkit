@@ -3,7 +3,7 @@
 # docs/case-studies/podmas.md. It keeps the two recurring characters, the main
 # set, the series rules, and the start-frame assets for day 1.
 #
-# A project sheet is a TOML file that AVPL loads with --project. It holds the
+# A project sheet is a TOML file that AVPL finds by the PROJECT: id in a document (or loads with --project). It holds the
 # things that stay the same across many documents (who the characters are, what
 # the set looks like, what must never change), so each .avpl file can stay short
 # and refer to them by @id.
@@ -21,8 +21,8 @@ quality; motion prompts never restyle them."""
 # "thing to avoid => what should be visible instead"; the compiler adds the
 # positive half to every prompt that lists the character.
 [[characters]]
-id = "holly"
-name = "Holly"
+id = "june"
+name = "June"
 label = "the girl in the green fur coat"
 look = "A young woman in a long, plush forest-green fur-trimmed coat, a red knit scarf, cream gloves and a small gold bell at her collar. Soft cozy anime look, warm rosy cheeks."
 never = [
@@ -31,24 +31,24 @@ never = [
 ]
 
 [[characters]]
-id = "pudding"
-name = "Pudding"
-label = "the black cat in the Santa hat"
-look = "A small glossy black cat wearing a little red Santa hat with a white pom-pom, bright green eyes."
+id = "pip"
+name = "Pip"
+label = "the small black dog in the Santa hat"
+look = "A small fluffy black dog wearing a little red Santa hat with a white pom-pom, bright green eyes."
 never = [
-  "the hat falling off => the red Santa hat stays on the cat's head",
-  "a second cat => only the one black cat",
+  "the hat falling off => the red Santa hat stays on the dog's head",
+  "a second dog => only the one black dog",
 ]
 
 # A set's constants are added to every clip that names the set with SET:.
 [[sets]]
-id = "lantern-lane"
-name = "Lantern lane"
-look = "A snowy cobbled village lane at dusk, strings of warm paper lanterns overhead, red and gold ribbons on the shopfronts, deep blue sky, soft snowfall."
+id = "village-lane"
+name = "Snowy village lane"
+look = "A snowy cobbled village lane at dusk, strings of warm white lights overhead, red and gold ribbons on the shopfronts, deep blue sky, soft snowfall."
 constants = [
-  "warm lantern glow, constant brightness",
+  "warm light glow, constant brightness",
   "no readable signs or text",
-  "the same lantern strings, same positions",
+  "the same light strings, same positions",
 ]
 
 # Series rules for people and workflows to follow. AVPL does not compile

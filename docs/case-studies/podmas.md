@@ -14,6 +14,9 @@ advice collected from the series is in
 
 No images, video or audio are included here. Results are described in words.
 
+Podmas is a daily holiday prompt event in The Pod community, which is also
+where the MCRF multi-character protocol came from.
+
 ## 1. What the series needed
 
 Every day had the same shape:
@@ -23,9 +26,9 @@ Every day had the same shape:
 - **A short song** of about 28 seconds: four sung lines plus the last line
   repeated as an outro.
 - **The same characters and place** every day, so the series looks like one
-  series: Holly (a girl in a long green fur coat and red scarf), Pudding
-  (her black cat in a small Santa hat), and the lantern lane (a snowy
-  village lane at dusk with strings of warm paper lanterns).
+  series: June (a girl in a long green fur coat and red scarf), Pip
+  (her small black dog in a small Santa hat), and the snowy village lane (a
+  snowy village lane at dusk with strings of warm white lights).
 - **Picture and song cut together**, with no readable text inside the
   generated pictures. Day numbers and titles were added afterwards.
 
@@ -56,36 +59,36 @@ Day 1 was the pilot and tried three ways of making a day. See section 6.
 
 The project sheet is a TOML file that holds everything that stays the same
 across days. The case-study copy is
-[`examples/case-study-podmas/podmas.toml`](../../examples/case-study-podmas/podmas.toml).
+[`examples/projects/podmas.toml`](../../examples/projects/podmas.toml).
 A character looks like this:
 
 ```toml
 [[characters]]
-id = "pudding"
-name = "Pudding"
-label = "the black cat in the Santa hat"
-look = "A small glossy black cat wearing a little red Santa hat with a white pom-pom, bright green eyes."
+id = "pip"
+name = "Pip"
+label = "the small black dog in the Santa hat"
+look = "A small fluffy black dog wearing a little red Santa hat with a white pom-pom, bright green eyes."
 never = [
-  "the hat falling off => the red Santa hat stays on the cat's head",
-  "a second cat => only the one black cat",
+  "the hat falling off => the red Santa hat stays on the dog's head",
+  "a second dog => only the one black dog",
 ]
 ```
 
 Why each part matters:
 
-- **`id`** is how a document refers to the character: `@pudding`.
+- **`id`** is how a document refers to the character: `@pip`.
 - **`label`** is what the compiler writes into the prompt instead of the
-  name. Video models do not know who "Pudding" is, but "the black cat in the
+  name. Video models do not know who "Pip" is, but "the small black dog in the
   Santa hat" describes what should be on screen.
-- **`look`** is the full description. `KEEP: @pudding.look` in a document
+- **`look`** is the full description. `KEEP: @pip.look` in a document
   asks the compiler to repeat it after "Keep:".
 - **`never`** lists things that must not happen, each with a positive
   rewrite after `=>`. The compiler adds the positive half ("the red Santa
-  hat stays on the cat's head") to every prompt that lists the character.
+  hat stays on the dog's head") to every prompt that lists the character.
   Positive wording works better than "do not" for these models.
 
-The sheet also holds the set (`lantern-lane`) with its **constants** (warm
-lantern glow, no readable signs, the same lantern strings), series rules in
+The sheet also holds the set (`village-lane`) with its **constants** (warm
+light glow, no readable signs, the same light strings), series rules in
 `[canon]`, and an **`[[assets]]`** list of approved start frames. When a clip
 says `START: file=...`, AVPL warns (`AVPL-L131`) if that file is not listed
 as approved, which is a useful check that you are starting from a frame you
@@ -104,14 +107,14 @@ the picture.
 KIND: still
 TARGET: grok-imagine-still
 PROJECT: podmas
-SUBJECT: @holly stands on a snowy cobbled lane holding one cream-gloved hand out, with @pudding sitting beside her boots
+SUBJECT: @june stands on a snowy cobbled lane holding one cream-gloved hand out, with @pip sitting beside her boots
 DETAILS: cozy soft anime illustration, warm rosy cheeks, gentle smile; large soft snowflakes drift down at three depths, ...
-SETTING: a snowy village lane at dusk with strings of warm paper lanterns overhead, ...
+SETTING: a snowy village lane at dusk with strings of warm white lights overhead, ...
 COMPOSITION: wide shot | eye-level | front view | 35mm-feel | ...
-LIGHT: warm lantern glow against cool blue dusk, soft rim light on the fur coat and the snow
-COLOR: forest green coat, red scarf and hat, gold lantern light, deep blue sky, white snow
-KEEP: @holly.look | @pudding.look | no printed text or signs in the frame
-AVOID: extra people => only @holly and @pudding in frame
+LIGHT: warm light glow against cool blue dusk, soft rim light on the fur coat and the snow
+COLOR: forest green coat, red scarf and hat, gold light, deep blue sky, white snow
+KEEP: @june.look | @pip.look | no printed text or signs in the frame
+AVOID: extra people => only @june and @pip in frame
 ```
 
 Things to notice:
@@ -120,17 +123,17 @@ Things to notice:
   clip.
 - `SUBJECT`, `DETAILS`, `SETTING`, `COMPOSITION`, `LIGHT` and `COLOR` split
   the picture into parts that are easy to change one at a time.
-- `@holly` and `@pudding` are replaced by their labels and looks from the
+- `@june` and `@pip` are replaced by their labels and looks from the
   sheet, so the look is written once and reused every day.
 
 Build it from the repository root:
 
 ```text
-python3 -m avpl build examples/case-study-podmas/d01-still.avpl --project examples/case-study-podmas/podmas.toml --text
+python3 -m avpl build examples/case-study-podmas/d01-still.avpl --text
 ```
 
-The `--project` flag is needed because the sheet sits in the case-study
-folder, not in `examples/projects/`. The result is one paragraph of about
+No `--project` flag is needed: each document says `PROJECT: podmas`, and AVPL
+finds the sheet at `examples/projects/podmas.toml` by itself. The result is one paragraph of about
 1,700 characters that ends with the "Keep:" lines and the positive rewrites
 from the sheet. The still compiled with no warnings.
 
@@ -142,7 +145,7 @@ frame of clip 1.
 ## 5. The clips
 
 Each clip is a short video document. Day 1's assembled version used three
-clips: clip 1 (a snowflake lands on Holly's glove), clip 2 (Pudding bats at
+clips: clip 1 (a snowflake lands on June's glove), clip 2 (Pip bats at
 a flake) and clip 3 (the camera pulls back to the wide lane).
 
 [`examples/case-study-podmas/d01-c1.avpl`](../../examples/case-study-podmas/d01-c1.avpl):
@@ -152,16 +155,16 @@ KIND: video
 TARGET: grok-imagine-video-builtin
 DURATION: 4s
 PROJECT: podmas
-SET: lantern-lane
-CHARACTERS: @holly, @pudding
+SET: village-lane
+CHARACTERS: @june, @pip
 FRAME: camera POV
-START: file=d01-par-end.png | @holly in her green fur coat holds one gloved hand out under the snowfall, @pudding sits beside her boots, lantern lane at dusk
-END: stopping pose | @holly looking down at a snowflake resting on her glove, soft smile, still facing the camera
-MOVER 1: @holly | look-down | she lowers her gaze to her open palm as a flake lands on it | small head tilt | 0.0-2.5s soft, ease-out | end: head tilted down at the glove, smiling, still facing the camera
+START: file=d01-par-end.png | @june in her green fur coat holds one gloved hand out under the snowfall, @pip sits beside her boots, village lane at dusk
+END: stopping pose | @june looking down at a snowflake resting on her glove, soft smile, still facing the camera
+MOVER 1: @june | look-down | she lowers her gaze to her open palm as a flake lands on it | small head tilt | 0.0-2.5s soft, ease-out | end: head tilted down at the glove, smiling, still facing the camera
 CAMERA: static | locked medium shot, does not move or zoom | none | hold
-HOLD: last 1.0s | @holly still, snow keeps falling softly
-KEEP: @holly.look | @pudding.look | constant warm lantern glow
-AVOID: extra people => only @holly and @pudding in frame
+HOLD: last 1.0s | @june still, snow keeps falling softly
+KEEP: @june.look | @pip.look | constant warm light glow
+AVOID: extra people => only @june and @pip in frame
 ```
 
 Reading it line by line:
@@ -186,7 +189,7 @@ Reading it line by line:
 and clip 3 starts from the last frame of clip 2. Starting each clip from the
 end of the one before kept the coat, hat and lane stable across the day.
 It is not perfect: each re-render softens the picture a little, and a pose
-can drift (in clip 2 the cat ended standing with a paw on Holly's coat
+can drift (in clip 2 the dog ended standing with a paw on June's coat
 instead of sitting again).
 
 ## 6. Build and explain
@@ -194,7 +197,7 @@ instead of sitting again).
 Build a clip the same way as the still:
 
 ```text
-python3 -m avpl build examples/case-study-podmas/d01-c1.avpl --project examples/case-study-podmas/podmas.toml --text
+python3 -m avpl build examples/case-study-podmas/d01-c1.avpl --text
 ```
 
 The compiled prompt for clip 1 begins:
@@ -210,17 +213,17 @@ lines. All four example files compile with **0 errors and 0 warnings**.
 To see **why** each sentence is there, use `explain`:
 
 ```text
-python3 -m avpl explain examples/case-study-podmas/d01-c1.avpl --project examples/case-study-podmas/podmas.toml --text
+python3 -m avpl explain examples/case-study-podmas/d01-c1.avpl --text
 ```
 
 ```text
   The camera does not move or zoom; subjects stay the same size in frame.
       <- CAMERA@14; rules: compile.camera, F2.anti-push
-  Keep the set constant: warm lantern glow, constant brightness; no readable signs or text; the same lantern strings, same positions.
-      <- SET@8, sets.lantern-lane.constants; rules: project.set-constants
-  The red Santa hat stays on the cat's head.
-      <- CHARACTERS@9, characters.pudding.never; rules: F7.never-hold
-  Only the girl in the green fur coat and the black cat in the Santa hat in frame.
+  Keep the set constant: warm light glow, constant brightness; no readable signs or text; the same light strings, same positions.
+      <- SET@8, sets.village-lane.constants; rules: project.set-constants
+  The red Santa hat stays on the dog's head.
+      <- CHARACTERS@9, characters.pip.never; rules: F7.never-hold
+  Only the girl in the green fur coat and the small black dog in the Santa hat in frame.
       <- AVOID@17; rules: avoid.positive_rewrite
 ```
 
@@ -232,7 +235,7 @@ own, and to find where an unwanted sentence comes from.
 `lint` checks a document without compiling it:
 
 ```text
-python3 -m avpl lint examples/case-study-podmas/d01-c1.avpl --project examples/case-study-podmas/podmas.toml
+python3 -m avpl lint examples/case-study-podmas/d01-c1.avpl
 ```
 
 ## 7. What came back on day 1, and what changed
@@ -264,7 +267,7 @@ Other changes after day 1:
 - Clip 1's action (a snowflake landing on a glove) was too subtle to read in
   4 seconds. Later clips used clearer, single actions.
 - One redundant sentence in clip 2's prompt, produced from its `AVOID` line,
-  said "only the black cat", which contradicted the two-figure frame. It was
+  said "only the black dog", which contradicted the two-figure frame. It was
   removed by hand before sending.
 
 ## 8. Later days
@@ -274,17 +277,17 @@ Other changes after day 1:
   song. Day 2 had one failure: the final wide shot invented a different
   street with red awnings.
 - **Days 3, 4 and 6** used a picture-book look: the scene sits inside a
-  decorative border of frosted silver filigree, holly, red ribbon, berries
-  and icicles. A style reference image was used **for style only**, never as
+  decorative border of frosted silver filigree, winter greenery, red ribbon,
+  berries and icicles. A style reference image was used **for style only**, never as
   a start frame, and the border stayed stable through most clips.
 - **Day 6** (snow angel) failed in version 1: the flat snow imprint grew
   raised 3D wings, and a soft halo of light became a floating ring. The
   remake described the imprint as flat and asked only for shimmer or glow,
   which fixed both.
 - **Day 9** (snowman) is the cleanest full day in the C pipeline. It shows
-  chaining clearly, and a story beat where Holly lifts Pudding's Santa hat
+  chaining clearly, and a story beat where June lifts Pip's Santa hat
   and puts it on the snowman. That beat conflicts with the sheet's
-  never-rule "the red Santa hat stays on the cat's head", so the rule's
+  never-rule "the red Santa hat stays on the dog's head", so the rule's
   sentence had to be removed by hand from the clips after the transfer. A
   per-clip way to waive a rule would help here.
 - **Day 9, clip 4** asked for the subjects to stay "at least 45% of the frame
@@ -293,7 +296,7 @@ Other changes after day 1:
 - **Day 10**: the song ended loudly, cut off, even though its length looked
   normal. Checking the loudness of the last two seconds catches this.
 - **Day 11**: on a picture-book day, a dolly-in pushed the border out of
-  frame and made Holly very large. Redone with a locked camera and "the
+  frame and made June very large. Redone with a locked camera and "the
   border stays fully visible", the border held.
 
 ## 9. Known compiler quirks seen in the series
@@ -305,7 +308,7 @@ These are worth knowing when you read a compiled prompt:
   garment length, and scale as in the start frame", which only make sense
   for a clip that has a start frame.
 - **"Garment length" on animals.** The identity line says "garment length"
-  even for the cat.
+  even for the dog.
 - **Roster wording from `AVOID`.** An `AVOID ... => only @id` line can
   produce a sentence naming one character in a frame that has two, as in
   day 1 clip 2.
@@ -326,9 +329,9 @@ These are worth knowing when you read a compiled prompt:
 From the repository root:
 
 ```text
-python3 -m avpl lint    examples/case-study-podmas/d01-still.avpl --project examples/case-study-podmas/podmas.toml
-python3 -m avpl build   examples/case-study-podmas/d01-c1.avpl    --project examples/case-study-podmas/podmas.toml --text
-python3 -m avpl explain examples/case-study-podmas/d01-c3.avpl    --project examples/case-study-podmas/podmas.toml --text
+python3 -m avpl lint    examples/case-study-podmas/d01-still.avpl
+python3 -m avpl build   examples/case-study-podmas/d01-c1.avpl    --text
+python3 -m avpl explain examples/case-study-podmas/d01-c3.avpl    --text
 ```
 
 Then change one thing at a time, for example the `CAMERA` line or one

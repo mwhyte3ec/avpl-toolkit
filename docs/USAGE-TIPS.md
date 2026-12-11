@@ -50,7 +50,7 @@ check your own results.
     flames and lights. The model tends to animate wings a lot even with
     light prompts. Say that flat things stay flat (a snow imprint stays
     flat; a halo of light stays a soft glow).
-14. **Keep lantern and fire light steady.** Ask for constant brightness; if
+14. **Keep string lights and fire steady.** Ask for constant brightness; if
     a flame must move, it only sways gently.
 15. **Keep all subjects in the start frame.** Say "all subjects present in
     the start frame" and "no figure rising from the snow" (or similar) so
