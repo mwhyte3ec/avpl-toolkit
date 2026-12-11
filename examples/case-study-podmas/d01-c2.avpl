@@ -1,17 +1,17 @@
-# Day 1, clip 2: the cat bats at a flake. Starts from the last frame of clip 1
+# Day 1, clip 2: the dog bats at a flake. Starts from the last frame of clip 1
 # (chaining), which keeps the coat, hat and lane the same between clips.
 
 KIND: video
 TARGET: grok-imagine-video-builtin
 DURATION: 4s
 PROJECT: podmas
-SET: lantern-lane
-CHARACTERS: @pudding, @holly
+SET: village-lane
+CHARACTERS: @pip, @june
 FRAME: camera POV
-START: file=d01-c1-end.png | @pudding sits in the snow at @holly's boots, lantern lane at dusk
-END: stopping pose | @pudding sitting again, head tilted up, Santa hat still on
-MOVER 1: @pudding | flick | one front paw bats up at a falling snowflake | one swat | 0.5-2.0s quick, then settle | end: sitting still, head tilted up, Santa hat still on, facing the camera
+START: file=d01-c1-end.png | @pip sits in the snow at @june's boots, village lane at dusk
+END: stopping pose | @pip sitting again, head tilted up, Santa hat still on
+MOVER 1: @pip | flick | one front paw bats up at a falling snowflake | one swat | 0.5-2.0s quick, then settle | end: sitting still, head tilted up, Santa hat still on, facing the camera
 CAMERA: static | locked medium shot, does not move or zoom | none | hold
-HOLD: last 1.0s | @pudding still, snow keeps falling
-KEEP: @pudding.look | @holly stays standing and still | constant warm lantern glow
-AVOID: a second cat => only @pudding
+HOLD: last 1.0s | @pip still, snow keeps falling
+KEEP: @pip.look | @june stays standing and still | constant warm light glow
+AVOID: a second dog => only @pip
