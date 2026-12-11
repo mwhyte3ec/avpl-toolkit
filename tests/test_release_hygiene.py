@@ -56,5 +56,28 @@ class ReleaseHygieneTests(unittest.TestCase):
         self.assertIn("'seiza'", text)
 
 
+    def test_no_discord_snowflake_ids_in_tracked_text(self) -> None:
+        """No 17-20 digit Discord-style ID (message, channel, server, or user) in tracked text.
+
+        X post ids have the same length, but they sit inside an x.com /status/ link or in a
+        chart file name built from that link, so those are allowed. The pattern is split so
+        the test does not match its own source.
+        """
+        # 17 to 20 digits that are not part of a longer number.
+        digits = re.compile(r"(?<![0-" r"9])[0-9]{1" r"7,2" r"0}(?![0-" r"9])")
+        found = []
+        for path in repo_files():
+            if path.suffix.lower() in IMAGE_EXT:
+                continue
+            text = path.read_text(encoding="utf-8", errors="replace")
+            for m in digits.finditer(text):
+                before = text[max(0, m.start() - 12):m.start()]
+                after = text[m.end():m.end() + 4]
+                if before.endswith("/sta" "tus/") or (before.endswith("-") and after.startswith(".jpg")):
+                    continue  # an X post id, not a Discord id
+                found.append(f"{path.relative_to(ROOT).as_posix()}:{text.count(chr(10), 0, m.start()) + 1}")
+        self.assertEqual(found, [])
+
+
 if __name__ == "__main__":
     unittest.main()

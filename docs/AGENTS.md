@@ -293,7 +293,7 @@ object (roster, count, review checklist, attribution, disclaimer).
 
 For two or more established characters in one frame, opt in with
 `FIDELITY: mcrf` (SPEC §4.7). Credit: MCRF v1.0, Community Edition, by Cmdr.
-Gloval (The Pod Discord, Prompting-general, message 1554167223810261214);
+Gloval (The Pod Discord, Prompting-general);
 text and terms in `docs/third-party/MCRF-v1.0-community.md`.
 
 1. Give every character a `label`, a `signature` list, and a `scale` on the

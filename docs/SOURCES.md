@@ -225,8 +225,7 @@ English characters with no sign of truncation (not a limit test).
 
 - **author:** Cmdr. Gloval.
 - **source:** posted in the Prompting-general channel of "The Pod" Discord
-  server, message ID `1554167223810261214`. There is no public URL; cite
-  the message. Received 2026-11-21.
+  server. There is no public URL. Received 2026-11-21.
 - **terms:** the author's Section 6: use, modify, and share for personal
   and commercial projects; never present it as a guarantee of consistency
   or as validated on every platform.

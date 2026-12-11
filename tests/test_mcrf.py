@@ -1,6 +1,6 @@
 """MCRF support (Multi-Character Reference Fidelity Protocol v1.0, Community Edition).
 
-Credit: Cmdr. Gloval (The Pod Discord, Prompting-general, message 1554167223810261214).
+Credit: Cmdr. Gloval (The Pod Discord, Prompting-general).
 MCRF helps but does not guarantee consistency; these tests pin AVPL's behavior only.
 """
 

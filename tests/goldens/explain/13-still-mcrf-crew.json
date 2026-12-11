@@ -464,7 +464,7 @@
         ]
       }
     ],
-    "attribution": "MCRF (Multi-Character Reference Fidelity Protocol) v1.0, Community Edition, by Cmdr. Gloval; posted in the Prompting-general channel of 'The Pod' Discord server (message 1554167223810261214). Adapted wording; see docs/third-party/MCRF-v1.0-community.md.",
+    "attribution": "MCRF (Multi-Character Reference Fidelity Protocol) v1.0, Community Edition, by Cmdr. Gloval; posted in the Prompting-general channel of 'The Pod' Discord server. Adapted wording; see docs/third-party/MCRF-v1.0-community.md.",
     "disclaimer": "MCRF helps keep several characters distinct, but it does not guarantee consistency and it has not been validated on every platform. Check every result against the references."
   },
   "notes": [],

@@ -284,7 +284,7 @@ ENTER: @guard | enter stage-right from off screen
 `FIDELITY: mcrf` opts a document (header) or clip into support for **MCRF,
 the Multi-Character Reference Fidelity Protocol v1.0, Community Edition**, by
 Cmdr. Gloval (posted in the Prompting-general channel of "The Pod" Discord
-server, message 1554167223810261214). The original text is in
+server). The original text is in
 `docs/third-party/MCRF-v1.0-community.md` under its author's own terms, not
 Apache-2.0. **MCRF helps keep several characters distinct; it does not
 guarantee consistency and has not been validated on every platform.**

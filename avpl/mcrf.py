@@ -1,7 +1,7 @@
 """MCRF support: the Multi-Character Reference Fidelity Protocol v1.0, Community Edition.
 
 MCRF was written by Cmdr. Gloval (posted in the Prompting-general channel of
-"The Pod" Discord server, message 1554167223810261214). The verbatim text is
+"The Pod" Discord server). The verbatim text is
 in docs/third-party/MCRF-v1.0-community.md and is not covered by this
 project's Apache-2.0 license. The compact directive, stage variants, and
 review checklist here are adapted wording (the MCRF terms allow changes).
@@ -20,7 +20,7 @@ from .errors import DataError
 
 THIRD_PARTY_FILE = Path("docs") / "third-party" / "MCRF-v1.0-community.md"
 ATTRIBUTION = ("MCRF (Multi-Character Reference Fidelity Protocol) v1.0, Community Edition, by Cmdr. Gloval; "
-               "posted in the Prompting-general channel of 'The Pod' Discord server (message 1554167223810261214). "
+               "posted in the Prompting-general channel of 'The Pod' Discord server. "
                "Adapted wording; see docs/third-party/MCRF-v1.0-community.md.")
 DISCLAIMER = ("MCRF helps keep several characters distinct, but it does not guarantee consistency and it has not "
               "been validated on every platform. Check every result against the references.")

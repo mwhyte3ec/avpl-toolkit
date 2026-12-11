@@ -3,8 +3,8 @@ THIRD-PARTY TEXT. NOT COVERED BY THIS PROJECT'S APACHE-2.0 LICENSE.
 
 Title:   MCRF, Multi-Character Reference Fidelity Protocol, Version 1.0, Community Edition
 Author:  Cmdr. Gloval
-Source:  posted in the Prompting-general channel of "The Pod" Discord server,
-         message ID 1554167223810261214 (no public URL).
+Source:  posted in the Prompting-general channel of "The Pod" Discord server
+         (no public URL).
 Terms:   the author's own terms, Section 6 below ("Community usage guidelines"):
          you may use it for personal and commercial creative projects, modify
          the wording, build it into your own workflow, and share it. Do not
