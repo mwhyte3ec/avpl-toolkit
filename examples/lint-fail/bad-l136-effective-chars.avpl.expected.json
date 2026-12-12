@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "source": "examples/lint-fail/bad-l136-effective-chars.avpl",
+  "target": "grok-imagine-still",
+  "language": "en",
+  "exit_hint": 0,
+  "char_count": 4150,
+  "char_cap": 8000,
+  "warn_ratio": 0.6,
+  "warn_at": 4800,
+  "char_percent": 51.9,
+  "limit_ref": "grok-imagine-image",
+  "char_cap_source": "profile",
+  "effective_chars": 4000,
+  "effective_exceeded": true,
+  "diagnostics": [
+    {
+      "code": "AVPL-L136",
+      "severity": "warning",
+      "path": "prompt",
+      "message": "Compiled prompt is 4150 characters, which exceeds the informational effective length of 4000. Some interfaces truncate around that length. The hard cap is 8000. Count is Unicode code points of the final compiled prompt per clip.",
+      "hint": "Shorten the compiled prompt to at most 4000 characters for interfaces that use the lower practical figure. The hard stop remains 8000 characters."
+    }
+  ],
+  "counts": {
+    "error": 0,
+    "warning": 1,
+    "info": 0
+  }
+}

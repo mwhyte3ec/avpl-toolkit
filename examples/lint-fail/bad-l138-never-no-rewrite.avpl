@@ -1,7 +1,7 @@
 # A project-sheet 'never' item without a => rewrite (A4).
 # The drill-yard sheet gives @scout: never = ["a weapon"]. That compiles as
 # "never a weapon", which names the weapon. The built-in profile has
-# negation_sensitivity = "high", so AVPL-L138 is a warning (heuristic).
+# negation_sensitivity = "high", so AVPL-L138 is an error (heuristic).
 # Fix on the project sheet: "a weapon => both hands empty, the rope coil on the shoulder".
 
 KIND: video

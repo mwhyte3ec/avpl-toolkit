@@ -92,13 +92,24 @@ class FieldTestRuleTests(unittest.TestCase):
     def test_l138_warn_error_and_rewrite(self) -> None:
         hidden = replace(GOOD, "KEEP:", "KEEP: the sun stays hidden behind the clouds")
         res = api.lint(clip(*hidden), config={})
+        self.assertFalse(res.ok)
+        self.assertEqual([d["severity"] for d in res.diagnostics if d["code"] == "AVPL-L138"], ["error"])
+        res = api.lint(clip(*hidden), config={}, hidden_word_check="warn")
         self.assertTrue(res.ok)
         self.assertEqual([d["severity"] for d in res.diagnostics if d["code"] == "AVPL-L138"], ["warning"])
         res = api.lint(clip(*hidden), config={}, hidden_word_check="error")
         self.assertFalse(res.ok)
         self.assertEqual(res.exit_code, 1)
-        res = api.lint(clip(*hidden), config={"schema_version": 1, "hidden_word_check": "error"})
-        self.assertFalse(res.ok)
+        res = api.lint(clip(*hidden), config={"schema_version": 1, "hidden_word_check": "warn"})
+        self.assertTrue(res.ok)
+        still = (
+            "KIND: still\nTARGET: grok-imagine-still\n"
+            "SUBJECT: a lantern on a table\n"
+            "KEEP: the sun stays hidden behind the clouds\n"
+        )
+        still_res = api.lint(still, config={})
+        self.assertTrue(still_res.ok)
+        self.assertEqual([d["severity"] for d in still_res.diagnostics if d["code"] == "AVPL-L138"], ["warning"])
         fixed = replace(GOOD, "KEEP:", "KEEP: the sun stays hidden => an even overcast sky")
         self.assertNotIn("AVPL-L138", codes(clip(*fixed)))
 
@@ -138,6 +149,15 @@ class PromptCapTests(unittest.TestCase):
         self.assertIn("AVPL-L137", got)
         self.assertNotIn("AVPL-L136", got)
         self.assertFalse(res.ok)
+
+    def test_l136_effective_chars_before_warn_at(self) -> None:
+        filler = "a lantern on a wooden table with warm light and a quiet room, "
+        text = "KIND: still\nTARGET: grok-imagine-still\nSUBJECT: " + (filler * 68) + "\n"
+        res = api.lint(text, config={})
+        self.assertTrue(res.ok)
+        self.assertTrue(res.data.get("effective_exceeded"))
+        self.assertLess(res.data["char_count"], res.data["warn_at"])
+        self.assertIn("AVPL-L136", [d["code"] for d in res.diagnostics])
 
     def test_cap_may_only_be_lowered(self) -> None:
         with self.assertRaises(UsageError) as ctx:

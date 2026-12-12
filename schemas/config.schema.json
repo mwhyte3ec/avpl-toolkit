@@ -50,7 +50,7 @@
         "warn",
         "error"
       ],
-      "description": "AVPL-L138 HiddenThingNamed severity: warn (default) or error."
+      "description": "AVPL-L138 HiddenThingNamed severity override. Unset follows the target profile: error when negation_sensitivity is high, otherwise warn."
     },
     "never_rewrite_check": {
       "type": "string",
@@ -61,7 +61,7 @@
         "warn",
         "error"
       ],
-      "description": "AVPL-L138 severity for project-sheet 'never' items that have no => rewrite. auto (default) follows the target profile [lint].negation_sensitivity (high -> warning, otherwise info); off skips the check."
+      "description": "AVPL-L138 severity for project-sheet 'never' items that have no => rewrite. auto (default) follows the target profile [lint].negation_sensitivity (high -> error, otherwise info); off skips the check."
     },
     "motion_specificity": {
       "type": "string",

@@ -43,11 +43,11 @@ golden update (`python tools/regen_goldens.py`) plus a changelog line.
 
 ## Data and portability
 
-11. **Data is read from a checkout.** The wheel ships only the `avpl`
-    package; profiles, vocab, schemas, and lang tables are found via
-    `--root`, `$AVPL_ROOT`, the source tree the package runs from, or the
-    current directory and its parents. **Review:** bundling data as package
-    resources is a possible v0.2 change.
+11. **Data is read from a checkout or a bundled toolkit copy.** Profiles,
+    vocab, schemas, and lang tables are found via `--root`, `$AVPL_ROOT`,
+    the source tree the package runs from, `avpl/toolkit` inside an
+    installed wheel, or the current directory and its parents. The wheel
+    copies those data directories into `avpl/toolkit` at build time.
 12. **The validator moved into the package** (`avpl/validate.py`, via
     `git mv`); `tools/validate_data.py` is a thin shim so Phase 0 commands
     keep working.
@@ -114,7 +114,8 @@ golden update (`python tools/regen_goldens.py`) plus a changelog line.
     all (L105/L121 already report that).
 29. **L138** exempts off-screen placement (F8 endorsed it) and does not
     treat "only X in frame" or "no X in frame" as hiding. Default severity
-    warning; `hidden_word_check = "error"` raises it.
+    is error on high negation-sensitivity targets and warning elsewhere.
+    `hidden_word_check = "warn"` or `"error"` overrides that default.
 30. **L129** is policy and is never emitted.
 
 ## Compile wording
@@ -179,8 +180,8 @@ the new wordings has been field-tested.
     `from=`, `via=`, and `to=` are new attribute names.
 40. **`never` items without `=>` (A4).** `AVPL-L138` also reports them,
     once per character item. The profile field `[lint].negation_sensitivity`
-    (`high` | `medium` | `low` | `unknown`) sets the severity: `high` is a
-    warning; anything else, or a missing value, is info. Built-in video is
+    (`high` | `medium` | `low` | `unknown`) sets the severity: `high` is an
+    error; anything else, or a missing value, is info. Built-in video is
     `high` (F11); lite is `high` by assumption (same family, untested);
     Grok stills are `unknown` (info: stills were not tested, and a still
     has no time for an object to drift into frame). Config

@@ -1,8 +1,9 @@
 # A KEEP line that names the thing that must stay hidden. On the 2026-11-20 field
 # test, naming a hidden object made it appear (F11, single run).
 # Same clip as bad-l138-hidden-named.avpl, linted with --hidden-word-check error
-# (or config hidden_word_check = "error"). Expected lint: AVPL-L138 error on the
-# KEEP line. ok false; exit 1.
+# (or config hidden_word_check = "error"). On this high-sensitivity profile the
+# default is already error. Expected lint: AVPL-L138 error on the KEEP line.
+# ok false; exit 1.
 # Fix: add a => rewrite that describes what is visible instead, for example
 # KEEP: the sun stays hidden behind the clouds => an even overcast sky with no bright patch
 
