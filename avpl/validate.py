@@ -75,7 +75,8 @@ def find_repo_root(explicit: Path | None = None) -> Path:
             )
         return root
     here = Path(__file__).resolve().parent
-    candidates = [here, *here.parents, Path.cwd(), *Path.cwd().resolve().parents]
+    bundled = here / "toolkit"
+    candidates = [here, bundled, *here.parents, Path.cwd(), *Path.cwd().resolve().parents]
     seen: set[Path] = set()
     for cand in candidates:
         if cand in seen:

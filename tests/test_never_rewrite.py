@@ -16,12 +16,14 @@ def _l138(result) -> list[dict]:
 
 
 class NeverRewriteTests(unittest.TestCase):
-    def test_high_sensitivity_is_warning(self) -> None:
-        diags = _l138(api.lint(FIXTURE, config={}))
+    def test_high_sensitivity_is_error(self) -> None:
+        result = api.lint(FIXTURE, config={})
+        diags = _l138(result)
         self.assertEqual(len(diags), 1)
-        self.assertEqual(diags[0]["severity"], "warning")
+        self.assertEqual(diags[0]["severity"], "error")
         self.assertEqual(diags[0]["confidence"], "heuristic")
         self.assertIn("a weapon", diags[0]["message"])
+        self.assertFalse(result.ok)
 
     def test_config_override(self) -> None:
         for mode, expected in (("off", None), ("info", "info"), ("warn", "warning"), ("error", "error")):

@@ -74,7 +74,8 @@ python3 -m unittest discover -s tests -v                  # the test suite
 
 Optional: `pip install -e .` registers the same CLI as `avpl`. The data
 (`schemas/`, `profiles/`, `vocab/`, `lang/`, `data/`) is read from this
-checkout; outside it, pass `--root PATH` or set `AVPL_ROOT`.
+checkout, from the bundled `avpl/toolkit` copy after `pip install`, or by
+passing `--root PATH` / setting `AVPL_ROOT`.
 
 Example (`avpl lint`, trimmed):
 
@@ -180,11 +181,13 @@ To explore the language, start with:
   be overridden only with `--allow-over-cap` or a recorded approval.
 - **Prompt caps.** Model-family hard caps live in `data/prompt-limits.toml`
   and `[prompt].max_chars` (chart figures, `verified = false`). Lint warns
-  at about 60% of the cap (`AVPL-L136`) and errors, with no override, when
-  the compiled prompt (Unicode code points, per clip) is longer than the
-  cap (`AVPL-L137`); the model would truncate. Config may lower the cap or
-  change `warn_ratio`, never raise the cap. The older 800 (en) / 300 (ja,
-  zh) figures are unverified working budgets, not the hard stop.
+  at about 60% of the cap (`AVPL-L136`) and also warns when the compiled
+  prompt exceeds the family's informational `effective_chars` figure.
+  Lint errors, with no override, when the compiled prompt (Unicode code
+  points, per clip) is longer than the cap (`AVPL-L137`); the model would
+  truncate. Config may lower the cap or change `warn_ratio`, never raise
+  the cap. The older 800 (en) / 300 (ja, zh) figures are unverified
+  working budgets, not the hard stop.
 - **Unverified limits** in other families (durations, language working
   budgets without a model cap) only warn when exceeded; `published` or
   `tested` limits error. Do not describe an unverified chart number as

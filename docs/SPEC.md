@@ -140,7 +140,7 @@ Fields below are grouped by use. Unknown keys are linted (`AVPL-L128`).
 | --- | --- | --- |
 | `KIND` | `still` \| `video` \| `audio` | Required. Must match the target profile's `kind` (`AVPL-L125`). May live in the film header. |
 | `TARGET` | profile `id` | Required for lint/build. Must name a loaded profile. A clip may override the header target. |
-| `PROJECT` | project `id` | Optional. Loads that spec sheet. Prefer `USE: project=id` in a film header; both forms are equivalent. |
+| `PROJECT` | project `id` | Optional. Loads that spec sheet. The id must match the project-sheet id pattern (`harbor-short`); a path or `..` is `AVPL-U001` and is not looked up. Prefer `USE: project=id` in a film header; both forms are equivalent. |
 | `USE` | `project=id` and optional further selectors | Film-header form of project load. Example: `USE: project=harbor-short`. |
 | `STYLE` | free text or a project style id | Header or clip look notes. On image-to-video, this is reference only and is not compiled into the motion prompt (`AVPL-L103`). |
 | `SET` | set id or `@set-id` | Default set pulled from the project sheet. A clip may override it. |
@@ -448,7 +448,7 @@ checked = "2026-11-19"        # ISO date the rates were checked
 # rates (the built-in profile: 50% of the lite rates). Results then carry
 # cost_estimate.confidence = "best_guess" and basis; never read it as a price.
 # [lint].negation_sensitivity = high | medium | low | unknown sets the
-# AVPL-L138 severity for project never items without => (high = warning).
+# AVPL-L138 severity for project never items without => (high = error).
 
 [pricing.first_frame]
 amount = 0.01
@@ -485,7 +485,8 @@ note = "Working thresholds for AVPL-L130. Not a vendor cap."
 `verified = false` (source: "The owner's prompt-limit chart, 2026-11-20,
 unverified"). For a published range, `max_chars` is the **top** of the
 range; `effective_chars`, `recommended_chars`, and `range_low_chars` are
-informational. A later lint step warns at `ceil(warn_ratio * max_chars)`
+informational, and `AVPL-L136` also warns when compiled length exceeds
+`effective_chars`. A later lint step warns at `ceil(warn_ratio * max_chars)`
 (`AVPL-L136`, default ratio 0.6) and errors when the compiled length is
 greater than `max_chars` (`AVPL-L137`, no override; the model would
 truncate). Config `[prompt].max_chars` and `--prompt-max-chars` may only
@@ -706,12 +707,12 @@ paraphrased here as lint IDs; no private project canon is included.
 | `AVPL-L133` | CameraAntiPushRecommended | warning | Video target. `CAMERA` is `static` / `locked` or `truck-left` / `truck-right`, and no anti-push wording ("does not move or zoom", "without moving closer", "same size in frame", ...) appears on the CAMERA line or in a KEEP, HOLD, or AVOID rewrite. The compiler still adds the profile wording; the warning asks the source to say it. Basis: 2026-11-20 field test, single run (F2). |
 | `AVPL-L134` | StoppingPoseNeedsFacing | warning (heuristic) | A person or `@ref` mover travels toward a named screen side, has a stopping pose (`end:`, `END`, or `HOLD`), and none restates facing ("still facing screen-right"). Body parts and groups are skipped; no stopping pose at all is `AVPL-L105` / `AVPL-L121` instead. `confidence: heuristic` (F4). |
 | `AVPL-L135` | BareNameInPrompt | warning | Compile targets only. The compiled prompt contains a character `name` from the loaded project sheet, or an `@id` left unexpanded because no project sheet is loaded. The model does not know names (F9). |
-| `AVPL-L136` | PromptCharWarn | warning | Compiled prompt length (Unicode code points, per clip) is at or above `ceil(warn_ratio × max_chars)` (default `warn_ratio` 0.6) and at or below the effective cap. Reports `char_count`, cap, percent, and `effective_chars` when that informational figure is also exceeded. ja/zh use the same numeric cap. Does not fire when length is greater than the cap (`AVPL-L137` applies instead), or when the profile has no `[prompt].max_chars`. Config / `--warn-ratio` may change the ratio; config / `--prompt-max-chars` may only lower the cap. |
+| `AVPL-L136` | PromptCharWarn | warning | Compiled prompt length (Unicode code points, per clip) is at or above `ceil(warn_ratio × max_chars)` (default `warn_ratio` 0.6) and at or below the hard cap, or the length exceeds the family `effective_chars` figure even when it is still below `warn_at`. Reports `char_count`, cap, percent, and `effective_chars` when that informational figure is also exceeded. ja/zh use the same numeric cap. Does not fire when length is greater than the cap (`AVPL-L137` applies instead), or when the profile has no `[prompt].max_chars`. Config / `--warn-ratio` may change the ratio; config / `--prompt-max-chars` may only lower the cap. |
 | `AVPL-L137` | PromptCharExceeded | error (exit 1); no override | Compiled prompt length is greater than the effective `max_chars` cap. The model would truncate. Unlike `AVPL-L132`, there is no `--allow-over-cap` or approval path. Config and flags may lower the cap but must not raise it. Does not fire when the profile has no `[prompt].max_chars`. Reports `char_count`, cap, percent, and `effective_chars` when that informational figure is also exceeded. |
 
 
 
-| `AVPL-L138` | HiddenThingNamed | warning (heuristic); error with `hidden_word_check = "error"` | A `KEEP` or `HOLD` item, or the right side of an `AVOID` rewrite, names something meant to stay hidden or absent (covered, hidden, out of frame, never appears, ...). Add `=>` with what is visible instead. Off-screen placement is exempt (F8). Config `hidden_word_check = "warn" \| "error"` or `--hidden-word-check` sets the severity. Also (A4, 0.1.0.dev2): a project-sheet `never` item, for a character in the clip, with no `=>` rewrite (it compiles as "never X", naming X). That case follows the target profile `[lint].negation_sensitivity` (`high` = warning; `medium`, `low`, `unknown`, or missing = info) and config `never_rewrite_check = "auto" \| "off" \| "info" \| "warn" \| "error"`; it is reported once per character item. `confidence: heuristic` (F11). |
+| `AVPL-L138` | HiddenThingNamed | error on high negation-sensitivity targets; otherwise warning (heuristic) | A `KEEP` or `HOLD` item, or the right side of an `AVOID` rewrite, names something meant to stay hidden or absent (covered, hidden, out of frame, never appears, ...). Add `=>` with what is visible instead. Off-screen placement is exempt (F8). Default severity is error when the target profile `[lint].negation_sensitivity` is `high`, otherwise warning. Config `hidden_word_check = "warn" \| "error"` or `--hidden-word-check` overrides that default. Also (A4, 0.1.0.dev2): a project-sheet `never` item, for a character in the clip, with no `=>` rewrite (it compiles as "never X", naming X). That case follows the target profile `[lint].negation_sensitivity` (`high` = error; `medium`, `low`, `unknown`, or missing = info) and config `never_rewrite_check = "auto" \| "off" \| "info" \| "warn" \| "error"`; it is reported once per character item. `confidence: heuristic` (F11). |
 | `AVPL-L139` | ImpactNoContactTime | warning | A `MOVER` action is an impact verb (vocab group `impact`: strike, bash, slam, punch, kick, clash, collide, parry, throw, shove, grapple) and the line has no `contact:` field and no `at=` attribute (F12). The `combat` group (flinch, collapse, cast, kneel, bandage, bind, miss) has no contact moment and is exempt. |
 | `AVPL-L141` | OffscreenWithoutEnter | warning (heuristic) | A subject placed off screen (`OFFSCREEN`, or an earlier `EXIT`) is a mover, or is named with `@id` in `START`, `END`, or `HOLD`, in the same or a later clip, with no `ENTER` for it and no `CUT` in between (A2). |
 | `AVPL-L142` | EntranceEffectNoEndState | warning (heuristic) | An `ENTER` or `EXIT` with `via=portal`, `teleport`, `beam`, or `materialize` has no `end:` field, so the effect may linger (A2). |
@@ -808,8 +809,9 @@ In stop mode, an over-cap estimate is `AVPL-L132` at severity error, exit 1,
 with `override_available: true`. Continuing past the stop requires an explicit
 `--allow-over-cap` (`allow_over_cap=True`) or a recorded approval
 (`--approval-ref` matching a project-sheet `[[approvals]]` id of `kind =
-"cost_cap"`, or a free-form `--approval-ref` string recorded as the source).
-That downgrades L132 to a warning, sets `overridden: true`, and records the
+"cost_cap"`). A free-form `--approval-ref` that does not match is
+`AVPL-U001` (exit 2) and does not override the stop. A matching approval
+downgrades L132 to a warning, sets `overridden: true`, and records the
 approval on the lint result so it appears in the log. In warn mode, over-cap
 is a warning only (`ok` stays true, exit 0). The toolkit still never bills
 or goes online. An override is not permission to spend.

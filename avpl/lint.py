@@ -161,8 +161,7 @@ class Linter:
         self.diags: list[Diagnostic] = []
         self.compiler = Compiler(repo, doc, project, config=options.config)
         self.compiler.mcrf_stage = options.mcrf_stage
-        hw = options.hidden_word_check or options.config.get("hidden_word_check") or "warn"
-        self.hidden_severity = "error" if hw == "error" else "warning"
+        self.hidden_word_check = options.hidden_word_check or options.config.get("hidden_word_check")
         self.never_check = str(options.config.get("never_rewrite_check") or "auto")
         self._never_seen: set[tuple[str, str]] = set()
 
@@ -709,8 +708,8 @@ class Linter:
                 what = f"the {noun}" if noun else "an object"
                 self.add("AVPL-L138", ctx, stmt,
                          f"{stmt.key} names {what}, which is meant to stay hidden or absent ({item.strip()!r}). On the 2026-11-20 field test, naming a hidden object brought it into frame in 2 of 2 runs.",
-                         f"Describe what is visible instead and do not name the hidden thing, for example {stmt.key}: {item.strip()} => <what fills that part of the frame>. Only the right-hand side is compiled. This check is heuristic; set hidden_word_check = \"error\" in config to make it an error.",
-                         severity=self.hidden_severity, heuristic=True)
+                         f"Describe what is visible instead and do not name the hidden thing, for example {stmt.key}: {item.strip()} => <what fills that part of the frame>. Only the right-hand side is compiled. This check is heuristic; on high negation-sensitivity targets it is an error by default. Set hidden_word_check = \"warn\" to keep it a warning.",
+                         severity=self._hidden_severity(ctx), heuristic=True)
                 break
         self._lint_never_items(ctx)
 
@@ -914,7 +913,16 @@ class Linter:
         if mode == "warn":
             return "warning"
         sens = ((ctx.profile or {}).get("lint") or {}).get("negation_sensitivity")
-        return "warning" if sens == "high" else "info"
+        return "error" if sens == "high" else "info"
+
+    def _hidden_severity(self, ctx: ClipContext) -> str:
+        mode = self.hidden_word_check
+        if mode == "error":
+            return "error"
+        if mode == "warn":
+            return "warning"
+        sens = ((ctx.profile or {}).get("lint") or {}).get("negation_sensitivity")
+        return "error" if sens == "high" else "warning"
 
     def _lint_never_items(self, ctx: ClipContext) -> None:
         """L138 (A4): project 'never' items without a => rewrite compile as 'never X', naming X."""
@@ -1005,6 +1013,11 @@ class Linter:
                 self.add("AVPL-L136", ctx, None,
                          f"Compiled prompt is {count} characters, {percent}% of the cap of {cap} (warn at {warn_at}, {round(ratio * 100):g}%). Count is Unicode code points of the final compiled prompt per clip.{eff_note}",
                          f"Shorten the compiled prompt, or keep it below the warning threshold ({warn_at} characters at {ratio:g} of the effective cap). Config may lower the cap or change warn_ratio; it cannot raise the profile cap.",
+                         path="prompt")
+            elif entry["effective_exceeded"]:
+                self.add("AVPL-L136", ctx, None,
+                         f"Compiled prompt is {count} characters, which exceeds the informational effective length of {effective}. Some interfaces truncate around that length. The hard cap is {cap}. Count is Unicode code points of the final compiled prompt per clip.",
+                         f"Shorten the compiled prompt to at most {effective} characters for interfaces that use the lower practical figure. The hard stop remains {cap} characters.",
                          path="prompt")
         if not stats:
             return {}
@@ -1124,8 +1137,7 @@ class Linter:
             if rec is not None and rec.get("kind") == "cost_cap":
                 return {"source": "approval_ref", "ref": ref, "id": rec["id"], "kind": rec["kind"],
                         "note": f"Recorded on the {self.project.id} project sheet. Logged only; not permission to spend or to call a model."}
-            return {"source": "approval_ref", "ref": ref,
-                    "note": "Free-form approval reference (not found on a loaded project sheet). Logged only; not permission to spend or to call a model."}
+            return None
         if self.opt.allow_over_cap:
             return {"source": "flag", "ref": "--allow-over-cap",
                     "note": "Explicit override flag. Logged only; not permission to spend or to call a model."}

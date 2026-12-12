@@ -15,7 +15,8 @@ requires-python = ">=3.12"
 
 # `avpl` command (same as `python -m avpl`). JSON on stdout; exit codes 0-4.
 # Data (schemas/, profiles/, vocab/, lang/, data/) is read from a source
-# checkout: run from the repo, or set AVPL_ROOT / pass --root. See docs/MVP.md.
+# checkout, a wheel's bundled avpl/toolkit copy, --root, or AVPL_ROOT.
+# See docs/MVP.md.
 [project.scripts]
 avpl = "avpl.cli:main"
 

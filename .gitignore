@@ -225,4 +225,6 @@ __marimo__/
 # AVPL: private per-project spec sheets and local secrets
 /projects/
 .env
+# Copied into the wheel at build time; not part of the source checkout.
+/avpl/toolkit/
 

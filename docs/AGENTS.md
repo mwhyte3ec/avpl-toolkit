@@ -12,7 +12,8 @@ judgment calls in `docs/DECISIONS.md`. Status: first release `0.1.0` (tagging is
 
 1. Read `llms.txt`, `docs/MVP.md`, and this file. Work from the repo root
    (or pass `--root PATH` / set `AVPL_ROOT`), so profiles, vocab, language
-   tables, `data/prompt-limits.toml`, `data/qa-verdicts.toml`, and schemas load from the checkout.
+   tables, `data/prompt-limits.toml`, `data/qa-verdicts.toml`, and schemas load
+   from the checkout or from the installed package's bundled `avpl/toolkit` copy.
 2. `avpl lint FILE` (`api.lint`). The document's `PROJECT` / `USE:
    project=` sheet is found in `projects/` or `examples/projects/` next to
    the file, its parents, or the repo root; `--project PATH` overrides.
@@ -20,9 +21,12 @@ judgment calls in `docs/DECISIONS.md`. Status: first release `0.1.0` (tagging is
    compile, and do not call a paid model.
 4. `avpl build FILE` (`api.build`) for language `en`. Each clip's prompt is
    counted in Unicode code points. Warn at `ceil(warn_ratio × max_chars)`
-   (`AVPL-L136`, default 0.6). Hard-stop with `AVPL-L137` (error, exit 1,
-   no override) only when the length is greater than `[prompt].max_chars`
-   (after a lowering-only config or `--prompt-max-chars`).
+   (`AVPL-L136`, default 0.6), and also warn when the compiled length exceeds
+   the family's informational `effective_chars` figure. Hard-stop with
+   `AVPL-L137` (error, exit 1, no override) only when the length is greater
+   than `[prompt].max_chars` (after a lowering-only config or `--prompt-max-chars`).
+   On high negation-sensitivity targets, `AVPL-L138` is an error by default,
+   so `build` withholds the prompt until the hidden thing is rewritten.
 5. Optionally `avpl explain FILE` to show where each prompt sentence came
    from, AVOID and hidden-thing rewrites, vocab used, omitted fields, CUT
    and TIME assembly notes, and the cost estimate (`EST_COST`).
@@ -63,21 +67,23 @@ inputs (not document fields). `--prompt-max-chars` and config
 
 `--cap` is a lint input (not a document field). Per clip, `EST_COST` =
 (seconds × per-second rate) + first-frame fee when a start still is used,
-then sum the clips. The rate must be a verified resolution tier (lite 720p:
-0.03 USD/s + 0.01 first-frame, checked 2026-11-19). If the resolution has no
-verified rate, the estimate is marked unverified and no number is
-invented. When a profile has no usable rate at all (the built-in profile's
-pricing is unverified), `cost_estimate` is omitted and `--cap` cannot fire
-`AVPL-L132`.
+then sum the clips. The lite 720p rate is verified (0.03 USD/s + 0.01
+first-frame, checked 2026-11-19). The built-in Grok Imagine video profiles
+use a documented best-guess rate (0.015 USD/s + 0.005 first-frame) and mark
+`cost_estimate.confidence = "best_guess"`. `--cap` can fire `AVPL-L132` on
+those estimates. If a profile has no usable rate at all, `cost_estimate` is
+omitted and `--cap` cannot fire `AVPL-L132`.
 
 `cost_cap_mode` defaults to `stop` for this project (see
 `examples/avpl.config.example.toml`). In stop mode, an over-cap estimate is
 `AVPL-L132` as an error (exit 1) with `override_available: true`. Pass
-`--allow-over-cap` (`allow_over_cap=True`) or `--approval-ref` (matching a
-project-sheet `[[approvals]]` entry, or a free-form string) to downgrade it
-to a logged warning with `overridden: true` and the approval source on the
-lint result. In warn mode, over-cap is a warning only. It is never a live
-quote, the toolkit never bills, and an override is not permission to spend.
+`--allow-over-cap` (`allow_over_cap=True`) or `--approval-ref` matching a
+loaded project-sheet `[[approvals]]` id of `kind = "cost_cap"` to downgrade
+it to a logged warning with `overridden: true` and the approval source on
+the lint result. A free-form `--approval-ref` that does not match is
+`AVPL-U001` (exit 2). In warn mode, over-cap is a warning only. It is never
+a live quote, the toolkit never bills, and an override is not permission to
+spend.
 
 Non-interactive: no prompts, no pagers. JSON on stdout when stdout is not a
 TTY, and with `--json`. `--text` (or a TTY) prints a short summary. Usage,

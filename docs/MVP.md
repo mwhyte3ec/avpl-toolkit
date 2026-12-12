@@ -49,7 +49,8 @@ pass is not permission to spend.
   count ja/zh prompts in Unicode code points against the same numeric
   cap; it does not ship a reviewed ja/zh compile path in the MVP.
 - The toolkit does not submit prompts, open a network socket, or bill.
-  `EST_COST` stays an estimate from local profile data.
+  `EST_COST` stays an estimate from local profile data. An installed
+  package loads bundled toolkit data from `avpl/toolkit`.
 
 ## Phase 1 checklist
 
@@ -121,6 +122,6 @@ suffix.
 avpl = "avpl.cli:main"
 ```
 
-`python -m avpl` runs the same CLI without an install. The package does
-not bundle its data files; run from a checkout, or pass `--root` / set
-`AVPL_ROOT` (see `docs/DECISIONS.md`).
+`python -m avpl` runs the same CLI without an install. A wheel copies the
+data files into `avpl/toolkit`. You can still run from a checkout, or pass
+`--root` / set `AVPL_ROOT` (see `docs/DECISIONS.md`).

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -19,6 +20,8 @@ from .validate import validate
 ENV_ROOT = "AVPL_ROOT"
 ENV_CONFIG = "AVPL_CONFIG"
 CONFIG_NAME = "avpl.config.toml"
+PROJECT_ID_RE = re.compile(r"^[a-z0-9]+([.-][a-z0-9]+)*$")
+BUNDLED_ROOT_NAME = "toolkit"
 
 
 def _is_root(path: Path) -> bool:
@@ -46,7 +49,8 @@ def find_root(explicit: str | Path | None = None) -> Path:
         raise DataError(f"${ENV_ROOT} does not contain schemas/ and profiles/.", code="AVPL-D002")
     here = Path(__file__).resolve().parent
     cwd = Path.cwd().resolve()
-    for cand in [here.parent, *here.parents, cwd, *cwd.parents]:
+    bundled = here / BUNDLED_ROOT_NAME
+    for cand in [here.parent, bundled, *here.parents, cwd, *cwd.parents]:
         if _is_root(cand):
             return cand
     raise DataError(
@@ -232,6 +236,13 @@ def load_project(path: str | Path, repo: Repo | None = None) -> Project:
 
 def find_project(ident: str, doc_dir: Path | None, repo: Repo) -> Path:
     """Search for `<id>.toml` in projects/ folders near the document, then the repo."""
+    ident = ident.strip()
+    if not PROJECT_ID_RE.fullmatch(ident):
+        raise UsageError(
+            f"Project id {ident!r} is not valid. Use a lowercase id such as harbor-short "
+            "(letters, digits, dots, and hyphens only).",
+            code="AVPL-U001",
+        )
     candidates: list[Path] = []
     dirs: list[Path] = []
     if doc_dir is not None:
