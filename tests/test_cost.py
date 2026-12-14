@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from avpl import api
+from avpl.errors import UsageError
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -29,6 +30,12 @@ class CostConfidenceTests(unittest.TestCase):
         self.assertEqual(len(l132), 1)
         self.assertIn("best guess", l132[0]["message"])
         self.assertEqual(result.data["cost_estimate"]["confidence"], "best_guess")
+
+    def test_freeform_approval_is_rejected(self) -> None:
+        text = (ROOT / "examples" / "lint-fail" / "bad-l132-over-cap.avpl").read_text(encoding="utf-8")
+        with self.assertRaises(UsageError) as ctx:
+            api.lint(text, config={}, cap=0.05, cost_cap_mode="stop", approval_ref="anything")
+        self.assertEqual(ctx.exception.code, "AVPL-U001")
 
     def test_lite_verified(self) -> None:
         text = (ROOT / "examples" / "lint-fail" / "bad-l132-over-cap.avpl").read_text(encoding="utf-8")

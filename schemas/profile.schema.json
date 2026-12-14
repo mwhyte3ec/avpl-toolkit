@@ -426,7 +426,7 @@
             "low",
             "unknown"
           ],
-          "description": "How strongly this model tends to show a thing the prompt names in a negation ('never X', 'no X'). Drives the severity of AVPL-L138 for project 'never' items without a => rewrite: high -> warning; medium, low, unknown, or missing -> info. Config never_rewrite_check overrides. Heuristic (F11)."
+          "description": "How strongly this model tends to show a thing the prompt names in a negation ('never X', 'no X'). Drives the severity of AVPL-L138 for hidden-thing names and for project 'never' items without a => rewrite: high -> error; medium, low, unknown, or missing -> warning for hidden-thing names and info for never items. Config hidden_word_check and never_rewrite_check override. Heuristic (F11)."
         },
         "motion_specificity": {
           "type": "object",

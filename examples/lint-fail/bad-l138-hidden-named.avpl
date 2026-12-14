@@ -1,7 +1,8 @@
 # A KEEP line that names the thing that must stay hidden. On the 2026-11-20 field
 # test, naming a hidden object made it appear (F11, single run).
-# Expected lint: AVPL-L138 warning on the KEEP line (hidden_word_check = "warn",
-# the default). ok true; exit 0.
+# Expected lint: AVPL-L138 error on the KEEP line. The built-in profile has
+# negation_sensitivity = "high", so hidden_word_check defaults to error.
+# ok false; exit 1. Pass --hidden-word-check warn to keep the finding a warning.
 # Fix: add a => rewrite that describes what is visible instead, for example
 # KEEP: the sun stays hidden behind the clouds => an even overcast sky with no bright patch
 

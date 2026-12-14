@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "ok": true,
+  "ok": false,
   "source": "examples/lint-fail/bad-l138-never-no-rewrite.avpl",
   "target": "grok-imagine-video-builtin",
   "language": "en",
-  "exit_hint": 0,
+  "exit_hint": 1,
   "char_count": 714,
   "char_cap": 4096,
   "warn_ratio": 0.6,
@@ -17,7 +17,7 @@
   "diagnostics": [
     {
       "code": "AVPL-L138",
-      "severity": "warning",
+      "severity": "error",
       "line": 12,
       "column": 1,
       "path": "START",
@@ -27,8 +27,8 @@
     }
   ],
   "counts": {
-    "error": 0,
-    "warning": 1,
+    "error": 1,
+    "warning": 0,
     "info": 0
   }
 }

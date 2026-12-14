@@ -185,6 +185,14 @@ def _run_lint(document, *, target, project, cap, cost_cap_mode, allow_over_cap, 
         raise UsageError("--prompt-max-chars must be at least 1.", code="AVPL-U001")
     if cost_cap_mode not in (None, "stop", "warn"):
         raise UsageError("cost_cap_mode must be stop or warn.", code="AVPL-U001")
+    if approval_ref:
+        rec = proj.approval(approval_ref) if proj is not None else None
+        if rec is None or rec.get("kind") != "cost_cap":
+            raise UsageError(
+                "--approval-ref must match a loaded project-sheet [[approvals]] id of kind cost_cap. "
+                "Use --allow-over-cap for an explicit override.",
+                code="AVPL-U001",
+            )
     outcome = Linter(repo, doc, proj, opts).run()
     return repo, doc, outcome, None, _source_name(doc, source, None)
 
@@ -437,7 +445,7 @@ def explain(
         if cb is not None:
             entry["motion_specificity"] = (cb.meta.get("motion_specificity") or {}).get("level")
             entry["lines"] = [s.to_dict() for s in cb.segments]
-            entry["prompt"] = cb.prompt
+            entry["prompt"] = cb.prompt if ok else None
             entry["char_count"] = len(cb.prompt)
             entry["omitted"] = cb.meta.get("omitted", [])
             entry["notes"] = list(cb.notes)

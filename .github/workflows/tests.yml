@@ -1,5 +1,5 @@
-# Runs the unit tests, the golden check, and data validation on Linux and Windows.
-# NOTE: this workflow has not been run yet; it is untested until it is pushed.
+# Runs the unit tests, the golden check, data validation, and an install smoke
+# check on Linux and Windows. The same commands are the local release check.
 name: tests
 
 on:
@@ -31,3 +31,7 @@ jobs:
         run: python tools/regen_goldens.py --check
       - name: Data files match their schemas
         run: python tools/validate_data.py
+      - name: Installed package can load bundled data
+        run: |
+          python -m pip install .
+          python -c "import os, tempfile; os.chdir(tempfile.mkdtemp()); from avpl.data import load_repo; repo = load_repo(); assert repo.profiles, 'no profiles loaded'"

@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `examples/lint-fail/bad-l136-effective-chars.avpl`: a still whose compiled
+  prompt exceeds the informational `effective_chars` figure while staying
+  under `warn_at`.
+- Wheel builds copy `schemas/`, `profiles/`, `vocab/`, `lang/`, `data/`, and
+  `docs/error-codes.json` into `avpl/toolkit` so an installed package can
+  load data without a source checkout.
 - `docs/case-studies/podmas.md`: a case study of a daily lyric-video series,
   from the song and project sheet to the start still, the chained clips,
   `build` and `explain`, and what changed after the first days.
@@ -20,6 +26,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `AVPL-L138` is an error by default on high negation-sensitivity targets
+  (built-in Grok Imagine video). `build` withholds the prompt until the
+  hidden thing or never item without a rewrite is rewritten. `--hidden-word-check
+  warn` and `never_rewrite_check = "warn"` keep the finding a warning.
+- `AVPL-L136` also warns when compiled length exceeds family
+  `effective_chars`, even if the prompt is still below `warn_at`.
+- `PROJECT` and `USE project=` ids must match the project-sheet id pattern
+  before any file lookup. A path or `..` is `AVPL-U001`.
+- `--approval-ref` must match a loaded project-sheet `[[approvals]]` id of
+  kind `cost_cap`. A free-form ref is `AVPL-U001` and does not override a
+  cost-cap stop.
+- `explain` nulls `clips[].prompt` when lint has errors, matching `build`.
+- `docs/AGENTS.md` now describes the built-in best-guess rates and the
+  recorded-approval rule.
 - Dropped the Discord message ID from the MCRF credit. The credit now names only
   Cmdr. Gloval, the Prompting-general channel, and "The Pod" Discord server.
   The MCRF text itself is unchanged. The compiled and explain goldens for

@@ -122,6 +122,15 @@ class CliExitCodeTests(unittest.TestCase):
             code, data = run_main("lint", "examples/lint-fail/bad-l132-over-cap.avpl", "--cap", "0.05",
                                   "--approval-ref", "cap-demo-2026-11-19")
             self.assertEqual(code, 0)
+            code, data = run_main("lint", "examples/lint-fail/bad-l132-over-cap.avpl", "--cap", "0.05",
+                                  "--approval-ref", "anything")
+            self.assertEqual(code, 2)
+            self.assertEqual(data["diagnostics"][0]["code"], "AVPL-U001")
+            code, data = run_main("lint", "examples/lint-fail/bad-l138-hidden-named.avpl")
+            self.assertEqual(code, 1)
+            code, data = run_main("lint", "examples/lint-fail/bad-l138-hidden-named.avpl",
+                                  "--hidden-word-check", "warn")
+            self.assertEqual(code, 0)
             code, data = run_main("lint", "examples/lint-fail/bad-l138-hidden-named.avpl",
                                   "--hidden-word-check", "error")
             self.assertEqual(code, 1)

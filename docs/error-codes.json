@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "avpl-toolkit",
   "package": "avpl",
-  "notes": "Stable identifiers for API and CLI diagnostics. Lint IDs (AVPL-Lxxx) are defined in docs/SPEC.md and must not be reused for a different meaning. Heuristic rules (L103, L106, L122, L134, L138) report confidence=heuristic and default to warning; promote to error once proven. Phase 1 (0.1.0.dev1) implements every lint ID except L129, which is an operational policy and is never emitted. AVPL-L140 (VideoReferenceRecommended) remains a Phase 2 proposal in docs/FINDINGS-2026-11-20.md and is not catalogued here. The library and CLI are strictly offline and never bill, call a model, or touch the network.",
+  "notes": "Stable identifiers for API and CLI diagnostics. Lint IDs (AVPL-Lxxx) are defined in docs/SPEC.md and must not be reused for a different meaning. Heuristic rules (L103, L106, L122, L134, L138) report confidence=heuristic. L138 defaults to error on high negation-sensitivity targets and to warning elsewhere. Phase 1 (0.1.0.dev1) implements every lint ID except L129, which is an operational policy and is never emitted. AVPL-L140 (VideoReferenceRecommended) remains a Phase 2 proposal in docs/FINDINGS-2026-11-20.md and is not catalogued here. The library and CLI are strictly offline and never bill, call a model, or touch the network.",
   "exit_codes": {
     "0": "ok (lint warnings and info still exit 0)",
     "1": "lint errors",
@@ -264,7 +264,7 @@
       "series": "lint",
       "name": "PromptCharWarn",
       "severity": "warning",
-      "meaning": "The compiled prompt length (Unicode code points, per clip) is at or above warn_ratio * max_chars (default 0.6; warn_at is ceil of that product) and is at or below the effective cap. The diagnostic reports char_count, cap, percent, and effective_chars when that informational figure is also exceeded. ja/zh use the same numeric cap and the same code-point count. Does not fire when length exceeds the cap (AVPL-L137 applies instead) or when the profile has no prompt.max_chars. Config or --warn-ratio may change the ratio; --prompt-max-chars or config prompt.max_chars may only lower the cap."
+      "meaning": "The compiled prompt length (Unicode code points, per clip) is at or above warn_ratio * max_chars (default 0.6; warn_at is ceil of that product) and is at or below the hard cap, or the length exceeds the family effective_chars figure even when it is still below warn_at. The diagnostic reports char_count, cap, percent, and effective_chars when that informational figure is also exceeded. ja/zh use the same numeric cap and the same code-point count. Does not fire when length exceeds the cap (AVPL-L137 applies instead) or when the profile has no prompt.max_chars. Config or --warn-ratio may change the ratio; --prompt-max-chars or config prompt.max_chars may only lower the cap."
     },
     {
       "code": "AVPL-L137",
@@ -277,8 +277,8 @@
       "code": "AVPL-L138",
       "series": "lint",
       "name": "HiddenThingNamed",
-      "severity": "warning",
-      "meaning": "Heuristic (confidence=heuristic). A KEEP or HOLD item, or the right-hand side of an AVOID rewrite, names something that must stay hidden or absent (covered, hidden, out of frame, never appears, ...). Add a => rewrite that describes what is visible instead; only the right-hand side is compiled. Items that place a subject off-screen are exempt (FINDINGS F8). Severity is warning by default; config hidden_word_check = \"error\" or --hidden-word-check error makes it an error. Also (A4): a project-sheet never item for a character in the clip that has no => rewrite, which compiles as \"never X\" and so names X. That case follows the target profile [lint].negation_sensitivity (high = warning; medium, low, unknown, or missing = info) and config never_rewrite_check (auto, off, info, warn, error); it is reported once per character item. Basis: FINDINGS F11."
+      "severity": "error",
+      "meaning": "Heuristic (confidence=heuristic). A KEEP or HOLD item, or the right-hand side of an AVOID rewrite, names something that must stay hidden or absent (covered, hidden, out of frame, never appears, ...). Add a => rewrite that describes what is visible instead; only the right-hand side is compiled. Items that place a subject off-screen are exempt (FINDINGS F8). Default severity is error when the target profile [lint].negation_sensitivity is high, otherwise warning. Config hidden_word_check or --hidden-word-check overrides that default. Also (A4): a project-sheet never item for a character in the clip that has no => rewrite, which compiles as \"never X\" and so names X. That case follows the target profile [lint].negation_sensitivity (high = error; medium, low, unknown, or missing = info) and config never_rewrite_check (auto, off, info, warn, error); it is reported once per character item. Basis: FINDINGS F11."
     },
     {
       "code": "AVPL-L139",

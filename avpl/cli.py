@@ -52,7 +52,7 @@ def _common(p: argparse.ArgumentParser, *, cost: bool = True) -> None:
         p.add_argument("--cap", type=float, help="cost cap in the profile currency (estimate only)")
         p.add_argument("--cost-cap-mode", choices=["stop", "warn"], help="default: config, else stop")
         p.add_argument("--allow-over-cap", action="store_true", help="downgrade an over-cap stop to a logged warning")
-        p.add_argument("--approval-ref", help="recorded approval id ([[approvals]]) or free-form reference")
+        p.add_argument("--approval-ref", help="recorded project-sheet approval id ([[approvals]], kind cost_cap)")
     p.add_argument("--source-name", help="name to report as 'source' (default: the path relative to the current directory)")
     _output(p)
 

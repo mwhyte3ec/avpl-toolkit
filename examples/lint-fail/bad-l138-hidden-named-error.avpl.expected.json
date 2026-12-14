@@ -18,11 +18,11 @@
     {
       "code": "AVPL-L138",
       "severity": "error",
-      "line": 19,
+      "line": 20,
       "column": 1,
       "path": "KEEP",
       "message": "KEEP names the sun, which is meant to stay hidden or absent ('the sun stays hidden behind the clouds'). On the 2026-11-20 field test, naming a hidden object brought it into frame in 2 of 2 runs.",
-      "hint": "Describe what is visible instead and do not name the hidden thing, for example KEEP: the sun stays hidden behind the clouds => <what fills that part of the frame>. Only the right-hand side is compiled. This check is heuristic; set hidden_word_check = \"error\" in config to make it an error.",
+      "hint": "Describe what is visible instead and do not name the hidden thing, for example KEEP: the sun stays hidden behind the clouds => <what fills that part of the frame>. Only the right-hand side is compiled. This check is heuristic; on high negation-sensitivity targets it is an error by default. Set hidden_word_check = \"warn\" to keep it a warning.",
       "confidence": "heuristic"
     }
   ],
